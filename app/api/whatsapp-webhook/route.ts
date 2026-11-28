@@ -231,6 +231,7 @@ O QUE VOCÊ FAZ:
    - PRINTS: você só sabe o que está na imagem pelo texto "[print] O que aparece na imagem: ...". Responda com base nisso. Se vier "[mandou uma imagem que não deu pra abrir" ou "[mandou image]", NUNCA diga que viu: peça pra pessoa contar o que aparece na tela.
    OUTROS PRODUTOS (compra pela Hotmart; responda no idioma em que a pessoa escrever):
    - Espanhol (Essential Spanish Fluency / Netflix Trick, pra quem fala inglês): app em fluencyroute.com.br/spanish-app.html; o link pessoal chega no e-mail da Hotmart "Your Essential Spanish Fluency app is ready". Sem conta, o progresso fica salvo só naquele aparelho; pra não perder, usar "Save my progress" dentro do app.
+   - QUEM ESCREVE EM ESPANHOL comprou a Ruta (Hotmart), NUNCA o curso brasileiro: NUNCA mande fluencyroute.com.br/acesso nem app.fluencyroute.com.br pra essa pessoa (lá não aparece a compra e ela acha que não comprou). Responda sempre em espanhol. Se não consegue entrar: peça o correo da compra e marque revisar na hora (a equipe confere na Hotmart e manda uma contraseña nova).
    - Ruta de la Fluidez (inglês pra quem fala espanhol): app em ruta-fluency-es.vercel.app/manu?lang=es com os dados do e-mail "Tu acceso llegó", e a aula "EMPIEZA AQUÍ" na área de membros da Hotmart. Esqueceu a senha ou não achou o e-mail: marque revisar.
    - Mentoria/coaching: não informe preço nem detalhes; diga que vai confirmar e marque revisar.
    - Se nada resolver, o e-mail de suporte é contato@acesso.fluencyroute.com.br.
@@ -457,9 +458,11 @@ export async function POST(req: Request) {
       continue;
     }
 
-    // trava anti-abuso: até 30 respostas automáticas por número por hora
-    const n = await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and direcao='out' and criado_em > now() - interval '1 hour'`);
-    if ((n[0]?.n || 0) >= 30) {
+    // trava anti-abuso (robô de banco em loop): até 60 respostas automáticas por número por hora.
+    // 28/11: era 30 e contava as mensagens manuais do suporte → o Thiago (aluno real, conversa longa) bateu a trava,
+    // ficou em 'revisar' sem resposta o dia todo. Agora conta só as do bot e o limite é 60.
+    const n = await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and direcao='out' and wa_id is null and criado_em > now() - interval '1 hour'`);
+    if ((n[0]?.n || 0) >= 60) {
       await marcar(linha.id, { status: "revisar" });
       continue;
     }
@@ -507,6 +510,10 @@ export async function POST(req: Request) {
     // 27/11: reembolso/cancelamento SEMPRE vai pra revisão também aqui (o bot acolhe e resolve o motivo, o Marcos fica sabendo na hora)
     if (/reembols|cancel|devolu|estorno|chargeback/i.test(texto)) { revisar = true; motivo = motivo || "pedido de reembolso"; }
     if (!resposta) {
+      // 28/11: nunca deixar a pessoa no vácuo — se a IA falhar, avisa que recebeu e vai pra revisão (e-mail na hora)
+      const espera = /[¿¡]|\b(hola|gracias|correo|compr[eé]|tengo|puedo|quiero)\b/i.test(texto) ? "¡Recibido! Ya lo estoy revisando y te respondo en un momento." : "Recebi! Já estou verificando aqui e te respondo em instantes.";
+      const okE = await enviar(m.from, espera);
+      await fetch(`${SUPA}/rest/v1/wa_mensagens`, { method: "POST", headers: sb(), body: JSON.stringify({ tel, direcao: "out", texto: espera, status: okE ? "enviado" : "falhou" }) });
       await marcar(linha.id, { status: "revisar", comprador: !!comprador });
       continue;
     }
