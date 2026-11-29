@@ -310,6 +310,34 @@
   .lvl.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
 
   @media (max-width:390px){ .sum-stats{gap:8px;} .sum-stat{min-width:0;padding:14px;} .log b{font-size:22px;} }
+
+  /* VITRINE (29/11): link discreto no fim da home → tela própria com o que o aluno ainda não tem */
+  .lojalink{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:26px 0 6px;padding:12px;color:var(--ink-soft);font-size:14px;font-weight:600;border-radius:12px;}
+  .lojalink b{color:var(--accent);font-weight:700;}
+  .lojalink:active{opacity:.6;}
+  #loja{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  #loja.hidden{display:none;}
+  .lj-in{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 40px);}
+  .lj-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+  .lj-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink-soft);border:1px solid var(--line);background:var(--panel);}
+  .lj-x svg{width:18px;height:18px;}
+  .lj-h{font-size:28px;line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:6px 0 8px;}
+  .lj-sub{color:var(--ink-soft);font-size:15px;line-height:1.5;margin:0 0 22px;}
+  .lj-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 18px 18px;margin-bottom:14px;}
+  .lj-card.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+  .lj-tag{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--accent);margin-bottom:8px;}
+  .lj-t{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;}
+  .lj-d{color:var(--ink-soft);font-size:14.5px;line-height:1.5;margin:0 0 12px;}
+  .lj-li{list-style:none;padding:0;margin:0 0 16px;}
+  .lj-li li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.45;margin-bottom:6px;}
+  .lj-li li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800;}
+  .lj-buy{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .lj-p{font-size:24px;font-weight:800;letter-spacing:-.02em;} .lj-p small{font-size:13px;color:var(--muted);font-weight:600;margin-left:3px;}
+  .lj-btn{flex:0 0 auto;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:15px;padding:13px 18px;border-radius:12px;text-decoration:none;}
+  .lj-btn:active{transform:translateY(1px);}
+  .lj-ja{margin-top:22px;padding:14px 16px;border-radius:14px;border:1px dashed var(--line);color:var(--ink-soft);font-size:14px;line-height:1.5;}
+  .lj-ja b{color:var(--ink);}
+  .lj-nota{color:var(--muted);font-size:12.5px;line-height:1.5;text-align:center;margin-top:18px;}
 </style>
 </head>
 <body>
@@ -366,6 +394,9 @@
     <div id="homeBody"></div>
   </div>
 </div>
+
+<!-- VITRINE -->
+<div id="loja" class="hidden"><div class="lj-in" id="ljIn"></div></div>
 
 <!-- SESSION -->
 <div id="sess" class="hidden">
@@ -936,7 +967,9 @@ function renderHome(){
   steps.forEach((s,i)=>{ const state=i<jIdx?"done":i===jIdx?"cur":"next";
     h+=`<button class="jstep ${state}" data-i="${i}"><div class="jnode">${i<jIdx?'✓':s.icon}</div><div class="jmid"><div class="jn">${s.phase}</div><div class="jt">${s.title}</div></div><span class="jarw">${SVG.arw}</span></button>`; });
   h+=`</div><div class="k sec-k">Practice freely${dueN?` · <span class="reviewlink" id="rev">review ${dueN} due</span>`:''}</div><div class="modes" id="modes"></div>`;
+  h+=`<button class="lojalink" id="lojaGo">Want to go further? <b>See what else you can unlock</b></button>`;
   $("homeBody").innerHTML=h;
+  $("lojaGo").onclick=()=>lojaOpen();
   bindSyncNag(); if(typeof serBindHome==="function")serBindHome();
   $("jgo").onclick=()=>{ if(jIdx<steps.length)openStep(steps[jIdx],jIdx); else openMode("today"); };
   document.querySelectorAll(".jstep").forEach(el=>el.onclick=()=>{const i=+el.dataset.i;openStep(steps[i],i);});
@@ -949,6 +982,55 @@ function renderHome(){
     el.innerHTML=`<div class="ic">${md.icon}</div><div class="mid"><div class="mt">${md.t}</div><div class="ms">${md.s}</div></div><div class="arw">${SVG.arw}</div>`;
     el.onclick=()=>openMode(md.key);m.appendChild(el);});
 }
+
+/* ═══ VITRINE (29/11/2026) ═══
+   Link discreto no fim da home → tela própria. Mostra só o que o aluno ainda NÃO tem (via /api/spanish-loja com a
+   sessão do app). O checkout já abre com o e-mail dele: a Hotmart entrega no mesmo e-mail e o webhook libera sozinho
+   (ofertas no produto Premium Coaching P70077194A: 4em11ywm vitalício, ewtgb4zl Fast-Track, 1sq74hea Real Time Talk). */
+const LOJA_CK="https://pay.hotmart.com/P70077194A?checkoutMode=10&off=";
+const LOJA_ITENS=[
+  {id:"lifetime",off:"4em11ywm",tag:"Keep it forever",t:"Lifetime access",p:"47",per:"once",
+   d:"Your access lasts 1 year. Make the app yours for life, with every new scene and series we add.",
+   li:["Never lose your progress or your scenes","Every future update included","Pay once, no renewals"]},
+  {id:"fast",off:"ewtgb4zl",tag:"Most chosen",t:"Fast-Track",p:"127",per:"once",top:true,
+   d:"A clear 90-day plan and a personal coach, so you speak sooner instead of guessing what to do next.",
+   li:["90-day plan, one mission a day","Weekly Accent Check with a pronunciation score","Manuela as your coach on WhatsApp: she tests and corrects your Spanish"]},
+  {id:"talk",off:"1sq74hea",tag:"Speak out loud",t:"Real Time Talk",p:"297",per:"/ year",
+   d:"Live spoken lessons by voice with Manuela. Real situations, real conversation, instant corrections.",
+   li:["3 live voice lessons a week, 15 minutes each","10 real-life scenes: tacos, hotel, doctor, first date…","A score and one thing to fix after every lesson"]},
+];
+let LOJA_TEM=null;
+async function lojaTem(){
+  if(!SESS||!SESS.access_token)return null;
+  const pede=()=>fetch("/api/spanish-loja",{headers:{Authorization:"Bearer "+SESS.access_token},cache:"no-store"});
+  try{ let r=await pede(); if(r.status===401&&await sbRefresh())r=await pede(); return r.ok?await r.json():null; }catch(e){ return null; }
+}
+function lojaRender(tem){
+  const t=tem||{}, falta=LOJA_ITENS.filter(i=>!t[i.id]), ja=LOJA_ITENS.filter(i=>t[i.id]);
+  const extra=(t.email?"&email="+encodeURIComponent(t.email):"")+(t.nome?"&name="+encodeURIComponent(t.nome):"");
+  let h=`<div class="lj-top"><span class="k">Fluency Route</span><button class="lj-x" id="ljX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+  if(!falta.length){
+    h+=`<h1 class="lj-h">You have everything 💛</h1><p class="lj-sub">Lifetime access, the Fast-Track and Real Time Talk are all yours. ¡Qué orgullo! Now it's just you and the scenes.</p>`;
+  } else {
+    h+=`<h1 class="lj-h">Go further with your Spanish</h1><p class="lj-sub">Optional extras for when you want more. The app you have already works on its own.</p>`;
+    falta.forEach(i=>{ h+=`<div class="lj-card${i.top?" top":""}"><span class="lj-tag">${i.tag}</span><h2 class="lj-t">${i.t}</h2><p class="lj-d">${i.d}</p><ul class="lj-li">${i.li.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="lj-buy"><div class="lj-p">US$${i.p}<small>${i.per}</small></div><a class="lj-btn" href="${LOJA_CK+i.off+extra}" target="_blank" rel="noopener" data-off="${i.off}">Unlock</a></div></div>`; });
+  }
+  if(ja.length&&falta.length)h+=`<div class="lj-ja">Already yours: <b>${ja.map(i=>i.t).join(" · ")}</b></div>`;
+  if(falta.length)h+=`<p class="lj-nota">${t.email?"Checkout opens with your email filled in, so it unlocks here automatically.":"Use the same email you bought the app with, so it unlocks here automatically."} 7-day guarantee on every extra.</p>`;
+  $("ljIn").innerHTML=h;
+  $("ljX").onclick=lojaClose;
+  document.querySelectorAll(".lj-btn").forEach(a=>a.onclick=()=>{ try{ navigator.sendBeacon&&navigator.sendBeacon("/api/funnel-event",new Blob([JSON.stringify({funnel:"spanish",page:"app-loja",event:"loja_click",detail:a.dataset.off,session_id:(SESS&&SESS.user_id)||null})],{type:"application/json"})); }catch(e){} });
+}
+async function lojaOpen(){
+  stopAudio(); $("loja").classList.remove("hidden"); $("loja").scrollTop=0;
+  if(LOJA_TEM||!SESS)lojaRender(LOJA_TEM);
+  else $("ljIn").innerHTML=`<div class="lj-top"><span class="k">Fluency Route</span></div><p class="lj-sub">Loading…</p>`;
+  const t=await lojaTem(); if(t&&t.ok)LOJA_TEM=t;
+  lojaRender(LOJA_TEM);
+  try{ navigator.sendBeacon&&navigator.sendBeacon("/api/funnel-event",new Blob([JSON.stringify({funnel:"spanish",page:"app-loja",event:"loja_open",session_id:(SESS&&SESS.user_id)||null})],{type:"application/json"})); }catch(e){}
+}
+function lojaClose(){ $("loja").classList.add("hidden"); }
 
 /* ═══ SESSION ENGINE ═══ */
 let S=null, pendingStep=null;
