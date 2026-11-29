@@ -257,9 +257,24 @@ const WA_TOKEN = process.env.WA_CLOUD_TOKEN || ''
 const WA_PHONE_ID = process.env.WA_CLOUD_PHONE_ID || ''
 const waPronto = () => !!(WA_TOKEN && WA_PHONE_ID)
 
+/* 28/11/2026: 4 de 6 compradores nunca receberam o acesso no zap (131026 undeliverable): número dos EUA (1 786…)
+   virava 55 1786…, e celular BR sem o 9 (DDD + 8 dígitos). Normaliza antes de mandar. */
+function waNumero(raw: string): string {
+  const p = String(raw || '').replace(/\D/g, '').replace(/^0+/, '')
+  if (p.startsWith('55') && (p.length === 12 || p.length === 13)) {
+    // 55 + DDD + 8 dígitos = celular sem o 9 (fixo não tem WhatsApp pessoal; o caso Cleiton "92 5497…" só entregou com o 9)
+    if (p.length === 12) return p.slice(0, 4) + '9' + p.slice(4)
+    return p
+  }
+  if (p.length === 11 && p[2] === '9') return '55' + p // DDD + 9xxxx-xxxx
+  if (p.length === 10) return '55' + p.slice(0, 2) + '9' + p.slice(2)
+  if (p.length >= 11) return p // já veio com código de outro país (ex.: EUA = 1 + 10 dígitos)
+  return '55' + p
+}
+
 async function sendWhatsApp(phone: string, message: string) {
   if (!waPronto()) { console.log('[WA] transporte desligado — aguardando Cloud API'); return }
-  const to = phone.startsWith('55') ? phone : `55${phone}`
+  const to = waNumero(phone)
   await fetch(`https://graph.facebook.com/v21.0/${WA_PHONE_ID}/messages`, {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${WA_TOKEN}`, 'Content-Type': 'application/json' },
@@ -270,7 +285,7 @@ async function sendWhatsApp(phone: string, message: string) {
 /* template de utilidade (ex.: acesso_d0 com {{1}}=nome {{2}}=email {{3}}=senha) */
 async function sendWhatsAppTemplate(phone: string, template: string, params: string[]) {
   if (!waPronto()) { console.log(`[WA] template ${template} não enviado — Cloud API off`); return }
-  const to = phone.startsWith('55') ? phone : `55${phone}`
+  const to = waNumero(phone)
   await fetch(`https://graph.facebook.com/v21.0/${WA_PHONE_ID}/messages`, {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${WA_TOKEN}`, 'Content-Type': 'application/json' },
@@ -287,7 +302,7 @@ async function sendWhatsAppTemplate(phone: string, template: string, params: str
 /* acesso_um_toque: {{1}}=nome no corpo, botão 0 = sufixo com o e-mail (entra direto). true se a Meta aceitou. */
 async function sendAcessoUmToque(phone: string, nome: string, email: string): Promise<boolean> {
   if (!waPronto()) return false
-  const to = phone.startsWith('55') ? phone : `55${phone}`
+  const to = waNumero(phone)
   const r = await fetch(`https://graph.facebook.com/v21.0/${WA_PHONE_ID}/messages`, {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${WA_TOKEN}`, 'Content-Type': 'application/json' },
