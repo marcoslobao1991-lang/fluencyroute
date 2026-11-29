@@ -1,5 +1,5 @@
 // Gera public/vsl-friends.html: site NOVO da VSL nova do inglês (17/11/2026, corte do Marcos no CapCut).
-// Base = public/vsl-aula.html (player, cupom DlmRal3, timer, tracking, checkout iguais). Troca:
+// Base = public/vsl-aula.html (player, cupom ZovrcCY, timer, tracking, checkout iguais). Troca:
 //  - headline/legenda: "O truque simples pra aprender inglês com Friends"
 //  - player aponta pra vsl-ingles-friends (HLS na VPS/R2), rate 1, botão em 12:25 ("clicar no botão abaixo")
 //  - hls.js começa no nível mais leve (startLevel 0 + capLevelToPlayerSize)
@@ -19,7 +19,7 @@ const troca = (a, b) => { if (!s.includes(a)) { console.error("NÃO ACHEI:", a.s
 //    "faz igual as outras desce pro fim da pagina"). Lá embaixo eles ganham a classe cm-fim = visual escuro da página.
 troca("var desce=function(){if(cmWrap.parentNode!==rod.parentNode){rod.parentNode.insertBefore(cmWrap,rod);cm.style.margin='8px auto 48px'}};", "var desce=function(){if(cmWrap.parentNode!==rod.parentNode){rod.parentNode.insertBefore(cmWrap,rod);cm.style.margin='8px auto 48px';cmWrap.classList.add('cm-fim')}};");
 // 0b) SEM CUPOM (Marcos 17/11: "eu não quero a parada de CUPOM APLICADO"): sai o cartão do cupom, o timer e o script que
-//     expirava o cupom e trocava o checkout pro jTO3lIy. Fica igual à /vsl de hoje: De R$497, hoje R$29/mês, checkout DlmRal3 fixo.
+//     expirava o cupom e trocava o checkout pro jTO3lIy. Fica igual à /vsl de hoje: De R$497, hoje R$29/mês, checkout ZovrcCY fixo.
 { const c0 = s.indexOf('<div class="fr-cup">'), c1 = s.indexOf('<p style="font-size: 16px; color: rgba(255, 255, 255, 0.45);"><span class="fr-de">', c0);
   if (c0 < 0 || c1 < 0) { console.error("cartão do cupom não achado"); process.exit(1); }
   s = s.slice(0, c0) + s.slice(c1);
@@ -64,7 +64,7 @@ const fim = s.lastIndexOf('<div class="sep"', s.indexOf("Comece sua jornada"));
 if (ini < 0 || fim < 0 || fim <= ini) { console.error("fronteiras", ini, fim); process.exit(1); }
 
 const ONDA = [72,62,32,55,64,85,87,93,48,51,46,24,19,67,64,90,55,69,69,65,56,37,42,74,39,74,79,79,54,77,55,36,67,72,56,29,27,51,28,48,52,70,33,69,50,30,100,55,37,45,76,76,63,62,55,77];
-const CTA = (txt) => `<div class="fx-cta"><a href="https://pay.kiwify.com.br/DlmRal3" target="_blank" rel="noopener noreferrer" class="cta-btn"><span>${txt}</span></a></div>`;
+const CTA = (txt) => `<div class="fx-cta"><a href="https://pay.kiwify.com.br/ZovrcCY" target="_blank" rel="noopener noreferrer" class="cta-btn"><span>${txt}</span></a></div>`;
 const tel = (src, alt, cls = "") => `<div class="fx-tel ${cls}"><img src="/app/${src}" alt="${alt}" loading="lazy" width="540"></div>`;
 const cab = (tag, titulo, texto) => `<p class="fx-tag fx-in">${tag}</p><h2 class="fx-h fx-in">${titulo}</h2>${texto ? `<p class="fx-p fx-in">${texto}</p>` : ""}`;
 const sec = (conteudo, extra = "") => `<section class="vsl-section fx-sec ${extra}">${conteudo}</section>`;
@@ -428,8 +428,8 @@ document.querySelector('.fx-onda').addEventListener('click',function(e){var r=th
 </script>`;
 
 // PREÇO (Marcos 21/11: "sobe o preço do inglês para o link de 289 e coloca 29 no site da friends... pra ver se converte igual"):
-// volta pro mesmo da /vsl: De R$497, hoje R$29/mês, 12x ou R$289 no Pix, checkout DlmRal3. Até 21/11 era R$19/mês + ESzq5JN (R$193).
-const PRECO = (x) => { if (x.split('DlmRal3').length < 2) { console.error('sem DlmRal3'); process.exit(1); } return x; };
+// volta pro mesmo da /vsl: De R$497, hoje R$29/mês, 12x ou R$289 no Pix, checkout ZovrcCY. Até 21/11 era R$19/mês + ESzq5JN (R$193).
+const PRECO = (x) => { if (x.split('ZovrcCY').length < 2) { console.error('sem ZovrcCY'); process.exit(1); } return x; };
 s = s.slice(0, ini) + css + DEMO.css + resultado + rota + prova + social + metodo + fases + garantia + faq + s.slice(fim);
 // o script das animações vai no fim do body (depois de tudo existir)
 s = s.replace("</body>", js + DEMO.js + "</body>");
