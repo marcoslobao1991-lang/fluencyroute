@@ -167,6 +167,57 @@ async function createSubscription(userId: string, orderId: string) {
   })
 }
 
+/* 29/11/2026 · produto "Rota da Fluência Essencial" (só venda): ESTE é o e-mail de acesso, o único. Nada de Kiwify,
+   nada de curso em aulas: o app da VSL (botão que já entra logado) + o bônus Inglês Cantado. */
+async function sendEmailRotaEssencial(email: string, name: string, password: string | null, isNew: boolean) {
+  if (!RESEND_API_KEY) return
+  const firstName = (name || '').split(' ')[0] || 'tudo bem'
+  const entrar = `https://fluencyroute.com.br/acesso?auto=1&email=${encodeURIComponent(email)}`
+  const html = `
+    <div style="font-family:'Inter',Arial,sans-serif;max-width:520px;margin:0 auto;background:#0A0A0A;border-radius:16px;overflow:hidden">
+      <div style="padding:36px 32px 26px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.06)">
+        <h1 style="color:#fff;font-size:24px;margin:0;line-height:1.25">Seu app chegou, ${firstName}</h1>
+        <p style="color:rgba(255,255,255,0.65);font-size:15px;margin:10px 0 0;line-height:1.5">É o app do vídeo: você treina o ouvido com as cenas de Friends. Toque no botão e já entra, sem senha.</p>
+      </div>
+      <div style="padding:28px 32px 32px">
+        <a href="${entrar}" style="display:block;text-align:center;padding:19px;background:#4ECDC4;color:#000;font-weight:800;font-size:17px;border-radius:12px;text-decoration:none;margin-bottom:10px">ABRIR MEU APP →</a>
+        <p style="color:rgba(255,255,255,0.5);font-size:13px;line-height:1.5;text-align:center;margin:0 0 26px">Abra pelo <b style="color:rgba(255,255,255,0.8)">celular</b>. Funciona também no tablet e no computador.</p>
+
+        <table style="width:100%;border-collapse:collapse;margin:0 0 24px">
+          <tr><td style="vertical-align:top;padding:0 12px 14px 0;color:#4ECDC4;font-weight:800;font-size:16px">1.</td>
+            <td style="padding-bottom:14px;color:rgba(255,255,255,0.85);font-size:14.5px;line-height:1.6">Toque em <b>Abrir meu app</b>. A sua tutora pergunta o seu nível e monta o seu treino.</td></tr>
+          <tr><td style="vertical-align:top;padding:0 12px 14px 0;color:#4ECDC4;font-weight:800;font-size:16px">2.</td>
+            <td style="padding-bottom:14px;color:rgba(255,255,255,0.85);font-size:14.5px;line-height:1.6">Faça o treino do dia: a primeira cena de Friends, até o embolado virar palavra. 15 minutos bastam.</td></tr>
+          <tr><td style="vertical-align:top;padding:0 12px 0 0;color:#4ECDC4;font-weight:800;font-size:16px">3.</td>
+            <td style="color:rgba(255,255,255,0.85);font-size:14.5px;line-height:1.6">Pra virar ícone no celular: <b>Compartilhar → Adicionar à Tela de Início</b>.</td></tr>
+        </table>
+
+        <div style="background:rgba(167,139,250,0.08);border:1px solid rgba(167,139,250,0.3);border-radius:12px;padding:16px 18px;margin-bottom:20px">
+          <p style="color:#A78BFA;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;margin:0 0 6px">Seu bônus</p>
+          <p style="color:rgba(255,255,255,0.85);font-size:14.5px;line-height:1.55;margin:0"><b>Inglês Cantado:</b> os blocos essenciais do inglês em música, pra treinar o ouvido no trânsito ou na academia. Fica dentro do app, na seção <b>Bônus</b>.</p>
+        </div>
+
+        ${isNew && password ? `
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px 18px;margin-bottom:18px">
+          <p style="color:rgba(255,255,255,0.45);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px">Se algum dia o app pedir login</p>
+          <p style="color:#fff;font-size:14px;margin:0 0 4px"><strong>E-mail:</strong> ${email}</p>
+          <p style="color:#fff;font-size:14px;margin:0"><strong>Senha:</strong> <code style="background:rgba(78,205,196,0.15);color:#4ECDC4;padding:2px 8px;border-radius:4px;font-size:15px;letter-spacing:1px">${password}</code></p>
+        </div>` : ''}
+        <p style="color:rgba(255,255,255,0.55);font-size:13px;line-height:1.6;text-align:center;margin:0">Guarde este e-mail: o botão acima sempre abre o seu app.<br>Precisa de ajuda? Responda este e-mail ou chame no WhatsApp <a href="https://wa.me/5511956091942" style="color:#4ECDC4">(11) 95609-1942</a>.</p>
+      </div>
+    </div>`
+  await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: 'Rota da Fluência <contato@acesso.fluencyroute.com.br>',
+      to: email,
+      subject: 'Seu app chegou: toque pra abrir',
+      html,
+    }),
+  }).catch(e => console.error('[Kiwify] E-mail Rota Essencial falhou:', e.message))
+}
+
 async function sendWelcomeEmail(email: string, name: string, password: string | null, isNew: boolean) {
   if (!RESEND_API_KEY) return
   const firstName = (name || '').split(' ')[0] || 'aluno'
@@ -322,24 +373,31 @@ async function sendAcessoUmToque(phone: string, nome: string, email: string): Pr
 }
 
 // ── HMAC signature verification (Kiwify signs with SHA1) ──
-const KIWIFY_WEBHOOK_TOKEN = process.env.KIWIFY_WEBHOOK_TOKEN || ''
+// 29/11/2026: o produto novo "Rota da Fluência Essencial" (só venda, sem área de membros da Kiwify) tem webhook
+// próprio, e a Kiwify gera um token por webhook (campo travado). Aceita os dois: KIWIFY_WEBHOOK_TOKEN (Inglês
+// Funcional) e KIWIFY_WEBHOOK_TOKEN_2 (Rota da Fluência Essencial).
+const KIWIFY_WEBHOOK_TOKENS = [process.env.KIWIFY_WEBHOOK_TOKEN, process.env.KIWIFY_WEBHOOK_TOKEN_2]
+  .map(t => (t || '').trim())
+  .filter(Boolean)
 
 function verifyKiwifySignature(rawBody: string, signatureFromUrl: string | null): boolean {
-  if (!KIWIFY_WEBHOOK_TOKEN) return true // no token → trust mode (dev only)
+  if (!KIWIFY_WEBHOOK_TOKENS.length) return true // no token → trust mode (dev only)
   if (!signatureFromUrl) return false
-  const expected = crypto
-    .createHmac('sha1', KIWIFY_WEBHOOK_TOKEN)
-    .update(rawBody)
-    .digest('hex')
-  try {
-    const a = Buffer.from(expected, 'utf8')
-    const b = Buffer.from(signatureFromUrl, 'utf8')
-    if (a.length !== b.length) return false
-    return crypto.timingSafeEqual(a, b)
-  } catch {
-    return expected === signatureFromUrl
-  }
+  return KIWIFY_WEBHOOK_TOKENS.some(token => {
+    const expected = crypto.createHmac('sha1', token).update(rawBody).digest('hex')
+    try {
+      const a = Buffer.from(expected, 'utf8')
+      const b = Buffer.from(signatureFromUrl, 'utf8')
+      if (a.length !== b.length) return false
+      return crypto.timingSafeEqual(a, b)
+    } catch {
+      return expected === signatureFromUrl
+    }
+  })
 }
+
+/** Produto novo só de venda (29/11): a entrega é 100% nossa (e-mail + WhatsApp), sem área de membros da Kiwify. */
+const ehRotaEssencial = (productName: string) => /rota da flu[eê]ncia essencial/i.test(productName || '')
 
 export async function POST(req: NextRequest) {
   try {
@@ -707,7 +765,11 @@ Investigar: Meta Events Manager → Diagnóstico`
     // própria Kiwify. O app (bônus) se entra pelo módulo BÔNUS → /acesso, sem
     // senha. Dois e-mails de acesso = ambiguidade = reembolso. Religa com
     // SEND_WELCOME_EMAIL=1 na Vercel.
-    if (process.env.SEND_WELCOME_EMAIL === '1') {
+    const soApp = ehRotaEssencial(productName)
+    if (soApp) {
+      // 29/11: produto só de venda → a Kiwify não entrega nada; este e-mail É a entrega (sempre ligado)
+      await sendEmailRotaEssencial(email, name, password, isNew)
+    } else if (process.env.SEND_WELCOME_EMAIL === '1') {
       await sendWelcomeEmail(email, name, password, isNew)
     } else {
       console.log(`[Kiwify] welcome e-mail SKIPPED (desligado 24/08) — ${email}`)
@@ -722,7 +784,8 @@ Investigar: Meta Events Manager → Diagnóstico`
       // 27/11/2026: compradores diziam "não abre" (travavam em digitar o e-mail no /acesso). Template novo acesso_um_toque:
       // o botão já leva /acesso?auto=1&email=<e-mail> e entra direto. Se a Meta recusar (ainda não aprovado etc.), cai no antigo.
       const okUmToque = await sendAcessoUmToque(phone, firstName || 'tudo bem', email).catch(() => false)
-      if (!okUmToque) await sendWhatsAppTemplate(phone, 'acesso_app_e_aulas', [
+      // 29/11: no produto só de venda o reserva é pedido_acesso_liberado (só o app); acesso_app_e_aulas tem botão pra Kiwify
+      if (!okUmToque) await sendWhatsAppTemplate(phone, soApp ? 'pedido_acesso_liberado' : 'acesso_app_e_aulas', [
         firstName || 'tudo bem',
         email,
       ]).catch(e => console.error(`[WhatsApp] Falha aluno ${phone}:`, e.message))
