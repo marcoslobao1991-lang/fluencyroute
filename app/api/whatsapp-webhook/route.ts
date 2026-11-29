@@ -529,9 +529,18 @@ export async function POST(req: Request) {
     const pedeSenha = /senha|login|pede.*(e-?mail|cadastr)/i.test(texto);
     let final = resposta;
     // senha mandada há menos de 30 min: NÃO troca (a pessoa pode estar digitando a anterior); só aponta pra ela
-    const senhaRecente = comprador && pedeSenha
+    let senhaRecente = comprador && pedeSenha
       ? (await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and direcao='out' and texto like '%Senha nova:%' and criado_em > now() - interval '30 minutes'`))[0]?.n
       : 0;
+    // 29/11 (Sanny/João): mensagens em rajada rodavam 2 respostas no MESMO segundo, cada uma criava uma senha
+    // e a 2ª apagava a 1ª → "senha errada". Trava atômica: wa_id é único, só quem gravar a trava gera senha.
+    if (comprador && pedeSenha && !senhaRecente) {
+      const trava = await fetch(`${SUPA}/rest/v1/wa_mensagens`, {
+        method: "POST", headers: sb(),
+        body: JSON.stringify({ wa_id: `trava-senha-${tel}-${Math.floor(Date.now() / 1800000)}`, tel, direcao: "out", texto: "[trava: senha nova gerada nesta janela de 30 min]", status: "trava" }),
+      });
+      if (!trava.ok) senhaRecente = 1;
+    }
     if (comprador && pedeSenha && senhaRecente) {
       final = `Use a senha que eu te mandei logo acima, junto com o e-mail ${comprador.email} 👆 (copia e cola, ela tem 8 letras e números). Se aparecer alguma mensagem de erro depois de tocar em Entrar, me manda o print que eu resolvo.`;
     } else if (comprador && pedeSenha) {
