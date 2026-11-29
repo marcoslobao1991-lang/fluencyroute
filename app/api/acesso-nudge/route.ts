@@ -32,9 +32,9 @@ function emailHtml(nome: string, email: string, senha: string, n: number) {
   const oi = nome ? nome.split(" ")[0] + ", " : "";
   const intro =
     n === 0
-      ? `${oi}sua compra está confirmada, mas você ainda não abriu o seu app. É nele que está o treino: Friends minuto a minuto, até entender o episódio sem legenda. Funciona no <b>celular</b>.`
+      ? `${oi}sua compra está confirmada, mas você ainda não abriu o seu app. É nele que está o treino: Listening e Shadowing com cenas reais de Friends. Funciona no <b>celular</b>.`
       : n === 1
-        ? `${oi}você ainda não entrou no app. Leva 1 minuto: toque no botão, entre com os dados abaixo e faça o minuto 1 de Friends hoje.`
+        ? `${oi}você ainda não entrou no app. Leva 1 minuto: toque no botão, entre com os dados abaixo e faça o primeiro Listening de Friends hoje.`
         : `${oi}esse é o último lembrete automático. O seu app continua liberado, com os dados abaixo.`;
   return `<!doctype html><html><body style="margin:0;background:#FAFAF6;font-family:-apple-system,'Segoe UI',sans-serif;color:#15201E">
   <div style="max-width:480px;margin:0 auto;padding:32px 24px">

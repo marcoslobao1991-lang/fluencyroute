@@ -185,7 +185,7 @@ async function sendWelcomeEmail(email: string, name: string, password: string | 
           <tr><td style="vertical-align:top;padding:0 12px 14px 0;color:#4ECDC4;font-weight:800;font-size:16px">1.</td>
             <td style="padding-bottom:14px;color:rgba(255,255,255,0.85);font-size:14px;line-height:1.6">Abra o app pelo <b>celular</b> (botão abaixo) e entre com o e-mail e a senha deste e-mail.</td></tr>
           <tr><td style="vertical-align:top;padding:0 12px 14px 0;color:#4ECDC4;font-weight:800;font-size:16px">2.</td>
-            <td style="padding-bottom:14px;color:rgba(255,255,255,0.85);font-size:14px;line-height:1.6">Comece pelo <b>minuto 1 de Friends</b>: ouve sem legenda, repete até o som grudar na palavra e faz o teste. Uns 10 minutos por dia já fazem diferença.</td></tr>
+            <td style="padding-bottom:14px;color:rgba(255,255,255,0.85);font-size:14px;line-height:1.6">Comece pelo <b>Listening</b>: ouve as cenas de Friends com e sem legenda. Depois vá no <b>Shadowing</b>, imite a cena e grave a sua voz. Uns 10 a 15 minutos por dia já fazem diferença.</td></tr>
           <tr><td style="vertical-align:top;padding:0 12px 0 0;color:#4ECDC4;font-weight:800;font-size:16px">3.</td>
             <td style="color:rgba(255,255,255,0.85);font-size:14px;line-height:1.6">No celular, toque em <b>Compartilhar → Adicionar à Tela de Início</b> e o app fica com ícone, igual a qualquer outro.</td></tr>
         </table>
