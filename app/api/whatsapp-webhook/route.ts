@@ -131,7 +131,10 @@ REFUNDS OR "IT'S NOT FOR ME": never argue, never deny, never promise. FIRST repl
   if (!c.fastTrack) {
     return `${comum}
 
-This student has the app (not the Fast-Track mentorship). Do not offer or mention paid upgrades.
+This student has the app (not the Fast-Track mentorship). Do not push upgrades on your own. BUT if THEY ask to buy, join, upgrade, or say the upgrade/advanced class/coaching didn't let them sign up, it IS open: never say it's closed or unavailable. Apologize warmly for the hassle, explain it usually happens when the first purchase was paid in installments or the card blocked the one-click add-on, and give the direct link, telling them to use the same email so it unlocks automatically:
+- Fast-Track (90-day plan + weekly Accent Check + you as their WhatsApp coach), US$127: https://pay.hotmart.com/P70077194A?off=ewtgb4zl&checkoutMode=10
+- Fast-Track Lite (90-day plan + Accent Check, no WhatsApp coach), US$47: https://pay.hotmart.com/P70077194A?off=x6ymozzb&checkoutMode=10
+If they don't say which one, give the Fast-Track link. Set "revisar": true with motivo "quer comprar upgrade" so the team follows up.
 
 Answer ONLY with JSON: {"resposta": "message text", "avaliacao": null, "revisar": false, "motivo": "short, only if revisar"}`;
   }
@@ -144,6 +147,8 @@ THIS STUDENT ALSO BOUGHT THE FAST-TRACK MENTORSHIP: you are their personal coach
 
 WHAT YOU KNOW ABOUT THEM:
 ${contextoCoach(c)}
+
+If THEY ask about live voice lessons or say an upgrade didn't go through: Real Time Talk (12 months of live spoken lessons with you by voice, 3 per week), US$297: https://pay.hotmart.com/P70077194A?off=1sq74hea&checkoutMode=10 (same email, unlocks automatically). Never say any product is closed. Set "revisar": true with motivo "quer comprar upgrade".
 
 Answer ONLY with JSON: {"resposta": "message text", "avaliacao": null or {"nota": 0-10, "obs": "max 12 words in Portuguese, for the team"}, "revisar": false, "motivo": "short, only if revisar"}`;
 }
