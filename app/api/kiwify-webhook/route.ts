@@ -686,7 +686,10 @@ export async function POST(req: NextRequest) {
     if (process.env.META_TEST_EVENT_CODE) {
       capiBody.test_event_code = process.env.META_TEST_EVENT_CODE
     }
-    const metaRes = await fetch(`${META_API}?access_token=${ACCESS_TOKEN}`, {
+    // 29/11: compra de TESTE (pedido "QA-…" + e-mail do nosso domínio, assinada com o token) NÃO vai pra Meta
+    // nem avisa venda: serve pra conferir a entrega (conta, e-mail, WhatsApp) sem sujar a métrica.
+    const ehQa = /^QA-/.test(String(orderId)) && /@acesso\.fluencyroute\.com\.br$/.test(email)
+    const metaRes = ehQa ? { events_received: 1, qa: true } : await fetch(`${META_API}?access_token=${ACCESS_TOKEN}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(capiBody),
@@ -795,7 +798,7 @@ Investigar: Meta Events Manager → Diagnóstico`
     // Ponte até a Cloud API: o e-mail traz um botão wa.me com a mensagem de
     // acesso PRONTA (nome, e-mail, senha). Marcos toca, confere e envia do
     // próprio celular — conversa manual, zero risco de ban.
-    if (RESEND_API_KEY) {
+    if (RESEND_API_KEY && !ehQa) {
       const msgAluno = `Oi ${firstName}! Aqui é o Marcos, do Rota da Fluência 😊\n\nSua compra foi aprovada — obrigado pela confiança!\n\n🎉 E você chegou em boa hora: a Fluency Route está de PLATAFORMA NOVA, e o seu curso completo já te espera nela:\n👉 app.fluencyroute.com.br\n\n(responde aqui com um "oi" que o link fica clicável pra você 😉 e já salva nos favoritos!)\n\nSeus dados de acesso:\nE-mail: ${email}\nSenha: ${password || 'a que você já usa (ou entre sem senha: fluencyroute.com.br/acesso)'}\n\nAh, e o melhor da plataforma nova: a MANU, sua teacher particular de IA, já está lá te esperando — entra e diz oi pra ela! 💜\n\n(O e-mail da Kiwify é só o comprovante do pagamento — o curso mora no link aqui de cima 😉)\n\nQualquer coisa me chama por aqui!`
       const foneAluno = phone ? (phone.startsWith('55') ? phone : `55${phone}`) : ''
       const linkZap = foneAluno ? `https://wa.me/${foneAluno}?text=${encodeURIComponent(msgAluno)}` : ''
@@ -816,7 +819,7 @@ Investigar: Meta Events Manager → Diagnóstico`
       }).catch(e => console.error('[Venda] alerta email falhou:', e.message))
     }
     // (quando a Cloud API ligar, o aviso também vai por template no zap)
-    await sendWhatsApp(MARCOS_PHONE, `💰 Venda: ${name} · R$${valueReais.toFixed(2)}`).catch(() => {})
+    if (!ehQa) await sendWhatsApp(MARCOS_PHONE, `💰 Venda: ${name} · R$${valueReais.toFixed(2)}`).catch(() => {})
 
     return NextResponse.json({ ok: true, meta: metaRes, isNew })
   } catch (e: any) {
