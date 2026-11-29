@@ -513,6 +513,35 @@ export async function POST(req: Request) {
     const em = texto.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)?.[0]?.toLowerCase();
     if (!comprador && em) comprador = await porEmail(em);
 
+    // ═══ 29/11/2026 (Marcos): IA do atendimento BR DESLIGADA. "O bot começou a foder o rolê": entrega só por e-mail e
+    // WhatsApp (link que já entra logado) e resposta de gente. Quem escreve recebe UMA resposta fixa (no máximo 1 a cada
+    // 12 h por número) e a conversa cai na fila (status 'revisar' = e-mail na hora). A Manuela coach do espanhol (acima)
+    // não muda. Pra religar a IA: BOT_IA_BR=1 na Vercel.
+    if (process.env.BOT_IA_BR !== "1") {
+      const jaFixa = await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and direcao='out' and status='fixa' and criado_em > now() - interval '12 hours'`);
+      const mudouDeEstado = !!(comprador && em); // acabou de mandar o e-mail da compra: agora dá pra mandar o link
+      if (!jaFixa[0]?.n || mudouDeEstado) {
+        const es = /[¿¡]|\b(hola|gracias|correo|compr[eé]|tengo|puedo|quiero|buenas|ayuda)\b/i.test(texto);
+        const nm = (comprador?.nome || "").trim().split(/\s+/)[0];
+        const oi = nm ? nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase() : "";
+        let fixa: string;
+        if (es) {
+          fixa = `¡Hola! Recibimos tu mensaje 💜\n\nTu app abre aquí: https://ruta-fluency-es.vercel.app/manu?lang=es\n\nSi necesitas algo más, cuéntanos por aquí: nuestro equipo te responde personalmente en menos de 24 horas.`;
+        } else if (comprador) {
+          fixa = `Oi${oi ? ", " + oi : ""}! Recebi a sua mensagem 😊\n\nO seu app abre por este link, já logado, sem senha:\nhttps://fluencyroute.com.br/acesso?email=${encodeURIComponent(comprador.email)}&auto=1\n\nSe precisar de mais alguma coisa, é só contar aqui: a nossa equipe te responde pessoalmente em até 24 horas.`;
+        } else {
+          fixa = `Oi! Recebi a sua mensagem 😊\n\nSe você já é aluno, me manda o e-mail que usou na compra e eu te envio o link do seu app na hora.\n\nPra qualquer outra coisa, é só contar aqui: a nossa equipe te responde pessoalmente em até 24 horas.`;
+        }
+        await pausaHumana(lido, fixa);
+        const okF = await enviar(m.from, fixa);
+        await fetch(`${SUPA}/rest/v1/wa_mensagens`, { method: "POST", headers: sb(), body: JSON.stringify({ tel, direcao: "out", texto: fixa, status: okF ? "fixa" : "falhou" }) });
+      }
+      // só "oi/obrigado" sem pedido nenhum não precisa acordar ninguém; o resto vai pra fila
+      const soCortesia = /^\s*(oi+|ol[áa]|bom dia|boa tarde|boa noite|ok|okay|obrigad[oa]|valeu|blz|beleza|👍|🙏)[\s!.]*$/i.test(texto);
+      await marcar(linha.id, { status: soCortesia || mudouDeEstado ? "fixa_in" : "revisar", comprador: !!comprador });
+      continue;
+    }
+
     const hist = await sql<{ direcao: string; texto: string }>(
       `select direcao, texto from wa_mensagens where tel='${tel}' and id < ${Number(linha.id)} order by id desc limit 12`,
     );

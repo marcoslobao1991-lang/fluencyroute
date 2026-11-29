@@ -185,16 +185,16 @@ async function sendEmailRotaEssencial(email: string, name: string, password: str
 
         <table style="width:100%;border-collapse:collapse;margin:0 0 24px">
           <tr><td style="vertical-align:top;padding:0 12px 14px 0;color:#4ECDC4;font-weight:800;font-size:16px">1.</td>
-            <td style="padding-bottom:14px;color:rgba(255,255,255,0.85);font-size:14.5px;line-height:1.6">Toque em <b>Abrir meu app</b>. A sua tutora pergunta o seu nível e monta o seu treino.</td></tr>
+            <td style="padding-bottom:14px;color:rgba(255,255,255,0.85);font-size:14.5px;line-height:1.6">Toque em <b>Abrir meu app</b>. Você já entra logado, direto no treino de hoje.</td></tr>
           <tr><td style="vertical-align:top;padding:0 12px 14px 0;color:#4ECDC4;font-weight:800;font-size:16px">2.</td>
-            <td style="padding-bottom:14px;color:rgba(255,255,255,0.85);font-size:14.5px;line-height:1.6">Faça o treino do dia: a primeira cena de Friends, até o embolado virar palavra. 15 minutos bastam.</td></tr>
+            <td style="padding-bottom:14px;color:rgba(255,255,255,0.85);font-size:14.5px;line-height:1.6">Comece pelo <b>Listening</b>: ouça as cenas de Friends até o embolado virar palavra. Depois vá no <b>Shadowing</b>: imite a cena e compare com o original. 15 minutos por dia bastam.</td></tr>
           <tr><td style="vertical-align:top;padding:0 12px 0 0;color:#4ECDC4;font-weight:800;font-size:16px">3.</td>
             <td style="color:rgba(255,255,255,0.85);font-size:14.5px;line-height:1.6">Pra virar ícone no celular: <b>Compartilhar → Adicionar à Tela de Início</b>.</td></tr>
         </table>
 
         <div style="background:rgba(167,139,250,0.08);border:1px solid rgba(167,139,250,0.3);border-radius:12px;padding:16px 18px;margin-bottom:20px">
           <p style="color:#A78BFA;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;margin:0 0 6px">Seu bônus</p>
-          <p style="color:rgba(255,255,255,0.85);font-size:14.5px;line-height:1.55;margin:0"><b>Inglês Cantado:</b> os blocos essenciais do inglês em música, pra treinar o ouvido no trânsito ou na academia. Fica dentro do app, na seção <b>Bônus</b>.</p>
+          <p style="color:rgba(255,255,255,0.85);font-size:14.5px;line-height:1.55;margin:0"><b>Inglês Cantado:</b> os blocos essenciais do inglês em música, pra treinar o ouvido no trânsito ou na academia. Fica dentro do app, no botão <b>Bônus · Inglês Cantado</b>.</p>
         </div>
 
         ${isNew && password ? `
