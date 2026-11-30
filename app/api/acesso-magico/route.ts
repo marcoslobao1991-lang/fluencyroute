@@ -34,7 +34,22 @@ export async function POST(request: Request) {
   );
   const pedidos = await ped.json().catch(() => []);
   if (!Array.isArray(pedidos) || pedidos.length === 0) {
-    return NextResponse.json({ ok: false, motivo: "compra_nao_encontrada" });
+    // 1b. 30/11 ALUNO ANTIGO DA KIWIFY (Marcos: "quando eles entrarem na área de membros da Kiwify, eles consigam acessar").
+    //     Comprou antes do sistema atual: não tem pedido nem conta. public.kiwify_legado = export da Kiwify (só vendas PAGAS de inglês).
+    //     Achou → cria a conta e UM pedido manual (amount 0, utm_source legado-kiwify) só dessa pessoa, na hora em que ela entra.
+    //     Nada é enviado pra ninguém de forma ativa: só libera quem digita o próprio e-mail aqui.
+    const lg = await fetch(`${SUPA}/rest/v1/kiwify_legado?select=email,nome,celular,produtos,primeira&email=eq.${encodeURIComponent(email)}&limit=1`, { headers: H, cache: "no-store" });
+    const leg: any[] = await lg.json().catch(() => []);
+    const l = Array.isArray(leg) ? leg[0] : null;
+    if (!l) return NextResponse.json({ ok: false, motivo: "compra_nao_encontrada" });
+    await fetch(`${SUPA}/auth/v1/admin/users`, { method: "POST", headers: H, body: JSON.stringify({ email, password: crypto.randomUUID(), email_confirm: true, user_metadata: { full_name: l.nome, phone: l.celular } }) }).catch(() => null); // já existe = 422, segue
+    const produto = /Inglês Funcional/.test(l.produtos || "") ? "Inglês Funcional" : String(l.produtos || "Inglês Funcional").split(", ")[0];
+    const op = await fetch(`${SUPA}/rest/v1/orders`, { method: "POST", headers: { ...H, Prefer: "return=minimal" }, body: JSON.stringify({ pagarme_order_id: `legado-kiwify-${email}`, customer_name: l.nome, customer_email: email, product: produto, amount_cents: 0, payment_method: "manual", installments: 12, status: "paid", utm_source: "legado-kiwify", utm_medium: `liberacao automatica (/acesso): compra Kiwify ${l.primeira} (Pago), anterior ao sistema atual` }) }).catch(() => null);
+    if (!op || (!op.ok && op.status !== 409)) {
+      console.error("[acesso-magico] legado: pedido manual falhou", op?.status);
+      return NextResponse.json({ ok: false, motivo: "erro_link" }, { status: 500 });
+    }
+    await fetch(`${SUPA}/rest/v1/kiwify_legado?email=eq.${encodeURIComponent(email)}`, { method: "PATCH", headers: { ...H, Prefer: "return=minimal" }, body: JSON.stringify({ liberado_em: new Date().toISOString() }) }).catch(() => null);
   }
 
   // 2. gera magic link
