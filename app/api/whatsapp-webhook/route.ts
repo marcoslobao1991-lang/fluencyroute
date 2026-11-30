@@ -49,10 +49,31 @@ async function porTelefone(tel: string) {
   const fim = tel.replace(/\D/g, "").slice(-8);
   if (fim.length < 8) return null;
   const r = await sql<Comprador>(`${SEL} where right(regexp_replace(coalesce(u.raw_user_meta_data->>'phone',''),'\\D','','g'),8) = '${fim}' limit 1`);
-  return r[0]?.produtos ? r[0] : null;
+  return r[0]?.produtos ? r[0] : await doLegado(`celular8 = '${fim}'`);
 }
 async function porEmail(em: string) {
-  const r = await sql<Comprador>(`${SEL} where lower(u.email) = '${em.replace(/'/g, "")}' limit 1`);
+  const e = em.toLowerCase().replace(/'/g, "");
+  const r = await sql<Comprador>(`${SEL} where lower(u.email) = '${e}' limit 1`);
+  return r[0]?.produtos ? r[0] : await doLegado(`email = '${e}'`);
+}
+
+// 30/11 ALUNO ANTIGO DA KIWIFY (Rogério, Hamilton, Denis, Clóvis, Thiago): comprou antes do sistema atual e não tem conta nem pedido.
+// public.kiwify_legado = export da Kiwify (só vendas PAGAS de inglês, 4.615 e-mails). Achou ali → cria a conta e UM pedido manual
+// (amount 0, utm_source legado-kiwify; o painel conta venda pelos eventos do funil, então não suja métrica) e segue como comprador.
+// Só libera quem chama: nada de criar 4,6 mil pedidos de uma vez (o nudge diário mandaria e-mail pra todo mundo).
+async function doLegado(cond: string): Promise<Comprador | null> {
+  const l = (await sql<{ email: string; nome: string; celular: string | null; produtos: string; primeira: string }>(
+    `select email, nome, celular, produtos, primeira::text primeira from kiwify_legado where ${cond} order by ultima desc limit 1`))[0];
+  if (!l) return null;
+  // conta no app (se já existir, a API devolve 422 e segue)
+  await fetch(`${SUPA}/auth/v1/admin/users`, { method: "POST", headers: sb(), body: JSON.stringify({ email: l.email, password: crypto.randomBytes(12).toString("hex"), email_confirm: true, user_metadata: { full_name: l.nome, phone: l.celular } }) }).catch(() => null);
+  const tem = await sql<{ x: number }>(`select 1 x from orders where lower(customer_email) = '${l.email}' and status = 'paid' limit 1`);
+  if (!tem.length) {
+    const produto = /Inglês Funcional/.test(l.produtos) ? "Inglês Funcional" : l.produtos.split(", ")[0];
+    await fetch(`${SUPA}/rest/v1/orders`, { method: "POST", headers: { ...sb(), Prefer: "return=minimal" }, body: JSON.stringify({ pagarme_order_id: `legado-kiwify-${l.email}`, customer_name: l.nome, customer_email: l.email, product: produto, amount_cents: 0, payment_method: "manual", installments: 12, status: "paid", utm_source: "legado-kiwify", utm_medium: `liberacao automatica: compra Kiwify ${l.primeira} (Pago), anterior ao sistema atual` }) }).catch(() => null);
+  }
+  await fetch(`${SUPA}/rest/v1/kiwify_legado?email=eq.${encodeURIComponent(l.email)}`, { method: "PATCH", headers: { ...sb(), Prefer: "return=minimal" }, body: JSON.stringify({ liberado_em: new Date().toISOString() }) }).catch(() => null);
+  const r = await sql<Comprador>(`${SEL} where lower(u.email) = '${l.email}' limit 1`);
   return r[0]?.produtos ? r[0] : null;
 }
 
