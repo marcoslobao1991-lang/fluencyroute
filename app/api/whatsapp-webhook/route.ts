@@ -266,7 +266,7 @@ ${MANU_KB}`;
 
 // 27/11: o bot disse a um lead que "não teve Black Friday", com o banner no ar. O preço vigente agora entra no prompt.
 // Black Friday da /friends: sem data ("últimas vagas"). Desligar aqui junto com o --tirar do banner.
-const BLACK_FRIDAY = true;
+const BLACK_FRIDAY = false; // 30/11 Marcos: Black Friday saiu da página
 function ofertaAtual() {
   const bf = BLACK_FRIDAY;
   return bf
