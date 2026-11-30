@@ -259,7 +259,7 @@
         <div class="sr-vid"><video id="srV" playsinline preload="auto"></video><div class="cap" id="srCap"></div><div class="pb"><u id="srPb" style="width:0"></u></div>
           <div class="tap" id="srTap"><div><i>▶</i>Tap to play the scene</div></div></div>
         ${m === "ear" ? `<div class="sr-hint" id="srHint">Watch with no subtitles and try to understand.</div>
-          <div class="sr-row"><button class="sr-pill" id="srRep">🔁 repeat</button><button class="sr-pill" id="srES">ES</button><button class="sr-pill" id="srEN">EN</button><button class="sr-pill" id="srSlow">🐢 slower</button></div>
+          <div class="sr-row"><button class="sr-pill" id="srRep">▶ replay</button><button class="sr-pill" id="srLoop">🔁 loop</button><button class="sr-pill" id="srES">ES</button><button class="sr-pill" id="srEN">EN</button><button class="sr-pill" id="srSlow">🐢 slower</button></div>
           <div class="sr-grades">${["again", "hard", "good", "easy"].map((g) => `<button class="sr-g ${g}" data-g="${g}">${{ again: "didn't get it", hard: "hard", good: "got it", easy: "easy" }[g]}<small>${preview(stt, g)}</small></button>`).join("")}</div>`
           : `<div class="sr-line">${esc(sc.es)}</div><div class="sr-en">${esc(sc.en)}</div>
           <div class="sr-row"><button class="sr-pill" id="srRep">🔊 hear original</button><button class="sr-pill" id="srSlow">🐢 slower</button></div>
@@ -279,12 +279,27 @@
         cap.innerHTML = h;
       };
       window.__srCap = pinta;
-      const toca = async () => { $("srTap").style.display = "none"; const ok = await playSeg(sc, rate, () => { pinta(sc.b - sc.a); }); if (ok === false) $("srTap").style.display = "grid"; };
+      // 30/11 (Marcos): loop da cena + contador de voltas, pra animar a repetir mais
+      let loopOn = false, vezes = 0; const vEl = VID;
+      const conta = () => {
+        if (m !== "ear") return;
+        const h = $("srHint"); if (!h) return;
+        h.innerHTML = vezes > 0 ? `<b style="font-size:22px;color:#7C5CFF">${vezes}x</b> &nbsp;Repeat it as many times as you can.` : "Watch with no subtitles and try to understand.";
+      };
+      const toca = async () => {
+        $("srTap").style.display = "none";
+        const ok = await playSeg(sc, rate, () => {
+          pinta(sc.b - sc.a); vezes++; conta();
+          if (loopOn) setTimeout(() => { if (loopOn && VID === vEl) toca(); }, 350);
+        });
+        if (ok === false) $("srTap").style.display = "grid";
+      };
       $("srTap").onclick = toca;
       $("srRep").onclick = toca;
+      if (m === "ear") $("srLoop").onclick = () => { loopOn = !loopOn; $("srLoop").classList.toggle("on", loopOn); if (loopOn) toca(); else stopAll(); };
       $("srSlow").onclick = () => { rate = rate === 1 ? 0.75 : 1; $("srSlow").classList.toggle("on", rate !== 1); toca(); };
       if (m === "ear") {
-        $("srES").onclick = () => { showES = !showES; $("srES").classList.toggle("on", showES); $("srHint").textContent = showES ? "Now read what they actually said." : "Watch with no subtitles and try to understand."; pinta(sc.b - sc.a); toca(); };
+        $("srES").onclick = () => { showES = !showES; $("srES").classList.toggle("on", showES); if (vezes > 0) conta(); else $("srHint").textContent = showES ? "Now read what they actually said." : "Watch with no subtitles and try to understand."; pinta(sc.b - sc.a); toca(); };
         $("srEN").onclick = () => { showEN = !showEN; $("srEN").classList.toggle("on", showEN); pinta(sc.b - sc.a); };
         T.querySelectorAll(".sr-g").forEach((b) => (b.onclick = () => { grade(m, c.e, c.idx, b.dataset.g); hist.push(c); render(pega(c.idx)); }));
       } else {
