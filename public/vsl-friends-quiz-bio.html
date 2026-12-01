@@ -438,7 +438,7 @@ try{if(document.visibilityState==='hidden'){document.addEventListener('visibilit
 // quem começou na /vsl2 retoma aqui), scroll pro CTA aos 1470s.
 (function(){var ORIGINS=['https://video.fluencyroute.com.br/'+VSLS[VSLV].dir,'https://media.srv1198551.hstgr.cloud/'+VSLS[VSLV].dir],LIBS=['https://video.fluencyroute.com.br/lib/hls.min.js','https://media.srv1198551.hstgr.cloud/lib/hls.min.js'],oi=0,BASE=ORIGINS[0];
 function swapOrigin(){oi=(oi+1)%ORIGINS.length;BASE=ORIGINS[oi];track('player_origin',BASE.indexOf('hstgr')>0?'vps':'r2')}
-var DELAY=VSLS[VSLV].delay,SCROLL_AT=VSLS[VSLV].scroll,RESUME_MIN=30,STEP=5000,ALPHA=2,K_POS='vsl_pos_'+VSLV;
+var DELAY=VSLS[VSLV].delay,SCROLL_AT=VSLS[VSLV].scroll,RESUME_MIN=30,STEP=5000,ALPHA=2,K_POS='vsl_pos_'+VSLV;try{window.__frPosKey=K_POS}catch(e){}
 var video=document.getElementById('fr-video');try{video.poster='https://video.fluencyroute.com.br/'+VSLS[VSLV].dir+'/thumbnail.jpg'}catch(e){}track('vsl_variant',VTAG);if(RATE!==1){var setR=function(){try{video.preservesPitch=true;video.defaultPlaybackRate=RATE;if(video.playbackRate!==RATE)video.playbackRate=RATE}catch(e){}};setR();['loadedmetadata','play','ratechange'].forEach(function(ev){video.addEventListener(ev,setR)})}var bar=document.getElementById('fr-bar');
 var ovU=document.getElementById('fr-unmute'),ovR=document.getElementById('fr-resume'),ovP=document.getElementById('fr-paused');
 var interacted=false,lastSave=0,dead=false,lastMin=0,scrolled=false;
@@ -610,7 +610,7 @@ un.innerHTML='<style>@keyframes atOnda{0%,100%{opacity:.25}50%{opacity:1}}@keyfr
 // o 1º toque em qualquer lugar (não em link/botão/campo) vale como o toque no vídeo. Arrastar pra rolar não dispara "click".
 document.addEventListener('click',function h(e){try{if(!vd||!vd.muted){document.removeEventListener('click',h,true);return}var t=e.target;if(t&&t.closest&&t.closest('a,button,input,textarea,select,label,#fr-unmute,form'))return;document.removeEventListener('click',h,true);un.click()}catch(x){}},true);
 return}
-if(MODO==='quiz'){
+if(MODO==='quiz'){/* 30/11: quem já assistiu >= 30 s desta VSL pula a presell e vê 'Continuar assistindo?' */try{var kp=parseFloat(localStorage.getItem(window.__frPosKey||'-')||'0')||0;if(kp>=30){document.documentElement.classList.remove('ps-on');return}}catch(x){}
 var ps=document.createElement('div');ps.id='fr-presell';
 ps.setAttribute('style','position:fixed;inset:0;z-index:2147483000;background:#FAFAF6;color:#111;overflow:auto;-webkit-overflow-scrolling:touch;font-family:Inter,-apple-system,sans-serif');
 ps.innerHTML='<style>'
