@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
         { source: '/friends', destination: '/vsl-friends.html' },
         // 24/11: TESTE PARALELO = a /friends com o quiz demo-app por cima (scripts/gerar-friends-quiz.js). A /friends não muda.
         { source: '/friends-quiz', destination: '/vsl-friends-quiz.html' },
+        // 30/11: VSL NOVA de Friends BR com a Manuela Iriany (avatar IA), teste com 5 ads dela. Gerada por scripts/gerar-vsl-friends-manuela.js. A /friends não muda.
+        { source: '/friends-m', destination: '/vsl-friends-manuela.html' },
         // 23/11: cópia da /friends pro LINK DA BIO do Instagram (oferta aberta, sem presell, UTM de bio automática). Gerada por scripts/gerar-vsl-friends-bio.js
         { source: '/bio', destination: '/vsl-friends-bio.html' },
         // 23/11 (Marcos): o link da bio do Instagram é a /aberta; ela passa a ser a versão aberta da /friends (antes: app/aberta = VSL antiga com alwaysOpen). Pra voltar: apagar esta linha.
