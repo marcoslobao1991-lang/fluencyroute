@@ -93,6 +93,10 @@ export async function GET(req: NextRequest) {
     if (!h.gclid || !(Number(h.value) > 0)) continue
     lines.push([h.gclid, CONVERSION_NAME, toSaoPaulo(h.ts), Number(h.value).toFixed(2), 'USD', h.detail.replace(/,/g, '')].join(','))
   }
+  // A Central de dados não aceita arquivo sem nenhuma linha (não consegue ler o esquema). Enquanto não houver venda
+  // com clique do Google, sai 1 linha de amostra com clique inexistente: o Google rejeita a linha (não vira conversão)
+  // e ela some sozinha assim que entrar a 1ª venda real.
+  if (!lines.length) lines.push(['AMOSTRA_SEM_VENDA_GOOGLE', CONVERSION_NAME, toSaoPaulo(new Date(Date.now() - 86400000).toISOString()), '0.01', 'BRL', 'amostra'].join(','))
   return new NextResponse([header, ...lines].join('\n') + '\n', {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
