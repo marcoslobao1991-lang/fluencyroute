@@ -62,6 +62,8 @@ const nextConfig: NextConfig = {
         { source: '/es/friends', destination: '/es-friends.html' },
         // 01/12: a Central de dados do Google Ads só aceita URL terminando em .csv (importação diária de vendas, auth Basic)
         { source: '/google-vendas.csv', destination: '/api/google-conversions' },
+        { source: '/google-vendas-latam.csv', destination: '/api/google-conversions?m=latam' },
+        { source: '/google-vendas-trick.csv', destination: '/api/google-conversions?m=trick' },
       ],
       afterFiles: [
         { source: '/manu', destination: '/manu.html' },
