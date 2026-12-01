@@ -9,6 +9,7 @@
 import { NextResponse } from "next/server";
 import crypto from "node:crypto";
 import { MANU_KB } from "../../lib/manu-kb";
+import { garanteAssinaturaLegado } from "../../lib/legado-assinatura";
 
 // espera de 8 s da rajada + leitura de print + resposta do gpt-4.1: folga pra não cortar no meio
 export const maxDuration = 60;
@@ -74,6 +75,8 @@ async function doLegado(cond: string): Promise<Comprador | null> {
   }
   await fetch(`${SUPA}/rest/v1/kiwify_legado?email=eq.${encodeURIComponent(l.email)}`, { method: "PATCH", headers: { ...sb(), Prefer: "return=minimal" }, body: JSON.stringify({ liberado_em: new Date().toISOString() }) }).catch(() => null);
   const r = await sql<Comprador>(`${SEL} where lower(u.email) = '${l.email}' limit 1`);
+  // 01/12: sem assinatura o app manda de volta pro login (casos Hamilton e Marcos Ramalho)
+  if (r[0]?.id) await garanteAssinaturaLegado(r[0].id, l.email);
   return r[0]?.produtos ? r[0] : null;
 }
 

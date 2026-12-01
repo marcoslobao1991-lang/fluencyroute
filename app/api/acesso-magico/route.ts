@@ -5,6 +5,7 @@
 //  (linkada no curso antigo/área de membros Kiwify e nos e-mails).
 // ═══════════════════════════════════════════════════════════════════
 import { NextResponse } from "next/server";
+import { garanteAssinaturaLegado } from "../../lib/legado-assinatura";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -60,6 +61,12 @@ export async function POST(request: Request) {
   });
   const glJson: any = await gl.json().catch(() => null);
   const tokenHash = glJson?.hashed_token || glJson?.properties?.hashed_token;
+  // 01/12: aluno antigo da Kiwify precisa de assinatura, senão o app manda de volta pro login (lib/legado-assinatura)
+  {
+    const uid = glJson?.id || glJson?.user?.id;
+    const ehLegado = await fetch(`${SUPA}/rest/v1/orders?select=id&customer_email=ilike.${encodeURIComponent(email)}&pagarme_order_id=like.legado-kiwify-*&limit=1`, { headers: H, cache: "no-store" }).then((r) => r.json()).catch(() => []);
+    if (uid && Array.isArray(ehLegado) && ehLegado.length > 0) await garanteAssinaturaLegado(uid, email);
+  }
   // 26/11 Marcos ("para de gastar e-mail que nem um louco"): o backup por e-mail só vai no PRIMEIRO acesso (lido antes do verify, que atualiza o login)
   const jaEntrouAntes = Boolean(glJson?.last_sign_in_at || glJson?.user?.last_sign_in_at);
   if (!gl.ok || !tokenHash) {
