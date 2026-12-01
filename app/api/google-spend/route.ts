@@ -20,9 +20,11 @@ type Linha = {
 }
 
 export async function POST(req: NextRequest) {
-  const secret = process.env.CRON_SECRET
+  // chave PRÓPRIA (GOOGLE_SPEND_KEY) pro script do Google Ads: se vazar, só dá pra gravar gasto, não o resto do sistema
+  const chaves = [process.env.GOOGLE_SPEND_KEY, process.env.CRON_SECRET].filter(Boolean) as string[]
   const auth = req.headers.get('authorization')
-  if (!secret || (auth !== `Bearer ${secret}` && req.nextUrl.searchParams.get('key') !== secret)) {
+  const k = req.nextUrl.searchParams.get('key')
+  if (!chaves.length || !chaves.some((s) => auth === `Bearer ${s}` || k === s)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
   let body: { rows?: Linha[] }
