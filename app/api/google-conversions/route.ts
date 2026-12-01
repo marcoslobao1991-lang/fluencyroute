@@ -22,7 +22,12 @@ const CONVERSION_NAME = 'Compra Offline'
 export async function GET(req: NextRequest) {
   const secret = process.env.CRON_SECRET
   const auth = req.headers.get('authorization')
-  if (!secret || (auth !== `Bearer ${secret}` && req.nextUrl.searchParams.get('key') !== secret)) {
+  // 01/12: a Central de dados do Google Ads busca /google-vendas.csv com usuário e senha (Basic): senha = CRON_SECRET
+  let basicOk = false
+  if (secret && auth?.startsWith('Basic ')) {
+    try { basicOk = Buffer.from(auth.slice(6), 'base64').toString('utf8').split(':').slice(1).join(':') === secret } catch {}
+  }
+  if (!secret || (!basicOk && auth !== `Bearer ${secret}` && req.nextUrl.searchParams.get('key') !== secret)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   }
 

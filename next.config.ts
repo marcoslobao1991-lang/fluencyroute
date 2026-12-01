@@ -60,6 +60,8 @@ const nextConfig: NextConfig = {
         { source: '/es/bridge', destination: '/es-bridge.html' },
         // 25/11: /friends versão LATAM (VSL Friends da profesora Manuela, USD 49 Hotmart). Gerada por scripts/gerar-vsl-friends-latam.js. Não toca a /es/vsl
         { source: '/es/friends', destination: '/es-friends.html' },
+        // 01/12: a Central de dados do Google Ads só aceita URL terminando em .csv (importação diária de vendas, auth Basic)
+        { source: '/google-vendas.csv', destination: '/api/google-conversions' },
       ],
       afterFiles: [
         { source: '/manu', destination: '/manu.html' },
