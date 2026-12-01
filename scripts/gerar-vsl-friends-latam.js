@@ -184,4 +184,5 @@ s = s
   .replace(/#0b6e68/gi, "#4A2BB0").replace(/#03201d/gi, "#14111F")
   .replace(/#a78bfa/gi, "#C9B8FF").replace(/167, ?139, ?250/g, "201,184,255");
 fs.writeFileSync(path.join(PUB, "es-friends.html"), s);
+require("child_process").execFileSync(process.execPath, [require("path").join(__dirname, "gclid-nas-paginas.cjs"), "es-friends.html"], { stdio: "inherit" }); // 01/12/2026: clique do Google (gclid) + tag AW na LATAM, ver gclid-nas-paginas.cjs
 console.log("ok public/es-friends.html", s.length);

@@ -35,7 +35,8 @@
 .fr-cup.exp{filter:grayscale(1);opacity:.6;box-shadow:none}
 .fr-cup.exp .fr-cup-num{text-decoration:line-through}
 .fr-cup.exp .fr-cup-b,.fr-cup.exp .fr-cup-sep{display:none}
-</style></head><body style="margin:0;padding:0;background:#0A0A0A;color:#fff;font-family:var(--font-dm-sans), sans-serif"><script>
+</style><script src="/gclid.js"></script>
+</head><body style="margin:0;padding:0;background:#0A0A0A;color:#fff;font-family:var(--font-dm-sans), sans-serif"><script>
 (function(){var q=location.search;window.__qzAberto=!/[?&](oferta|reveal)=1/.test(q);
 if(!window.__qzAberto)return;
 document.documentElement.style.overflow='hidden';
@@ -302,7 +303,7 @@ function getCookie(n){var m=document.cookie.match(new RegExp('(?:^|;\\s*)'+n+'=(
 function getFb(){var fbc=getCookie('_fbc'),fbp=getCookie('_fbp');if(!fbc){var id=qp().get('fbclid');if(id)fbc='fb.1.'+Date.now()+'.'+id}return{fbc:fbc||undefined,fbp:fbp||undefined}}
 var cachedIp=null;
 function getIp(cb){if(cachedIp)return cb(cachedIp);fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(d){cachedIp=d.ip;cb(cachedIp)}).catch(function(){cb(null)})}
-function beacon(url,payload){var body=JSON.stringify(payload);try{var b=new Blob([body],{type:'application/json'});if(navigator.sendBeacon&&navigator.sendBeacon(url,b))return}catch(e){}fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){})}
+function beacon(url,payload){try{if(window.__frGoogleIds&&String(url).indexOf('checkout-session')>=0){var _g=window.__frGoogleIds();for(var _k in _g)if(!payload[_k])payload[_k]=_g[_k]}}catch(_e){}var body=JSON.stringify(payload);try{var b=new Blob([body],{type:'application/json'});if(navigator.sendBeacon&&navigator.sendBeacon(url,b))return}catch(e){}fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){})}
 
 // external_id anônimo (cookie 2 anos, cross-subdomain) — porta do PageViewTracker
 function getExtId(){var v=getCookie('_fluency_uid');if(!v){v=uuid();document.cookie='_fluency_uid='+encodeURIComponent(v)+'; path=/; domain=.fluencyroute.com.br; max-age='+(60*60*24*365*2)+'; SameSite=Lax'}return v}

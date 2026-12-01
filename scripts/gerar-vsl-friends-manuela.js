@@ -16,4 +16,5 @@ troca("var VSLS={friends:{dir:'vsl-ingles-friends',delay:745,scroll:955,rate:1},
 troca("if(q&&VSLS[q])return q}catch(e){}return 'friends'})();", "if(q&&VSLS[q])return q}catch(e){}return 'manuela'})(); /* /friends-m: VSL nova da Manuela */");
 troca("<title>Fluency Route: inglês com Friends</title>", "<title>Fluency Route: inglês com Friends</title><meta name=\"robots\" content=\"noindex\">");
 fs.writeFileSync(path.join(PUB, "vsl-friends-manuela.html"), s);
+require("child_process").execFileSync(process.execPath, [require("path").join(__dirname, "gclid-nas-paginas.cjs"), "vsl-friends-manuela.html"], { stdio: "inherit" }); // 01/12/2026: clique do Google (gclid) + tag AW na LATAM, ver gclid-nas-paginas.cjs
 console.log("ok · vsl-friends-manuela.html", (s.length / 1024).toFixed(0), "KB");

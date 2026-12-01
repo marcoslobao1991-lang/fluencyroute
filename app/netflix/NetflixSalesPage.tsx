@@ -268,6 +268,19 @@ export default function NetflixSalesPage({ preco = '197' }: { preco?: string }) 
             client_ip_address: ip, client_user_agent: getUserAgent(),
             utm_source: u.utm_source, utm_medium: u.utm_medium, utm_campaign: u.utm_campaign,
             utm_content: u.utm_content, utm_term: u.utm_term,
+            // 01/12/2026 (teste YouTube Ads): clique do Google (URL atual, senão cookie _fr_* de 90 d do PageViewTracker)
+            // vai pra costura → a venda da Hotmart volta pro Google na importação offline (/api/google-conversions)
+            ...(() => {
+              const o: Record<string, string> = {}
+              try {
+                const q = new URLSearchParams(window.location.search)
+                for (const k of ['gclid', 'gbraid', 'wbraid']) {
+                  const v = q.get(k) || decodeURIComponent((document.cookie.match(new RegExp('(?:^|; )_fr_' + k + '=([^;]*)')) || [])[1] || '')
+                  if (v) o[k] = v
+                }
+              } catch {}
+              return o
+            })(),
           }),
         }).catch(() => {})
       })

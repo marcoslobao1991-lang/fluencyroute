@@ -34,6 +34,7 @@ window.frComecar=function(){var f=document.getElementById('qz');if(f)f.remove();
 </script>`;
 troca('<body style="margin:0;padding:0;background:#0A0A0A;color:#fff;font-family:var(--font-dm-sans), sans-serif">', '<body style="margin:0;padding:0;background:#0A0A0A;color:#fff;font-family:var(--font-dm-sans), sans-serif">' + ponte, 'body');
 fs.writeFileSync(path.join(P, 'vsl-friends-quiz.html'), s);
+require("child_process").execFileSync(process.execPath, [require("path").join(__dirname, "gclid-nas-paginas.cjs"), "vsl-friends-quiz.html"], { stdio: "inherit" }); // 01/12/2026: clique do Google (gclid) + tag AW na LATAM, ver gclid-nas-paginas.cjs
 
 // 5) o quiz: no fim chama a página de trás; aberto sozinho, cai na /friends-quiz sem o quiz (?oferta não, só ?de=quiz)
 let q = fs.readFileSync(path.join(P, 'quiz-en.html'), 'utf8');

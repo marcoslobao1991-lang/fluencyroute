@@ -21,4 +21,5 @@ troca("<title>Fluency Route: inglês com Friends</title>", "<title>Fluency Route
 //    (o painel mostra como VSL "friends_bio"), e sem utm_campaign a origem fica "Orgânico e direto", fora de "Meus anúncios".
 troca("var VTAG=(qp().get('af')?'af_':'')+'vsl_'+VSLV+", "var VTAG=(qp().get('af')?'af_':'')+'vsl_'+VSLV+'_bio'+");
 fs.writeFileSync(path.join(PUB, "vsl-friends-bio.html"), s);
+require("child_process").execFileSync(process.execPath, [require("path").join(__dirname, "gclid-nas-paginas.cjs"), "vsl-friends-bio.html"], { stdio: "inherit" }); // 01/12/2026: clique do Google (gclid) + tag AW na LATAM, ver gclid-nas-paginas.cjs
 console.log("ok · vsl-friends-bio.html", (s.length / 1024).toFixed(0), "KB");

@@ -441,4 +441,5 @@ s = s.replace("function track(ev,detail){", "window.track=track;function track(e
 s = PRECO(s);
 if (/ESzq5JN|R$193|class="fr-v">R$19</.test(s)) { console.error("sobrou preço de R$193"); process.exit(1); }
 fs.writeFileSync(path.join(PUB, "vsl-friends.html"), s);
+require("child_process").execFileSync(process.execPath, [require("path").join(__dirname, "gclid-nas-paginas.cjs"), "vsl-friends.html"], { stdio: "inherit" }); // 01/12/2026: clique do Google (gclid) + tag AW na LATAM, ver gclid-nas-paginas.cjs
 console.log("ok · vsl-friends.html", (s.length / 1024).toFixed(0), "KB");
