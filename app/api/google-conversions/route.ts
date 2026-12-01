@@ -28,7 +28,8 @@ export async function GET(req: NextRequest) {
     try { basicOk = Buffer.from(auth.slice(6), 'base64').toString('utf8').split(':').slice(1).join(':') === secret } catch {}
   }
   if (!secret || (!basicOk && auth !== `Bearer ${secret}` && req.nextUrl.searchParams.get('key') !== secret)) {
-    return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
+    // desafio Basic: o Google bate sem credencial primeiro e só manda usuário/senha se o 401 pedir
+    return NextResponse.json({ error: 'unauthorized' }, { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="google-vendas", charset="UTF-8"' } })
   }
 
   const supaKey = process.env.SUPABASE_SERVICE_KEY!
