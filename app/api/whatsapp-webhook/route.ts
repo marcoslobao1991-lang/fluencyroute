@@ -539,9 +539,20 @@ export async function POST(req: Request) {
     // 12 h por número) e a conversa cai na fila (status 'revisar' = e-mail na hora). A Manuela coach do espanhol (acima)
     // não muda. Pra religar a IA: BOT_IA_BR=1 na Vercel.
     if (process.env.BOT_IA_BR !== "1") {
-      const jaFixa = await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and direcao='out' and status='fixa' and criado_em > now() - interval '12 hours'`);
-      const mudouDeEstado = !!(comprador && em); // acabou de mandar o e-mail da compra: agora dá pra mandar o link
-      if (!jaFixa[0]?.n || mudouDeEstado) {
+      // 01/12/2026 (Marcos: "resolve o wpp... faz direito"): a fixa mandava o link de novo pra quem só agradecia ("Muito obrigada",
+      // "Perfeito", "Tá tudo bem") logo depois de a equipe responder, e mandou 3x pra mesma aluna em 2 min (texto + print juntos).
+      // Agora: (1) QUALQUER mensagem nossa nas últimas 12 h (fixa ou manual da equipe) segura a fixa; (2) agradecimento/fechamento
+      // nunca recebe fixa; (3) e-mail lido de dentro de um PRINT não conta como "mandou o e-mail"; (4) a fixa é gravada ANTES do
+      // envio e reconferida depois da pausa, então duas mensagens simultâneas não mandam duas fixas.
+      const ehPrint = /^\[(print|mandou)/i.test(texto);
+      const saudacao = /^\s*(oi+|ol[áa]|bom dia|boa tarde|boa noite)[\s!.,]*$/i.test(texto); // 1º contato: continua recebendo a fixa
+      const fechamento = /^\s*(ok|okay|obrigad[oa]|muito obrigad[oa]|valeu|blz|beleza|perfeito|show|top|certo|entendi|sim|tudo bem|tá tudo bem|ta tudo bem|ótimo|otimo|maravilha|deu certo|consegui|👍|🙏|❤️|😊)[\s!.,]*$/i.test(texto)
+        || /^\[mandou reaction\]$/i.test(texto.trim())
+        || (/obrigad|valeu|agrade[cç]/i.test(texto) && texto.length < 90 && !/\?/.test(texto));
+      const soCortesia = saudacao || fechamento;
+      const jaNossa = await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and direcao='out' and status not in ('falhou','falhou_meta') and criado_em > now() - interval '12 hours'`);
+      const mudouDeEstado = !!(comprador && em && !ehPrint); // acabou de DIGITAR o e-mail da compra: agora dá pra mandar o link
+      if ((!jaNossa[0]?.n && !fechamento) || mudouDeEstado) {
         const es = /[¿¡]|\b(hola|gracias|correo|compr[eé]|tengo|puedo|quiero|buenas|ayuda)\b/i.test(texto);
         const nm = (comprador?.nome || "").trim().split(/\s+/)[0];
         const oi = nm ? nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase() : "";
@@ -553,12 +564,19 @@ export async function POST(req: Request) {
         } else {
           fixa = `Oi! Recebi a sua mensagem 😊\n\nSe você já é aluno, me manda o e-mail que usou na compra e eu te envio o link do seu app na hora.\n\nPra qualquer outra coisa, é só contar aqui: a nossa equipe te responde pessoalmente em até 24 horas.`;
         }
+        // grava ANTES de enviar (reserva) e reconfere depois da pausa: se outra mensagem simultânea reservou primeiro, esta desiste
+        const rsv = await fetch(`${SUPA}/rest/v1/wa_mensagens`, { method: "POST", headers: { ...sb(), Prefer: "return=representation" }, body: JSON.stringify({ tel, direcao: "out", texto: fixa, status: "fixa" }) }).then((r) => r.json()).catch(() => []);
+        const meuId = Array.isArray(rsv) && rsv[0]?.id ? Number(rsv[0].id) : 0;
         await pausaHumana(lido, fixa);
-        const okF = await enviar(m.from, fixa);
-        await fetch(`${SUPA}/rest/v1/wa_mensagens`, { method: "POST", headers: sb(), body: JSON.stringify({ tel, direcao: "out", texto: fixa, status: okF ? "fixa" : "falhou" }) });
+        const antes = meuId ? await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and direcao='out' and status='fixa' and id < ${meuId} and criado_em > now() - interval '2 minutes'`) : [];
+        if (meuId && antes[0]?.n && !mudouDeEstado) {
+          await fetch(`${SUPA}/rest/v1/wa_mensagens?id=eq.${meuId}`, { method: "DELETE", headers: sb() }).catch(() => null);
+        } else {
+          const okF = await enviar(m.from, fixa);
+          if (!okF && meuId) await fetch(`${SUPA}/rest/v1/wa_mensagens?id=eq.${meuId}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ status: "falhou" }) }).catch(() => null);
+        }
       }
-      // só "oi/obrigado" sem pedido nenhum não precisa acordar ninguém; o resto vai pra fila
-      const soCortesia = /^\s*(oi+|ol[áa]|bom dia|boa tarde|boa noite|ok|okay|obrigad[oa]|valeu|blz|beleza|👍|🙏)[\s!.]*$/i.test(texto);
+      // só "oi/obrigado/perfeito" sem pedido nenhum não precisa acordar ninguém; o resto vai pra fila
       await marcar(linha.id, { status: soCortesia || mudouDeEstado ? "fixa_in" : "revisar", comprador: !!comprador });
       continue;
     }
