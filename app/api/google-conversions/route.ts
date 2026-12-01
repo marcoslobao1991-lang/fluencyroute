@@ -57,10 +57,36 @@ export async function GET(req: NextRequest) {
       `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}-03:00`
   }
 
+  // 01/12/2026 (teste de YouTube Ads pra LATAM e Trick): vendas da HOTMART não passam por `orders`. Elas ficam em
+  // funnel_events (funnel 'ingles-latam' e 'spanish', detail 'hotmart:<transação>[:upsell]', value na moeda da oferta = USD)
+  // ligadas à visita pelo session_id; o gclid do clique fica em checkout_sessions da mesma sessão (gravado no clique do CTA).
+  // Order ID = o próprio detail (único por transação/upsell) → o Google deduplica se a linha voltar no dia seguinte.
+  type Hot = { detail: string; value: number | null; ts: string; gclid: string }
+  let hot: Hot[] = []
+  try {
+    const sql = `select fe.detail, fe.value::float as value, fe.ts, c.gclid
+      from funnel_events fe
+      join lateral (select gclid from checkout_sessions cs where cs.session_id = fe.session_id and cs.gclid is not null
+                    order by cs.created_at desc limit 1) c on true
+      where fe.event = 'purchase' and fe.detail like 'hotmart:%' and fe.ts >= '${since}'
+      order by fe.ts limit 10000`
+    const r = await fetch(`${SUPA_URL}/rest/v1/rpc/admin_select`, {
+      method: 'POST',
+      headers: { apikey: supaKey, Authorization: `Bearer ${supaKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ q: sql }),
+      cache: 'no-store',
+    })
+    if (r.ok) { const j = await r.json(); if (Array.isArray(j)) hot = j }
+  } catch { /* Hotmart fora não derruba a importação do Kiwify */ }
+
   const header = 'Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency,Order ID'
   const lines = rows.map((o) =>
     [o.gclid, CONVERSION_NAME, toSaoPaulo(o.created_at), (o.amount_cents / 100).toFixed(2), 'BRL', o.pagarme_order_id].join(',')
   )
+  for (const h of hot) {
+    if (!h.gclid || !(Number(h.value) > 0)) continue
+    lines.push([h.gclid, CONVERSION_NAME, toSaoPaulo(h.ts), Number(h.value).toFixed(2), 'USD', h.detail.replace(/,/g, '')].join(','))
+  }
   return new NextResponse([header, ...lines].join('\n') + '\n', {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
