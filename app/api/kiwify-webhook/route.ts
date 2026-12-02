@@ -818,8 +818,8 @@ Investigar: Meta Events Manager → Diagnóstico`
         }),
       }).catch(e => console.error('[Venda] alerta email falhou:', e.message))
     }
-    // (quando a Cloud API ligar, o aviso também vai por template no zap)
-    if (!ehQa) await sendWhatsApp(MARCOS_PHONE, `💰 Venda: ${name} · R$${valueReais.toFixed(2)}`).catch(() => {})
+    // 02/12/2026: aviso de venda por WhatsApp pro Marcos REMOVIDO. Era texto livre e a Meta recusava (131047, fora da
+    // janela de 24 h) a cada venda, gerando e-mail de "recusa". Ele já recebe o aviso da Kiwify e o e-mail acima.
 
     return NextResponse.json({ ok: true, meta: metaRes, isNew })
   } catch (e: any) {
