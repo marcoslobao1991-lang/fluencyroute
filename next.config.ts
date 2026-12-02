@@ -41,6 +41,8 @@ const nextConfig: NextConfig = {
         { source: '/friends-m', destination: '/vsl-friends-manuela.html' },
         // 23/11: cópia da /friends pro LINK DA BIO do Instagram (oferta aberta, sem presell, UTM de bio automática). Gerada por scripts/gerar-vsl-friends-bio.js
         { source: '/bio', destination: '/vsl-friends-bio.html' },
+        // 01/12: /friends ABERTA (oferta sem espera, sem presell) pra remarketing e pesquisa do Google. Gerada por scripts/gerar-vsl-friends-rmkt.js
+        { source: '/friends-aberta', destination: '/vsl-friends-rmkt.html' },
         // 23/11 (Marcos): o link da bio do Instagram é a /aberta; ela passa a ser a versão aberta da /friends (antes: app/aberta = VSL antiga com alwaysOpen). Pra voltar: apagar esta linha.
         // 24/11 (Marcos): /aberta (bio) = TYPEBOT do inglês com rastreio de bio (scripts/gerar-friends-quiz-bio.js). Antes: /vsl-friends-bio.html.
         { source: '/aberta', destination: '/vsl-friends-quiz-bio.html' },
