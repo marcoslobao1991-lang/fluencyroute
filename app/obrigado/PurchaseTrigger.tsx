@@ -60,6 +60,16 @@ export default function PurchaseTrigger() {
     const orderId = params.get('order_id') || params.get('transaction_id') || params.get('id') || ''
     const emailFromUrl = (params.get('email') || params.get('customer_email') || '').trim().toLowerCase()
 
+    // 02/12/2026: GSEARCH marcou 2 conversões pra 1 venda (pedido 24a2b65a, comprador clicou em comprar 2×).
+    // Trava no aparelho, igual à da LATAM/Trick (app/lib/GoogleCompra): com nº do pedido, 1 disparo por pedido pra sempre;
+    // sem nº (transaction_id vazio o Google não deduplica), 1 disparo a cada 12 h. Recarregar ou reabrir a página não conta de novo.
+    const chave = 'gcompra:' + CONVERSION_SEND_TO + ':' + (orderId || 'sem')
+    try {
+      const antes = Number(localStorage.getItem(chave) || 0)
+      if (antes && (orderId || Date.now() - antes < 12 * 3600 * 1000)) return
+    } catch {}
+    const marca = () => { try { localStorage.setItem(chave, String(Date.now())) } catch {} }
+
     let fired = false
     let cancelled = false
 
@@ -67,6 +77,7 @@ export default function PurchaseTrigger() {
       if (fired) return
       if (typeof window.gtag !== 'function') return
       fired = true
+      marca()
       try {
         if (email) {
           const emailHash = await sha256Hex(email)
@@ -87,6 +98,7 @@ export default function PurchaseTrigger() {
       if (fired) return
       if (typeof window.gtag !== 'function') return
       fired = true
+      marca()
       window.gtag('event', 'conversion', {
         send_to: CONVERSION_SEND_TO,
         transaction_id: orderId,
