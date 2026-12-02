@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import MontaWidget from './MontaWidget'
+import GoogleCompra from '../../lib/GoogleCompra'
 
 // 28/11/2026 (Marcos: "faz idêntico na trick"): UPSELL 1 do espanhol (Netflix Trick) no MESMO modelo da LATAM (/es/vitalicio).
 // O principal "Essential Spanish Fluency" vira 1 ANO de acesso (US$147); aqui vende o ACESSO VITALÍCIO por US$47.
@@ -230,6 +231,8 @@ export default function VitalicioSpanishPage() {
       {/* widget do funil de vendas da Hotmart (funil SPANISH MENTORSHIP, etapa up1 = oferta 4em11ywm): os botões aceitar/recusar de 1 clique */}
       <Script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js" strategy="afterInteractive" />
       <MontaWidget />
+      {/* 01/12: compra do Google Ads (Trick), ver app/lib/GoogleCompra */}
+      <GoogleCompra sendTo="AW-16694165189/eJrRCIfSrcMdEMX9spg-" value={147} />
     </>
   )
 }

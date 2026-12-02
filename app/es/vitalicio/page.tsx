@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import MontaWidget from './MontaWidget'
+import GoogleCompra from '../../lib/GoogleCompra'
 
 // 25/11/2026 (Marcos): UPSELL da LATAM = a mesma carta do upsell do inglês BR (app/obrigado, ACESSO VITALÍCIO), traduzida pro espanhol.
 // O principal vira "Plan Anual" (US$47, pago único) e aqui vende o ACCESO DE POR VIDA por US$19.
@@ -231,6 +232,8 @@ export default function VitalicioLatamPage() {
       {/* widget do funil de vendas da Hotmart (funil TRANSFER LANGUAGE, etapa up1 = oferta ijncy7j7): os botões aceitar/recusar de 1 clique */}
       <Script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js" strategy="afterInteractive" />
       <MontaWidget />
+      {/* 01/12: compra do Google Ads (LATAM), ver app/lib/GoogleCompra */}
+      <GoogleCompra sendTo="AW-16694165189/8DOYCITSrcMdEMX9spg-" value={47} />
     </>
   )
 }
