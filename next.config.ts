@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
         { source: '/es/friends', destination: '/es-friends.html' },
         // 01/12: /es/friends ABERTA (oferta sem espera, sem presell) pra remarketing do Google. scripts/gerar-vsl-friends-rmkt.js
         { source: '/es/friends-aberta', destination: '/es-friends-rmkt.html' },
+        // 02/12: LINK DA BIO do Instagram da LATAM = /es/friends com o typebot em espanhol por cima (scripts/gerar-es-friends-quiz-bio.cjs), igual à /aberta do Brasil
+        { source: '/es/aberta', destination: '/es-friends-quiz-bio.html' },
         // 01/12: a Central de dados do Google Ads só aceita URL terminando em .csv (importação diária de vendas, auth Basic)
         { source: '/google-vendas.csv', destination: '/api/google-conversions' },
         { source: '/google-vendas-latam.csv', destination: '/api/google-conversions?m=latam' },
