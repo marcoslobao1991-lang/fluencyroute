@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
+import { tipoDo } from '../../lib/recuperacao'
 
 // Webhook do UPSELL "Fluency Route: Acesso Vitalício" (produto Kiwify d7acaf90, checkout kSlC9xJ, R$96).
 // Rota própria (token próprio) pra não tocar no webhook principal:
@@ -117,7 +118,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, refund: true })
     }
 
-    if (status !== 'paid') return NextResponse.json({ ok: true, skipped: status })
+    // 03/12 (caso Edson): o vitalício foi recusado pelo banco e o bot do WhatsApp não tinha como saber; ficou prometendo
+    // "a equipe confere". Agora recusa/pix pendente vira linha em recuperacao com status 'registro' (o cron só pega 'ativo',
+    // então não dispara mensagem): o bot lê e responde sozinho "foi recusado, não cobrou, quer tentar no Pix?".
+    if (status !== 'paid') {
+      const tipo = tipoDo(body)
+      if (tipo && email) {
+        await fetch(`${SUPA_URL}/rest/v1/recuperacao?on_conflict=chave`, {
+          method: 'POST',
+          headers: { ...H(), Prefer: 'resolution=ignore-duplicates' },
+          body: JSON.stringify({ chave: `${tipo}:${orderId || email}`, tipo, email, tel: phone || '-', nome: name.split(' ')[0] || '', produto: 'Acesso Vitalício', status: 'registro', proximo_em: new Date().toISOString(), bruto: body }),
+        }).catch(() => {})
+      }
+      return NextResponse.json({ ok: true, skipped: status, registro: tipo })
+    }
     if (!email) return NextResponse.json({ error: 'sem_email' }, { status: 400 })
     if (isTest) return NextResponse.json({ ok: true, mode: 'test_skipped' })
 

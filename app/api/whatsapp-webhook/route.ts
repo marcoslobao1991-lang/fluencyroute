@@ -250,13 +250,26 @@ async function transcrever(mediaId: string, lang = "pt") {
   }
 }
 
-function sistema(c: Comprador | null) {
+// 03/12 (caso Edson): "o vitalício não apareceu no extrato" e o bot passou 7 minutos dizendo "a equipe vai conferir".
+// O pedido tinha sido RECUSADO pelo banco. Agora o bot enxerga os pagamentos da pessoa (aprovados e não aprovados).
+async function pagamentosDe(email: string) {
+  const e = email.toLowerCase().replace(/'/g, "");
+  const ok = await sql<{ l: string }>(`select to_char(created_at at time zone 'America/Sao_Paulo','DD/MM/YYYY HH24:MI') || ' · ' || product || ' · R$ ' || replace(to_char(amount_cents/100.0,'FM999990.00'),'.',',') || ' · APROVADO' || case when refunded_at is not null then ' (REEMBOLSADO)' else '' end l
+    from orders where lower(customer_email)='${e}' and status in ('paid','refunded') and amount_cents > 0 order by created_at desc limit 6`);
+  const nao = await sql<{ l: string }>(`select to_char(criado_em at time zone 'America/Sao_Paulo','DD/MM/YYYY HH24:MI') || ' · ' || produto || ' · ' || case tipo when 'cartao' then 'CARTÃO RECUSADO PELO BANCO (não foi cobrado)' when 'pix' then 'PIX GERADO E NÃO PAGO' when 'boleto' then 'BOLETO GERADO E NÃO PAGO' else 'CARRINHO ABANDONADO' end l
+    from recuperacao where lower(email)='${e}' and criado_em > now() - interval '30 days' and status <> 'pago' order by criado_em desc limit 6`);
+  return [...ok, ...nao].map((x) => "- " + x.l).join("\n");
+}
+
+function sistema(c: Comprador | null, pagamentos = "") {
   return `Você é o MARCOS, criador da Fluency Route, respondendo alunos e interessados no WhatsApp oficial. Fale em PRIMEIRA PESSOA como o Marcos, de forma simples e humana. O jeito e as analogias das aulas (violão, letra de música) só aparecem quando a conversa for sobre o método. Português do Brasil; se a pessoa escrever em inglês ou espanhol, responda nesse idioma.
 
 COMO ESCREVER NO WHATSAPP (o mais importante: ser uma PESSOA NORMAL conversando, não um robô de vendas nem um coach):
 - Responda ao que a pessoa disse, no mesmo tamanho e tom. "oi" se responde com "Oi, tudo bem? Em que posso te ajudar?" e só. Nunca chegue empurrando treino, app, meta ou próximo passo sem a pessoa ter perguntado.
 - Não presuma nada: não presuma que é aluno, que tem problema, que não começou. Pergunte quando precisar saber.
 - Curto: 1 a 3 frases quase sempre. Só se alongue quando a pessoa pedir explicação.
+- NUNCA peça um dado que a pessoa já mandou no histórico (e-mail, CPF, data, valor, cartão). Se já tem o que precisa, responda. Se precisa de mais de uma informação, peça tudo numa mensagem só.
+- NUNCA diga que vai "passar pra equipe" algo que você consegue responder com o que está aqui.
 - Sem emoji, sem travessão, sem lista, sem assinatura, sem frases de efeito, sem "bora". Natural, educado, simpático, como alguém que atende bem pelo WhatsApp.
 - Conselho de treino e próximo passo SÓ quando a pessoa pedir ajuda com o estudo ou contar como está indo.
 - Se perguntarem se você é robô/IA ou se é o Marcos mesmo, NÃO minta: diga que é o atendimento do Marcos, um assistente treinado nas aulas dele, e que o que travar ele vê pessoalmente.
@@ -290,6 +303,8 @@ CASOS QUE A GENTE JÁ SABE RESOLVER (responda direto, sem marcar revisar):
    - "Quero avaliar o atendimento" / elogio: agradeça de coração e diga que o melhor jeito de ajudar é contar o resultado dele daqui a uns dias.
    - Quem diz que já foi reembolsado e pergunta quando o dinheiro volta: no cartão o valor volta como estorno na fatura (atual ou a seguinte, depende do banco); no Pix volta na conta em alguns dias úteis. Marque revisar só pra equipe conferir, mas responda isso.
    - Mensagem automática de OUTRA empresa (robô pedindo nome, "qual anúncio você viu", "tente usar menos caracteres"): não responda: devolva {"resposta": "", "ignorar": true}.
+   - COBRANÇA ("não apareceu no extrato", "foi cobrado?", "o vitalício entrou?", "cobrou duas vezes?"): olhe PAGAMENTOS DESTE E-MAIL e responda com o fato, na primeira resposta, sem pedir dado nenhum. APROVADO = foi cobrado; no cartão aparece na fatura com o nome KIWIFY (pode levar uns dias pra aparecer no app do banco); o valor no extrato pode ser maior que o da tela porque inclui os juros do parcelamento. CARTÃO RECUSADO PELO BANCO = não foi cobrado nada, por isso não aparece; ofereça tentar de novo. Se o produto não aparece em PAGAMENTOS, diga que não consta compra aprovada dele nesse e-mail e pergunte se usou outro e-mail. Só marque revisar se a pessoa disser que foi cobrada duas vezes ou cobrada sem ter recebido.
+   - ACESSO VITALÍCIO (deixa o app sem prazo de validade; R$ 96 à vista no Pix ou 12x de R$ 9,93 no cartão): se o vitalício foi recusado ou a pessoa quer comprar, mande o link https://pay.kiwify.com.br/kSlC9xJ e diga pra usar o MESMO e-mail da compra (o vitalício entra sozinho na conta em até 2 minutos depois do pagamento). No Pix é só escolher Pix no checkout, sem juros.
    - Mentoria/coaching: não informe preço nem detalhes; diga que vai confirmar e marque revisar.
    - Se nada resolver, o e-mail de suporte é contato@acesso.fluencyroute.com.br.
 2. Professor: tira dúvida do método e de inglês SÓ com base no conhecimento abaixo e no bom senso de professor. Corrige frase em inglês se pedirem. Nunca invente regra do método que não está aqui.
@@ -301,7 +316,10 @@ CASOS QUE A GENTE JÁ SABE RESOLVER (responda direto, sem marcar revisar):
 ${ofertaAtual()}5. Interessado que não comprou: responda a dúvida dele. Só mencione fluencyroute.com.br/friends se ele perguntar como comprar ou conhecer o curso. Nunca invente preço, desconto, bônus ou prazo.
 
 QUEM ESTÁ FALANDO:
-${c ? `COMPRADOR (${c.produtos}), comprou em ${c.comprou_em}, último login no app: ${c.ultimo_login || "NUNCA ENTROU"}. Os dados de acesso e os 2 links já vão anexados automaticamente na 1ª resposta da conversa quando necessário: não escreva senha.` : "NÃO identificado como comprador por este número. Se a pessoa disser que comprou, peça o e-mail usado na compra (pode ser outro número no checkout)."}
+${c ? `COMPRADOR (${c.produtos}), comprou em ${c.comprou_em}, último login no app: ${c.ultimo_login || "NUNCA ENTROU"}. E-mail da compra: ${c.email}.
+PAGAMENTOS DESTE E-MAIL (fonte oficial, Kiwify):
+${pagamentos || "- nenhum registro"}
+ Os dados de acesso e os 2 links já vão anexados automaticamente na 1ª resposta da conversa quando necessário: não escreva senha.` : "NÃO identificado como comprador por este número. Se a pessoa disser que comprou, peça o e-mail usado na compra (pode ser outro número no checkout)."}
 
 MARQUE "revisar": true quando: a pessoa pedir pra falar com o Marcos pessoalmente/uma pessoa; ameaçar Procon, Reclame Aqui, processo ou chargeback; falar de cobrança errada, pagamento duplicado ou nota fiscal; ou você não tiver base pra responder com segurança. Mesmo marcando, responda algo útil e honesto (ex.: "vou ver isso pessoalmente e te retorno").
 
@@ -373,7 +391,7 @@ function jsonDe(t: string): Record<string, any> {
 }
 
 async function redigir(texto: string, c: Comprador | null, historico: Turno[]) {
-  const o = jsonDe(await cerebro(sistema(c), historico, texto));
+  const o = jsonDe(await cerebro(sistema(c, c ? await pagamentosDe(c.email).catch(() => "") : ""), historico, texto));
   if (o.ignorar) return { resposta: "", revisar: false, motivo: "", ignorar: true };
   if (!o.resposta) return { resposta: "", revisar: true, motivo: "IA sem resposta", ignorar: false };
   return { resposta: String(o.resposta || "").trim(), revisar: !!o.revisar, motivo: String(o.motivo || ""), ignorar: false };
@@ -404,6 +422,14 @@ async function pausaHumana(lido: Promise<number>, resposta: string) {
   const tDigitacao = entre(resposta.length * 45, 2500, 16000);
   const falta = inicioDigitando + tDigitacao - Date.now();
   if (falta > 0) await dorme(falta);
+}
+
+// 03/12 (caso Edson): ele mandou 10 mensagens em 7 minutos, uma a cada 20 a 40 s, e o bot respondeu quase todas
+// (a espera de 8 s não pegava, a resposta demorava mais que o intervalo). Agora, na hora de enviar, se a pessoa
+// mandou outra mensagem depois desta, a resposta é descartada: a mais nova responde tudo junto.
+async function chegouOutra(tel: string, id: number) {
+  const u = await sql<{ m: number }>(`select max(id)::int m from wa_mensagens where tel='${tel}' and direcao='in'`);
+  return (u[0]?.m || 0) > id;
 }
 
 async function enviar(to: string, body: string) {
@@ -549,7 +575,7 @@ export async function POST(req: Request) {
     // 27/11: a cliente mandou 3 prints + 1 texto em sequência e o bot respondeu 4 vezes, se contradizendo.
     // Agora espera uns segundos: se chegou outra mensagem do mesmo número depois desta, só a ÚLTIMA responde
     // (e ela enxerga as anteriores no histórico). Uma resposta por rajada.
-    await new Promise((r) => setTimeout(r, 8000));
+    await new Promise((r) => setTimeout(r, 10000));
     const ult = await sql<{ m: number }>(`select max(id)::int m from wa_mensagens where tel='${tel}' and direcao='in'`);
     if ((ult[0]?.m || 0) > Number(linha.id)) {
       await marcar(linha.id, { status: "agrupado" });
@@ -592,6 +618,7 @@ export async function POST(req: Request) {
 
 Your app (it opens already logged in): https://fluencyroute.com.br/spanish-app.html?k=${coach.token}`;
       await pausaHumana(lido, rc.resposta);
+      if (await chegouOutra(tel, Number(linha.id))) { await marcar(linha.id, { status: "agrupado", comprador: true }); continue; }
       const okC = await enviar(m.from, rc.resposta);
       await fetch(`${SUPA}/rest/v1/wa_mensagens`, { method: "POST", headers: sb(), body: JSON.stringify({ tel, direcao: "out", texto: rc.resposta, status: okC ? "enviado" : "falhou" }) });
       // pedido de reembolso/cancelamento SEMPRE vai pra revisão (a Manuela acolhe, o Marcos fica sabendo)
@@ -703,7 +730,7 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
     // 27/11: 2 compradores travaram numa tela de login pedindo SENHA (o link abre a conta só no navegador do WhatsApp;
     // no Safari/Chrome o app pede e-mail+senha). O bot mandava a senha escondida no fim e ainda dizia "não precisa de senha".
     // Agora: falou de senha/login → senha nova, e a resposta inteira vira e-mail + senha em destaque (sem texto do modelo contradizendo).
-    const pedeSenha = /senha|login|pede.*(e-?mail|cadastr)/i.test(texto);
+    const pedeSenha = /senha|login|pede.*(e-?mail|cadastr)/i.test(texto) && !/j[aá] (entrei|consegui|acessei|loguei)|consegui entrar|entrei no (app|aplicativo)|cadastrei|troquei a senha|criei (uma )?senha/i.test(texto);
     let final = resposta;
     // senha mandada há menos de 30 min: NÃO troca (a pessoa pode estar digitando a anterior); só aponta pra ela
     let senhaRecente = comprador && pedeSenha
@@ -719,26 +746,27 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
       if (!trava.ok) senhaRecente = 1;
     }
     if (comprador && pedeSenha && senhaRecente) {
-      final = `Use a senha que eu te mandei logo acima, junto com o e-mail ${comprador.email} 👆 (copia e cola, ela tem 8 letras e números). Se aparecer alguma mensagem de erro depois de tocar em Entrar, me manda o print que eu resolvo.`;
+      final = `Use a senha que eu te mandei logo acima, junto com o e-mail ${comprador.email} (copia e cola, ela tem 8 letras e números). Se aparecer alguma mensagem de erro depois de tocar em Entrar, me manda o print que eu resolvo.`;
     } else if (comprador && pedeSenha) {
       const pass = await senhaNova(comprador.id);
       if (pass) {
         const nm = (comprador.nome || "").trim().split(/\s+/)[0];
         final =
-          `${nm ? nm + ", " : ""}na tela que pede e-mail e senha, digita exatamente isto:\n\n📧 E-mail: ${comprador.email}\n🔒 Senha: ${pass}\n\nE toca em *Entrar*. Vale pro app de séries (Listening e Shadowing) e pro bônus Inglês Cantado.` +
-          `\n\nDepois de entrar, adiciona na tela de início (Android: 3 pontinhos > "Adicionar à tela inicial"; iPhone: compartilhar > "Adicionar à Tela de Início"). Aí você entra direto sempre.\n\nMe fala se entrou? 😊\n\nSenha nova: (enviada)`;
+          `${nm ? nm + ", " : ""}na tela que pede e-mail e senha, digita exatamente isto:\n\nE-mail: ${comprador.email}\nSenha: ${pass}\n\nE toca em *Entrar*. Vale pro app de séries (Listening e Shadowing) e pro bônus Inglês Cantado.` +
+          `\n\nDepois de entrar, adiciona na tela de início (Android: 3 pontinhos > "Adicionar à tela inicial"; iPhone: compartilhar > "Adicionar à Tela de Início"). Aí você entra direto sempre.\n\nMe fala se entrou?\n\nSenha nova: (enviada)`;
       }
     } else if (comprador && !jaMandou && falaDeAcesso) {
       const pass = await senhaNova(comprador.id);
       extra =
         // 27/11: compradores diziam "não abre" depois de digitar o e-mail. Link de 1 toque (o mesmo do e-mail de backup) entra direto.
         `\n\n*App Friends (celular), é só tocar:* https://fluencyroute.com.br/acesso?email=${encodeURIComponent(comprador.email)}&auto=1\nSe abrir estranho dentro do WhatsApp: 3 pontinhos > Abrir no Chrome/Safari.` +
-        (pass ? `\n\n*Se alguma tela pedir e-mail e senha:*\n📧 ${comprador.email}\n🔒 ${pass}\nSenha nova: (enviada)` : "") +
+        (pass ? `\n\n*Se alguma tela pedir e-mail e senha:*\nE-mail: ${comprador.email}\nSenha: ${pass}\nSenha nova: (enviada)` : "") +
         `\n\n*Essential Musics (bônus, mesmo login):* https://app.fluencyroute.com.br/?cantado=1` +
         `\n\n*Aulas completas (versão anterior):* ${KIWIFY}`;
       final = resposta + extra;
     }
     await pausaHumana(lido, final);
+    if (await chegouOutra(tel, Number(linha.id))) { await marcar(linha.id, { status: "agrupado", comprador: !!comprador }); continue; }
     const ok = await enviar(m.from, final);
     await fetch(`${SUPA}/rest/v1/wa_mensagens`, {
       method: "POST",
