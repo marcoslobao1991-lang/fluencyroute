@@ -116,6 +116,27 @@ async function coachPorCodigo(texto: string, tel: string): Promise<Coach | null>
   await fetch(`${SUPA}/rest/v1/spanish_access?email=eq.${encodeURIComponent(email)}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ phone: tel }) });
   return montaAluno(email, tel);
 }
+// 03/12 (caso April): compradora do Trick escreveu de um número que não estava na compra, recebeu o link do app LATAM
+// e ficou 2 dias sem acesso. Agora o e-mail da compra digitado no WhatsApp liga o número ao aluno do Trick e a Manuela assume.
+async function coachPorEmail(texto: string, tel: string): Promise<Coach | null> {
+  const em = texto.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+.[A-Za-z]{2,}/)?.[0]?.toLowerCase();
+  if (!em) return null;
+  const a = await (await fetch(`${SUPA}/rest/v1/spanish_access?select=email&email=eq.${encodeURIComponent(em)}&limit=1`, { headers: sb() })).json().catch(() => []);
+  if (!Array.isArray(a) || !a[0]) return null;
+  await fetch(`${SUPA}/rest/v1/spanish_access?email=eq.${encodeURIComponent(em)}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ phone: tel }) });
+  return montaAluno(em, tel);
+}
+
+// 03/12 (caso Ana, Marcos: "manda o link pelo whatsapp e a senha tb"): comprador da Ruta (LATAM, Hotmart) que manda o correo
+// da compra recebe ali mesmo link + correo + contraseña nova. Só conta com assinatura ativa.
+async function latamPorEmail(em: string) {
+  const e = em.toLowerCase().replace(/'/g, "");
+  const r = await sql<{ id: string; email: string; nome: string }>(`select u.id, u.email, coalesce(u.raw_user_meta_data->>'full_name','') nome from auth.users u
+    where lower(u.email) = '${e}' and (u.raw_user_meta_data->>'origem' = 'hotmart-latam' or u.raw_user_meta_data->>'lang' = 'es')
+    and exists (select 1 from subscriptions s where s.user_id = u.id and s.status = 'active' and (s.expires_at is null or s.expires_at > now())) limit 1`);
+  return r[0] || null;
+}
+
 function contextoCoach(c: Coach) {
   const d = c.data || {}, o = d.onb || {};
   const ini = d.inicio ? new Date(d.inicio + "T12:00:00") : null;
@@ -177,18 +198,9 @@ If THEY ask about live voice lessons or say an upgrade didn't go through: Real T
 Answer ONLY with JSON: {"resposta": "message text", "avaliacao": null or {"nota": 0-10, "obs": "max 12 words in Portuguese, for the team"}, "revisar": false, "motivo": "short, only if revisar"}`;
 }
 async function redigirCoach(texto: string, c: Coach, historico: { role: "user" | "assistant"; content: string }[], nome?: string) {
-  const r = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "gpt-4.1", temperature: 0.6, response_format: { type: "json_object" }, messages: [{ role: "system", content: sistemaCoach(c, nome) }, ...historico, { role: "user", content: texto }] }),
-  });
-  const j = await r.json().catch(() => ({}));
-  try {
-    const o = JSON.parse(j?.choices?.[0]?.message?.content || "{}");
-    return { resposta: String(o.resposta || "").trim(), avaliacao: o.avaliacao && typeof o.avaliacao.nota === "number" ? o.avaliacao : null, revisar: !!o.revisar, motivo: String(o.motivo || "") };
-  } catch {
-    return { resposta: "", avaliacao: null, revisar: true, motivo: "IA sem resposta (coach)" };
-  }
+  const o = jsonDe(await cerebro(sistemaCoach(c, nome), historico, texto));
+  if (!o.resposta) return { resposta: "", avaliacao: null, revisar: true, motivo: "IA sem resposta (coach)" };
+  return { resposta: String(o.resposta || "").trim(), avaliacao: o.avaliacao && typeof o.avaliacao.nota === "number" ? o.avaliacao : null, revisar: !!o.revisar, motivo: String(o.motivo || "") };
 }
 async function guardaAvaliacao(c: Coach, av: { nota: number; obs: string }) {
   const d = c.data || {};
@@ -265,8 +277,19 @@ O QUE VOCÊ FAZ:
    - PRINTS: você só sabe o que está na imagem pelo texto "[print] O que aparece na imagem: ...". Responda com base nisso. Se vier "[mandou uma imagem que não deu pra abrir" ou "[mandou image]", NUNCA diga que viu: peça pra pessoa contar o que aparece na tela.
    OUTROS PRODUTOS (compra pela Hotmart; responda no idioma em que a pessoa escrever):
    - Espanhol (Essential Spanish Fluency / Netflix Trick, pra quem fala inglês): app em fluencyroute.com.br/spanish-app.html; o link pessoal chega no e-mail da Hotmart "Your Essential Spanish Fluency app is ready". Sem conta, o progresso fica salvo só naquele aparelho; pra não perder, usar "Save my progress" dentro do app.
-   - QUEM ESCREVE EM ESPANHOL comprou a Ruta (Hotmart), NUNCA o curso brasileiro: NUNCA mande fluencyroute.com.br/acesso nem app.fluencyroute.com.br pra essa pessoa (lá não aparece a compra e ela acha que não comprou). Responda sempre em espanhol. Se não consegue entrar: peça o correo da compra e marque revisar na hora (a equipe confere na Hotmart e manda uma contraseña nova).
-   - Ruta de la Fluidez (inglês pra quem fala espanhol): app em ruta-fluency-es.vercel.app/manu?lang=es com os dados do e-mail "Tu acceso llegó", e a aula "EMPIEZA AQUÍ" na área de membros da Hotmart. Esqueceu a senha ou não achou o e-mail: marque revisar.
+   - QUEM ESCREVE EM ESPANHOL comprou a Ruta (Hotmart), NUNCA o curso brasileiro: NUNCA mande fluencyroute.com.br/acesso nem app.fluencyroute.com.br pra essa pessoa (lá não aparece a compra e ela acha que não comprou). Responda sempre em espanhol. Se não consegue entrar: peça SÓ o correo da compra. Quando ela mandar o correo, o próprio sistema confere a compra e manda link + correo + contraseña nova aqui no WhatsApp (não escreva senha, não mande procurar e-mail).
+   - QUEM ESCREVE EM INGLÊS sobre o app de espanhol comprou o Essential Spanish (Trick), NUNCA a Ruta: NUNCA mande ruta-fluency-es.vercel.app pra essa pessoa. Se não consegue entrar ou não achou o e-mail: peça SÓ o e-mail da compra (Hotmart); quando ela mandar, o sistema manda o link pessoal do app na hora.
+   - Ruta de la Fluidez (inglês pra quem fala espanhol): app em ruta-fluency-es.vercel.app/manu?lang=es com correo e contraseña, e a aula "EMPIEZA AQUÍ" na área de membros da Hotmart.
+
+CASOS QUE A GENTE JÁ SABE RESOLVER (responda direto, sem marcar revisar):
+   - "Não consigo entrar", "não recebi o acesso", "não achei o e-mail": NUNCA mande a pessoa procurar e-mail (se ela já se perdeu no e-mail, resolve aqui). Comprador identificado: o sistema anexa o link que entra direto + e-mail + senha nova. Não identificado: peça o e-mail da compra; quando ela mandar, o sistema confere e manda tudo.
+   - CADEADO no microfone / "não está gravando a voz" / "tenho que ficar segurando": o cadeado é a trava da gravação. Toca no microfone e, em vez de ficar segurando, ARRASTA O DEDO PRA CIMA até o cadeado; a gravação trava e pode soltar o dedo e falar à vontade. Se o microfone nem começa a gravar: tocar no cadeadinho ao lado do endereço do site, no navegador, e deixar o microfone em "Permitir".
+   - "Não tenho cartão de crédito" / "tem Pix?" / "boleto?": dá pra pagar no Pix, sem juros: abrir https://pay.kiwify.com.br/ZovrcCY, preencher os dados e escolher Pix. O acesso chega na hora, aqui no WhatsApp e no e-mail.
+   - "Tem app pra iPhone/iOS/Android?", "preciso baixar na loja?": não precisa baixar na loja, funciona no navegador do celular (Safari no iPhone, Chrome no Android) e dá pra instalar na tela de início: iPhone, Compartilhar > Adicionar à Tela de Início; Android, 3 pontinhos > Instalar app. Também tem o botão roxo "Instalar o app no celular" dentro do app.
+   - Tablet ou computador: funciona igual, pelo navegador, com o mesmo login.
+   - "Quero avaliar o atendimento" / elogio: agradeça de coração e diga que o melhor jeito de ajudar é contar o resultado dele daqui a uns dias.
+   - Quem diz que já foi reembolsado e pergunta quando o dinheiro volta: no cartão o valor volta como estorno na fatura (atual ou a seguinte, depende do banco); no Pix volta na conta em alguns dias úteis. Marque revisar só pra equipe conferir, mas responda isso.
+   - Mensagem automática de OUTRA empresa (robô pedindo nome, "qual anúncio você viu", "tente usar menos caracteres"): não responda: devolva {"resposta": "", "ignorar": true}.
    - Mentoria/coaching: não informe preço nem detalhes; diga que vai confirmar e marque revisar.
    - Se nada resolver, o e-mail de suporte é contato@acesso.fluencyroute.com.br.
 2. Professor: tira dúvida do método e de inglês SÓ com base no conhecimento abaixo e no bom senso de professor. Corrige frase em inglês se pedirem. Nunca invente regra do método que não está aqui.
@@ -282,7 +305,7 @@ ${c ? `COMPRADOR (${c.produtos}), comprou em ${c.comprou_em}, último login no a
 
 MARQUE "revisar": true quando: a pessoa pedir pra falar com o Marcos pessoalmente/uma pessoa; ameaçar Procon, Reclame Aqui, processo ou chargeback; falar de cobrança errada, pagamento duplicado ou nota fiscal; ou você não tiver base pra responder com segurança. Mesmo marcando, responda algo útil e honesto (ex.: "vou ver isso pessoalmente e te retorno").
 
-Responda SOMENTE em JSON: {"resposta": "texto da mensagem", "revisar": false, "motivo": "curto, só se revisar"}
+Responda SOMENTE com o JSON, sem nenhum texto antes ou depois: {"resposta": "texto da mensagem", "revisar": false, "motivo": "curto, só se revisar"}
 
 ===== CONHECIMENTO: O MÉTODO NAS PALAVRAS DO MARCOS (aulas transcritas) =====
 ${MANU_KB}`;
@@ -298,24 +321,62 @@ function ofertaAtual() {
     : "4b. OFERTA VIGENTE: em fluencyroute.com.br/friends, R$29/mês em 12x no cartão (com juros da plataforma) ou R$289 no Pix (sem juros). Garantia de 7 dias. A Black Friday já acabou. Não invente desconto.\n";
 }
 
-async function redigir(texto: string, c: Comprador | null, historico: { role: "user" | "assistant"; content: string }[]) {
-  const r = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "gpt-4.1",
-      temperature: 0.5,
-      response_format: { type: "json_object" },
-      messages: [{ role: "system", content: sistema(c) }, ...historico, { role: "user", content: texto }],
-    }),
-  });
-  const j = await r.json().catch(() => ({}));
+// 03/12/2026 (Marcos: "nossa automação é feita com qual modelo? precisamos subir um acima" e depois "coloca o chatgpt 5.2"):
+// o cérebro do atendimento passou do gpt-4.1 pro gpt-5.2. O Claude Opus 5.5 fica de reserva (OpenAI fora do ar ou demorando
+// mais de 25 s). Devolve o JSON da resposta (texto cru); quem chama faz o parse.
+type Turno = { role: "user" | "assistant"; content: string };
+async function cerebro(system: string, historico: Turno[], texto: string): Promise<string> {
+  const ac = new AbortController();
+  const to = setTimeout(() => ac.abort(), 25000);
   try {
-    const o = JSON.parse(j?.choices?.[0]?.message?.content || "{}");
-    return { resposta: String(o.resposta || "").trim(), revisar: !!o.revisar, motivo: String(o.motivo || "") };
-  } catch {
-    return { resposta: "", revisar: true, motivo: "IA sem resposta" };
+    const r = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      signal: ac.signal,
+      headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "gpt-5.2", reasoning_effort: "low", response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, ...historico, { role: "user", content: texto }] }),
+    });
+    const j = await r.json().catch(() => ({}));
+    const t = j?.choices?.[0]?.message?.content;
+    if (r.ok && t) return t;
+    console.error("[WA] gpt-5.2", r.status, JSON.stringify(j?.error || j).slice(0, 200));
+  } catch (e) {
+    console.error("[WA] gpt-5.2 falhou:", (e as Error)?.message);
+  } finally {
+    clearTimeout(to);
   }
+  // reserva: Claude Opus 5.5 (a API quer começar com "user" e alternar: junta mensagens seguidas do mesmo lado)
+  const msgs: Turno[] = [];
+  for (const t of [...historico, { role: "user" as const, content: texto }]) {
+    if (!t.content) continue;
+    const u = msgs[msgs.length - 1];
+    if (u && u.role === t.role) u.content += "\n" + t.content;
+    else msgs.push({ ...t });
+  }
+  while (msgs.length && msgs[0].role !== "user") msgs.shift();
+  const KEY = (process.env.ANTHROPIC_API_KEY || "").trim();
+  if (!KEY || !msgs.length) return "";
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "x-api-key": KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({ model: "claude-opus-5-5", max_tokens: 900, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }], messages: msgs }),
+  }).catch(() => null);
+  const j = r ? await r.json().catch(() => ({})) : {};
+  return j?.content?.find?.((b: { type: string }) => b.type === "text")?.text || "";
+}
+function jsonDe(t: string): Record<string, any> {
+  try {
+    return JSON.parse(t);
+  } catch {
+    const m = t.match(/\{[\s\S]*\}/);
+    try { return m ? JSON.parse(m[0]) : {}; } catch { return {}; }
+  }
+}
+
+async function redigir(texto: string, c: Comprador | null, historico: Turno[]) {
+  const o = jsonDe(await cerebro(sistema(c), historico, texto));
+  if (o.ignorar) return { resposta: "", revisar: false, motivo: "", ignorar: true };
+  if (!o.resposta) return { resposta: "", revisar: true, motivo: "IA sem resposta", ignorar: false };
+  return { resposta: String(o.resposta || "").trim(), revisar: !!o.revisar, motivo: String(o.motivo || ""), ignorar: false };
 }
 
 // ── RITMO HUMANO (27/11, Marcos: "tem que ter o tempo de leitura e o tempo de digitação") ──
@@ -469,6 +530,8 @@ export async function POST(req: Request) {
     // aluno do Fast-Track: número já ligado, ou chegando agora com o código FT- (a Manuela ouve áudio em espanhol)
     let coach = await coachPorTelefone(tel);
     if (!coach && texto) coach = await coachPorCodigo(texto, tel);
+    let coachPorMail = false;
+    if (!coach && texto) { coach = await coachPorEmail(texto, tel); coachPorMail = !!coach; }
     if (!texto && m.image?.id) texto = (await lerImagem(m.image.id, m.image.caption || "")) || "[mandou uma imagem que não deu pra abrir: peça pra descrever o que aparece na tela]";
     if (!texto && m.document?.id && /image/.test(m.document.mime_type || "")) texto = (await lerImagem(m.document.id, m.document.caption || "")) || "";
     if (!texto && (m.audio?.id || m.voice?.id)) texto = (await transcrever((m.audio?.id || m.voice?.id)!, coach ? "" : "pt")) || "";
@@ -524,6 +587,10 @@ export async function POST(req: Request) {
       const rc = await redigirCoach(texto, coach, historicoC, m.nome);
       if (!rc.resposta) { await marcar(linha.id, { status: "revisar", comprador: true }); continue; }
       if (rc.avaliacao && coach.fastTrack) await guardaAvaliacao(coach, rc.avaliacao);
+      // acabou de mandar o e-mail da compra: o link pessoal vai SEMPRE, mesmo se a Manuela não colocou
+      if (coachPorMail && coach.token && !rc.resposta.includes(coach.token)) rc.resposta += `
+
+Your app (it opens already logged in): https://fluencyroute.com.br/spanish-app.html?k=${coach.token}`;
       await pausaHumana(lido, rc.resposta);
       const okC = await enviar(m.from, rc.resposta);
       await fetch(`${SUPA}/rest/v1/wa_mensagens`, { method: "POST", headers: sb(), body: JSON.stringify({ tel, direcao: "out", texto: rc.resposta, status: okC ? "enviado" : "falhou" }) });
@@ -536,12 +603,39 @@ export async function POST(req: Request) {
     let comprador = await porTelefone(tel);
     const em = texto.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)?.[0]?.toLowerCase();
     if (!comprador && em) comprador = await porEmail(em);
+    if (!comprador && em) {
+      const lt = await latamPorEmail(em);
+      if (lt) {
+        const pass = await senhaNova(lt.id);
+        const nm = (lt.nome || "").trim().split(/s+/)[0];
+        const oi = nm ? nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase() : "";
+        const msg = pass
+          ? `¡Hola${oi ? ", " + oi : ""}! Tu compra está confirmada y tu acceso ya está activo. Aquí van tus datos para entrar ahora mismo:
+
+Link de la app:
+https://ruta-fluency-es.vercel.app/manu?lang=es
+
+Correo: ${lt.email}
+Contraseña: ${pass}
+
+Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje para la próxima vez.`
+          : "";
+        if (msg) {
+          await pausaHumana(lido, msg);
+          const okL = await enviar(m.from, msg);
+          await fetch(`${SUPA}/rest/v1/wa_mensagens`, { method: "POST", headers: sb(), body: JSON.stringify({ tel, direcao: "out", texto: pass ? msg.replace(pass, "[senha enviada]") : msg, status: okL ? "enviado" : "falhou" }) });
+          await marcar(linha.id, { status: okL ? "respondido" : "revisar", comprador: true });
+          continue;
+        }
+      }
+    }
 
     // ═══ 29/11/2026 (Marcos): IA do atendimento BR DESLIGADA. "O bot começou a foder o rolê": entrega só por e-mail e
     // WhatsApp (link que já entra logado) e resposta de gente. Quem escreve recebe UMA resposta fixa (no máximo 1 a cada
     // 12 h por número) e a conversa cai na fila (status 'revisar' = e-mail na hora). A Manuela coach do espanhol (acima)
-    // não muda. Pra religar a IA: BOT_IA_BR=1 na Vercel.
-    if (process.env.BOT_IA_BR !== "1") {
+    // não muda. 03/12 (Marcos: "claro que as coisas que sabemos tem que entrar no bot"): IA RELIGADA com o Claude Opus 5.5
+    // e os casos conhecidos no prompt. A resposta fixa abaixo só volta com BOT_IA_BR=0 na Vercel.
+    if (process.env.BOT_IA_BR === "0") {
       // 01/12/2026 (Marcos: "resolve o wpp... faz direito"): a fixa mandava o link de novo pra quem só agradecia ("Muito obrigada",
       // "Perfeito", "Tá tudo bem") logo depois de a equipe responder, e mandou 3x pra mesma aluna em 2 min (texto + print juntos).
       // Agora: (1) QUALQUER mensagem nossa nas últimas 12 h (fixa ou manual da equipe) segura a fixa; (2) agradecimento/fechamento
@@ -588,7 +682,8 @@ export async function POST(req: Request) {
       `select direcao, texto from wa_mensagens where tel='${tel}' and id < ${Number(linha.id)} order by id desc limit 12`,
     );
     const historico = hist.reverse().map((h) => ({ role: (h.direcao === "in" ? "user" : "assistant") as "user" | "assistant", content: h.texto }));
-    let { resposta, revisar, motivo } = await redigir(texto, comprador, historico);
+    let { resposta, revisar, motivo, ignorar } = await redigir(texto, comprador, historico);
+    if (ignorar) { await marcar(linha.id, { status: "ignorado_robo" }); continue; } // robô de outra empresa
     // 27/11: reembolso/cancelamento SEMPRE vai pra revisão também aqui (o bot acolhe e resolve o motivo, o Marcos fica sabendo na hora)
     if (/reembols|cancel|devolu|estorno|chargeback/i.test(texto)) { revisar = true; motivo = motivo || "pedido de reembolso"; }
     if (!resposta) {
@@ -604,7 +699,7 @@ export async function POST(req: Request) {
     let extra = "";
     const jaMandou = hist.some((h) => h.direcao === "out" && /Senha nova:/.test(h.texto));
     // 26/11 Marcos: atendimento normal. Dados de acesso só quando a pessoa FALA de acesso, nunca no "oi".
-    const falaDeAcesso = /acess|entrar|login|senha|app\b|aplicativo|aula|kiwify|link|n[aã]o consigo|n[aã]o recebi|n[aã]o abre|abrir|carreg|trav|\[print\]/i.test(texto);
+    const falaDeAcesso = /acess|entrar|login|senha|app\b|aplicativo|aula|kiwify|link|n[aã]o consigo|n[aã]o recebi|n[aã]o abre|abrir|carreg|trav|\[print\]/i.test(texto) || !!em; // 03/12: mandou só o e-mail da compra = quer o acesso
     // 27/11: 2 compradores travaram numa tela de login pedindo SENHA (o link abre a conta só no navegador do WhatsApp;
     // no Safari/Chrome o app pede e-mail+senha). O bot mandava a senha escondida no fim e ainda dizia "não precisa de senha".
     // Agora: falou de senha/login → senha nova, e a resposta inteira vira e-mail + senha em destaque (sem texto do modelo contradizendo).
