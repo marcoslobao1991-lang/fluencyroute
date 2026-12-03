@@ -101,6 +101,13 @@
   .sr-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
   .sr-pill{padding:11px 18px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:14.5px}
   .sr-pill.on{background:var(--accent-2);border-color:var(--accent-2);color:#fff}
+  .sr-esc{display:flex;gap:6px;justify-content:center;margin:12px 0 4px}
+  .sr-esc button{flex:1;max-width:66px;padding:10px 0;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:800;font-size:14px;color:inherit;opacity:.55}
+  .sr-esc button.ok{opacity:1;border-color:#4ADE80;color:#4ADE80}
+  .sr-esc button.on{opacity:1;background:var(--accent-2);border-color:var(--accent-2);color:#fff;transform:scale(1.08)}
+  .sr-esc button small{display:block;font-size:11px;font-weight:700;opacity:.85;margin-top:2px}
+  .sr-escl{text-align:center;font-size:12.5px;opacity:.7;margin-bottom:6px}
+  .sr-vid .spd{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.7);color:#fff;font-weight:800;font-size:13px;padding:4px 9px;border-radius:8px;z-index:3}
   .sr-grades{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
   .sr-g{padding:14px 8px;border-radius:18px;border:1.5px solid;font-weight:800;font-size:15px;text-align:center}.sr-g small{display:block;font-size:11.5px;font-weight:700;opacity:.75;margin-top:2px}
   .sr-g.again{border-color:#F04452;color:#F04452;background:rgba(240,68,82,.08)}.sr-g.hard{border-color:#F5A524;color:#F5A524;background:rgba(245,165,36,.08)}
@@ -218,7 +225,7 @@
     cancelAnimationFrame(RAF);
     const url = DATA.base + sc.src + ".mp4";
     if (curSrc !== url) { curSrc = url; VID.src = url; await new Promise((r) => { const ok = () => { VID.removeEventListener("loadedmetadata", ok); r(); }; VID.addEventListener("loadedmetadata", ok); setTimeout(r, 8000); }); }
-    VID.playbackRate = rate || 1;
+    VID.playbackRate = rate || 1; VID.preservesPitch = true;
     try { VID.currentTime = sc.a; } catch (e) {}
     segEnd = sc.b; onSegEnd = cb || null;
     try { await VID.play(); } catch (e) { return false; }
@@ -233,6 +240,7 @@
   }
 
   // ── TREINO (ouvido ou fala), por episódio ou revisão mista ──
+  const ESC = [0.5, 0.75, 1, 1.25, 1.5];
   function treino(mode, s, e, fila) {
     view = "treino";
     let cur = null, showES = false, showEN = false, rate = 1, hist = [];
@@ -256,10 +264,12 @@
       const sub = fonte ? `${c.s.name} · EP ${c.e.n}` : m === "ear" ? `${c.s.name} · ${pl(studied(m, c.e), "scene")} in your ear` : `${c.s.name} · ${pl(studied(m, c.e), "line")} spoken`;
       T.innerHTML = `${top(fonte ? "Daily review" : `Episode ${c.e.n} · ${m === "ear" ? "Ear training" : "Speaking"}`, sub)}
         <div class="sr-lab">${c.novo ? "New" : "Review"} · scene ${c.idx + 1}/${c.e.scenes.length}</div>
-        <div class="sr-vid"><video id="srV" playsinline preload="auto"></video><div class="cap" id="srCap"></div><div class="pb"><u id="srPb" style="width:0"></u></div>
+        <div class="sr-vid"><video id="srV" playsinline preload="auto"></video><div class="spd" id="srSpd" style="display:none"></div><div class="cap" id="srCap"></div><div class="pb"><u id="srPb" style="width:0"></u></div>
           <div class="tap" id="srTap"><div><i>▶</i>Tap to play the scene</div></div></div>
         ${m === "ear" ? `<div class="sr-hint" id="srHint">Watch with no subtitles and try to understand.</div>
-          <div class="sr-row"><button class="sr-pill" id="srRep">▶ replay</button><button class="sr-pill" id="srLoop">🔁 loop</button><button class="sr-pill" id="srES">ES</button><button class="sr-pill" id="srEN">EN</button><button class="sr-pill" id="srSlow">🐢 slower</button></div>
+          <div class="sr-row"><button class="sr-pill" id="srRep">▶ replay</button><button class="sr-pill" id="srLoop">🔁 loop</button><button class="sr-pill" id="srES">ES</button><button class="sr-pill" id="srEN">EN</button></div>
+          <div class="sr-esc" id="srEsc">${ESC.map((r, i) => `<button data-i="${i}">${r}x</button>`).join("")}</div>
+          <div class="sr-escl">Still hard? Repeat slow until it gets easy. Then go one step faster.</div>
           <div class="sr-grades">${["again", "hard", "good", "easy"].map((g) => `<button class="sr-g ${g}" data-g="${g}">${{ again: "didn't get it", hard: "hard", good: "got it", easy: "easy" }[g]}<small>${preview(stt, g)}</small></button>`).join("")}</div>`
           : `<div class="sr-line">${esc(sc.es)}</div><div class="sr-en">${esc(sc.en)}</div>
           <div class="sr-row"><button class="sr-pill" id="srRep">🔊 hear original</button><button class="sr-pill" id="srSlow">🐢 slower</button></div>
@@ -281,15 +291,30 @@
       window.__srCap = pinta;
       // 30/11 (Marcos): loop da cena + contador de voltas, pra animar a repetir mais
       let loopOn = false, vezes = 0; const vEl = VID;
+      let deg = -1; // -1 = primeira vez, na velocidade real
+      const cnt = ESC.map(() => 0); // repetições em cada velocidade
+      const pintaEsc = () => {
+        const b = $("srEsc"); if (!b) return;
+        [...b.children].forEach((x, i) => { x.classList.toggle("on", i === deg); x.classList.toggle("ok", i < deg); x.innerHTML = ESC[i] + "x" + (cnt[i] ? `<small>×${cnt[i]}</small>` : ""); });
+      };
       const conta = () => {
         if (m !== "ear") return;
         const h = $("srHint"); if (!h) return;
-        h.innerHTML = vezes > 0 ? `<b style="font-size:22px;color:#7C5CFF">${vezes}x</b> &nbsp;Repeat it as many times as you can.` : "Watch with no subtitles and try to understand.";
+        const rp = `<b style="font-size:20px;color:#7C5CFF">${vezes} ${vezes === 1 ? "rep" : "reps"}</b> &nbsp;`;
+        h.innerHTML = vezes === 0 ? "Watch with no subtitles and try to understand."
+          : rate >= ESC[ESC.length - 1] ? rp + "You made it to 1.5x. Now real speed will feel slow. Repeat until it's automatic."
+          : rate === 1 && vezes === 1 ? rp + "Still hard? Repeat it slow at 0.5x until it gets easy."
+          : rp + `Still hard? Repeat at ${ESC[deg]}x. <button class="sr-pill on" id="srUp" style="padding:6px 12px;font-size:13px;margin-left:4px">Easy now? ${ESC[deg + 1]}x ›</button>`;
+        const up = $("srUp"); if (up) up.onclick = () => { deg++; toca(); };
       };
       const toca = async () => {
         $("srTap").style.display = "none";
+        if (m === "ear") { rate = deg < 0 ? 1 : ESC[deg]; pintaEsc(); const sp = $("srSpd"); sp.style.display = deg < 0 ? "none" : "block"; sp.textContent = rate + "x"; }
         const ok = await playSeg(sc, rate, () => {
-          pinta(sc.b - sc.a); vezes++; conta();
+          pinta(sc.b - sc.a); vezes++;
+          if (m === "ear" && deg >= 0) cnt[deg]++;
+          if (m === "ear" && deg < 0) deg = 0; // depois da 1ª vez (real), desce pro 0,5x; dali só sobe quando a pessoa disser que ficou fácil
+          conta(); pintaEsc();
           if (loopOn) setTimeout(() => { if (loopOn && VID === vEl) toca(); }, 350);
         });
         if (ok === false) $("srTap").style.display = "grid";
@@ -297,7 +322,8 @@
       $("srTap").onclick = toca;
       $("srRep").onclick = toca;
       if (m === "ear") $("srLoop").onclick = () => { loopOn = !loopOn; $("srLoop").classList.toggle("on", loopOn); if (loopOn) toca(); else stopAll(); };
-      $("srSlow").onclick = () => { rate = rate === 1 ? 0.75 : 1; $("srSlow").classList.toggle("on", rate !== 1); toca(); };
+      if ($("srEsc")) [...$("srEsc").children].forEach((x) => (x.onclick = () => { deg = +x.dataset.i; toca(); }));
+      if ($("srSlow")) $("srSlow").onclick = () => { rate = rate === 1 ? 0.75 : 1; $("srSlow").classList.toggle("on", rate !== 1); toca(); };
       if (m === "ear") {
         $("srES").onclick = () => { showES = !showES; $("srES").classList.toggle("on", showES); if (vezes > 0) conta(); else $("srHint").textContent = showES ? "Now read what they actually said." : "Watch with no subtitles and try to understand."; pinta(sc.b - sc.a); toca(); };
         $("srEN").onclick = () => { showEN = !showEN; $("srEN").classList.toggle("on", showEN); pinta(sc.b - sc.a); };
