@@ -234,7 +234,52 @@ async function lerImagem(mediaId: string, legenda = "") {
   }
 }
 
-async function transcrever(mediaId: string, lang = "pt") {
+// 05/12 (caso Fernando + Marcos: "pega o áudio e passa no negócio de pronúncia"): áudio do WhatsApp vira texto e, se a fala
+// for em INGLÊS, passa no Azure Pronunciation Assessment (o mesmo tipo de nota do Shadowing do app); a nota real vai pro robô.
+// Antes o áudio era transcrito forçando "pt": inglês virava "Mónika", cirílico etc. Agora o idioma é detectado sozinho.
+const EN_COMUNS = new Set("i you he she we they it the an is are was were be to of and in on at with for this that what who's it's i'm you're we've don't can't here there my your just so okay well oh hey yeah not do did have has guess know".split(" "));
+const PT_COMUNS = new Set("a o os as me se no na em do da de que não nao por para vamos eu você voce é e com uma um isso esse essa tá ta obrigado obrigada combinado bom boa dia tarde noite sim aqui hoje assim deixar mais muito tudo meu minha consegui consigo como quando onde porque mas então entao vou vai foi está esta".split(" "));
+// fala em inglês? (nome solto tipo "Monika, Monika" conta como inglês; qualquer sinal de português, não)
+function pareceIngles(t: string) {
+  const ws = t.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+  if (!ws.length || /[ãõçáéíóúâêô]/i.test(t) || /[^\x00-\x7F]/.test(t)) return false;
+  const en = ws.filter((w) => EN_COMUNS.has(w)).length, pt = ws.filter((w) => PT_COMUNS.has(w)).length;
+  if (pt > en) return false;
+  return (en >= 1 && en / ws.length >= 0.2) || (en === 0 && pt === 0 && ws.length <= 6);
+}
+const ERRO_PT: Record<string, string> = { Omission: "não falou", Insertion: "palavra a mais", Mispronunciation: "pronúncia" };
+async function avaliarPronuncia(bin: ArrayBuffer, mime: string, ref: string) {
+  const key = process.env.AZURE_SPEECH_KEY, region = process.env.AZURE_SPEECH_REGION || "eastus";
+  if (!key || !ref) return null;
+  try {
+    const cfg = Buffer.from(JSON.stringify({ ReferenceText: ref, GradingSystem: "HundredMark", Granularity: "Phoneme", Dimension: "Comprehensive", EnableMiscue: true })).toString("base64");
+    const ct = /ogg/.test(mime) ? "audio/ogg; codecs=opus" : mime;
+    const r = await fetch(`https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed`, {
+      method: "POST",
+      headers: { "Ocp-Apim-Subscription-Key": key, "Content-Type": ct, "Pronunciation-Assessment": cfg, Accept: "application/json" },
+      body: Buffer.from(bin),
+    });
+    const j = await r.json().catch(() => ({}));
+    const nb = j?.NBest?.[0];
+    if (!nb) return null;
+    const pa = nb.PronunciationAssessment || nb;
+    const n = (x: unknown) => Math.round(Number(x) || 0);
+    // REST devolve as notas soltas na palavra (AccuracyScore/ErrorType); o SDK aninha em PronunciationAssessment. Aceita os dois.
+    const palavras = ((nb.Words || []) as { Word: string; AccuracyScore?: number; ErrorType?: string; PronunciationAssessment?: { AccuracyScore?: number; ErrorType?: string } }[])
+      .map((w) => ({ Word: w.Word, PronunciationAssessment: { AccuracyScore: w.PronunciationAssessment?.AccuracyScore ?? w.AccuracyScore, ErrorType: w.PronunciationAssessment?.ErrorType ?? w.ErrorType } }));
+    const fracas = palavras
+      .filter((w) => (w.PronunciationAssessment?.ErrorType && w.PronunciationAssessment.ErrorType !== "None") || (w.PronunciationAssessment?.AccuracyScore ?? 100) < 70)
+      .slice(0, 5)
+      .map((w) => {
+        const et = w.PronunciationAssessment?.ErrorType;
+        return `${w.Word} (${n(w.PronunciationAssessment?.AccuracyScore)}${et && et !== "None" ? ", " + (ERRO_PT[et] || et) : ""})`;
+      });
+    return `[AVALIAÇÃO DE PRONÚNCIA REAL (Azure, o mesmo tipo de nota do Shadowing do app), frase de referência "${ref}": nota geral ${n(pa.PronScore)}, precisão ${n(pa.AccuracyScore)}, fluência ${n(pa.FluencyScore)}, frase completa ${n(pa.CompletenessScore)}${fracas.length ? "; palavras que pesaram: " + fracas.join(", ") : "; nenhuma palavra fraca"}]`;
+  } catch {
+    return null;
+  }
+}
+async function transcrever(mediaId: string, lang = "") {
   try {
     const meta = await (await fetch(`https://graph.facebook.com/v21.0/${mediaId}`, { headers: { Authorization: `Bearer ${TOKEN}` } })).json();
     if (!meta?.url) return null;
@@ -242,9 +287,13 @@ async function transcrever(mediaId: string, lang = "pt") {
     const fd = new FormData();
     fd.append("file", new Blob([bin], { type: meta.mime_type || "audio/ogg" }), "audio.ogg");
     fd.append("model", "gpt-4o-mini-transcribe");
-    if (lang) fd.append("language", lang); // aluno do espanhol: idioma detectado sozinho (fala inglês e espanhol)
+    if (lang) fd.append("language", lang);
     const r = await (await fetch("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, body: fd })).json();
-    return (r?.text || "").trim() || null;
+    const t = (r?.text || "").trim();
+    if (!t) return null;
+    if (!pareceIngles(t)) return t;
+    const av = await avaliarPronuncia(bin, meta.mime_type || "audio/ogg", t);
+    return av ? `${t}\n${av}` : t;
   } catch {
     return null;
   }
@@ -288,7 +337,7 @@ O QUE VOCÊ FAZ:
    - Não consegue entrar: pergunte qual e-mail usou NA COMPRA (pode ser diferente do e-mail do dia a dia), peça pra abrir fluencyroute.com.br/acesso no Chrome ou Safari (não dentro do Instagram nem do app de e-mail) e digitar esse e-mail. Se disser que não tem compra nesse e-mail: muitas vezes é ALUNO ANTIGO (comprou antes do sistema atual, a compra existe na Kiwify mas o app não reconhece). Nunca diga nem insinue que ele não comprou. Na MESMA mensagem, peça (1) o NOME COMPLETO usado na compra e (2) o e-mail da compra escrito letra por letra, e diga que um print do e-mail "Compra aprovada" da Kiwify ajuda se ele tiver. Marque revisar já nessa resposta (uma pessoa confere na Kiwify e libera). Se ele repetir o mesmo e-mail ou não lembrar, não pergunte de novo: diga que a equipe está conferindo e já volta.
    - SÓ SE "QUEM ESTÁ FALANDO" disser COMPRADOR (se disser "NÃO identificado", NUNCA fale de link anexado: não existe link nenhum; siga o item acima pedindo o e-mail da compra). "Não abre"/"não consigo acessar" de COMPRADOR: o sistema já anexa no fim da sua resposta um link de 1 toque que entra direto na conta. Diga pra tocar nele (no iPhone, abrir no Safari; no Android, no Chrome se abrir estranho dentro do WhatsApp) e pergunte o que aparece. Nunca encerre sem a pessoa confirmar que entrou.
    - PRINTS: você só sabe o que está na imagem pelo texto "[print] O que aparece na imagem: ...". Responda com base nisso. Se vier "[mandou uma imagem que não deu pra abrir" ou "[mandou image]", NUNCA diga que viu: peça pra pessoa contar o que aparece na tela.
-   - ÁUDIOS (05/12, caso Fernando): você NÃO ouve o áudio. "[áudio] ..." é uma TRANSCRIÇÃO AUTOMÁTICA, e a grafia dela (K ou C, acento, letra de outro alfabeto, nome escrito diferente) é do transcritor, NUNCA da pessoa. NUNCA corrija pronúncia pela grafia nem diga que ela "digitou" algo. Se a transcrição bate com a frase da cena, diga que a frase saiu completa e dê no máximo 1 dica de ligação entre palavras (ex.: "who's staying" junto). Se faltou ou trocou uma PALAVRA inteira (ex.: "stay" no lugar de "staying"), aponte só isso. Nunca peça o mesmo nome ou palavra repetido várias vezes: no máximo 2 rodadas de correção por frase, depois elogie e siga pra próxima cena.
+   - ÁUDIOS (05/12, caso Fernando): você NÃO ouve o áudio. "[áudio] ..." é uma TRANSCRIÇÃO AUTOMÁTICA, e a grafia dela (K ou C, acento, nome escrito diferente) é do transcritor, NUNCA da pessoa: NUNCA corrija pronúncia pela grafia nem diga que ela "digitou" algo. Quando o áudio for em inglês, vem junto "[AVALIAÇÃO DE PRONÚNCIA REAL ...]" com a nota do Azure: responda com base NELA, simples, em 2 a 4 frases: a nota geral, o que já saiu bem e no máximo 2 palavras que pesaram, cada uma com 1 dica curta de como soa (ex.: "established" = es-TÁ-blisht). Nota 85+ = elogie e mande seguir pra próxima cena. No máximo 2 rodadas de correção por frase. Sem a avaliação, não julgue pronúncia: diga que a frase saiu completa (ou qual palavra faltou). SEMPRE que o assunto for pronúncia, lembre UMA vez na conversa que o Shadowing do app tem o teste de pronúncia em cada fala: grava, vê a nota na hora e quais palavras ajustar, e pode repetir quantas vezes quiser.
    OUTROS PRODUTOS (compra pela Hotmart; responda no idioma em que a pessoa escrever):
    - Espanhol (Essential Spanish Fluency / Netflix Trick, pra quem fala inglês): app em fluencyroute.com.br/spanish-app.html; o link pessoal chega no e-mail da Hotmart "Your Essential Spanish Fluency app is ready". Sem conta, o progresso fica salvo só naquele aparelho; pra não perder, usar "Save my progress" dentro do app.
    - QUEM ESCREVE EM ESPANHOL comprou a Ruta (Hotmart), NUNCA o curso brasileiro: NUNCA mande fluencyroute.com.br/acesso nem app.fluencyroute.com.br pra essa pessoa (lá não aparece a compra e ela acha que não comprou). Responda sempre em espanhol. Se não consegue entrar: peça SÓ o correo da compra. Quando ela mandar o correo, o próprio sistema confere a compra e manda link + correo + contraseña nova aqui no WhatsApp (não escreva senha, não mande procurar e-mail).
@@ -561,7 +610,7 @@ export async function POST(req: Request) {
     if (!coach && texto) { coach = await coachPorEmail(texto, tel); coachPorMail = !!coach; }
     if (!texto && m.image?.id) texto = (await lerImagem(m.image.id, m.image.caption || "")) || "[mandou uma imagem que não deu pra abrir: peça pra descrever o que aparece na tela]";
     if (!texto && m.document?.id && /image/.test(m.document.mime_type || "")) texto = (await lerImagem(m.document.id, m.document.caption || "")) || "";
-    if (!texto && (m.audio?.id || m.voice?.id)) texto = (await transcrever((m.audio?.id || m.voice?.id)!, coach ? "" : "pt")) || "";
+    if (!texto && (m.audio?.id || m.voice?.id)) texto = (await transcrever((m.audio?.id || m.voice?.id)!)) || "";
     const ehAudio = !!(m.audio?.id || m.voice?.id);
     if (!texto) texto = ehAudio ? "[mandou um áudio que não deu pra transcrever]" : `[mandou ${m.type}]`;
 
