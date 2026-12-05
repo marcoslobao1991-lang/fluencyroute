@@ -705,6 +705,10 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
       continue;
     }
 
+    // 04/12 (caso Cláudio): reação ou figurinha sozinha não pede resposta. Antes a IA voltava vazia e caía na "Recebi! Já estou
+    // verificando", prometendo um retorno que ninguém ia dar, e ainda mandava e-mail de revisar pro Marcos.
+    if (/^\[mandou (reaction|sticker)\]$/i.test(texto.trim())) { await marcar(linha.id, { status: "fixa_in", comprador: !!comprador }); continue; }
+
     const hist = await sql<{ direcao: string; texto: string }>(
       `select direcao, texto from wa_mensagens where tel='${tel}' and id < ${Number(linha.id)} order by id desc limit 12`,
     );
