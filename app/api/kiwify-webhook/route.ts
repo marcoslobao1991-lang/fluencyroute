@@ -768,7 +768,10 @@ Investigar: Meta Events Manager → Diagnóstico`
     // própria Kiwify. O app (bônus) se entra pelo módulo BÔNUS → /acesso, sem
     // senha. Dois e-mails de acesso = ambiguidade = reembolso. Religa com
     // SEND_WELCOME_EMAIL=1 na Vercel.
-    const soApp = ehRotaEssencial(productName)
+    // 07/12/2026 (Marcos): quem compra o produto antigo "Inglês Funcional" (checkout DlmRal3 ou link velho salvo
+    // antes de 29/11) também recebe a entrega do APP, igual à Rota Essencial: "vai direto pro app, é melhor do que
+    // a área de membros da Kiwify". Pedido de R$0 (liberação manual/legado) fica de fora.
+    const soApp = ehRotaEssencial(productName) || (/ingl[eê]s funcional/i.test(productName || '') && valueReais > 0)
     if (soApp) {
       // 29/11: produto só de venda → a Kiwify não entrega nada; este e-mail É a entrega (sempre ligado)
       await sendEmailRotaEssencial(email, name, password, isNew)
