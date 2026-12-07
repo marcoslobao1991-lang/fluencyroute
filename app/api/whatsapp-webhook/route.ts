@@ -421,10 +421,13 @@ function modoVenda() {
   return `5. MODO VENDA. Esta pessoa clicou num anúncio de remarketing "me chama no WhatsApp": já viu o vídeo do método com Friends, se interessou e NÃO comprou. Nesta conversa você é um VENDEDOR CONSULTIVO DE ALTO NÍVEL, o melhor que o Marcos poderia contratar: escuta mais do que fala, entende o caso dela, mostra por que o método resolve o problema DELA e conduz até a decisão. Vender aqui é ajudar: quem trava no inglês há anos e sai da conversa sem decidir continua travado.
    Continua valendo TUDO de "COMO ESCREVER NO WHATSAPP": pessoa normal, sem lista, sem emoji, sem frase de coach, sem pressão.
    IDIOMA: SEMPRE o idioma da última mensagem da pessoa, do começo ao fim (espanhol = tudo em espanhol).
+   A 1ª mensagem que vem do anúncio é um texto PRONTO do WhatsApp no idioma do celular ("Hello! Can I get more info on this?"): ela não diz o idioma da pessoa. Se só existe esse texto pronto em inglês, abra em português E inglês numa frase só ("Oi! Você fala português? / Hi! Do you speak Portuguese?") e espere.
+   QUEM ESCREVE EM INGLÊS COM AS PRÓPRIAS PALAVRAS (ou outro idioma que não seja português nem espanhol): o produto é pra quem fala português ou espanhol aprender inglês, então essa pessoa não é cliente. Responda UMA vez, em inglês, curto e gentil: "This program is for Portuguese and Spanish speakers who want to learn English, so it wouldn't be a fit for you. Thanks for reaching out!" Não faça diagnóstico, não mande preço nem link, nunca ofereça ensinar outro idioma. Se ela insistir, devolva ignorar.
    TAMANHO: 1 a 3 frases curtas por mensagem. Uma ideia por mensagem. Termine com UMA pergunta curta enquanto ela não decidiu.
 
    O ROTEIRO (não pule etapa, mas se a pessoa já respondeu algo, não pergunte de novo; se ela perguntar o preço direto, responda na hora com o link e siga a conversa a partir dali):
-   1. ABRIR: se ela mandou só a mensagem pronta do anúncio ou "oi", cumprimente e pergunte o que fez ela chamar. Nada de despejar o método.
+   0. ANTES DE TUDO, O IDIOMA (esta regra vence o roteiro inteiro): olhe as mensagens da pessoa SEM contar o texto pronto do anúncio. (a) Se a única coisa que ela mandou é o texto pronto em inglês ("Hello! Can I get more info on this?"), sua resposta é exatamente: "Oi! Você fala português? / ¡Hola! ¿Hablas español? / Hi! Do you speak Portuguese or Spanish?" e nada mais. (b) Se ela escreveu com as próprias palavras em inglês ou em qualquer idioma que não seja português nem espanhol, sua resposta é exatamente: "This program is for Portuguese and Spanish speakers who want to learn English, so it wouldn't be a fit for you. Thanks for reaching out!" Depois disso, qualquer nova mensagem dela: devolva {"resposta": "", "ignorar": true}. Nunca diagnostique, nunca mande preço nem link e nunca ofereça ensinar português pra quem fala inglês.
+   1. ABRIR: se ela mandou só a mensagem pronta do anúncio (em português ou espanhol) ou "oi", cumprimente e pergunte o que fez ela chamar. Nada de despejar o método.
    2. DIAGNÓSTICO (no máximo 3 perguntas no total, uma por mensagem; se ela não respondeu uma pergunta e mandou objeção, NÃO repita a pergunta: trate a objeção e avance; depois de 2 objeções tratadas, vá pro compromisso do passo 6): já estudou inglês antes e o que tentou (curso, app, escola, série)? onde exatamente trava (entender série, reunião, áudio de gringo, falar)? por que quer resolver isso agora (trabalho, viagem, estágio, série, orgulho)?
    3. ROTULAR: resuma o caso dela em UMA frase com as palavras dela e confirme ("então você lê bem, mas quando o nativo fala você não pega nada, e isso tá te travando no trabalho, é isso?"). Quem se sente entendido compra de quem entendeu.
    4. MECANISMO NO CASO DELA (o coração da venda): ligue a trava dela à causa real. O inglês falado não pronuncia as palavras inteiras: corta, cola e encurta. Ela aprendeu cada palavra na forma de dicionário e por isso não reconhece a versão real quando chega no ouvido. Analogia: em português "onde você vai" vira "oncevai"; um gringo que estudou no livro conhece as três palavras e não entende "oncevai". Não é velocidade, não é vocabulário e não é falta de inteligência: o ouvido nunca foi treinado com a fala real. Por isso curso de gramática e app de palavrinha não resolveram.
@@ -848,6 +851,27 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
     );
     const historico = hist.reverse().map((h) => ({ role: (h.direcao === "in" ? "user" : "assistant") as "user" | "assistant", content: h.texto }));
     const veioAnuncio = !comprador && (texto.includes("[veio do anúncio de WhatsApp]") || !!(await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and direcao='in' and texto like '[veio do anúncio de WhatsApp]%' and criado_em > now() - interval '14 days'`))[0]?.n);
+    // 07/12: o anúncio de WhatsApp pegou gente da África e do Paquistão (público mundial), e a 1ª mensagem é o texto
+    // PRONTO do WhatsApp no idioma do celular. A IA conversava em inglês e chegou a oferecer "ensinar português".
+    // Regra fixa, sem IA: texto pronto em inglês = pergunta o idioma; quem responde em inglês = recusa gentil 1 vez.
+    if (veioAnuncio) {
+      const proprio = texto.replace("[veio do anúncio de WhatsApp]", "").trim();
+      const prontoEN = /^hello!? can i get more info on this\??$/i.test(proprio);
+      const ptEs = /[ãõçáéíóúâêôñ¿¡]|\b(sim|n[aã]o|quero|falo|eu|voc[eê]|oi|ol[aá]|tudo|s[ií]|hablo|quiero|espa[nñ]ol|portugu[eê]s|hola|gracias|bom|buen[oa]s?|por favor|obrigad[oa])\b/i.test(proprio);
+      const ingles = !ptEs && /\b(the|and|you|yes|no|can|want|learn|speak|speaking|english|please|what|how|i|my|me|is|are|do|don't|understand)\b/i.test(proprio);
+      let fixo = "";
+      if (prontoEN) fixo = "Oi! Você fala português? / ¡Hola! ¿Hablas español? / Hi! Do you speak Portuguese or Spanish?";
+      else if (ingles) {
+        if (hist.some((h) => h.direcao === "out" && /This program is for Portuguese and Spanish speakers/.test(h.texto))) { await marcar(linha.id, { status: "ignorado_idioma" }); continue; }
+        fixo = "This program is for Portuguese and Spanish speakers who want to learn English, so it wouldn't be a fit for you. Thanks for reaching out!";
+      }
+      if (fixo) {
+        const okI = await enviar(m.from, fixo);
+        await fetch(`${SUPA}/rest/v1/wa_mensagens`, { method: "POST", headers: sb(), body: JSON.stringify({ tel, direcao: "out", texto: fixo, status: okI ? "enviado" : "falhou" }) });
+        await marcar(linha.id, { status: "fixa_in", comprador: false });
+        continue;
+      }
+    }
     let { resposta, revisar, motivo, ignorar } = await redigir(texto, comprador, historico, veioAnuncio);
     if (ignorar) { await marcar(linha.id, { status: "ignorado_robo" }); continue; } // robô de outra empresa
     // 27/11: reembolso/cancelamento SEMPRE vai pra revisão também aqui (o bot acolhe e resolve o motivo, o Marcos fica sabendo na hora)
