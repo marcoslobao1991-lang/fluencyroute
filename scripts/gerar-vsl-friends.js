@@ -31,6 +31,8 @@ troca("var desce=function(){if(cmWrap.parentNode!==rod.parentNode){rod.parentNod
 // 1) player e textos do topo
 troca("var VSLS={rmk:", "var VSLS={friends:{dir:'vsl-ingles-friends',delay:745,scroll:955,rate:1},rmk:");
 troca("return 'rmk'})();", "return 'friends'})(); /* 17/11: site novo da VSL de Friends */");
+s = s.replace("return 'friends'})(); /* 17/11: site novo da VSL de Friends */", "return 'friends'})(); /* 17/11: site novo da VSL de Friends */" + fs.readFileSync(path.join(__dirname, "ab-friends-manuela.txt"), "utf8").replace(/
+$/, "")); // 07/12: A/B validada × Manuela só na /friends
 troca("h=new H({maxBufferLength:30,", "var CELM=matchMedia('(max-width:820px)').matches;h=new H({startLevel:0,capLevelToPlayerSize:!CELM,maxBufferLength:30,");
 // 17/11 (Marcos: "demora tanto pra dar play"): no celular o capLevelToPlayerSize (tela densidade 3) liberava o 1080p (1,6 MB a cada 4 s).
 // Celular fica travado em <=720p; no PC segue pelo tamanho do player.
