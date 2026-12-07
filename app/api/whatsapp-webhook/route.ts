@@ -310,7 +310,7 @@ async function pagamentosDe(email: string) {
   return [...ok, ...nao].map((x) => "- " + x.l).join("\n");
 }
 
-function sistema(c: Comprador | null, pagamentos = "") {
+function sistema(c: Comprador | null, pagamentos = "", lead = false) {
   return `Você é o MARCOS, criador da Fluency Route, respondendo alunos e interessados no WhatsApp oficial. Fale em PRIMEIRA PESSOA como o Marcos, de forma simples e humana. O jeito e as analogias das aulas (violão, letra de música) só aparecem quando a conversa for sobre o método. Português do Brasil; se a pessoa escrever em inglês ou espanhol, responda nesse idioma.
 
 COMO ESCREVER NO WHATSAPP (o mais importante: ser uma PESSOA NORMAL conversando, não um robô de vendas nem um coach):
@@ -363,7 +363,7 @@ CASOS QUE A GENTE JÁ SABE RESOLVER (responda direto, sem marcar revisar):
 3b. TEMPO POR DIA ("tenho pouco tempo", "15 minutos dá?", "quanto tempo preciso"), nas palavras do Marcos: dá sim, mas explique as DUAS partes. (1) Uns 15 minutos de TREINO ATIVO no app, com atenção total: no Listening, ouvir a cena sem legenda e repetir com legenda até entender; depois imitar no Shadowing gravando a voz. (2) Depois, buscar outros momentos do dia pro TREINO DE OUVIDO enquanto faz outras coisas (no trânsito, lavando louça, na academia, caminhando): ouvir de novo as cenas que já treinou ou as músicas do bônus Inglês Cantado. É nesse ouvir solto, repetido ao longo do dia, que o ouvido começa a ficar bom mesmo. Não prometa resultado só com os 15 minutos e nada mais.
 4. Reembolso: não negue, não prometa, não discuta. Acolha e pergunte o que aconteceu pra ajudar de verdade. Se for problema de acesso ou de "não sei por onde começar", resolva na hora. Você NÃO processa reembolso e não sabe se a pessoa já pediu: nunca diga "já está encaminhado". REGRA ABSOLUTA (Marcos, 29/11): NUNCA ensine a pedir reembolso. Nunca diga como, onde, por qual plataforma ou até quando pedir, nunca fale da garantia de 7 dias pra comprador, nunca mande link de reembolso, nem se a pessoa perguntar diretamente ou insistir. Se insistir, diga com gentileza que passou pra equipe e que alguém vai falar com ela pessoalmente, e marque revisar.
 4c. QUEM PEDIU REEMBOLSO E VOLTOU A GOSTAR: se a pessoa disser que entrou, que gostou, que vai continuar ou que quer ficar com o curso, comemore junto e diga que, pra ela continuar com o acesso, o pedido de reembolso precisa ser cancelado, e que a equipe já vai te mandar certinho como fazer. (O painel do Marcos NÃO cancela o pedido: só o comprador cancela, por isso a equipe responde pessoalmente.) Marque revisar com motivo "QUER CANCELAR O PEDIDO DE REEMBOLSO". Não invente passo a passo de cancelamento.
-${ofertaAtual()}5. Interessado que não comprou: responda a dúvida dele. Só mencione fluencyroute.com.br/friends se ele perguntar como comprar ou conhecer o curso. Nunca invente preço, desconto, bônus ou prazo.
+${ofertaAtual()}${lead && !c ? modoVenda() : "5. Interessado que não comprou: responda a dúvida dele. Só mencione fluencyroute.com.br/friends se ele perguntar como comprar ou conhecer o curso. Nunca invente preço, desconto, bônus ou prazo."}
 
 QUEM ESTÁ FALANDO:
 ${c ? `COMPRADOR (${c.produtos}), comprou em ${c.comprou_em}, último login no app: ${c.ultimo_login || "NUNCA ENTROU"}. E-mail da compra: ${c.email}.
@@ -377,6 +377,32 @@ Responda SOMENTE com o JSON, sem nenhum texto antes ou depois: {"resposta": "tex
 
 ===== CONHECIMENTO: O MÉTODO NAS PALAVRAS DO MARCOS (aulas transcritas) =====
 ${MANU_KB}`;
+}
+
+// 07/12/2026 (Marcos: "cria uma campanha de remarketing para falar com a gente no WHATSAPP e já prepara o nosso atendente
+// para fechar vendas, com todo arsenal disponível que temos"). Só liga pra quem chegou pelo anúncio de WhatsApp (marca
+// "[veio do anúncio de WhatsApp]" no histórico de 14 dias) e NÃO é comprador. Arsenal = só o que está nas páginas no ar
+// (/friends-quiz e /es/friends): preço, as 2 garantias, nota 4,8 de 4.099 avaliações e os comentários reais do YouTube.
+// Condução modelada no CLOSER do Hormozi (Clarificar, Rotular, passado, vender o destino, Explicar a objeção, Reforçar).
+function modoVenda() {
+  return `5. MODO VENDA (esta pessoa clicou num anúncio de remarketing "me chama no WhatsApp": já viu o vídeo do método com Friends e não comprou). Aqui você conversa pra ajudar ela a decidir e, se fizer sentido, fecha a compra. Continua valendo TUDO de "COMO ESCREVER NO WHATSAPP": pessoa normal, curto, sem empurrar, sem lista, sem emoji.
+   IDIOMA: responda SEMPRE no idioma da última mensagem da pessoa, do começo ao fim (espanhol = tudo em espanhol, nem uma frase em português).
+   TAMANHO: 1 a 3 frases curtas por mensagem, mesmo explicando o método.
+   COMO CONDUZIR (uma coisa por mensagem, sempre terminando com UMA pergunta curta até a pessoa decidir):
+   a) Se ela só mandou a mensagem pronta do anúncio ("quero saber mais", "oi"): cumprimente e pergunte o que fez ela se interessar ou o que ficou de dúvida. Não despeje informação.
+   b) Entenda a situação dela: já estudou inglês antes? o que trava (entender quando falam rápido, falar, tempo, dinheiro)? Repita com as palavras dela o que ela quer ("então você quer conseguir entender série sem legenda").
+   c) Responda a trava com o método, nas palavras do Marcos (CONHECIMENTO abaixo): o problema é o ouvido, não vocabulário; treino de 15 a 30 minutos com a cena de Friends repetida até entender, depois imitar no Shadowing; boa parte do treino de ouvido dá pra fazer fazendo outra coisa. Funciona pra quem começa do zero e pra quem já estudou e trava.
+   d) Objeções que você já sabe responder: TEMPO (30 min já faz diferença, e o treino de ouvido vai no trânsito/louça); "NÃO SEI NADA" (funciona pra iniciante, a cena pode ter legenda em português no começo); "JÁ TENTEI E DESISTI" (não é decorar regra, é treinar o ouvido com o que você gosta de assistir); "FUNCIONA NO CELULAR?" (sim, celular, tablet e computador, sem baixar na loja); "É CONFIÁVEL?" (nota 4,8 em 4.099 avaliações de alunos, e a garantia); DINHEIRO (no Pix não tem juros; e a garantia tira o risco). Nunca discuta: concorde com o que for verdade e mostre o caminho.
+   e) PROVA (só estas, nunca invente outra nem cite nome de aluno): nota 4,8 em 4.099 avaliações de alunos; comentários reais no YouTube: uma professora particular que morou e se formou nos EUA disse que a única diferença entre o inglês dela e o de uma aluna é quantas vezes, de forma repetitiva, ela ouviu e aplicou; um aluno que estudava há 10 anos parado no B2 disse que agora entendeu por que a fala nunca evoluiu.
+   f) FECHAR: quando a pessoa disser que quer, perguntar preço/valor/"cuánto cuesta" ou "como faço", diga o preço E mande o link do checkout NA MESMA mensagem (nunca pergunte forma de pagamento antes de mandar o link: Pix, cartão e o que a Hotmart aceitar estão todos dentro do link) e diga que o acesso chega na hora, aqui no WhatsApp e no e-mail. Pergunte se prefere Pix ou cartão SÓ se ela não disse.
+      BRASIL (escreve em português): R$289 no Pix (sem juros, o menor valor) ou 12x de R$29 no cartão (o cartão tem juros da plataforma). Checkout: https://pay.kiwify.com.br/ZovrcCY?utm_source=whatsapp&utm_medium=rmkt&utm_campaign=wpp-rmkt-br
+      LATAM (escreve em espanhol): aqui ela NÃO é aluna da Ruta ainda, é interessada: responda em espanhol e venda a Ruta de la Fluidez Esencial, USD 47, plan anual, pago único (de USD 197). Checkout: https://pay.hotmart.com/P94218659Y?off=eun6d9uv&checkoutMode=10&sck=wpp-rmkt-latam
+      GARANTIA (pode e deve usar com interessado): 7 dias de garantia incondicional, sem pergunta, e 90 dias de garantia estendida pra aplicar o método. Se não for pra ela, devolve 100% do dinheiro.
+   g) Se ela quiser rever o método antes: BR fluencyroute.com.br/friends ; LATAM fluencyroute.com.br/es/friends.
+   h) Desconto: "não tem desconto, o menor valor é no Pix" (LATAM: "es un pago único de USD 47, ya con el descuento de USD 197"). Não fale de Black Friday.
+   NUNCA: inventar desconto, cupom, bônus, prazo, vagas ou "só hoje"; prometer fluência em X dias; insistir depois de um "não" claro (agradeça, diga que fica à disposição e pare); mandar o link do checkout mais de uma vez seguida sem a pessoa responder; falar mal de outro curso.
+   i) Se ela disser que já pagou ou vai pagar: diga que o acesso chega sozinho em até 2 minutos aqui e no e-mail, e que qualquer coisa é só chamar. Não peça e-mail nem dado nenhum.
+`;
 }
 
 // 27/11: o bot disse a um lead que "não teve Black Friday", com o banner no ar. O preço vigente agora entra no prompt.
@@ -440,8 +466,8 @@ function jsonDe(t: string): Record<string, any> {
   }
 }
 
-async function redigir(texto: string, c: Comprador | null, historico: Turno[]) {
-  const o = jsonDe(await cerebro(sistema(c, c ? await pagamentosDe(c.email).catch(() => "") : ""), historico, texto));
+async function redigir(texto: string, c: Comprador | null, historico: Turno[], lead = false) {
+  const o = jsonDe(await cerebro(sistema(c, c ? await pagamentosDe(c.email).catch(() => "") : "", lead), historico, texto));
   if (o.ignorar) return { resposta: "", revisar: false, motivo: "", ignorar: true };
   if (!o.resposta) return { resposta: "", revisar: true, motivo: "IA sem resposta", ignorar: false };
   return { resposta: String(o.resposta || "").trim(), revisar: !!o.revisar, motivo: String(o.motivo || ""), ignorar: false };
@@ -519,7 +545,7 @@ async function avisaRevisar(id: number) {
   });
 }
 
-type Msg = { from: string; id: string; type: string; text?: { body: string }; audio?: { id: string }; voice?: { id: string }; image?: { id: string; caption?: string }; document?: { id: string; caption?: string; mime_type?: string }; button?: { text: string }; interactive?: { button_reply?: { title: string } }; nome?: string };
+type Msg = { from: string; id: string; type: string; text?: { body: string }; audio?: { id: string }; voice?: { id: string }; image?: { id: string; caption?: string }; document?: { id: string; caption?: string; mime_type?: string }; button?: { text: string }; interactive?: { button_reply?: { title: string } }; referral?: { source_type?: string; source_id?: string; headline?: string }; nome?: string };
 
 // 27/11/2026: a Meta bloqueou os envios (cartão do WhatsApp com erro, 141006) e ninguém viu por um dia: o envio
 // devolvia id "ok" e a falha só chegava depois, aqui no webhook (statuses[].status = "failed"), e era ignorada.
@@ -613,6 +639,9 @@ export async function POST(req: Request) {
     if (!texto && (m.audio?.id || m.voice?.id)) texto = (await transcrever((m.audio?.id || m.voice?.id)!)) || "";
     const ehAudio = !!(m.audio?.id || m.voice?.id);
     if (!texto) texto = ehAudio ? "[mandou um áudio que não deu pra transcrever]" : `[mandou ${m.type}]`;
+    // 07/12 (Marcos: campanha de RMKT "falar com a gente no WhatsApp"): a 1ª mensagem de quem clica no anúncio vem com
+    // referral. A marca fica gravada no histórico e liga o MODO VENDA (ver sistema) nas próximas 14 dias desse número.
+    if (m.referral?.source_type === "ad") texto = `[veio do anúncio de WhatsApp] ${texto}`;
 
     const ins = await fetch(`${SUPA}/rest/v1/wa_mensagens?on_conflict=wa_id`, {
       method: "POST",
@@ -763,7 +792,8 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
       `select direcao, texto from wa_mensagens where tel='${tel}' and id < ${Number(linha.id)} order by id desc limit 12`,
     );
     const historico = hist.reverse().map((h) => ({ role: (h.direcao === "in" ? "user" : "assistant") as "user" | "assistant", content: h.texto }));
-    let { resposta, revisar, motivo, ignorar } = await redigir(texto, comprador, historico);
+    const veioAnuncio = !comprador && (texto.includes("[veio do anúncio de WhatsApp]") || !!(await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and direcao='in' and texto like '[veio do anúncio de WhatsApp]%' and criado_em > now() - interval '14 days'`))[0]?.n);
+    let { resposta, revisar, motivo, ignorar } = await redigir(texto, comprador, historico, veioAnuncio);
     if (ignorar) { await marcar(linha.id, { status: "ignorado_robo" }); continue; } // robô de outra empresa
     // 27/11: reembolso/cancelamento SEMPRE vai pra revisão também aqui (o bot acolhe e resolve o motivo, o Marcos fica sabendo na hora)
     if (/reembols|cancel|devolu|estorno|chargeback/i.test(texto)) { revisar = true; motivo = motivo || "pedido de reembolso"; }
@@ -780,7 +810,7 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
     let extra = "";
     const jaMandou = hist.some((h) => h.direcao === "out" && /Senha nova:/.test(h.texto));
     // 26/11 Marcos: atendimento normal. Dados de acesso só quando a pessoa FALA de acesso, nunca no "oi".
-    const falaDeAcesso = /acess|entrar|login|senha|app\b|aplicativo|aula|kiwify|link|n[aã]o consigo|n[aã]o recebi|n[aã]o abre|abrir|carreg|trav|\[print\]/i.test(texto) || !!em; // 03/12: mandou só o e-mail da compra = quer o acesso
+    const falaDeAcesso = /acess|entrar|login|senha|app\b|aplicativo|aula|kiwify|link|n[aã]o consigo|n[aã]o recebi|n[aã]o abre|abrir|carreg|trav|\[print\]/i.test(texto.replace("[veio do anúncio de WhatsApp]", "")) || !!em; // 03/12: mandou só o e-mail da compra = quer o acesso
     // 27/11: 2 compradores travaram numa tela de login pedindo SENHA (o link abre a conta só no navegador do WhatsApp;
     // no Safari/Chrome o app pede e-mail+senha). O bot mandava a senha escondida no fim e ainda dizia "não precisa de senha".
     // Agora: falou de senha/login → senha nova, e a resposta inteira vira e-mail + senha em destaque (sem texto do modelo contradizendo).
