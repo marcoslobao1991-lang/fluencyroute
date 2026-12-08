@@ -371,7 +371,7 @@ h2{font:900 clamp(26px,6.6vw,34px)/1.12 "DM Sans";letter-spacing:-.02em;margin:0
       <p class="seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Só mensagens sobre o seu ebook e o seu inglês.</p>
     </form>
     <div class="tf-passo tf-fim" data-p="fim">
-      <h3>Pronto! Abrindo o seu ebook...</h3>
+      <h3 id="tfFimT">Pronto! Abrindo o seu ebook...</h3>
       <p class="ajuda">O link também está indo pro seu WhatsApp e pro seu e-mail.</p>
       <div class="roda"></div>
     </div>
@@ -390,7 +390,15 @@ h2{font:900 clamp(26px,6.6vw,34px)/1.12 "DM Sans";letter-spacing:-.02em;margin:0
   var mudo=/[?&](hm|fr_no_track)=/.test(location.search);
   var dados={};
   function envia(d){try{return fetch('/api/ebook-lead',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify(Object.assign({id:id,utm:utm},d))}).catch(function(){})}catch(e){return Promise.resolve()}}
-  function abrir(){var p=new URLSearchParams();['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(utm[k])p.set(k,utm[k])});p.set('l',id);location.href='/ebook/ler?'+p.toString()}
+  // 08/12: ?fluxo=vsl (anúncio de conversão) → em vez do leitor, vai pra VSL; A/B fixo por aparelho:
+  // metade /ebook/pronto (VSL Friends), metade /ebook/pronto-sl (VSL sem lead, a /vsl). O e-mail entrega o ebook.
+  var fluxo=qs.get('fluxo');try{if(fluxo)sessionStorage.setItem('eb_fluxo',fluxo);else fluxo=sessionStorage.getItem('eb_fluxo')}catch(e){}
+  var paraVsl=fluxo==='vsl';
+  if(paraVsl){var ft=document.getElementById('tfFimT');if(ft)ft.textContent='Pronto! Seu ebook está a caminho...'}
+  function braco(){var b;try{b=localStorage.getItem('eb_ab')}catch(e){}if(b!=='f'&&b!=='s'){b=Math.random()<0.5?'f':'s';try{localStorage.setItem('eb_ab',b)}catch(e){}}return b}
+  function abrir(){var p=new URLSearchParams();['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(utm[k])p.set(k,utm[k])});
+    if(paraVsl){if(dados.nome)p.set('n',dados.nome);p.set('l',id);location.href=(braco()==='s'?'/ebook/pronto-sl?':'/ebook/pronto?')+p.toString();return}
+    p.delete('utm_term');['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(utm[k])p.set(k,utm[k])});p.set('l',id);location.href='/ebook/ler?'+p.toString()}
 
   var tf=document.getElementById('tf'),passos=[].slice.call(tf.querySelectorAll('.tf-passo')),at=0,fixo=document.getElementById('fixo');
   var ordem=['email','nome','zap'];

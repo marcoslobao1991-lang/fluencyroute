@@ -37,6 +37,10 @@ const nextConfig: NextConfig = {
         { source: '/friends', destination: '/vsl-friends.html' },
         // 24/11: TESTE PARALELO = a /friends com o quiz demo-app por cima (scripts/gerar-friends-quiz.js). A /friends não muda.
         { source: '/friends-quiz', destination: '/vsl-friends-quiz.html' },
+        // 08/12: VSL de destino do TESTE GRÁTIS guiado do app e do EBOOK (scripts/gerar-vsl-friends-pronto.js). A /friends não muda.
+        { source: '/teste/pronto', destination: '/vsl-friends-pronto.html' },
+        { source: '/ebook/pronto', destination: '/vsl-friends-pronto.html' },
+        { source: '/ebook/pronto-sl', destination: '/vsl-semlead-pronto.html' },
         // 30/11: VSL NOVA de Friends BR com a Manuela Iriany (avatar IA), teste com 5 ads dela. Gerada por scripts/gerar-vsl-friends-manuela.js. A /friends não muda.
         { source: '/friends-m', destination: '/vsl-friends-manuela.html' },
         // 23/11: cópia da /friends pro LINK DA BIO do Instagram (oferta aberta, sem presell, UTM de bio automática). Gerada por scripts/gerar-vsl-friends-bio.js
