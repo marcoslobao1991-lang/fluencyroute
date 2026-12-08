@@ -75,6 +75,9 @@ const nextConfig: NextConfig = {
       ],
       afterFiles: [
         { source: '/manu', destination: '/manu.html' },
+        // 08/12: EBOOK DA FLUÊNCIA (lead magnet): /ebook = captura, /ebook/ler = leitor estilo Kindle. Fonte em ~/funis/ebook-fluencia
+        { source: '/ebook', destination: '/ebook/index.html' },
+        { source: '/ebook/ler', destination: '/ebook/ler.html' },
         { source: '/lead', destination: '/funil/comecar.html' },
         { source: '/treino', destination: '/funil/treino.html' },
         { source: '/treino-ultra', destination: '/funil/treino-ultra.html' },
