@@ -118,7 +118,7 @@ export default function AcessoPage() {
           </>
         )}
         <p style={{ fontSize: 12, color: '#9aa', marginTop: 26 }}>
-          Fluency Route · acesso exclusivo pra alunos · as aulas do curso ficam na área de membros da Kiwify
+          Fluency Route · acesso exclusivo pra alunos · as aulas do curso ficam dentro do app, em Seus bônus
         </p>
       </div>
     </main>
