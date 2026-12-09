@@ -80,6 +80,8 @@ const nextConfig: NextConfig = {
       afterFiles: [
         { source: '/manu', destination: '/manu.html' },
         // 08/12: EBOOK DA FLUÊNCIA (lead magnet): /ebook = captura, /ebook/ler = leitor estilo Kindle. Fonte em ~/funis/ebook-fluencia
+        // 09/12: PÁGINA ÚNICA (cadastro + VSL longa, play com som no toque do cadastro). Em teste: só com ?nova=1 (scripts/gerar-ebook-aula.js)
+        { source: '/ebook', has: [{ type: 'query', key: 'nova', value: '1' }], destination: '/ebook-aula.html' },
         { source: '/ebook', destination: '/ebook/index.html' },
         { source: '/ebook/ler', destination: '/ebook/ler.html' },
         // 09/12: teste de VENDA do ebook a R$19 (pixel próprio 3873282292821989): /ebook/comprar = página de venda, /ebook/obrigado = pós-compra → teste grátis do app
