@@ -82,6 +82,9 @@ const nextConfig: NextConfig = {
         // 08/12: EBOOK DA FLUÊNCIA (lead magnet): /ebook = captura, /ebook/ler = leitor estilo Kindle. Fonte em ~/funis/ebook-fluencia
         { source: '/ebook', destination: '/ebook/index.html' },
         { source: '/ebook/ler', destination: '/ebook/ler.html' },
+        // 09/12: teste de VENDA do ebook a R$19 (pixel próprio 3873282292821989): /ebook/comprar = página de venda, /ebook/obrigado = pós-compra → teste grátis do app
+        { source: '/ebook/comprar', destination: '/ebook/comprar.html' },
+        { source: '/ebook/obrigado', destination: '/ebook/obrigado.html' },
         { source: '/lead', destination: '/funil/comecar.html' },
         { source: '/treino', destination: '/funil/treino.html' },
         { source: '/treino-ultra', destination: '/funil/treino-ultra.html' },

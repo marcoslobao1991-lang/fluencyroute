@@ -412,6 +412,13 @@ export async function POST(req: NextRequest) {
 
     const body = JSON.parse(rawBody)
 
+    // 09/12/2026: o EBOOK DA FLUÊNCIA (low ticket R$19) tem pixel PRÓPRIO (3873282292821989) e webhook próprio
+    // (/api/ebook-kiwify-webhook). Venda dele NUNCA entra aqui: senão vira Purchase no pixel 938 do curso
+    // (suja a bidcap e põe o comprador do ebook no público de exclusão "compradores") e dispara recuperação do curso.
+    if (/ebook/i.test(String(body.Product?.product_name || body.product_name || ''))) {
+      return NextResponse.json({ ok: true, skipped: 'ebook_low_ticket' })
+    }
+
     // Kiwify sends order_status: 'paid' for approved purchases
     const status = body.order_status
 
