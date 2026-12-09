@@ -215,7 +215,7 @@ video.muted=true;var pr=video.play();show(ovU,true);
 if(pr&&pr.then)pr.then(function(){track('autoplay_ok')},function(err){if(interacted)return;blocked=true;if(guard)clearTimeout(guard);track('autoplay_bloqueado',(err&&err.name)||'')})}
 window.__frPlayFrom=function(t){playFrom(t)};function playFrom(t){interacted=true;blocked=false;lastMin=Math.floor(t/60);track('video_play',t===0?'start':'resume@'+Math.round(t));
 show(ovU,false);show(ovR,false);show(ovP,false);video.currentTime=t;video.muted=false;
-var pr=video.play();if(pr&&pr.catch)pr.catch(function(){});if(!sawMeta)armGuard()}
+var pr=video.play();if(pr&&pr.catch)pr.catch(function(){try{track('play_som_recusado');video.muted=true;show(ovU,true);var p2=video.play();if(p2&&p2.catch)p2.catch(function(){})}catch(e){}});if(!sawMeta)armGuard()}
 ovU.addEventListener('click',function(){playFrom(0)});
 document.getElementById('fr-restart').addEventListener('click',function(){playFrom(0)});
 document.getElementById('fr-continue').addEventListener('click',function(){playFrom(parseFloat(ls(K_POS)||'0')||0)});

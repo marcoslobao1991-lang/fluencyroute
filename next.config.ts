@@ -16,7 +16,9 @@ const nextConfig: NextConfig = {
     return {
       // beforeFiles vence a rota app/bridge — serve a versão estática leve (42KB vs 691KB)
       beforeFiles: [
+        // 09/12 (Marcos): PÁGINA ÚNICA no ar pro tráfego do ebook (?fluxo=vsl dos anúncios); ?nova=1 continua abrindo pra teste
         { source: '/ebook', has: [{ type: 'query', key: 'nova', value: '1' }], destination: '/ebook-aula.html' },
+        { source: '/ebook', has: [{ type: 'query', key: 'fluxo', value: 'vsl' }], destination: '/ebook-aula.html' },
         { source: '/bridge', destination: '/bridge.html' },
         { source: '/bridge2', destination: '/bridge.html' },
         // 10/11: bridge antiga (09c62a7) só pros afiliados convidados; ?vsl=fk2 leva pra VSL com lead

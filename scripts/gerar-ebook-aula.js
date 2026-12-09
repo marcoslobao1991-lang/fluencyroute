@@ -66,6 +66,8 @@ const fontes =(C.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis
 
 // ── VSL: expõe o play com som pra captura ──
 V = troca(V, "function playFrom(t){", "window.__frPlayFrom=function(t){playFrom(t)};function playFrom(t){");
+// se o celular recusar o play com som (raro, ex.: modo economia), mostra o "clique para ouvir" em vez de vídeo parado sem botão
+V = troca(V, "var pr=video.play();if(pr&&pr.catch)pr.catch(function(){});if(!sawMeta)armGuard()}", "var pr=video.play();if(pr&&pr.catch)pr.catch(function(){try{track('play_som_recusado');video.muted=true;show(ovU,true);var p2=video.play();if(p2&&p2.catch)p2.catch(function(){})}catch(e){}});if(!sawMeta)armGuard()}");
 // enquanto o cadastro está na tela: o vídeo carrega mas NÃO toca (senão chegava no tempo da oferta escondido)
 V = troca(V, "function startPlayback(){if(dead)return;", "function startPlayback(){if(dead)return;if(document.documentElement.classList.contains('eb-cap'))return;");
 // visita da VSL só conta quando a VSL aparece (o cadastro dispara a dele no envio)
