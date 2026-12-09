@@ -85,6 +85,8 @@ const nextConfig: NextConfig = {
         // 09/12: teste de VENDA do ebook a R$19 (pixel próprio 3873282292821989): /ebook/comprar = página de venda, /ebook/obrigado = pós-compra → teste grátis do app
         { source: '/ebook/comprar', destination: '/ebook/comprar.html' },
         { source: '/ebook/obrigado', destination: '/ebook/obrigado.html' },
+        // 09/12: UPSELL de 1 clique do ebook = a VSL de Friends com o botão da Kiwify (scripts/gerar-ebook-upsell.js). A Kiwify do ebook redireciona pra cá.
+        { source: '/ebook/oferta', destination: '/ebook-oferta.html' },
         { source: '/lead', destination: '/funil/comecar.html' },
         { source: '/treino', destination: '/funil/treino.html' },
         { source: '/treino-ultra', destination: '/funil/treino-ultra.html' },
