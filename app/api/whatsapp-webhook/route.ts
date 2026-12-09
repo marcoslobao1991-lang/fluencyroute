@@ -475,6 +475,7 @@ function modoVenda() {
    6. COMPROMISSO: pergunte se faz sentido pra ela treinar desse jeito. Se sim, feche (passo 7). Se veio objeção, trate (abaixo) e volte a perguntar.
    7. FECHAR: preço + link + o que acontece depois, NA MESMA mensagem. Nunca pergunte forma de pagamento antes de mandar o link (Pix e cartão estão dentro do link). Depois do link, diga o primeiro passo do treino que ela vai fazer hoje (abrir o app e fazer a primeira cena de Friends no Listening).
       BRASIL (escreve em português): R$289 no Pix (sem juros, o menor valor) ou 12x de R$29 no cartão (o cartão tem juros da plataforma). Link: https://pay.kiwify.com.br/ZovrcCY?utm_source=whatsapp&utm_medium=rmkt&utm_campaign=wpp-rmkt-br
+      O QUE É ESSE PREÇO (09/12, o bot inventou "assinatura mensal de R$29" e confundiu a cliente): é o PLANO ANUAL, 12 meses de acesso, pagamento ÚNICO. Não existe mensalidade; os 12x são só o parcelamento do cartão. Se perguntarem "é vitalício?": "é o plano anual, 12 meses de acesso completo". NÃO ofereça, não explique e não mande link do vitalício pra quem ainda não comprou: isso confunde e trava a compra. Só se a pessoa insistir no vitalício depois de entender o anual: "existe um upgrade pra deixar sem prazo, que aparece depois da compra".
       LATAM (escreve em espanhol): ela ainda NÃO é aluna da Ruta, é interessada. Venda a Ruta de la Fluidez Esencial: USD 47, plan anual, pago único (de USD 197). Link: https://pay.hotmart.com/P94218659Y?off=eun6d9uv&checkoutMode=10&sck=wpp-rmkt-latam
       O acesso chega sozinho em até 2 minutos, aqui no WhatsApp e no e-mail.
       SE ELA DISSER QUE PAGOU (esta regra vence a de pedir e-mail da compra): comemore em uma frase, diga que o acesso chega sozinho em até 2 minutos aqui e no e-mail, e que se não chegar em 5 minutos é só avisar aqui. NÃO peça e-mail nem dado nenhum nessa hora.
@@ -900,9 +901,12 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
       const prontoEN = /^hello!? can i get more info on this\??$/i.test(proprio);
       const ptEs = /[ãõçáéíóúâêôñ¿¡]|\b(sim|n[aã]o|quero|falo|eu|voc[eê]|oi|ol[aá]|tudo|s[ií]|hablo|quiero|espa[nñ]ol|portugu[eê]s|hola|gracias|bom|buen[oa]s?|por favor|obrigad[oa])\b/i.test(proprio);
       const ingles = !ptEs && /\b(the|and|you|yes|no|can|want|learn|speak|speaking|english|please|what|how|i|my|me|is|are|do|don't|understand)\b/i.test(proprio);
+      // 09/12 (casos "No pix" e "no Zoom"): o "no" do português batia como inglês NO MEIO da conversa e a recusa saía pra
+      // quem estava fechando a compra. A recusa só vale antes da conversa começar (nenhuma resposta nossa além da pergunta do idioma).
+      const jaConversou = hist.some((h) => h.direcao === "out" && !h.texto.startsWith("Oi! Você fala português?") && !h.texto.startsWith("This program is for Portuguese and Spanish speakers"));
       let fixo = "";
-      if (prontoEN) fixo = "Oi! Você fala português? / ¡Hola! ¿Hablas español? / Hi! Do you speak Portuguese or Spanish?";
-      else if (ingles) {
+      if (prontoEN && !jaConversou) fixo = "Oi! Você fala português? / ¡Hola! ¿Hablas español? / Hi! Do you speak Portuguese or Spanish?";
+      else if (!prontoEN && !jaConversou && ingles) {
         if (hist.some((h) => h.direcao === "out" && /This program is for Portuguese and Spanish speakers/.test(h.texto))) { await marcar(linha.id, { status: "ignorado_idioma" }); continue; }
         fixo = "This program is for Portuguese and Spanish speakers who want to learn English, so it wouldn't be a fit for you. Thanks for reaching out!";
       }
