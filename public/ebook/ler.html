@@ -924,7 +924,7 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
 </div></div>
 <footer class="k-bot"><div class="k-bar" id="kbar"></div><span id="kpag">Página 1</span><span>EBOOK DA FLUÊNCIA</span></footer>
 <script>
-var avisaCap=(function(){var l=(location.search.match(/[?&]l=([0-9a-f-]{36})/i)||[])[1];if(!l||navigator.webdriver)return function(){};var k="ebook_cap_"+l,max=+(localStorage.getItem(k)||-1);return function(c){if(!c)return;var n=+(c.id||"").replace(/D/g,"");if(!(n>max))return;max=n;try{localStorage.setItem(k,n)}catch(e){}try{fetch("/api/ebook-lead",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({id:l,cap:n})})}catch(e){}}})();
+var avisaCap=(function(){var l=(location.search.match(/[?&]l=([0-9a-f-]{36})/i)||[])[1];if(!l||navigator.webdriver)return function(){};var k="ebook_cap_"+l,max=+(localStorage.getItem(k)||-1);return function(c){if(!c)return;var n=+(c.id||"").replace(/\D/g,"");if(!(n>max))return;max=n;try{localStorage.setItem(k,n)}catch(e){}try{fetch("/api/ebook-lead",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({id:l,cap:n})})}catch(e){}}})();
 if(/[?&]hm=/.test(location.search))document.documentElement.classList.add("rolagem");
 if(!document.documentElement.classList.contains("rolagem")){
   const livro=document.getElementById('livro'), frame=document.getElementById('frame');
