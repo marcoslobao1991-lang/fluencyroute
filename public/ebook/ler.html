@@ -1077,7 +1077,7 @@ if(!document.documentElement.classList.contains("rolagem")){
 
   /* ---------------- visualizador ---------------- */
   function view() {
-    var F = { days: 7, device: 'all', utm: null, mode: 'scroll', ads: true, seg: null }, DATA = null, LEIT = null, CURVA = null, SEL = -1, ROWS = null;
+    var F = { days: 7, device: 'all', utm: null, mode: 'scroll', ads: false, seg: null }, DATA = null, LEIT = null, CURVA = null, SEL = -1, ROWS = null;
     try { var sv = JSON.parse(localStorage.getItem('chm_view') || '{}'); for (var k in sv) F[k] = sv[k]; } catch (e) {}
     document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="kiwify"]'); if (a) { e.preventDefault(); } }, true);
     if (F.mode === 'reach' || F.mode === 'dwell') F.mode = 'scroll'; // Retenção + Atenção viraram o Scrollmap
