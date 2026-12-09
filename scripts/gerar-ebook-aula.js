@@ -58,7 +58,11 @@ js = troca(
   }
   var tf=R.getElementById('tf')`
 );
-const fontes = (C.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/) || [""])[0];
+// medição de cada passo do cadastro no painel (funnel_events): visita, abriu o formulário, e-mail, nome, WhatsApp
+js = troca(js, "if(!mudo&&!abre.feito){abre.feito=1;", "if(!abre.cad){abre.cad=1;try{frTrack('cad_form_aberto')}catch(e){}}if(!mudo&&!abre.feito){abre.feito=1;");
+js = troca(js, "err.hidden=true;dados[tipo]=v;", "err.hidden=true;dados[tipo]=v;try{frTrack('cad_'+tipo)}catch(e){}");
+js = "try{frTrack('cad_visita')}catch(e){}\n" + js;
+const fontes =(C.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/) || [""])[0];
 
 // ── VSL: expõe o play com som pra captura ──
 V = troca(V, "function playFrom(t){", "window.__frPlayFrom=function(t){playFrom(t)};function playFrom(t){");
