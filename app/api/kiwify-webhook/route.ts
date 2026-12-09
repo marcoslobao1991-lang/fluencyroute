@@ -130,7 +130,11 @@ function fbcFromFbclid(fbclid: string | null, createdAtMs?: number) {
   return `fb.1.${ts}.${fbclid}`
 }
 
-async function createSubscription(userId: string, orderId: string) {
+// 09/12/2026 (Marcos): o bot mandou uma lead comprar só o vitalício (R$96) e a correção combinada foi "paga o plano normal
+// (R$289) e a gente entrega vitalício". Quem está aqui (8 últimos dígitos do celular) ganha a linha lifetime em vez da anual.
+const VITALICIO_PROMETIDO = ['92372256']
+async function createSubscription(userId: string, orderId: string, phone = '') {
+  const vitalicio = VITALICIO_PROMETIDO.includes(phone.replace(/\D/g, '').slice(-8))
   // 23/11/2026: quem já tem o ACESSO VITALÍCIO (upsell, /api/kiwify-vitalicio) não
   // recebe linha anual nova — o app lê a subscription mais recente e a anual
   // passaria por cima da vitalícia.
@@ -159,10 +163,10 @@ async function createSubscription(userId: string, orderId: string) {
     body: JSON.stringify({
       user_id: userId,
       status: 'active',
-      plan: 'annual',
+      plan: vitalicio ? 'lifetime' : 'annual',
       pagarme_order_id: orderId,
       started_at: now.toISOString(),
-      expires_at: expiresAt.toISOString(),
+      expires_at: vitalicio ? '2099-12-31T23:59:59Z' : expiresAt.toISOString(),
     }),
   })
 }
@@ -757,13 +761,13 @@ Investigar: Meta Events Manager → Diagnóstico`
     if (user?.id) {
       password = newPass
       isNew = true
-      await createSubscription(user.id, orderId)
+      await createSubscription(user.id, orderId, phone)
       console.log(`[Kiwify] User created: ${email}, id: ${user.id}`)
     } else {
       // User already exists — find by RPC and activate subscription
       const existingId = await findUserIdByEmail(email)
       if (existingId) {
-        await createSubscription(existingId, orderId)
+        await createSubscription(existingId, orderId, phone)
         console.log(`[Kiwify] Existing user ${email} (${existingId}), subscription activated`)
       } else {
         console.error(`[Kiwify] User ${email} not found even by RPC`)
