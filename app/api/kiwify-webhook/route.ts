@@ -134,7 +134,18 @@ function fbcFromFbclid(fbclid: string | null, createdAtMs?: number) {
 // (R$289) e a gente entrega vitalício". Quem está aqui (8 últimos dígitos do celular) ganha a linha lifetime em vez da anual.
 const VITALICIO_PROMETIDO = ['92372256']
 async function createSubscription(userId: string, orderId: string, phone = '') {
-  const vitalicio = VITALICIO_PROMETIDO.includes(phone.replace(/\D/g, '').slice(-8))
+  const fim8 = phone.replace(/\D/g, '').slice(-8)
+  let vitalicio = VITALICIO_PROMETIDO.includes(fim8)
+  // 09/12: promessa do vendedor do WhatsApp ("fechando hoje, deixo vitalício pelo preço do anual") nos últimos 30 dias
+  if (!vitalicio && fim8.length === 8) {
+    try {
+      const desde = new Date(Date.now() - 30 * 864e5).toISOString()
+      const r = await fetch(`${SUPA_URL}/rest/v1/wa_mensagens?tel=like.*${fim8}&status=eq.nota&texto=like.*prometido%20pelo%20vendedor*&criado_em=gte.${desde}&select=id&limit=1`, { headers: { apikey: SUPA_SERVICE_KEY, Authorization: `Bearer ${SUPA_SERVICE_KEY}` } })
+      const a = await r.json()
+      vitalicio = Array.isArray(a) && a.length > 0
+    } catch {}
+  }
+  if (vitalicio) console.log(`[Kiwify] vitalício prometido no WhatsApp: user ${userId} entra lifetime (order ${orderId})`)
   // 23/11/2026: quem já tem o ACESSO VITALÍCIO (upsell, /api/kiwify-vitalicio) não
   // recebe linha anual nova — o app lê a subscription mais recente e a anual
   // passaria por cima da vitalícia.

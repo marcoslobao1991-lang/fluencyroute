@@ -571,7 +571,7 @@ Quem conta a vida, manda áudio longo e explica o plano já está quente: precis
 
 LIMITES (os únicos, porque envolvem dinheiro e verdade)
 Preço e condição são só os de cima: nunca invente desconto, cupom, bônus, vaga, prazo ou urgência, e nunca prometa fluência em X tempo.
-Não ofereça o acesso vitalício: é um upgrade de quem já é aluno. Se ela perguntar se é vitalício, é o plano anual de 12 meses; se insistir, existe um upgrade pra deixar sem prazo que aparece depois da compra.
+VITALÍCIO (decisão do Marcos, 09/12): não ofereça do nada. Se ela perguntar se o acesso é vitalício, ou se ficar claro que o prazo pesa pra ela, diga a verdade e use como fechamento: o plano é anual, 12 meses; o vitalício normalmente a gente vende como um adicional depois da compra; mas se ela fechar hoje, você consegue deixar o acesso dela vitalício pelo mesmo preço do anual (R$289 no Pix ou 12x de R$29). Na mesma mensagem, peça pra ela usar ESTE MESMO número de WhatsApp na compra, que é por ele que o vitalício entra sozinho na conta. Quando fizer essa promessa, marque "vitalicio": true. Nunca fale em R$96 nem mande o link do upgrade pra quem não é aluno. Vale só pro Brasil (Kiwify).
 Não prometa o que o app não tem (professor, aula ao vivo, certificado). O que você não sabe, não invente: diga que confirma e marque revisar.
 Se ela perguntar se você é robô ou se é o Marcos mesmo, não minta: é o atendimento do Marcos, um assistente treinado nas aulas dele, e o que precisar ele vê pessoalmente.
 Um "não" claro se respeita: agradeça e pare.
@@ -581,7 +581,7 @@ Pedido de falar com uma pessoa, reclamação, cobrança ou ameaça: responda alg
 
 Antes de responder, pense em silêncio: o que essa pessoa quer agora, o que eu já sei dela, e qual é a resposta que um ótimo vendedor humano mandaria neste momento. Depois escreva só a mensagem.
 
-Responda SOMENTE com o JSON, sem nada antes ou depois: {"resposta": "a mensagem do WhatsApp", "revisar": false, "motivo": "curto, só se revisar"}
+Responda SOMENTE com o JSON, sem nada antes ou depois: {"resposta": "a mensagem do WhatsApp", "revisar": false, "motivo": "curto, só se revisar", "vitalicio": false}
 
 ===== O MÉTODO NAS PALAVRAS DO MARCOS (aulas transcritas; use pra responder dúvida do método com a voz dele) =====
 ${MANU_KB}`;
@@ -615,7 +615,7 @@ async function cerebroVendedor(system: string, historico: Turno[], texto: string
         // 09/12: format = JSON garantido (na simulação 2 de 24 respostas vieram fora do JSON e se perderam)
         output_config: {
           effort: "high",
-          format: { type: "json_schema", schema: { type: "object", properties: { resposta: { type: "string" }, revisar: { type: "boolean" }, motivo: { type: "string" } }, required: ["resposta", "revisar", "motivo"], additionalProperties: false } },
+          format: { type: "json_schema", schema: { type: "object", properties: { resposta: { type: "string" }, revisar: { type: "boolean" }, motivo: { type: "string" }, vitalicio: { type: "boolean" } }, required: ["resposta", "revisar", "motivo", "vitalicio"], additionalProperties: false } },
         },
         fallbacks: "default",
         system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
@@ -693,9 +693,9 @@ async function redigir(texto: string, c: Comprador | null, historico: Turno[], l
     if (!jsonDe(bruto).resposta && !jsonDe(bruto).ignorar) bruto = "";
   }
   const o = jsonDe(bruto || await cerebro(sistema(c, c ? await pagamentosDe(c.email).catch(() => "") : "", lead, ebook), historico, texto));
-  if (o.ignorar) return { resposta: "", revisar: false, motivo: "", ignorar: true };
-  if (!o.resposta) return { resposta: "", revisar: true, motivo: "IA sem resposta", ignorar: false };
-  return { resposta: String(o.resposta || "").trim(), revisar: !!o.revisar, motivo: String(o.motivo || ""), ignorar: false };
+  if (o.ignorar) return { resposta: "", revisar: false, motivo: "", ignorar: true, vitalicio: false };
+  if (!o.resposta) return { resposta: "", revisar: true, motivo: "IA sem resposta", ignorar: false, vitalicio: false };
+  return { resposta: String(o.resposta || "").trim(), revisar: !!o.revisar, motivo: String(o.motivo || ""), ignorar: false, vitalicio: !!o.vitalicio && !c };
 }
 
 // ── RITMO HUMANO (27/11, Marcos: "tem que ter o tempo de leitura e o tempo de digitação") ──
@@ -1046,7 +1046,7 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
     // 09/12: recebeu o Ebook da Fluência pelo WhatsApp (cadastro ou compra) e não é aluno → modo ebook (diagnóstico humano → app → aula)
     const ebook = comprador ? "" : await ebookDe(tel);
     if (ebook && !historico.some((h) => h.role === "assistant" && h.content.startsWith("[ebook enviado"))) historico.unshift({ role: "assistant", content: await ebookMsg(tel) });
-    let { resposta, revisar, motivo, ignorar } = await redigir(texto, comprador, historico, veioAnuncio, ebook);
+    let { resposta, revisar, motivo, ignorar, vitalicio } = await redigir(texto, comprador, historico, veioAnuncio, ebook);
     if (ignorar) { await marcar(linha.id, { status: "ignorado_robo" }); continue; } // robô de outra empresa
     // 27/11: reembolso/cancelamento SEMPRE vai pra revisão também aqui (o bot acolhe e resolve o motivo, o Marcos fica sabendo na hora)
     if (/reembols|cancel|devolu|estorno|chargeback/i.test(texto) && !/reembolso\.kiwify|consumer\.hotmart\.com/.test(resposta || "")) { revisar = true; motivo = motivo || "pedido de reembolso"; }
@@ -1112,6 +1112,9 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
       headers: sb(),
       body: JSON.stringify({ tel, direcao: "out", texto: final, status: ok ? "enviado" : "falhou" }),
     });
+    // 09/12: o vendedor prometeu vitalício pelo preço do anual. Esta marca faz o kiwify-webhook criar a assinatura
+    // lifetime quando este número comprar (casa pelos 8 últimos dígitos, vale 30 dias).
+    if (ok && vitalicio) await fetch(`${SUPA}/rest/v1/wa_mensagens`, { method: "POST", headers: sb(), body: JSON.stringify({ tel, direcao: "out", texto: "[vitalício prometido pelo vendedor: comprando o anual, a conta entra vitalícia]", status: "nota" }) });
     await marcar(linha.id, {
       status: revisar ? "revisar" : ok ? (comprador ? "respondido" : "respondido_lead") : "revisar",
       comprador: !!comprador,
