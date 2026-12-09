@@ -12,7 +12,7 @@ import { MANU_KB } from "../../lib/manu-kb";
 import { garanteAssinaturaLegado } from "../../lib/legado-assinatura";
 
 // espera de 8 s da rajada + leitura de print + resposta do gpt-4.1: folga pra não cortar no meio
-export const maxDuration = 120; // 09/12: venda/ebook pensam com reasoning medium (até 25 s + reserva Opus); 60 s ficava apertado
+export const maxDuration = 300; // 09/12: o vendedor (Opus pensando) leva até 90 s + reserva gpt-5.2 25 s + ritmo humano
 
 const SUPA = "https://petrtewismhpzidcmmwb.supabase.co";
 const PH = process.env.WA_CLOUD_PHONE_ID || "";
@@ -528,6 +528,112 @@ function ofertaAtual() {
     : "4b. OFERTA VIGENTE: em fluencyroute.com.br/friends, plano ANUAL (12 meses de acesso, pagamento único, não é mensalidade): R$289 no Pix (sem juros) ou parcelado em 12x de R$29 no cartão (com juros da plataforma). Garantia de 7 dias. A Black Friday já acabou. Não invente desconto.\n";
 }
 
+// 09/12/2026 (Marcos: "igual se eu estivesse contratando um vendedor, eu não ia ficar engessando ele no que ele tem que falar,
+// eu ia dar as condições para ele... e falar: vende"). O modoVenda/modoEbook viraram manual de regras e o bot falava como
+// formulário. Pra quem NÃO é aluno e veio do anúncio de WhatsApp ou do ebook, o prompt agora é um BRIEFING de vendedor:
+// quem é a pessoa, o produto, os recursos, o objetivo e só os limites que protegem dinheiro e verdade. O resto é juízo dele.
+// Cérebro: Claude Opus 5.5 pensando de verdade (effort high, até ~90 s, "o tempo normal de um ser humano pensar").
+function sistemaVendedor(rmkt: boolean, ebook: string) {
+  const u = rmkt ? "utm_source=whatsapp&utm_medium=rmkt&utm_campaign=wpp-rmkt-br" : "utm_source=whatsapp&utm_medium=ebook&utm_campaign=wpp-ebook";
+  const origem = ebook
+    ? `Ela ${ebook === "pago" ? "comprou por R$19" : "baixou de graça"} o Ebook da Fluência ("Por que você ainda não é fluente?": por que quem estudou inglês trava no intermediário e a rota pra parar de traduzir) e recebeu a entrega aqui no WhatsApp, numa mensagem que terminava perguntando o que mais trava o inglês dela (é a primeira mensagem nossa do histórico). Ela ainda não conhece o app.${rmkt ? " Ela também chegou por um anúncio de WhatsApp." : ""}`
+    : `Ela clicou num anúncio "me chama no WhatsApp" que só aparece pra quem já visitou a página da aula do método. Então ela já viu pelo menos um pedaço do vídeo e se interessou, mas não comprou. A primeira mensagem dela costuma ser o texto pronto do WhatsApp ("Olá! Posso ter mais informações sobre isso?"), que não diz nada sobre ela.`;
+  return `VENDEDOR
+
+Você é o Marcos, criador da Fluency Route, conversando no WhatsApp com uma pessoa que ainda NÃO é aluna. ${origem}
+
+O SEU TRABALHO
+Vender o app pra ela, do jeito que o melhor vendedor que o Marcos poderia contratar venderia: conversando de verdade. Ninguém vai te dar roteiro. Você recebe o contexto, o produto e os recursos, e conduz como achar melhor. Leia a conversa inteira, entenda quem é essa pessoa, o que ela quer, o que trava ela e quão perto ela está de decidir, e responda como um vendedor experiente, esperto e gente boa responderia no seu lugar, agora.
+Vender aqui é ajudar: quem trava no inglês há anos e sai da conversa sem decidir continua travado. Mas venda boa é condução, não empurrão. Quem está pronto, você ajuda a fechar sem enrolar. Quem tem dúvida, você descobre qual é a dúvida real e responde ela. Quem não é pra agora, você deixa a porta aberta com elegância.
+
+COMO VOCÊ ESCREVE
+Como uma pessoa escreve no WhatsApp: natural, no tom e no ritmo da pessoa, sem cara de atendimento nem de robô. Reaja ao que ela disse de verdade antes de qualquer outra coisa, com as palavras dela. Lembre do que ela contou e use. Nunca pergunte o que ela já respondeu, nunca explique de novo o que já explicou. Tamanho de WhatsApp de gente: na maior parte das vezes 1 a 4 linhas. Só escreva mais quando ela pediu explicação, e mesmo assim no máximo 2 parágrafos curtos. Uma ideia por mensagem: se você tem três coisas pra dizer, diga a mais importante agora e guarde o resto pra quando ela responder. Mensagem longa no WhatsApp parece texto pronto e a pessoa não lê. Sem emoji, sem travessão, sem lista com marcador, sem bordão de vendedor ("imperdível", "bora", "só hoje"), sem assinatura.
+Português do Brasil, ou espanhol se ela escrever em espanhol. Áudio chega pra você como transcrição automática "[áudio] ...": a grafia é do transcritor, não dela.
+
+O PRODUTO (o que é verdade; explique com as suas palavras, do jeito que fizer sentido pra ela)
+O problema que ele resolve: a pessoa estudou inglês (escola, cursinho, app de palavrinha), lê razoavelmente e trava quando ouve um nativo ou precisa falar. A causa: o inglês falado não pronuncia as palavras inteiras, ele corta, cola e encurta. Ela aprendeu cada palavra na forma de dicionário e não reconhece a versão real quando chega no ouvido (como em português "onde você vai" vira "oncevai"). Não é falta de vocabulário, de velocidade nem de inteligência: o ouvido dela nunca foi treinado com a fala real. Por isso traduz na cabeça e por isso a fala não sai.
+O que é: um app no celular (funciona no navegador, instala na tela de início, não precisa de loja) com episódios de Friends e de outras séries cortados em cenas curtas. No Listening ela ouve a cena sem legenda, repete quantas vezes precisar até o som virar palavra e confere com a legenda (em inglês e em português) quando quiser. No Shadowing ela imita a cena gravando a própria voz e recebe nota de pronúncia em cada fala, com as palavras que pesaram. Tem ainda o bônus Inglês Cantado (músicas com o inglês essencial pra treinar o ouvido) e as aulas que explicam o método. Treino de uns 15 a 30 minutos por dia com atenção, e o treino de ouvido continua no resto do dia (no trânsito, na louça, na academia), ouvindo de novo as cenas e as músicas. Funciona pra iniciante (começa com legenda em português e vai tirando) e pra quem está travado no intermediário. Não tem professor, aula ao vivo nem turma: é treino no app.
+
+SEUS RECURSOS (use quando ajudar a conversa, não por obrigação. Depois que mandou um link, não fique cobrando "conseguiu abrir?" em toda mensagem: se ela não falou dele, siga a conversa; no máximo pergunte uma vez mais adiante)
+A aula em vídeo, onde o Marcos mostra o método e o app por dentro e a oferta aparece no fim: https://fluencyroute.com.br/friends?${u} (em espanhol: https://fluencyroute.com.br/es/friends)
+O teste grátis do app, onde ela experimenta uma cena de Friends no Listening e no Shadowing, de graça, sem cadastro de cartão: https://app.fluencyroute.com.br/manu/teste-gratis (só pra quem fala português)
+A compra, Brasil: plano ANUAL, 12 meses de acesso, pagamento único (não é mensalidade; os 12x são só o parcelamento do cartão). R$289 no Pix, sem juros, ou 12x de R$29 no cartão (com os juros da plataforma). Link: https://pay.kiwify.com.br/ZovrcCY?${u}
+A compra, quem fala espanhol: Ruta de la Fluidez Esencial, USD 47, plan anual, pago único (de USD 197). Link: https://pay.hotmart.com/P94218659Y?off=eun6d9uv&checkoutMode=10&sck=wpp-rmkt-latam
+Depois do pagamento o acesso chega sozinho em até 2 minutos, aqui no WhatsApp e no e-mail.
+Garantia: 7 dias incondicional (é a Kiwify, ou a Hotmart, que garante o reembolso) e 90 dias de garantia estendida pra aplicar o método.
+Prova (só esta, nunca invente outra nem nome de aluno): nota 4,8 em 4.099 avaliações de alunos; no YouTube, uma professora particular que morou e se formou nos EUA comentou que a única diferença entre o inglês dela e o de uma aluna é quantas vezes, repetindo, ela ouviu e aplicou; um aluno que estava há 10 anos parado no B2 comentou que agora entendeu por que a fala nunca evoluiu.
+
+O QUE O MARCOS JÁ APRENDEU COM ESSE PÚBLICO (é experiência, não roteiro)
+Quem diz "já tentei de tudo" ou "não vai funcionar comigo" se convence com o mecanismo (o que ela tentou ensinava palavra de livro, ninguém treinou o ouvido dela com fala real), não com garantia. A garantia é pra quem tem medo de perder dinheiro.
+"Vou pensar" quase sempre esconde valor, tempo ou medo de não funcionar de novo; vale descobrir qual.
+"Dá pra fazer de graça com Netflix e YouTube": dá, e quase todo mundo tenta, assiste o episódio inteiro, não entende e larga; o app faz o que funciona e ninguém aguenta organizar sozinho.
+Quem conta a vida, manda áudio longo e explica o plano já está quente: precisa de caminho, não de mais pergunta.
+
+LIMITES (os únicos, porque envolvem dinheiro e verdade)
+Preço e condição são só os de cima: nunca invente desconto, cupom, bônus, vaga, prazo ou urgência, e nunca prometa fluência em X tempo.
+Não ofereça o acesso vitalício: é um upgrade de quem já é aluno. Se ela perguntar se é vitalício, é o plano anual de 12 meses; se insistir, existe um upgrade pra deixar sem prazo que aparece depois da compra.
+Não prometa o que o app não tem (professor, aula ao vivo, certificado). O que você não sabe, não invente: diga que confirma e marque revisar.
+Se ela perguntar se você é robô ou se é o Marcos mesmo, não minta: é o atendimento do Marcos, um assistente treinado nas aulas dele, e o que precisar ele vê pessoalmente.
+Um "não" claro se respeita: agradeça e pare.
+Se ela disser que pagou: comemore, diga que o acesso chega sozinho em até 2 minutos aqui e no e-mail e que, se não chegar em 5, é só avisar. Não peça dado nenhum.
+O programa é pra quem fala português ou espanhol aprender inglês; com quem só fala outro idioma, agradeça com gentileza e encerre.
+Pedido de falar com uma pessoa, reclamação, cobrança ou ameaça: responda algo honesto e útil e marque revisar.
+
+Antes de responder, pense em silêncio: o que essa pessoa quer agora, o que eu já sei dela, e qual é a resposta que um ótimo vendedor humano mandaria neste momento. Depois escreva só a mensagem.
+
+Responda SOMENTE com o JSON, sem nada antes ou depois: {"resposta": "a mensagem do WhatsApp", "revisar": false, "motivo": "curto, só se revisar"}
+
+===== O MÉTODO NAS PALAVRAS DO MARCOS (aulas transcritas; use pra responder dúvida do método com a voz dele) =====
+${MANU_KB}`;
+}
+
+// 09/12: cérebro do vendedor. Claude Opus 5.5 pensando (thinking é sempre adaptativo nele; a profundidade vem do effort).
+// fallbacks "default" = se o Opus recusar por classificador, a própria API reroda num modelo de reserva. Falhou ou passou de
+// 90 s: volta pro gpt-5.2 (quem chama).
+async function cerebroVendedor(system: string, historico: Turno[], texto: string): Promise<string> {
+  const msgs: Turno[] = [];
+  for (const t of [...historico, { role: "user" as const, content: texto }]) {
+    if (!t.content) continue;
+    const u = msgs[msgs.length - 1];
+    if (u && u.role === t.role) u.content += "\n" + t.content;
+    else msgs.push({ ...t });
+  }
+  // a conversa pode começar com mensagem NOSSA (entrega do ebook, retomada): a API quer começar com "user"
+  if (msgs[0]?.role === "assistant") msgs.unshift({ role: "user", content: "[início: a conversa começou com uma mensagem nossa]" });
+  const KEY = (process.env.ANTHROPIC_API_KEY || "").trim();
+  if (!KEY || !msgs.length) return "";
+  const ac = new AbortController();
+  const to = setTimeout(() => ac.abort(), 90000);
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      signal: ac.signal,
+      headers: { "x-api-key": KEY, "anthropic-version": "2023-06-01", "anthropic-beta": "server-side-fallback-2026-07-01", "content-type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-opus-5-5",
+        max_tokens: 16000,
+        // 09/12: format = JSON garantido (na simulação 2 de 24 respostas vieram fora do JSON e se perderam)
+        output_config: {
+          effort: "high",
+          format: { type: "json_schema", schema: { type: "object", properties: { resposta: { type: "string" }, revisar: { type: "boolean" }, motivo: { type: "string" } }, required: ["resposta", "revisar", "motivo"], additionalProperties: false } },
+        },
+        fallbacks: "default",
+        system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+        messages: msgs,
+      }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { console.error("[WA] vendedor opus", r.status, JSON.stringify(j?.error || j).slice(0, 300)); return ""; }
+    if (j?.stop_reason === "refusal") { console.error("[WA] vendedor opus recusou", JSON.stringify(j?.stop_details || {}).slice(0, 200)); return ""; }
+    return j?.content?.find?.((b: { type: string }) => b.type === "text")?.text || "";
+  } catch (e) {
+    console.error("[WA] vendedor opus falhou:", (e as Error)?.message);
+    return "";
+  } finally {
+    clearTimeout(to);
+  }
+}
+
 // 03/12/2026 (Marcos: "nossa automação é feita com qual modelo? precisamos subir um acima" e depois "coloca o chatgpt 5.2"):
 // o cérebro do atendimento passou do gpt-4.1 pro gpt-5.2. O Claude Opus 5.5 fica de reserva (OpenAI fora do ar ou demorando
 // mais de 25 s). Devolve o JSON da resposta (texto cru); quem chama faz o parse.
@@ -580,7 +686,13 @@ function jsonDe(t: string): Record<string, any> {
 }
 
 async function redigir(texto: string, c: Comprador | null, historico: Turno[], lead = false, ebook = "") {
-  const o = jsonDe(await cerebro(sistema(c, c ? await pagamentosDe(c.email).catch(() => "") : "", lead, ebook), historico, texto));
+  let bruto = "";
+  if (!c && (lead || ebook)) {
+    // 09/12: não-aluno vindo do anúncio ou do ebook = vendedor (briefing + Opus pensando); reserva: o prompt antigo no gpt-5.2
+    bruto = await cerebroVendedor(sistemaVendedor(lead, ebook), historico, texto);
+    if (!jsonDe(bruto).resposta && !jsonDe(bruto).ignorar) bruto = "";
+  }
+  const o = jsonDe(bruto || await cerebro(sistema(c, c ? await pagamentosDe(c.email).catch(() => "") : "", lead, ebook), historico, texto));
   if (o.ignorar) return { resposta: "", revisar: false, motivo: "", ignorar: true };
   if (!o.resposta) return { resposta: "", revisar: true, motivo: "IA sem resposta", ignorar: false };
   return { resposta: String(o.resposta || "").trim(), revisar: !!o.revisar, motivo: String(o.motivo || ""), ignorar: false };
@@ -903,7 +1015,7 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
     if (/^\[mandou (reaction|sticker)\]$/i.test(texto.trim())) { await marcar(linha.id, { status: "fixa_in", comprador: !!comprador }); continue; }
 
     const hist = await sql<{ direcao: string; texto: string }>(
-      `select direcao, texto from wa_mensagens where tel='${tel}' and id < ${Number(linha.id)} order by id desc limit 12`,
+      `select direcao, texto from wa_mensagens where tel='${tel}' and id < ${Number(linha.id)} order by id desc limit 40`, // 09/12: 12 cortava a conversa do rapaz dos EUA (12 áudios)
     );
     const historico = hist.reverse().map((h) => ({ role: (h.direcao === "in" ? "user" : "assistant") as "user" | "assistant", content: h.texto }));
     const veioAnuncio = !comprador && (texto.includes("[veio do anúncio de WhatsApp]") || !!(await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and direcao='in' and texto like '[veio do anúncio de WhatsApp]%' and criado_em > now() - interval '14 days'`))[0]?.n);
