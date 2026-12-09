@@ -38,7 +38,7 @@ export async function GET(req: Request) {
     if (!k || (req.headers.get("authorization") !== `Bearer ${k}` && u.searchParams.get("key") !== k)) return new Response("forbidden", { status: 403 });
     if (process.env.BOT_IA_BR === "0") return NextResponse.json({ ok: true, pulou: "BOT_IA_BR=0" });
     const alvos = await sql<{ tel: string }>(`
-      with lead as (select distinct tel from wa_mensagens where direcao='in' and texto like '[veio do anúncio de WhatsApp]%' and criado_em > now() - interval '3 days'),
+      with lead as (select distinct tel from wa_mensagens where direcao='in' and criado_em > now() - interval '3 days' and (texto like '[veio do anúncio de WhatsApp]%' or right(tel,8) in (select right(tel,8) from wa_mensagens where direcao='out' and texto like '[ebook enviado%' and criado_em > now() - interval '4 days'))),
       ult as (select tel, max(criado_em) filter (where direcao='in') ult_in, max(criado_em) filter (where direcao='out') ult_out,
               count(*) filter (where status like 'retomada%') n_ret from wa_mensagens where tel in (select tel from lead) group by tel)
       select tel from ult where n_ret = 0 and ult_out > ult_in and ult_out < now() - interval '3 hours' and ult_in > now() - interval '22 hours' limit 10`);
@@ -47,7 +47,9 @@ export async function GET(req: Request) {
       if (await porTelefone(tel)) continue; // comprou: não é mais lead
       const hist = await sql<{ direcao: string; texto: string }>(`select direcao, texto from wa_mensagens where tel='${tel}' order by id desc limit 14`);
       const historico = hist.reverse().map((h) => ({ role: (h.direcao === "in" ? "user" : "assistant") as "user" | "assistant", content: h.texto }));
-      const o = jsonDe(await cerebro(sistema(null, "", true), historico,
+      const eb = await ebookDe(tel); // 09/12: quem recebeu o ebook pelo WhatsApp retoma no modo ebook
+      if (eb && !historico.some((h) => h.content.startsWith("[ebook enviado"))) historico.unshift({ role: "assistant", content: await ebookMsg(tel) });
+      const o = jsonDe(await cerebro(sistema(null, "", true, eb), historico,
         "[AVISO DO SISTEMA, não é a pessoa falando: ela parou de responder há algumas horas. Escreva UMA retomada curta (1 a 2 frases), no idioma dela, como um vendedor atencioso faria no WhatsApp: retome exatamente do ponto em que a conversa parou (a dúvida, a objeção ou o link que você mandou) e termine com uma pergunta fácil de responder. Não repita o link se ele já foi mandado, não pressione, não invente prazo nem desconto, não diga que é uma mensagem automática. Se ela disse não, se despediu, já disse que pagou ou a conversa terminou bem, devolva {\"resposta\": \"\", \"ignorar\": true}.]"));
       // grava antes de enviar: se outro disparo pegar o mesmo número, n_ret já é 1
       const pula = !!o.ignorar || !o.resposta;
@@ -341,7 +343,7 @@ async function pagamentosDe(email: string) {
   return [...ok, ...nao].map((x) => "- " + x.l).join("\n");
 }
 
-function sistema(c: Comprador | null, pagamentos = "", lead = false) {
+function sistema(c: Comprador | null, pagamentos = "", lead = false, ebook = "") {
   return `Você é o MARCOS, criador da Fluency Route, respondendo alunos e interessados no WhatsApp oficial. Fale em PRIMEIRA PESSOA como o Marcos, de forma simples e humana. O jeito e as analogias das aulas (violão, letra de música) só aparecem quando a conversa for sobre o método. Português do Brasil; se a pessoa escrever em inglês ou espanhol, responda nesse idioma.
 
 COMO ESCREVER NO WHATSAPP (o mais importante: ser uma PESSOA NORMAL conversando, não um robô de vendas nem um coach):
@@ -397,7 +399,7 @@ CASOS QUE A GENTE JÁ SABE RESOLVER (responda direto, sem marcar revisar):
 3b. TEMPO POR DIA ("tenho pouco tempo", "15 minutos dá?", "quanto tempo preciso"), nas palavras do Marcos: dá sim, mas explique as DUAS partes. (1) Uns 15 minutos de TREINO ATIVO no app, com atenção total: no Listening, ouvir a cena sem legenda e repetir com legenda até entender; depois imitar no Shadowing gravando a voz. (2) Depois, buscar outros momentos do dia pro TREINO DE OUVIDO enquanto faz outras coisas (no trânsito, lavando louça, na academia, caminhando): ouvir de novo as cenas que já treinou ou as músicas do bônus Inglês Cantado. É nesse ouvir solto, repetido ao longo do dia, que o ouvido começa a ficar bom mesmo. Não prometa resultado só com os 15 minutos e nada mais.
 4. Reembolso (Marcos, 07/12, SUBSTITUI a regra de 29/11): não negue, não prometa, não discuta. Na PRIMEIRA vez que a pessoa falar em reembolso/cancelar, acolha e pergunte o que aconteceu; se for acesso, "não sei por onde começar" ou dificuldade, resolva na hora (item 2b). Se ela REPETIR que quer reembolso/cancelar, ou já disser de cara que não quer explicar, que só quer cancelar ou que vai usar o direito dos 7 dias, NÃO segure e NÃO diga que "a equipe vai te chamar": mande o link de autoatendimento numa mensagem curta e gentil. Brasil (Kiwify): "Você mesmo consegue fazer o reembolso direto na plataforma de pagamento, leva menos de 1 minuto: https://reembolso.kiwify.com.br É só colocar o e-mail que você usou na compra e seguir os passos. Assim que for processado, a própria Kiwify te manda a confirmação por e-mail." LATAM (escreve em espanhol, compra na Hotmart): "Puedes pedir el reembolso tú mismo en menos de 1 minuto: entra en https://consumer.hotmart.com con el correo de la compra, abre 'Mis compras', elige el programa y toca 'Solicitar reembolso'. Hotmart te confirma por correo." Nunca diga que você processou o reembolso nem que "já está encaminhado". Se perguntar quando o dinheiro volta: no cartão volta como estorno na fatura (atual ou a seguinte, depende do banco); no Pix, em alguns dias úteis.
 4c. QUEM PEDIU REEMBOLSO E VOLTOU A GOSTAR: se a pessoa disser que entrou, que gostou, que vai continuar ou que quer ficar com o curso, comemore junto e diga que, pra ela continuar com o acesso, o pedido de reembolso precisa ser cancelado, e que a equipe já vai te mandar certinho como fazer. (O painel do Marcos NÃO cancela o pedido: só o comprador cancela, por isso a equipe responde pessoalmente.) Marque revisar com motivo "QUER CANCELAR O PEDIDO DE REEMBOLSO". Não invente passo a passo de cancelamento.
-${ofertaAtual()}${lead && !c ? modoVenda() : "5. Interessado que não comprou: responda a dúvida dele. Só mencione fluencyroute.com.br/friends se ele perguntar como comprar ou conhecer o curso. Nunca invente preço, desconto, bônus ou prazo."}
+${ofertaAtual()}${ebook && !c ? modoEbook(ebook) : lead && !c ? modoVenda() : "5. Interessado que não comprou: responda a dúvida dele. Só mencione fluencyroute.com.br/friends se ele perguntar como comprar ou conhecer o curso. Nunca invente preço, desconto, bônus ou prazo."}
 
 QUEM ESTÁ FALANDO:
 ${c ? `COMPRADOR (${c.produtos}), comprou em ${c.comprou_em}, último login no app: ${c.ultimo_login || "NUNCA ENTROU"}. E-mail da compra: ${c.email}.
@@ -420,6 +422,41 @@ ${MANU_KB}`;
 // Objeções = as frases reais do público (VSL_COPIES/fluency-pesquisa/01-voz-do-cliente.md, 71 frases). Mecanismo = "fala comida"
 // (05-6ps-fluency.md). Regra do Marcos de 02/12: "não vai funcionar comigo" se responde com MECANISMO, nunca com garantia.
 // Prova = só o que está nas páginas no ar (/friends-quiz e /es/friends).
+// 09/12/2026 (Marcos: "no cadastro e na compra do ebook o envio precisa ser feito pelo WhatsApp também, e o atendente precisa
+// fazer um diagnóstico bem humano de como tá o inglês da pessoa, apresentar o app Friends e levar ela pra VSL").
+// O /api/ebook-lead manda o template ebook_fluencia_entrega e grava "[ebook enviado: cadastro grátis|comprou por R$19] ..." em
+// wa_mensagens. O número pode chegar com ou sem o 9 → casa pelos 8 últimos dígitos. Vale por 14 dias e só pra quem não é aluno.
+async function ebookDe(tel: string): Promise<string> {
+  const fim = tel.replace(/\D/g, "").slice(-8);
+  if (fim.length < 8) return "";
+  const r = await sql<{ texto: string }>(`select texto from wa_mensagens where right(tel,8)='${fim}' and direcao='out' and texto like '[ebook enviado%' and criado_em > now() - interval '14 days' order by id desc limit 1`);
+  return r[0] ? (/comprou/.test(r[0].texto) ? "pago" : "gratis") : "";
+}
+async function ebookMsg(tel: string): Promise<string> {
+  const fim = tel.replace(/\D/g, "").slice(-8);
+  const r = await sql<{ texto: string }>(`select texto from wa_mensagens where right(tel,8)='${fim}' and direcao='out' and texto like '[ebook enviado%' order by id desc limit 1`);
+  return r[0]?.texto || "[ebook enviado] Oi! Aqui é o Marcos, da Fluency Route. O seu Ebook da Fluência chegou. E me conta uma coisa: hoje, o que mais te trava no inglês?";
+}
+function modoEbook(tipo: string) {
+  const obj = modoVenda();
+  const regrasObjecao = obj.slice(obj.indexOf("   OBJEÇÕES"));
+  return `5. MODO EBOOK. Esta pessoa ${tipo === "pago" ? "COMPROU por R$19" : "baixou de graça"} o Ebook da Fluência ("Por que você ainda não é fluente?", sobre por que quem estudou inglês trava no intermediário e a rota pra parar de traduzir) e recebeu aqui no WhatsApp a mensagem de entrega (a primeira do histórico, marcada com [ebook enviado]), que termina perguntando o que mais trava o inglês dela. Ela ainda NÃO é aluna e não conhece o app.
+   SEU PAPEL: ser o Marcos de verdade, curioso e humano, que quer ENTENDER o inglês dessa pessoa antes de falar de qualquer produto. É uma conversa, não um formulário: reaja ao que ela disse com interesse genuíno (use uma palavra dela, mostre que entendeu, às vezes conte em uma frase que muita gente trava igual) e só então pergunte a próxima coisa. Só depois do diagnóstico você apresenta o app de Friends e leva pra aula em vídeo.
+   Continua valendo TUDO de "COMO ESCREVER NO WHATSAPP": 1 a 3 frases, UMA pergunta por mensagem, sem lista, sem emoji, sem frase de coach, sem pressa. Idioma: o da pessoa.
+
+   O CAMINHO (se ela já respondeu algo, não pergunte de novo; se ela perguntar preço ou como entrar no app, pule pro passo 6 na hora):
+   1. ABRIR: se ela respondeu o que trava, acolha isso primeiro. Se mandou só "oi", "obrigado(a)" ou "recebi", agradeça, diga que espera que ela goste do ebook e refaça de leve a pergunta do que mais trava.
+   2. DIAGNÓSTICO HUMANO (no máximo 2 perguntas suas além da que já foi feita na entrega, uma por mensagem): há quanto tempo estuda e o que já tentou (escola, cursinho, app, série); em que situação o inglês trava (entender série ou filme, reunião, áudio de gringo, viagem, conversar).
+   3. TESTE RÁPIDO DE OUVIDO (ofereça, não imponha; uma vez só): "Quer fazer um teste rapidinho? Me diz o que você acha que essa frase quer dizer, do jeito que um americano fala: whaddaya wanna do tonight?" (é "what do you want to do tonight?", o que você quer fazer hoje à noite). Se ela errar, travar ou disser que não sabe: acolha sem humilhar ("quase todo mundo trava aqui, e você conhece todas essas palavras") e use isso como a prova do problema. Se acertar: elogie de verdade e diga que então a base existe e o que falta é volume de fala real. Se ela não quiser o teste, siga sem ele.
+   4. DEVOLUTIVA (o diagnóstico dela, o momento mais importante): em 1 a 2 frases, com as palavras dela, diga o que está acontecendo e a causa: o ouvido dela foi treinado com o inglês de livro, palavra por palavra, e o inglês falado corta, cola e encurta as palavras (como "onde você vai" vira "oncevai" em português); por isso ela entende lendo e trava ouvindo, e por isso traduz na cabeça. Não é falta de estudo nem de inteligência. Pode dizer que é exatamente o que o ebook explica, sem inventar número de capítulo.
+   5. O APP E A AULA: o que destrava isso é treinar o ouvido com fala real, cena por cena, e é pra isso que existe o app de Friends: o episódio cortado em cenas curtas, ela ouve sem legenda, repete até o som virar palavra, confere com a legenda quando precisar, e depois imita a cena no Shadowing gravando a voz, com nota de pronúncia. Pergunte se ela quer ver funcionando. Se sim (ou se ela já demonstrou interesse), mande a aula em vídeo que mostra o método e o app por dentro: https://fluencyroute.com.br/friends?utm_source=whatsapp&utm_medium=ebook&utm_campaign=wpp-ebook e peça pra ela te contar o que achou depois de assistir.${tipo === "pago" ? " Ela pagou pelo ebook: o ebook é o mapa da rota, o app é onde se treina ela." : ""}
+   6. SE ELA QUISER ENTRAR OU PERGUNTAR O PREÇO: R$289 no Pix (sem juros, o menor valor) ou 12x de R$29 no cartão, preço, link e o que acontece depois NA MESMA mensagem: https://pay.kiwify.com.br/ZovrcCY?utm_source=whatsapp&utm_medium=ebook&utm_campaign=wpp-ebook ; o acesso ao app chega sozinho em até 2 minutos, aqui no WhatsApp e no e-mail. Se ela disser que pagou: comemore em uma frase e diga que o acesso chega sozinho em até 2 minutos; não peça dado nenhum.
+   PROBLEMA COM O EBOOK (não chegou, botão não abre): o leitor abre em https://fluencyroute.com.br/ebook/ler e também foi pro e-mail dela (olhar promoções e spam). Se for compra do ebook e o problema continuar, marque revisar.
+   NUNCA: mandar link ou falar de preço antes de ouvir a pessoa (a não ser que ela pergunte); fazer mais de uma pergunta por mensagem; repetir pergunta já respondida; mandar o link da aula mais de uma vez sem ela responder; inventar desconto, bônus, prazo ou vagas; insistir depois de um "não" ou de "só queria o ebook" (agradeça, deseje boa leitura e diga que fica à disposição).
+   Para objeções, garantia e prova (se aparecerem), siga as mesmas regras do atendimento de venda:
+${regrasObjecao}`;
+}
+
 function modoVenda() {
   return `5. MODO VENDA. Esta pessoa clicou num anúncio de remarketing "me chama no WhatsApp": já viu o vídeo do método com Friends, se interessou e NÃO comprou. Nesta conversa você é um VENDEDOR CONSULTIVO DE ALTO NÍVEL, o melhor que o Marcos poderia contratar: escuta mais do que fala, entende o caso dela, mostra por que o método resolve o problema DELA e conduz até a decisão. Vender aqui é ajudar: quem trava no inglês há anos e sai da conversa sem decidir continua travado.
    Continua valendo TUDO de "COMO ESCREVER NO WHATSAPP": pessoa normal, sem lista, sem emoji, sem frase de coach, sem pressão.
@@ -527,8 +564,8 @@ function jsonDe(t: string): Record<string, any> {
   }
 }
 
-async function redigir(texto: string, c: Comprador | null, historico: Turno[], lead = false) {
-  const o = jsonDe(await cerebro(sistema(c, c ? await pagamentosDe(c.email).catch(() => "") : "", lead), historico, texto));
+async function redigir(texto: string, c: Comprador | null, historico: Turno[], lead = false, ebook = "") {
+  const o = jsonDe(await cerebro(sistema(c, c ? await pagamentosDe(c.email).catch(() => "") : "", lead, ebook), historico, texto));
   if (o.ignorar) return { resposta: "", revisar: false, motivo: "", ignorar: true };
   if (!o.resposta) return { resposta: "", revisar: true, motivo: "IA sem resposta", ignorar: false };
   return { resposta: String(o.resposta || "").trim(), revisar: !!o.revisar, motivo: String(o.motivo || ""), ignorar: false };
@@ -876,7 +913,10 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
         continue;
       }
     }
-    let { resposta, revisar, motivo, ignorar } = await redigir(texto, comprador, historico, veioAnuncio);
+    // 09/12: recebeu o Ebook da Fluência pelo WhatsApp (cadastro ou compra) e não é aluno → modo ebook (diagnóstico humano → app → aula)
+    const ebook = comprador ? "" : await ebookDe(tel);
+    if (ebook && !historico.some((h) => h.role === "assistant" && h.content.startsWith("[ebook enviado"))) historico.unshift({ role: "assistant", content: await ebookMsg(tel) });
+    let { resposta, revisar, motivo, ignorar } = await redigir(texto, comprador, historico, veioAnuncio, ebook);
     if (ignorar) { await marcar(linha.id, { status: "ignorado_robo" }); continue; } // robô de outra empresa
     // 27/11: reembolso/cancelamento SEMPRE vai pra revisão também aqui (o bot acolhe e resolve o motivo, o Marcos fica sabendo na hora)
     if (/reembols|cancel|devolu|estorno|chargeback/i.test(texto) && !/reembolso\.kiwify|consumer\.hotmart\.com/.test(resposta || "")) { revisar = true; motivo = motivo || "pedido de reembolso"; }

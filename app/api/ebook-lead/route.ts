@@ -79,5 +79,56 @@ export async function POST(req: Request) {
     } catch (e) { console.error("[EBOOK-LEAD] resend err:", e); }
   }
 
+  // 09/12 (Marcos: "no cadastro e na compra do ebook o envio precisa ser feito pelo WhatsApp também, e o atendente faz um
+  // diagnóstico bem humano do inglês da pessoa, apresenta o app Friends e leva pra VSL"). Template ebook_fluencia_entrega
+  // (nome + botão com o link do leitor), que termina perguntando o que mais trava o inglês: a resposta abre a conversa e o
+  // /api/whatsapp-webhook entra no modo ebook (acha a marca "[ebook enviado" no histórico pelos 8 últimos dígitos).
+  if (body.fim && zap && !qa && process.env.WA_CLOUD_TOKEN && process.env.WA_CLOUD_PHONE_ID) {
+    try {
+      const to = waNumero(zap);
+      const primeiro = nome.split(" ")[0] || "tudo certo";
+      const comprou = (body.utm?.utm_source || "") === "compra_ebook";
+      const r = await fetch(`https://graph.facebook.com/v21.0/${process.env.WA_CLOUD_PHONE_ID}/messages`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${process.env.WA_CLOUD_TOKEN}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messaging_product: "whatsapp", to, type: "template",
+          template: {
+            name: "ebook_fluencia_entrega", language: { code: "pt_BR" },
+            components: [
+              { type: "body", parameters: [{ type: "text", text: primeiro }] },
+              { type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: id }] },
+            ],
+          },
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      const ok = !!j?.messages?.[0]?.id;
+      if (!ok) console.error("[EBOOK-LEAD] whatsapp:", r.status, JSON.stringify(j).slice(0, 300));
+      if (key) {
+        await fetch(`${url}/rest/v1/wa_mensagens`, {
+          method: "POST",
+          headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify({
+            tel: to, direcao: "out", status: ok ? "ebook_entrega" : "ebook_entrega_falhou",
+            texto: `[ebook ${ok ? "enviado" : "NÃO enviado"}: ${comprou ? "comprou por R$19" : "cadastro grátis"}] ${ENTREGA_WA.replace("{{1}}", primeiro)}`,
+          }),
+        }).catch(() => null);
+      }
+    } catch (e) { console.error("[EBOOK-LEAD] whatsapp err:", e); }
+  }
+
   return NextResponse.json({ ok: true });
+}
+
+// texto do template ebook_fluencia_entrega (igual ao aprovado na Meta; fica no histórico pro atendente saber o que perguntou)
+const ENTREGA_WA = "Oi, {{1}}! Aqui é o Marcos, da Fluency Route. O seu Ebook da Fluência chegou: é só tocar no botão abaixo pra ler direto no celular.\n\nE me conta uma coisa, pra eu te ajudar melhor: hoje, o que mais te trava no inglês?";
+
+// mesmo ajuste do webhook da Kiwify: 55 + DDD + 9 dígitos
+function waNumero(raw: string): string {
+  const p = String(raw || "").replace(/\D/g, "").replace(/^0+/, "");
+  if (p.startsWith("55") && (p.length === 12 || p.length === 13)) return p.length === 12 ? p.slice(0, 4) + "9" + p.slice(4) : p;
+  if (p.length === 11 && p[2] === "9") return "55" + p;
+  if (p.length === 10) return "55" + p.slice(0, 2) + "9" + p.slice(2);
+  return p;
 }
