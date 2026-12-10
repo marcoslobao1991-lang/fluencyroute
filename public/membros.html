@@ -515,7 +515,7 @@ main,header,footer{position:relative;z-index:1}
   if (!L) { liberado(); ev('view', 'sem_l'); return; }
   fetch('/api/membros?l=' + encodeURIComponent(L), { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(j){
     if (j && j.nome) { $('olaV').textContent = ','; $('olaN').textContent = j.nome.charAt(0).toUpperCase() + j.nome.slice(1).toLowerCase(); }
-    if (j && j.slo && !j.curso) { document.documentElement.classList.add('braco-slo'); var op = document.querySelector('.ola.hx p'); if (op) op.innerHTML = 'O seu <b>ebook</b> fica aqui. Guarde este link.'; $('cardApp').parentNode.insertBefore($('cursoOff'), $('cardApp')); trancado(); } else liberado();
+    if (false && j && j.slo && !j.curso) { /* 10/12 noite: teste da SLO pausado pelo Marcos (CPM estourou); todo lead ganha as aulas de bônus */ document.documentElement.classList.add('braco-slo'); var op = document.querySelector('.ola.hx p'); if (op) op.innerHTML = 'O seu <b>ebook</b> fica aqui. Guarde este link.'; $('cardApp').parentNode.insertBefore($('cursoOff'), $('cardApp')); trancado(); } else liberado();
     ev('view', j && j.slo ? (j.curso ? 'slo_comprou' : 'slo_trancado') : 'bonus');
   }).catch(function(){ liberado(); });
 })();

@@ -157,6 +157,15 @@ p{margin:0 0 20px}
 .prox small{display:block;font:500 11px "DM Mono",monospace;letter-spacing:.15em;color:var(--teal2);margin-bottom:4px}
 .prox b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px}
 @media (prefers-reduced-motion:reduce){.book,.sheen{animation:none}}
+.folhear{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.fo-cena{position:relative;width:180px;height:70px}
+.fo-seta{position:absolute;left:30px;top:6px;width:120px;height:24px;fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 7}
+.fo-mao{position:absolute;left:118px;top:14px;width:40px;height:54px;fill:#fffefb;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;transform:rotate(-8deg)}
+.fo-t{margin:0;font-size:16px;line-height:1.3;color:var(--ink)}.fo-t b{color:var(--teal2)}
+.fo-s{margin:0;font:500 11px "DM Mono",monospace;letter-spacing:.06em;color:var(--ink2)}
+.k-dica{position:fixed;right:6px;top:50%;z-index:6;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--teal);box-shadow:0 6px 18px rgba(11,110,104,.35);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .4s}
+.k-dica svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.k-dica.some{opacity:0}
 .front{padding:0}.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.book{width:min(320px,78vw)}.sheen{opacity:.6}
 
 /* ===== MODO KINDLE: páginas que viram ===== */
@@ -165,7 +174,9 @@ body{touch-action:pan-y}
 .k-top,.k-bot{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;background:var(--bg);font:500 12px/1 "DM Mono",monospace;color:var(--ink2)}
 .k-top{top:0;height:48px;border-bottom:1px solid var(--line)}
 .k-bot{bottom:0;height:44px;border-top:1px solid var(--line)}
-.k-top b{font-family:"DM Sans";font-weight:800;color:var(--ink);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-volta{flex:none;display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 10px 0 6px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:700 13px "DM Sans",sans-serif;color:var(--teal2);text-decoration:none}
+.k-volta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.k-top b{flex:1;min-width:0;font-family:"DM Sans";font-weight:800;color:var(--ink);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .k-btns{display:flex;gap:6px;flex:none}
 .k-btns button{min-width:40px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:600 13px "DM Sans";color:var(--ink);cursor:pointer;padding:0 10px}
 .k-bar{position:absolute;left:0;top:-1px;height:2px;background:var(--teal);width:0;transition:width .3s}
@@ -253,8 +264,150 @@ body{touch-action:pan-y}
 .ordem li:nth-child(2){transition-delay:.12s}.ordem li:nth-child(3){transition-delay:.24s}.ordem li:nth-child(4){transition-delay:.36s}
 @media (prefers-reduced-motion:reduce){.g-escada .deg rect,.g-curva .linha,.barras i,.ciclo li,.ordem li{transition:none}}
 
+/* ===== FIGURAS ANIMADAS DO MECANISMO (10/12) =====
+   .mx roda uma linha do tempo enquanto a página está à vista: o JS põe p1, p2... e no fim 'fim' (some) e recomeça. */
+.mx .mx-st{transition:opacity .45s}
+.mx.fim .mx-st{opacity:0}
+.mx-tag{font:600 12px/1.2 "DM Mono",monospace;letter-spacing:.02em;margin:8px 0 0;opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
+.mx-tag.ruim{color:#a3402f}.mx-tag.bom{color:var(--teal2)}
+.mx-onda{display:inline-flex;gap:3px;align-items:center;height:20px;flex:none}
+.mx-onda i{width:3px;height:5px;border-radius:2px;background:currentColor;opacity:.85}
+@keyframes mxOnda{0%,100%{height:5px}50%{height:var(--oh,18px)}}
+.mx-onda i:nth-child(3n+1){--oh:12px}.mx-onda i:nth-child(3n+2){--oh:19px}.mx-onda i:nth-child(4n){--oh:9px}
+.mx-onda i:nth-child(2){animation-delay:-.1s}.mx-onda i:nth-child(3){animation-delay:-.3s}.mx-onda i:nth-child(4){animation-delay:-.2s}.mx-onda i:nth-child(5){animation-delay:-.45s}.mx-onda i:nth-child(6){animation-delay:-.05s}
+.mx-onda i:nth-child(7){animation-delay:-.35s}.mx-onda i:nth-child(8){animation-delay:-.15s}.mx-onda i:nth-child(9){animation-delay:-.5s}.mx-onda i:nth-child(10){animation-delay:-.25s}
+
+/* 1. as 2 camadas */
+.mx-ouve{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:16px 16px 16px 4px;padding:10px 16px;font-weight:800;font-size:17px;line-height:1.2;width:max-content;max-width:100%;margin:0 0 14px;color:#fff;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .35s,transform .35s}
+.mx-ouve .mx-onda{color:#8fe3da}
+.mx-ouve small{display:block;font:500 10px "DM Mono",monospace;letter-spacing:.14em;color:#8fe3da;margin-bottom:2px}
+.p1 .mx-ouve{opacity:1;transform:none}
+.p1:not(.p3) .mx-ouve .mx-onda i{animation:mxOnda .6s ease-in-out infinite}
+.mx-tr{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;font-size:15px}
+.mx-tr span{display:inline-grid;padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.7);font-weight:700;transition:background .3s}
+.mx-tr b,.mx-tr em{grid-area:1/1;font-style:normal;font-size:15px;display:block;transition:opacity .3s,transform .3s}
+.mx-tr em{opacity:0;transform:translateY(6px);color:#8a6d3b}
+.p3 .mx-tr span:nth-child(1) b,.p4 .mx-tr span:nth-child(2) b,.p5 .mx-tr span:nth-child(3) b,.p6 .mx-tr span:nth-child(4) b{opacity:0;transform:translateY(-6px)}
+.p3 .mx-tr span:nth-child(1) em,.p4 .mx-tr span:nth-child(2) em,.p5 .mx-tr span:nth-child(3) em,.p6 .mx-tr span:nth-child(4) em{opacity:1;transform:none}
+.p2:not(.p3) .mx-tr span:nth-child(1),.p3:not(.p4) .mx-tr span:nth-child(2),.p4:not(.p5) .mx-tr span:nth-child(3),.p5:not(.p6) .mx-tr span:nth-child(4){background:#fff;box-shadow:0 0 0 2px #c9b89a}
+.mxv{height:8px;border-radius:6px;background:rgba(0,0,0,.07);margin-top:10px;overflow:hidden}
+.mxv i{display:block;height:100%;width:0;border-radius:6px}
+.mx-cam .c1 .mxv i{background:#c9b89a}.mx-cam .c2 .mxv i{background:var(--teal)}
+.p2 .c1 .mxv i{width:100%;transition:width 4.2s linear}
+.p2 .c2 .mxv i{width:6%;transition:width .2s}
+.mx-ok{margin:10px 0 0;font-weight:800;font-size:16px;color:var(--teal2);opacity:0;transform:scale(.96);transform-origin:left;transition:opacity .25s,transform .25s}
+.p2 .mx-ok{opacity:1;transform:none}
+.p2 .c2 .mx-tag,.p7 .c1 .mx-tag{opacity:1;transform:none}
+
+/* 2. pressa × repetição */
+.mx-prof .barras i{height:0;transition:none}
+.mx-prof .barras{height:92px}
+.mx-prof .barras::after{top:60px}
+@keyframes mxEsq{0%{height:0}30%{height:36%}100%{height:9%;opacity:.45}}
+.p1 .mx-l i{animation:mxEsq 1.5s ease-out both;animation-delay:calc(var(--i)*.34s)}
+@keyframes mxDir{0%{height:0}7%{height:13%}11%{height:11%}18%{height:26%}22%{height:24%}29%{height:39%}33%{height:37%}40%{height:51%}44%{height:49%}51%{height:63%}55%{height:61%}62%{height:76%}66%{height:74%}73%{height:88%}77%{height:86%}88%,100%{height:100%;background:var(--teal2)}}
+.p1 .mx-r i{animation:mxDir 4.4s ease-out both}
+.p1 .mx-r i:nth-child(2){animation-delay:.12s}
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+.mx-cont{--n:12;counter-reset:n var(--n);font-weight:800;color:var(--teal2)}
+.mx-cont::before{content:counter(n)}
+@keyframes mxConta{from{--n:0}to{--n:12}}
+.p1 .mx-cont{animation:mxConta 4.2s linear both}
+.p2 .mx-prof .mx-tag,.mx-prof.p2 .mx-tag{opacity:1;transform:none}
+
+/* 3. o rio: o barquinho rema devagar e depois a correnteza leva */
+.mx-barco{transform-box:view-box}
+@keyframes mxBarco{0%{transform:translate(0,0);opacity:1}48%{transform:translate(120px,2px)}80%{transform:translate(440px,8px)}87%{transform:translate(476px,70px);opacity:1}90%,100%{transform:translate(476px,80px);opacity:0}}
+@keyframes mxBalanca{50%{transform:translateY(3px)}}
+.p1 .mx-barco{animation:mxBarco 6.6s linear both}
+.p1 .mx-barco > g > g{animation:mxBalanca 1.1s ease-in-out infinite}
+.mx-rio text{transition:opacity .4s,font-weight .4s}
+.mx-rio .t2{opacity:.35}.p2 .mx-rio .t2{opacity:1}
+.p2 .mx-rio .t1{opacity:.35}
+
+/* 4. curva da memória */
+.mx-curva svg{display:block;width:100%;height:auto}
+.mx-curva .eixo{stroke:var(--line);stroke-width:1.5}
+.mx-curva .ty,.mx-curva .tx{font:500 10px "DM Mono",monospace;fill:var(--ink2)}
+.mx-curva .tx{text-anchor:middle}
+.mx-curva path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.mx-curva .zig{stroke:var(--teal2);stroke-width:3.5}
+.mx-curva .sem{stroke:#c9b89a;stroke-width:3}
+.mx-curva .esp{stroke:var(--teal);stroke-width:3.5}
+.p1 .zig{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s ease}
+.p2 .sem{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s ease-out}
+.p3 .esp{stroke-dashoffset:0;transition:stroke-dashoffset 3.4s linear}
+.mx-curva .d{fill:#fff;stroke:var(--teal2);stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity .3s,transform .3s}
+.p4 .d1,.p5 .d2,.p6 .d3{opacity:1;transform:none}
+.mx-curva .tl{font:700 11px "DM Sans",sans-serif;opacity:0;transition:opacity .4s}
+.mx-curva .l1{fill:var(--teal2)}.mx-curva .l2{fill:#a3402f}.mx-curva .l3{fill:var(--teal2)}
+.p1 .l1,.p2 .l2,.p7 .l3{opacity:1}
+.mx-leg{display:grid;gap:8px;margin-top:10px}
+.mx-leg p{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:14px;line-height:1.4;color:var(--ink2);opacity:.35;transition:opacity .4s}
+.mx-leg b{color:var(--ink)}
+.mx-leg i{flex:none;width:22px;height:4px;border-radius:3px;margin-top:8px}
+.mx-leg .zz{background:var(--teal2)}.mx-leg .pp{background:var(--teal)}
+.p1 .mx-leg .a,.p3 .mx-leg .b{opacity:1}
+
+/* 5. a frase das 100 palavras */
+.mx-fr{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.mx-fr small{display:block;font:500 11px "DM Mono",monospace;letter-spacing:.1em;color:var(--ink2);margin-bottom:8px}
+.mx-fr p{margin:0;font-size:22px;font-weight:800;line-height:1.5}
+.mx-fr span{border-radius:6px;padding:0 3px;transition:background .25s,color .25s}
+.p1 .mx-fr span:nth-child(1),.p2 .mx-fr span:nth-child(2),.p3 .mx-fr span:nth-child(3),.p4 .mx-fr span:nth-child(4),.p5 .mx-fr span:nth-child(5),.p6 .mx-fr span:nth-child(6),.p7 .mx-fr span:nth-child(7){background:var(--teal);color:#fff}
+.mx-fr em{display:block;font:600 13px "DM Mono",monospace;font-style:normal;color:var(--teal2);margin-top:8px;opacity:0;transition:opacity .4s}
+.p8 .mx-fr em{opacity:1}
+
+/* 6. o ciclo de cada cena */
+.mx-palco{position:relative;height:178px;overflow:hidden;margin:0 0 14px;border-radius:14px;background:var(--ink)}
+.mx-card{position:absolute;inset:0;padding:14px 16px;color:#fff;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .6s}
+.mx-card.b{transform:translateX(105%)}
+.p7 .mx-card.a{transform:translateX(-100%);opacity:0}
+.p7 .mx-card.b{transform:none}
+.mx-k{display:flex;align-items:center;gap:10px;margin:0;font:500 11px "DM Mono",monospace;letter-spacing:.12em;color:#8fe3da}
+.mx-vez i{display:none;font-style:normal;color:#fff;background:rgba(255,255,255,.12);padding:3px 8px;border-radius:99px;letter-spacing:.04em}
+.p1 .mx-card.a .mx-vez i:nth-child(1),.p2 .mx-card.a .mx-vez i:nth-child(1){display:inline}
+.p2 .mx-card.a .mx-vez i:nth-child(1){display:none}.p2 .mx-card.a .mx-vez i:nth-child(2){display:inline}
+.p3 .mx-card.a .mx-vez i:nth-child(2){display:none}.p3 .mx-card.a .mx-vez i:nth-child(3){display:inline}
+.p4 .mx-card.a .mx-vez i:nth-child(3){display:none}.p4 .mx-card.a .mx-vez i:nth-child(4){display:inline}
+.mx-vel{opacity:0;background:var(--teal);color:#fff;padding:3px 8px;border-radius:99px;letter-spacing:.04em;transition:opacity .3s}
+.p5 .mx-vel{opacity:1}
+.mx-leg2{margin:14px 0 10px;font-size:23px;font-weight:800;line-height:1.2;filter:blur(7px);transition:filter .8s}
+.p2 .mx-card.a .mx-leg2{filter:blur(4.5px)}.p3 .mx-card.a .mx-leg2{filter:blur(2px)}.p4 .mx-card.a .mx-leg2{filter:none}
+.p4 .mx-card.a .mx-leg2::after{content:"";display:inline-block;width:8px;height:15px;margin-left:10px;border-right:3px solid #8fe3da;border-bottom:3px solid #8fe3da;transform:rotate(45deg) translateY(-3px)}
+.mx-ondas p{display:flex;align-items:center;gap:8px;margin:0 0 4px;color:#8fe3da}
+.mx-ondas small{font:500 9px "DM Mono",monospace;letter-spacing:.12em;width:40px;flex:none}
+.mx-ondas .voce{color:#ffd28a;opacity:0;transition:opacity .4s}
+.p6 .mx-ondas .voce{opacity:1}
+.p1 .mx-card.a .mx-ondas p:first-child .mx-onda i{animation:mxOnda .55s ease-in-out infinite}
+.p5 .mx-card.a .mx-ondas p:first-child .mx-onda i{animation-duration:.4s}
+.p6 .mx-ondas .voce .mx-onda i{animation:mxOnda .55s ease-in-out infinite;animation-delay:.12s}
+.p7 .mx-card.a .mx-onda i{animation:none!important}
+.mx-rev{font:600 12px "DM Mono",monospace;color:#8fe3da;margin:0;opacity:0;transition:opacity .4s .5s}
+.p7 .mx-rev{opacity:1}
+.mx-ciclo .ciclo li{padding-bottom:10px;border-radius:10px;transition:opacity .4s,transform .4s,background .3s}
+.mx-ciclo .ciclo b{font-size:16px}.mx-ciclo .ciclo small{font-size:13px}
+.mx-ciclo .ciclo li.prox-c::before{background:var(--tealbg);color:var(--teal2)}
+.mx-ciclo .ciclo li::before{transition:background .3s,color .3s,transform .3s}
+.p1 .ciclo li:nth-child(1)::before,.p4 .ciclo li:nth-child(2)::before,.p5 .ciclo li:nth-child(3)::before,.p6 .ciclo li:nth-child(4)::before,.p7 .ciclo li:nth-child(5)::before{background:var(--teal);color:#fff;transform:scale(1.12)}
+.p4 .ciclo li:nth-child(1)::before,.p5 .ciclo li:nth-child(2)::before,.p6 .ciclo li:nth-child(3)::before,.p7 .ciclo li:nth-child(4)::before{background:var(--tealbg);color:var(--teal2);transform:none}
+.mx-ciclo .ciclo li b{transition:color .3s}
+.p1:not(.p4) .ciclo li:nth-child(1) b,.p4:not(.p5) .ciclo li:nth-child(2) b,.p5:not(.p6) .ciclo li:nth-child(3) b,.p6:not(.p7) .ciclo li:nth-child(4) b,.p7 .ciclo li:nth-child(5) b{color:var(--teal2)}
+
+/* sem animação (preferência do aparelho ou modo rolagem): mostra o estado final */
+@media (prefers-reduced-motion:reduce){.mx *{animation:none!important;transition:none!important}}
+
+/* LIVRO ESTÁTICO (10/12): nada se mexe; gráficos no estado final */
+#livro *,#livro *::before,#livro *::after{animation:none!important;transition:none!important}
+.mx-onda i{height:var(--oh,12px)}
+.mx-prof .mx-l i{height:16%;opacity:.5}.mx-prof .mx-r i{height:100%;background:var(--teal2)}
+.mx-rio text{opacity:1!important}
+.mx-ok::after{content:"";display:inline-block;width:7px;height:13px;margin-left:10px;border-right:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(45deg) translateY(-3px)}
+.mx-tr span{display:flex!important;flex-direction:column;align-items:center;line-height:1.15;padding:4px 10px}.mx-tr b{opacity:1!important;transform:none!important;font:500 11px "DM Mono",monospace;color:var(--ink2)}.mx-tr em{opacity:1!important;transform:none!important}.mx-tr b::after{content:"";display:block;width:0;height:0;margin:2px auto 1px;border:4px solid transparent;border-top:5px solid #c9b89a;border-bottom:0}
+.mx-ciclo .ciclo li::before{background:var(--tealbg)!important;color:var(--teal2)!important;transform:none!important}.mx-ciclo .ciclo li.prox-c::before{background:var(--teal)!important;color:#fff!important}.mx-ciclo .ciclo li b{color:var(--ink)!important}
+
 html.rolagem,html.rolagem body{overflow:auto;height:auto}
-html.rolagem .k-top,html.rolagem .k-bot{display:none}
+html.rolagem .k-top,html.rolagem .k-bot,html.rolagem .k-dica{display:none}
 html.rolagem #frame{position:static;transform:none;width:auto;max-width:700px;margin:0 auto;overflow:visible}
 html.rolagem #livro{columns:auto;height:auto;transform:none;margin:0 22px}
 html.rolagem .cover,html.rolagem .rosto{height:auto;min-height:0;padding:40px 0}
@@ -290,7 +443,7 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
 </style>
 </head>
 <body>
-<header class="k-top"><b id="kcap">Ebook da Fluência</b><div class="k-btns"><button id="ksum" aria-label="Sumário">Sumário</button><button id="kmenos" aria-label="Diminuir letra">A-</button><button id="kmais" aria-label="Aumentar letra">A+</button></div></header>
+<header class="k-top"><a class="k-volta" id="kvolta" href="/membros" aria-label="Voltar pra sua área"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Área</a><b id="kcap">Ebook da Fluência</b><div class="k-btns"><button id="ksum" aria-label="Sumário">Sumário</button><button id="kmenos" aria-label="Diminuir letra">A-</button><button id="kmais" aria-label="Aumentar letra">A+</button></div></header>
 <div id="frame"><div id="livro">
 <section class="cover" id="topo">
   <div class="stage">
@@ -299,7 +452,7 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
       <div class="front"><img src="img/capa-1.jpg" alt="" width="800" height="1200"><div class="sheen"></div></div>
     </div>
   </div>
-  <p class="abrir">Toque à direita para virar a página</p>
+  <div class="folhear" aria-label="Arraste com o dedo para o lado para virar a página"><div class="fo-cena" aria-hidden="true"><svg class="fo-seta" viewBox="0 0 120 24"><path d="M112 12 H14" /><path d="M24 3 L12 12 L24 21" /></svg><svg class="fo-mao" viewBox="0 0 48 64"><path d="M19 6c0-3 5-3 5 0v22l2-1c0-3 5-3 5 0v2c0-3 5-3 5 0v2c0-3 5-3 5 0v12c0 9-5 17-14 17h-4c-6 0-9-3-12-8L4 37c-2-3 2-6 5-4l6 6 4 1z"/></svg></div><p class="fo-t"><b>Arraste com o dedo</b> para o lado e vire a página</p><p class="fo-s">ou toque no lado direito da tela</p></div>
 </section>
 
 <section class="rosto" id="rosto">
@@ -469,11 +622,22 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
   <p>O subconsciente.</p>
   <p>Existem estudos que mostraram que o subconsciente chega a ser milhares de vezes mais rápido que o nosso consciente.</p>
 
-  <figure class="fig rv">
+  <figure class="fig rv mx mx-cam" data-passos="300,900,1700,2700,3700,4700,5500" data-loop="9800">
     <p class="fig-t">AS 2 CAMADAS DO SEU CÉREBRO</p>
-    <div class="camadas">
-      <div class="camada c1"><b>Camada 1 · Consciente</b><small>Onde fica o que você estuda: regras, listas, reels de frases. Lenta demais pra uma conversa.</small><div class="vel"><i></i></div></div>
-      <div class="camada c2"><b>Camada 2 · Subconsciente</b><small>Onde fica o que você treina: andar de bicicleta, dirigir, tocar. Instantânea, sem pensar.</small><div class="vel"><i></i></div></div>
+    <div class="mx-st">
+      <div class="mx-ouve"><span class="mx-onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><small>VOCÊ OUVE</small>Where are you going?</span></div>
+      <div class="camadas">
+        <div class="camada c1"><b>Camada 1 · Consciente</b><small>Traduz palavra por palavra. Lenta demais pra uma conversa.</small>
+          <p class="mx-tr" aria-hidden="true"><span><b>Where</b><em>Onde</em></span><span><b>are</b><em>está</em></span><span><b>you</b><em>você</em></span><span><b>going?</b><em>indo?</em></span></p>
+          <div class="mxv"><i></i></div>
+          <p class="mx-tag ruim">… e a próxima frase já passou</p>
+        </div>
+        <div class="camada c2"><b>Camada 2 · Subconsciente</b><small>Entende direto em inglês. Nenhuma palavra passa pelo português.</small>
+          <p class="mx-ok">Where are you going?</p>
+          <div class="mxv"><i></i></div>
+          <p class="mx-tag bom">entendeu na hora, sem traduzir</p>
+        </div>
+      </div>
     </div>
   </figure>
 
@@ -512,11 +676,11 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
   <p>Vamos lá, segue comigo, porque é fácil reverter isso. Você só precisa estar ciente de como essa armadilha silenciosa funciona.</p>
   <p>A tendência de quem quer muito ficar fluente o quanto antes é querer estudar o máximo de coisas possível, o mais rápido possível.</p>
   <p>Só que essa linha de raciocínio faz a pessoa não repetir nada o suficiente para, de fato, levar esse conhecimento até o subconsciente.</p>
-  <figure class="fig rv">
+  <figure class="fig rv mx mx-prof" data-passos="300,4900" data-loop="8500">
     <p class="fig-t">ESTUDAR TUDO RÁPIDO × REPETIR POUCO A FUNDO</p>
-    <div class="prof">
-      <div><b>Quem tem pressa</b><small>Muita coisa, nada chega no subconsciente.</small><div class="barras"><i style="--h:18%"></i><i style="--h:18%"></i><i style="--h:18%"></i><i style="--h:18%"></i><i style="--h:18%"></i><i style="--h:18%"></i><i style="--h:18%"></i><i style="--h:18%"></i><i style="--h:18%"></i><i style="--h:18%"></i></div></div>
-      <div><b>Quem repete</b><small>Pouca coisa, tudo chega lá.</small><div class="barras"><i style="--h:100%"></i><i style="--h:100%"></i></div></div>
+    <div class="prof mx-st">
+      <div><b>Quem tem pressa</b><small>Muita coisa, uma vez cada. Some antes de chegar.</small><div class="barras mx-l"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div><p class="mx-tag ruim">esqueceu</p></div>
+      <div><b>Quem repete</b><small>Pouca coisa, <span class="mx-cont"></span> repetições. Chega lá.</small><div class="barras mx-r"><i></i><i></i></div><p class="mx-tag bom">automático</p></div>
     </div>
     <p class="fig-leg">A linha tracejada é o subconsciente: só o que é repetido de verdade passa dela.</p>
   </figure>
@@ -564,7 +728,7 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
   <p>Mas, depois que você entra na correnteza, quanto mais você se aproxima da queda d'água, mais forte a correnteza vai ficando, e chega um ponto em que, mesmo que você queira voltar, não consegue remar de volta.</p>
   <p>E nesse momento você não precisa fazer mais nada para chegar até a queda d'água.</p>
 
-  <figure class="fig rv">
+  <figure class="fig rv mx mx-rio" data-passos="300,3300" data-loop="7800">
     <p class="fig-t">O CAMINHO SEM VOLTA</p>
     <svg class="rio" viewBox="0 0 620 230" role="img" aria-label="Um barquinho num rio de água parada que vira correnteza até a queda d'água">
       <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#cfeeea"/><stop offset="1" stop-color="#8fd9d1"/></linearGradient></defs>
@@ -577,9 +741,9 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
       <path d="M60 195 H230" stroke="#fff" stroke-width="2" class="agua lenta" opacity=".6"/>
       <path d="M330 172 H540" stroke="#fff" stroke-width="3" class="agua"/>
       <path d="M300 194 H550" stroke="#fff" stroke-width="2" class="agua" opacity=".7"/>
-      <g transform="translate(96 132)"><path d="M0 14 H56 L46 26 H10Z" fill="#0B6E68"/><path d="M28 14 V-20 L50 10Z" fill="#fffefb"/><path d="M28 -20 V14" stroke="#1d1b18" stroke-width="2"/></g>
-      <text x="40" y="60" font-family="DM Mono,monospace" font-size="15" fill="#0B6E68">água parada: você rema</text>
-      <text x="330" y="96" font-family="DM Mono,monospace" font-size="15" fill="#0B6E68">correnteza: ela te leva</text>
+      <g class="mx-barco"><g transform="translate(96 132)"><g><path d="M0 14 H56 L46 26 H10Z" fill="#0B6E68"/><path d="M28 14 V-20 L50 10Z" fill="#fffefb"/><path d="M28 -20 V14" stroke="#1d1b18" stroke-width="2"/></g></g></g>
+      <text x="40" y="60" font-family="DM Mono,monospace" font-size="15" fill="#0B6E68" class="t1">água parada: você rema</text>
+      <text x="330" y="96" font-family="DM Mono,monospace" font-size="15" fill="#0B6E68" class="t2">correnteza: ela te leva</text>
       <path d="M200 120 C230 108 270 104 310 104" stroke="#0B6E68" stroke-width="1.5" fill="none" stroke-dasharray="4 5"/>
     </svg>
   </figure>
@@ -620,12 +784,27 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
   <p>E, para isso, vamos falar de repetição.</p>
   <p>Existem 2 tipos de repetição que você mais vai usar para a sua primeira conquista de fluência:</p>
 
-  <figure class="fig rv">
+  <figure class="fig rv mx mx-curva" data-passos="300,2000,3300,4300,5300,6300,7000" data-loop="11000">
     <p class="fig-t">OS 2 TIPOS DE REPETIÇÃO</p>
-    <div class="rep">
-      <div><b>Repetição continuada</b><small>No mesmo treino, a mesma coisa várias vezes, até ficar nítido.</small><span class="dots" aria-hidden="true"><i></i><i style="transition-delay:.08s"></i><i style="transition-delay:.16s"></i><i style="transition-delay:.24s"></i><i style="transition-delay:.32s"></i><i style="transition-delay:.4s"></i><i style="transition-delay:.48s"></i><i style="transition-delay:.56s"></i></span></div>
-      <div><b>Repetição espaçada</b><small>Depois que entendeu, você revisita de tempos em tempos pra guardar na memória de longo prazo.</small><span class="dots" aria-hidden="true" style="gap:34px"><i></i><i style="transition-delay:.2s"></i><i style="transition-delay:.4s"></i><i style="transition-delay:.6s"></i></span></div>
+    <div class="mx-st">
+    <svg viewBox="0 0 320 196" role="img" aria-label="Curva da memória: sem revisar, o que você treinou cai; com revisões espaçadas, cai cada vez mais devagar">
+      <line x1="30" y1="170" x2="314" y2="170" class="eixo"/><line x1="30" y1="170" x2="30" y2="16" class="eixo"/>
+      <text x="26" y="24" class="ty" text-anchor="end">100%</text><text x="26" y="172" class="ty" text-anchor="end">0</text>
+      <text x="80" y="188" class="tx">treino</text><text x="125" y="188" class="tx">dia 3</text><text x="190" y="188" class="tx">dia 7</text><text x="260" y="188" class="tx">dia 15</text>
+      <path d="M80 30 C110 110 160 150 312 160" class="sem" pathLength="1"/>
+      <path d="M30 170 L38 122 L44 136 L52 92 L58 106 L66 62 L72 76 L80 30" class="zig" pathLength="1"/>
+      <path d="M80 30 C95 70 110 82 125 88 L125 30 C150 60 170 66 190 70 L190 30 C220 46 245 50 260 52 L260 30 C280 36 300 38 312 40" class="esp" pathLength="1"/>
+      <circle cx="125" cy="30" r="5" class="d d1"/><circle cx="190" cy="30" r="5" class="d d2"/><circle cx="260" cy="30" r="5" class="d d3"/>
+      <text x="84" y="16" class="tl l1">nítido</text>
+      <text x="312" y="152" class="tl l2" text-anchor="end">sem revisar: esquece</text>
+      <text x="312" y="62" class="tl l3" text-anchor="end">com revisão: fica</text>
+    </svg>
+    <div class="mx-leg">
+      <p class="a"><i class="zz"></i><span><b>Continuada:</b> a mesma cena várias vezes no mesmo treino, até ficar nítida.</span></p>
+      <p class="b"><i class="pp"></i><span><b>Espaçada:</b> revisitar de tempos em tempos. A cada revisão, a memória cai mais devagar.</span></p>
     </div>
+    </div>
+    <p class="fig-leg">Ilustrativo.</p>
   </figure>
 
   <h3 class="sub-t">Repetição continuada</h3>
@@ -665,10 +844,15 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
   <p>Ou seja, a cada 4 palavras faladas, 1 faz parte de uma lista de 10 palavras que você provavelmente já conhece.</p>
   <p>E, com uma lista de 100 palavras, você já tem o vocabulário usado cerca de 50% do tempo, com palavras que eu tenho certeza de que você também já conhece, na maioria.</p>
 
-  <figure class="fig rv">
+  <figure class="fig rv mx mx-frase" data-passos="900,1300,1700,2100,2500,2900,3300,3900" data-loop="8500">
     <p class="fig-t">QUANTO DE UMA CONVERSA ESSAS PALAVRAS COBREM</p>
     <div class="barra"><div class="lab">As 10 palavras mais usadas<span>25%</span></div><div class="tr"><i style="--w:25%"></i></div></div>
     <div class="barra"><div class="lab">As 100 palavras mais usadas<span>50%</span></div><div class="tr"><i style="--w:50%;transition-delay:.25s"></i></div></div>
+    <div class="mx-st mx-fr">
+      <small>UMA FRASE QUALQUER DE CONVERSA</small>
+      <p><span>Do</span> <span>you</span> <span>want</span> <span>to</span> <span>go</span> <span>with</span> <span>me?</span></p>
+      <em>7 de 7 estão entre as 100 mais usadas</em>
+    </div>
   </figure>
 
   <p class="big">Isso nos leva à conclusão de que não compensa ficar expandindo vocabulário se você ainda não é fluente nem nesse <em>essencial</em> mais usado do idioma.</p>
@@ -718,8 +902,20 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
   <p>Você não precisa pensar no tanto que precisa estudar, nem se preocupar em decorar listas e mais listas de verbos…</p>
   <p>Assim como chega um momento em que um músico pega aquele único trecho de uma música e fica a noite inteira treinando apenas aquilo.</p>
   <p>Você vai fazer a mesma coisa e treinar 1 único trecho desse episódio, até que o seu ouvido comece a assimilar cada vez melhor e com mais facilidade.</p>
-  <figure class="fig rv">
+  <figure class="fig rv mx mx-ciclo" data-passos="300,1500,2700,3900,5300,7100,9100" data-loop="13000">
     <p class="fig-t">O CICLO DE CADA CENA</p>
+    <div class="mx-st mx-palco" aria-hidden="true">
+      <div class="mx-card a">
+        <p class="mx-k">CENA 1 <span class="mx-vez"><i>ouvindo 1×</i><i>ouvindo 2×</i><i>ouvindo 3×</i><i>ouvindo 4×</i></span><span class="mx-vel">1,25×</span></p>
+        <p class="mx-leg2">Are you gonna eat that?</p>
+        <div class="mx-ondas"><p><small>ELES</small><span class="mx-onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p><p class="voce"><small>VOCÊ</small><span class="mx-onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p></div>
+      </div>
+      <div class="mx-card b">
+        <p class="mx-k">CENA 2 <span class="mx-vez"><i style="display:inline">ouvindo 1×</i></span></p>
+        <p class="mx-leg2">I just got here.</p>
+        <p class="mx-rev">a cena 1 volta pra revisão</p>
+      </div>
+    </div>
     <ol class="ciclo">
       <li><b>Ouça a cena</b><small>de novo e de novo, no mesmo treino</small></li>
       <li><b>Até ficar nítida</b><small>você entende tudo, sem legenda</small></li>
@@ -896,7 +1092,7 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
       <li><b>3</b>O app avisa quando revisar cada cena</li>
       <li><b>4</b>Shadowing: grave e imite a fala</li>
     </ol>
-    <a class="btn" id="cta" href="https://fluencyroute.com.br/friends?utm_source=ebook&amp;utm_medium=leadmagnet&amp;utm_campaign=ebook_fluencia">QUERO VER O APP POR DENTRO</a>
+    <a class="btn" id="cta" href="/ebook/app?utm_source=ebook&amp;utm_medium=leadmagnet&amp;utm_campaign=ebook_fluencia">QUERO VER O APP POR DENTRO</a>
   </div>
 </section>
 
@@ -922,10 +1118,11 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
 
 
 </div></div>
+<div class="k-dica" id="kdica" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
 <footer class="k-bot"><div class="k-bar" id="kbar"></div><span id="kpag">Página 1</span><span>EBOOK DA FLUÊNCIA</span></footer>
 <script>
 var avisaCap=(function(){var l=(location.search.match(/[?&]l=([0-9a-f-]{36})/i)||[])[1];if(!l||navigator.webdriver)return function(){};var k="ebook_cap_"+l,max=+(localStorage.getItem(k)||-1);return function(c){if(!c)return;var n=+(c.id||"").replace(/\D/g,"");if(!(n>max))return;max=n;try{localStorage.setItem(k,n)}catch(e){}try{fetch("/api/ebook-lead",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({id:l,cap:n})})}catch(e){}}})();
-if(/[?&]hm=/.test(location.search))document.documentElement.classList.add("rolagem");
+if(/[?&]hm=/.test(location.search)){document.documentElement.classList.add("rolagem");addEventListener("DOMContentLoaded",()=>document.querySelectorAll(".mx").forEach(f=>f.dataset.passos.split(",").forEach((_,i)=>f.classList.add("p"+(i+1),"on"))))}
 if(!document.documentElement.classList.contains("rolagem")){
   const livro=document.getElementById('livro'), frame=document.getElementById('frame');
   const lPag=document.getElementById('kpag'), lCap=document.getElementById('kcap'), bar=document.getElementById('kbar');
@@ -945,7 +1142,7 @@ if(!document.documentElement.classList.contains("rolagem")){
     pag=Math.max(0,Math.min(total-1,n));
     livro.classList.toggle('sem-anim',!anim);
     livro.style.transform='translateX('+(-pag*step)+'px)';
-    lPag.textContent='Página '+(pag+1)+' de '+total;
+    lPag.textContent='Página '+(pag+1)+' de '+total;if(pag>=2){try{localStorage.setItem('ebook_virou','1')}catch(e){}}const kd=document.getElementById('kdica');if(kd)kd.classList.toggle('some',pag>=2||localStorage.getItem('ebook_virou')==='1');
     const pc=total>1?Math.round(pag/(total-1)*100):100;
     bar.style.width=pc+'%';
     lCap.textContent=capDe(pag);let ca=null;for(const c of caps){if(Math.floor(c.offsetLeft/step)<=pag)ca=c}caps.forEach(c=>c.classList.toggle("hm-on",c===ca));avisaCap(ca);
@@ -968,8 +1165,9 @@ if(!document.documentElement.classList.contains("rolagem")){
   document.getElementById('kmais').onclick=()=>{const f=fracAtual();fs=Math.min(24,fs+1);try{localStorage.setItem('ebook_fs',fs)}catch(e){}refazer(f)};
   let rt;addEventListener('resize',()=>{const f=fracAtual();clearTimeout(rt);rt=setTimeout(()=>refazer(f),120)});
   // figuras animam quando a página aparece
-  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}},{threshold:.3});
-  document.querySelectorAll('.fig').forEach(el=>io.observe(el));
+  // livro estático (Marcos 10/12): as figuras já nascem no desenho final, nada se mexe
+  document.querySelectorAll('.fig').forEach(f=>f.classList.add('on'));
+  document.querySelectorAll('.mx').forEach(f=>{const n=f.classList.contains('mx-ciclo')?6:f.dataset.passos.split(',').length;for(let i=1;i<=n;i++)f.classList.add('p'+i)});
 
   // plano: guarda os passos marcados
   const cks=[...document.querySelectorAll('.plano input')], st=document.getElementById('planoSt');
@@ -1375,5 +1573,6 @@ setInterval(function(){var r=t.getBoundingClientRect();if(r.right<=0||r.left>=in
 to.classList.remove('vai');void to.offsetWidth;to.classList.add('vai');
 setTimeout(function(){var a=k;k=(k+1)%im.length;im[a].classList.remove('at');im[a].classList.add('sai');setTimeout(function(){im[a].classList.remove('sai')},600);im[k].classList.add('at');ps.forEach(function(p,i){p.classList.toggle('at',i===k)})},220)},2600);})();
 </script>
+<script>(function(){var l=(location.search.match(/[?&]l=([0-9a-f-]{36})/i)||[])[1];var a=document.getElementById("kvolta");if(a&&l)a.href="/membros?l="+l;if(a)a.addEventListener("click",function(e){e.stopPropagation()})})();</script>
 </body>
 </html>
