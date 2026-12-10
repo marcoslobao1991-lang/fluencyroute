@@ -270,6 +270,8 @@ main,header,footer{position:relative;z-index:1}
 .cv > i{display:none !important}
 .card.hub:after{display:none !important}
 .cv{animation:none !important}
+/* 10/12 noite: capas verticais por aula (a01..a10, 9:16 igual ao vídeo) */
+#listaOn .mod .th{width:58px;height:103px;border-radius:9px}
 </style>
 </head>
 <body>
@@ -488,14 +490,14 @@ main,header,footer{position:relative;z-index:1}
     var vid = $('vid');
     function salva(){ try { localStorage.setItem('mb_feitos', JSON.stringify(feitos)); localStorage.setItem('mb_atual', String(at)); } catch (e) {} }
     function lista(){
-      $('listaOn').innerHTML = MODS.map(function(m, i){ return '<button class="mod' + (feitos[i] ? ' feito' : '') + (i === at ? ' atual' : '') + '" data-i="' + i + '"><span class="th"><img src="/membros/m' + n2(i) + '.jpg" alt="" loading="lazy"><span class="ck">' + ck + '</span></span><span class="tx"><small>' + (i === at ? 'ASSISTINDO AGORA' : 'AULA ' + n2(i)) + '</small><b>' + m[0] + '</b></span></button>'; }).join('');
+      $('listaOn').innerHTML = MODS.map(function(m, i){ return '<button class="mod' + (feitos[i] ? ' feito' : '') + (i === at ? ' atual' : '') + '" data-i="' + i + '"><span class="th"><img src="/membros/a' + n2(i) + '.jpg" alt="" loading="lazy"><span class="ck">' + ck + '</span></span><span class="tx"><small>' + (i === at ? 'ASSISTINDO AGORA' : 'AULA ' + n2(i)) + '</small><b>' + m[0] + '</b></span></button>'; }).join('');
       var n = Object.keys(feitos).length;
       $('progCurso').textContent = n ? n + ' de 10 aulas concluídas' : '10 aulas · comece pela aula 1';
     }
     function abre(i, tocar){
       at = i; salva();
       vid.src = MIDIA + 'modulo-' + n2(i) + '.mp4';
-      vid.poster = '/membros/m' + n2(i) + '.jpg';
+      vid.poster = '/membros/a' + n2(i) + '.jpg';
       $('agN').textContent = 'AULA ' + (i + 1) + ' DE 10';
       $('agT').textContent = MODS[i][0];
       $('ant').disabled = i === 0; $('prox').disabled = i === 9;
