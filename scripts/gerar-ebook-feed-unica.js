@@ -122,7 +122,7 @@ V = troca(V, "if(MODO==='quiz'){", "if(MODO==='quiz'&&!window.__ebUnica){");
 
 const cabeca =
   `<script>window.__ebUnica=1;try{document.documentElement.className+=(!localStorage.getItem('eb_cad')||/[?&]cap=1/.test(location.search))?' eb-cap':' eb-feed'}catch(e){document.documentElement.className+=' eb-cap'}</script>` +
-  `<style>html.eb-cap,html.eb-cap body,html.eb-feed,html.eb-feed body{background:#fafafa!important;overflow:hidden}` +
+  `<style>html.eb-cap,html.eb-cap body{background:#fcfbf8!important}html.eb-feed,html.eb-feed body{background:#fafafa!important;overflow:hidden}` +
   `html.eb-cap body>*:not(#eb-cap){display:none!important}html.eb-feed body>*:not(#eb-feed){display:none!important}` +
   `#eb-cap{display:none}html.eb-cap #eb-cap{display:block}#eb-feed{display:none;position:fixed;inset:0;z-index:2147483000;overflow:auto;-webkit-overflow-scrolling:touch;background:#fafafa}html.eb-feed #eb-feed{display:block}</style>` +
   fontes + `<link rel="preload" as="image" href="/ebook/feed-g2.jpg">`;
