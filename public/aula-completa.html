@@ -19,303 +19,385 @@ document,'script','https://connect.facebook.net/en_US/fbevents.js');
 if(!/[?&](hm|fr_no_track)=/.test(location.search)){fbq('init','3873282292821989');fbq('track','PageView');fbq('track','ViewContent',{content_name:'curso_video_ebook_27',value:27,currency:'BRL'});}
 </script>
 <!--
-  10/12/2026 (Marcos): oferta de R$27 logo depois do cadastro do ebook. Produto = a aula do YouTube (420 mil views) reeditada,
-  sem o pitch do fim e sem as falas de canal. "Não chamar de workshop", "página de vendas que converte de verdade",
-  "SHOW DON'T TELL, tem que mostrar que é uma parada mais PRODUTO". Regras da casa: 1 coluna, preço só parcelado (molde kb-card),
-  garantia 1 vez com selo, botão = 1 frase, 3 setas pra cima, mostra O QUE (nunca o passo a passo), sem travessão, sem emoji.
-  CHECKOUT e PARCELA: preencher quando o produto existir na Kiwify (constantes no fim do arquivo).
+  10/12/2026 noite (Marcos: "ta mto merda o site... estuda como RUSSEL faz"). Reescrita no molde da página de livro grátis + frete
+  do Russell Brunson (trafficsecrets.com/thebook-5, estudada por print 10/12): marca-texto, headline entre aspas, vídeo, botão verde
+  com o preço embaixo, prova, depoimentos, caixa pessoal, módulos em caixas tipo bônus, objeção, "não tem pegadinha", urgência,
+  garantia, "tudo o que você leva", assinatura e P.S. Depoimentos = comentários reais da aula (sem citar origem nem autor, regra da casa).
+  Mecanismo NUNCA revelado (só curiosidade). Sem travessão, sem emoji.
 -->
 <style>
-:root{--t1:#12B5AC;--t2:#0B6E68;--azul:#3B5BFD;--tx:#16201f;--sub:#4a5755;--fundo:#fcfbf8;--card:#fffefb;--linha:#e6ecea;--mono:'DM Mono',ui-monospace,monospace}
+:root{--verde:#16a34a;--verde2:#11853b;--t1:#12B5AC;--t2:#0B6E68;--tx:#0d1312;--sub:#1f2a28;--verm:#d92d20;--linha:#e3e8e6}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--fundo);color:var(--tx);font-family:'DM Sans',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-img,video{display:block;max-width:100%}
-.w{max-width:520px;margin:0 auto;padding:0 20px}
-b{font-weight:800}
-.mk{background:linear-gradient(transparent 60%,#ffe58a 60%);padding:0 .08em}
-.kick{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--t2)}
-p{font-size:17.5px;line-height:1.55;color:var(--sub);margin:0 0 14px}
-p b{color:var(--tx)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;font-size:18.5px;line-height:1.55;font-weight:500;-webkit-font-smoothing:antialiased}
+.w{max-width:560px;margin:0 auto;padding:0 18px}
+b,strong{font-weight:800}
+u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--t1)}
+p{margin:0 0 14px}
+.c{text-align:center}
+/* topo: ESPERA */
+.alerta{background:var(--verm);color:#fff;text-align:center;font-weight:900;font-size:15px;letter-spacing:.02em;padding:10px 14px;line-height:1.3}
+.alerta small{display:block;font-weight:700;font-size:15px;opacity:.95;letter-spacing:0}
+.prog{max-width:560px;margin:14px auto 0;padding:0 18px}
+.prog .tr{height:14px;border-radius:99px;background:#eef1f0;overflow:hidden;border:1px solid #dfe5e3}
+.prog .tr i{display:block;height:100%;width:80%;background:repeating-linear-gradient(45deg,var(--verde),var(--verde) 10px,#22b357 10px,#22b357 20px);border-radius:99px}
+.prog p{margin:6px 0 0;font-size:14px;font-weight:800;color:var(--verde2);text-align:center;letter-spacing:.03em}
+.pre{display:inline;background:#fff200;font-weight:800;font-size:18px;padding:1px 4px;line-height:1.6;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h1{margin:12px 0 6px;font-size:30px;line-height:1.14;font-weight:900;letter-spacing:-.02em;text-align:center}
+h1 .v{color:var(--verde2)}
+h1 .tr{color:var(--verm);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:rgba(217,45,32,.55)}
+h1 .dt{background:linear-gradient(transparent 60%,#fff200 60%);padding:0 2px}
+.duo{display:grid;grid-template-columns:1fr 26px 1fr;align-items:stretch;gap:6px;margin:16px 0 4px}
+.duo div{border:2px solid var(--linha);border-radius:10px;padding:10px 10px 9px;text-align:center;background:#fff}
+.duo div.r{border-color:var(--verde);background:#f1fbf4}
+.duo small{display:block;font-size:13px;font-weight:900;letter-spacing:.12em;color:#7a8583}
+.duo div.r small{color:var(--verde2)}
+.duo b{display:block;font-size:17px;line-height:1.25;margin-top:4px}
+.duo i{display:grid;place-items:center;font-style:normal;font-weight:900;font-size:22px;color:var(--verde)}
+.hero{display:block;width:calc(100% + 30px);margin:6px -15px 0;height:auto}
+.h1sub{font-size:19px;line-height:1.4;font-weight:600;text-align:center;color:#1f2a28;margin:4px 0 16px}
+h2{font-size:27px;line-height:1.15;font-weight:900;letter-spacing:-.02em;margin:0 0 12px;text-align:center}
+h2 i{font-style:italic}
+h3{font-size:22px;line-height:1.2;font-weight:900;margin:0 0 10px}
+.verde{color:var(--verde2)}
+.verm{color:var(--verm)}
+section{padding:34px 0}
+.sep{height:3px;background:var(--verde);width:64%;margin:0 auto;border-radius:2px}
+/* vídeo */
+.vid{border:3px solid #111;border-radius:10px;overflow:hidden;background:#000;position:relative;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
+.vid .tag{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--verde);color:#fff;font-weight:800;font-size:13px;padding:6px 10px}
+.vid .tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pi 1.2s infinite}
+@keyframes pi{50%{opacity:.25}}
+.vid video{display:block;width:100%;aspect-ratio:540/558;object-fit:cover;background:#000}
+/* botão verde */
+.btn{display:block;text-decoration:none;text-align:center;background:linear-gradient(#1fb855,var(--verde));color:#fff;border-radius:8px;padding:15px 14px 12px;box-shadow:0 5px 0 var(--verde2),0 14px 24px -10px rgba(22,163,74,.7);margin:18px 0 6px;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--verde2)}
+.btn b{display:flex;align-items:center;justify-content:center;gap:9px;font-size:20px;font-weight:900;letter-spacing:.01em;line-height:1.15}
+.btn b svg{width:22px;height:22px;flex:none;fill:#fff}
+.btn span{display:block;font-size:13.5px;font-weight:600;opacity:.95;margin-top:4px}
+.pt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 0;padding:12px 14px;border:2px dashed var(--verde);border-radius:12px;background:#f3fbf5}
+.pt-l small{display:block;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--verde2)}
+.pt-l b{display:block;font-size:16px;line-height:1.25;margin-top:3px}
+.pt-r{position:relative;display:flex;align-items:flex-start;line-height:1;white-space:nowrap;padding-bottom:18px}
+.pt-x{font-size:15px;font-weight:800;margin:9px 4px 0 0}
+.pt-rs{font-size:15px;font-weight:800;margin:9px 2px 0 0}
+.pt-v{font-size:52px;font-weight:900;letter-spacing:-.04em;background:linear-gradient(transparent 60%,#fff200 60%)}
+.pt-c{font-size:22px;font-weight:900;margin-top:4px}
+.pt-r em{position:absolute;right:0;bottom:0;font-style:normal;font-size:13px;font-weight:700;color:#1f2a28}
+.pt+.btn{margin-top:12px}
+/* ── pente fino 10/12: high tech sem perder a cara ── */
+.band{margin:0 -18px;padding:40px 18px;position:relative}
+.band.cl{background:linear-gradient(180deg,#f2f8f5,#f7fbf9)}
+.band.cl:before,.band.cl:after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#cfe5da,transparent)}
+.band.cl:before{top:0}.band.cl:after{bottom:0}
+.kk{display:flex;justify-content:center;margin:0 0 10px}
+.kk span{display:inline-flex;align-items:center;gap:7px;font:800 12px/1 'DM Sans',sans-serif;letter-spacing:.14em;color:var(--verde2);background:#fff;border:1px solid #cfe9d8;border-radius:99px;padding:7px 12px;box-shadow:0 6px 14px -10px rgba(17,133,59,.6)}
+.kk span i{width:7px;height:7px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(22,163,74,.16)}
+/* topo: grade e brilho atrás do mockup */
+.heroW{position:relative;margin:6px -18px 0;padding:6px 0 0}
+.heroW:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(11,110,104,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,110,104,.07) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(60% 60% at 50% 50%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 50%,#000,transparent)}
+.heroW:after{content:"";position:absolute;left:12%;right:12%;top:18%;bottom:10%;background:radial-gradient(closest-side,rgba(18,181,172,.28),transparent);filter:blur(10px);z-index:0}
+.heroW .hero{position:relative;z-index:1;width:100%;margin:0}
+/* números em blocos */
+.prova{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;padding:0;margin:22px 0 0}
+.prova div{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px 6px 11px;box-shadow:0 10px 18px -16px rgba(0,0,0,.45)}
+.prova b{font-size:23px;background:linear-gradient(90deg,var(--verde2),var(--t2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.prova span{font-size:12.5px}
+/* depoimentos */
+.dep{position:relative;border:1px solid #dbe9e2;border-radius:14px;padding:18px 16px 15px 16px;box-shadow:0 14px 24px -20px rgba(11,60,40,.5)}
+.dep:before{content:"\201C";position:absolute;right:12px;top:-6px;font:900 64px/1 Georgia,serif;color:rgba(22,163,74,.16)}
+.dep .st{font-size:14px}
+.dep p{font-style:normal}
+/* o mapa da Rota */
+.rota{position:relative;margin:8px 0 6px;padding-left:46px}
+.rota:before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:repeating-linear-gradient(180deg,var(--t1) 0 6px,transparent 6px 12px)}
+.pa{position:relative;margin:0 0 12px}
+.pa .no{position:absolute;left:-46px;top:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 'DM Mono',monospace;color:#fff;background:linear-gradient(145deg,#1fc0b5,var(--t2));box-shadow:0 0 0 4px #fff,0 0 0 5px #bfe8e4,0 8px 14px -6px rgba(11,110,104,.7)}
+.pa .cd{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:14px;padding:10px;box-shadow:0 12px 22px -20px rgba(0,0,0,.55)}
+.pa .th{position:relative;flex:none;width:84px;height:62px;border-radius:9px;overflow:hidden;background:#e8eeec}
+.pa .th img{width:100%;height:100%;object-fit:cover;object-position:top;filter:blur(3px) saturate(.9);transform:scale(1.1)}
+.pa .th:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(11,40,38,.15),rgba(11,40,38,.55))}
+.pa .th i{position:absolute;z-index:1;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.pa .th i svg{width:13px;height:13px;fill:none;stroke:#0B6E68;stroke-width:2.6;stroke-linecap:round}
+.pa .tx small{display:block;font:500 11px/1 'DM Mono',monospace;letter-spacing:.14em;color:var(--t2);margin:0 0 6px}
+.pa .tx b{display:block;font-size:16.5px;line-height:1.28;font-weight:800}
+.pa.fim .no{background:linear-gradient(145deg,#2fd06a,var(--verde2));box-shadow:0 0 0 4px #fff,0 0 0 5px #bfe8cc,0 8px 14px -6px rgba(17,133,59,.7)}
+.chega{display:flex;align-items:center;gap:10px;margin:2px 0 0 -46px;font-weight:900;font-size:16px;color:var(--verde2)}
+.chega i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff200;box-shadow:0 0 0 4px #fff,0 0 0 5px #e9dc5a}
+.chega i svg{width:18px;height:18px;fill:none;stroke:#141a19;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* não tem pegadinha */
+.razoes li{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:12px 14px 12px 42px}
+.razoes li:before{left:15px;top:17px}
 
-/* faixa do ebook enviado */
-.ok{background:#e7f7f5;border-bottom:1px solid #c9ece8;color:var(--t2);font:700 14px/1.3 'DM Sans',sans-serif;text-align:center;padding:11px 16px;display:flex;align-items:center;justify-content:center;gap:8px}
-.ok svg{width:18px;height:18px;flex:none}
-
-/* topo */
-.topo{padding:26px 0 10px;text-align:center}
-.pre{display:inline-block;font:800 13px/1 'DM Sans',sans-serif;letter-spacing:.06em;color:#b42318;background:#fdecea;border:1px solid #f6c9c3;border-radius:999px;padding:9px 14px;margin-bottom:16px}
-h1{font-size:30px;line-height:1.12;letter-spacing:-.025em;font-weight:900;margin:0 0 12px}
-h1 .tl{color:var(--t2)}
-.lead{font-size:17.5px;color:var(--sub);margin:0 auto 22px;max-width:440px}
-
-/* player do produto */
-.player{background:#0f1716;border-radius:22px;padding:10px;box-shadow:0 30px 60px -28px rgba(11,60,56,.55),0 0 0 1px rgba(0,0,0,.04)}
-.tela{position:relative;border-radius:14px;overflow:hidden;background:#f3f5ff;aspect-ratio:540/558}
-.tela video{width:100%;height:100%;object-fit:cover}
-.tela .sel{position:absolute;right:10px;bottom:10px;font:500 10px/1 var(--mono);letter-spacing:.14em;color:#fff;background:rgba(15,23,22,.72);padding:7px 9px;border-radius:7px;display:flex;align-items:center;gap:6px}
-.tela .sel i{width:7px;height:7px;border-radius:9px;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d;animation:pis 1.4s infinite}
-@keyframes pis{50%{opacity:.25}}
-.barra{display:flex;align-items:center;gap:10px;padding:12px 6px 4px;color:#cfe;font:500 11px/1 var(--mono)}
-.barra .tri{width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
-.barra .trilho{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
-.barra .trilho b{position:absolute;left:0;top:0;bottom:0;width:18%;background:var(--t1);border-radius:9px}
-.cap-on{padding:8px 6px 4px;color:#fff;font:800 15px/1.3 'DM Sans',sans-serif}
-.cap-on small{display:block;font:500 10px/1 var(--mono);letter-spacing:.14em;color:#7fd9d2;margin-bottom:6px}
-
-/* lista de capítulos */
-/* headline do produto: "Apresentando Rota da Fluência" */
-.ap{text-align:center;margin:26px 0 4px}
-.ap-pill{display:inline-flex;align-items:center;gap:7px;font:800 11.5px/1 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0B6E68;background:#fff;border:1px solid #c9ece8;border-radius:99px;padding:8px 13px;box-shadow:0 6px 16px -10px rgba(11,110,104,.5)}
+.ap{text-align:center;margin:22px 0 0;position:relative;z-index:2}
+.ap-pill{display:inline-flex;align-items:center;gap:7px;font:800 12px/1 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0B6E68;background:#fff;border:1px solid #c9ece8;border-radius:99px;padding:8px 13px;box-shadow:0 6px 16px -10px rgba(11,110,104,.5)}
 .ap-pill i{width:7px;height:7px;border-radius:50%;background:#12B5AC;box-shadow:0 0 0 4px rgba(18,181,172,.18)}
-.ap-nome{margin:14px 0 0;font:900 46px/1 'DM Sans',sans-serif;letter-spacing:-.035em;color:#16201f}
-.ap-nome em{font-family:'Fraunces',serif;font-style:italic;font-weight:600;letter-spacing:-.01em;background:linear-gradient(100deg,#12B5AC,#0B6E68 45%,#3B5BFD);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.ap-nome{margin:12px 0 0;font:900 50px/1 'DM Sans',sans-serif;letter-spacing:-.035em;color:#0d1312}
+.ap-nome em{font-family:'Fraunces',serif;font-style:italic;font-weight:600;letter-spacing:-.01em;background:linear-gradient(100deg,#12B5AC,#0B6E68 45%,#16a34a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
 .ap-rota{display:block;width:230px;height:24px;margin:6px auto 0}
-.ap-sub{max-width:380px;margin:10px auto 0 !important;font-size:16.5px !important;line-height:1.45 !important;color:#4a5755}
-.mockup{margin:4px -12px 0}
-.mockup img{width:100%;height:auto;filter:drop-shadow(0 26px 30px rgba(11,60,56,.18))}
-.chips3{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 6px}
-.chips3 span{font:700 12.5px/1 'DM Sans',sans-serif;color:var(--t2);background:#e7f7f5;border:1px solid #c9ece8;border-radius:99px;padding:8px 11px}
-.player{margin-top:18px}
-.caps{margin:16px 0 0;background:var(--card);border:1px solid var(--linha);border-radius:20px;overflow:hidden}
-.caps .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--linha)}
-.caps .hd b{font-size:15px}
-.caps .hd span{font:500 11px/1 var(--mono);color:var(--t2);letter-spacing:.08em}
-.cap{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #f0f3f2}
-.cap:last-child{border-bottom:0}
-.cap .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:500 12px/1 var(--mono);color:var(--t2);background:#e7f7f5}
-.cap.on .n{background:var(--t1);color:#fff}
-.cap .t{font-size:15px;line-height:1.3;font-weight:700;color:var(--tx)}
-
-/* seções */
-section{padding:44px 0 6px}
-h2{font-size:25px;line-height:1.18;letter-spacing:-.02em;font-weight:900;margin:10px 0 14px}
-.dor{list-style:none;margin:6px 0 18px;padding:0}
-.dor li{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:13px 15px;margin-bottom:8px;font:700 16px/1.35 'DM Sans',sans-serif;color:var(--tx)}
-.dor li em{font-style:normal;color:#b42318}
-
-/* quadros da aula */
-.quadro{margin:18px 0 6px;background:var(--card);border:1px solid var(--linha);border-radius:20px;overflow:hidden;box-shadow:0 18px 36px -26px rgba(11,60,56,.4)}
-.quadro img{width:100%}
-.quadro .leg{padding:13px 16px 15px;font-size:15.5px;line-height:1.45;color:var(--sub);border-top:1px solid var(--linha)}
-.quadro .leg b{color:var(--tx)}
-
-/* bullets */
-.bl{list-style:none;margin:8px 0 0;padding:0}
-.bl li{position:relative;padding:0 0 0 34px;margin:0 0 16px;font-size:17px;line-height:1.5;color:var(--sub)}
-.bl li b{color:var(--tx)}
-.bl li:before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--t1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
-
-/* celular */
-.cel{width:230px;margin:22px auto 4px;padding:8px;border-radius:38px;background:linear-gradient(150deg,#3a3f46,#111317 60%);box-shadow:0 28px 50px -22px rgba(8,40,38,.55),0 0 0 1.5px rgba(255,255,255,.7);position:relative}
-.cel .in{border-radius:31px;overflow:hidden;background:#fff}
-.cel .ilha{position:absolute;top:15px;left:50%;transform:translateX(-50%);width:62px;height:17px;border-radius:99px;background:#000;z-index:2}
-
+.ap-sub{margin:6px 0 0 !important;font-size:16px;font-weight:700;color:#1f2a28}
+/* leitura: tudo respira, nada empilhado */
+p{text-wrap:pretty}
+h1,h2,h3,.h1sub,.vc,.obj,.ap-sub,.mod .q{text-wrap:balance}
+h1{font-size:31px;line-height:1.16;margin:14px 0 10px}
+.h1sub{max-width:330px;margin:0 auto 6px}
+.w p{margin-bottom:18px}
+section{padding:40px 0}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:4px 0 0;border:1px solid #dfe7e4;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 22px -20px rgba(0,0,0,.5)}
+.par div{padding:11px 12px 12px;text-align:center}
+.par div+div{border-left:1px solid #dfe7e4}
+.par div.r{background:linear-gradient(180deg,#f1fbf4,#e6f7ec)}
+.par small{display:block;font-size:11.5px;font-weight:900;letter-spacing:.16em;color:#7a8583;margin-bottom:4px}
+.par div.r small{color:var(--verde2)}
+.par span{display:block;font-size:16px;line-height:1.3;font-weight:600}
+.par div.r b{color:var(--verde2)}
+.desce{display:flex;justify-content:center;margin:10px 0 -8px}
+.desce svg{width:24px;height:40px;fill:none;stroke:var(--verde);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:dz 1.6s ease-in-out infinite}
+@keyframes dz{50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.desce svg{animation:none}}
+.sob{text-align:center;font-size:16.5px;font-weight:700;color:#1f2a28;margin:10px 0 0}
+.final .sob{color:#fff}
+.micro{font-size:12.5px;color:#66716f;text-align:center;margin:8px 0 0}
 /* prova */
-.num{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:20px 18px;text-align:center;margin:16px 0}
-.num .g{font-size:52px;font-weight:900;letter-spacing:-.03em;color:var(--t2);line-height:1}
-.num .s{font:700 15.5px/1.4 'DM Sans',sans-serif;color:var(--sub);margin-top:8px}
-
-/* quem */
-.quem{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-top:8px}
-.quem img{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 30%;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--t1)}
-
-/* oferta: molde kb-card */
-.kb-buy{max-width:440px;margin:34px auto 6px}
-.kb-card{position:relative;border-radius:26px;padding:30px 18px 20px;text-align:center;border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--t1),var(--t2) 50%,var(--azul)) border-box;box-shadow:0 24px 50px -26px rgba(18,181,172,.6)}
-.kb-tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--tx);color:#ffe58a;font:800 12px/1 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 0 var(--t1)}
-.kb-mini{display:flex;gap:12px;align-items:center;text-align:left;background:#f3f8f7;border-radius:16px;padding:10px;margin:4px 0 16px}
-.kb-mini img{width:86px;height:74px;object-fit:cover;border-radius:10px;flex:none}
-.kb-mini b{font-size:16px;line-height:1.25;display:block}
-.kb-mini span{font-size:13.5px;color:var(--sub)}
-.kb-lista{list-style:none;margin:0 0 14px;padding:0;text-align:left;display:grid;gap:10px}
-.kb-lista li{display:flex;gap:10px;align-items:flex-start;font:700 15.5px/1.35 'DM Sans',sans-serif;color:var(--tx)}
-.kb-lista i{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--t1);display:grid;place-items:center;font-style:normal}
-.kb-lista i svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-.kb-preco{font-weight:900;line-height:.9;margin:8px 0 2px;position:relative;display:inline-block;color:var(--tx)}
-.kb-preco .x{position:absolute;right:100%;top:.55rem;bottom:.45rem;margin-right:4px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;font-weight:800;font-size:.95rem;line-height:1;white-space:nowrap}
-.kb-preco .x .rs{font-size:1.6rem;letter-spacing:-.02em}
-.kb-preco .v{display:inline-block;font-size:5.6rem;letter-spacing:-.04em;background:linear-gradient(transparent 64%,#ffe58a 64%);padding:0 .06em}
-.kb-preco .c{font-size:2rem;vertical-align:top;margin-left:2px;letter-spacing:-.02em}
-.kb-vista{font:600 14px/1.3 'DM Sans',sans-serif;color:#6b7776;margin:6px 0 16px}
-.setas{display:flex;justify-content:center;gap:18px;margin:0 0 6px;color:var(--t1)}
-.setas svg{width:22px;height:22px;animation:sobe 1.3s ease-in-out infinite}
-.setas svg:nth-child(2){animation-delay:.15s}.setas svg:nth-child(3){animation-delay:.3s}
-@keyframes sobe{50%{transform:translateY(-6px)}}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;padding:19px 16px;border-radius:18px;background:linear-gradient(180deg,#19c7bd,#0e9f97);color:#fff;font:900 18px/1.15 'DM Sans',sans-serif;letter-spacing:.01em;text-decoration:none;box-shadow:0 6px 0 #0a6f69,0 18px 30px -12px rgba(18,181,172,.65);animation:pulsa 2.2s ease-in-out infinite;border:0;cursor:pointer}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #0a6f69;animation:none}
-@keyframes pulsa{50%{transform:scale(1.03)}}
-.selos{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font:700 13px/1.2 'DM Sans',sans-serif;color:#55625f}
-.selos span{display:inline-flex;align-items:center;gap:5px}
-.selos svg{width:15px;height:15px;fill:none;stroke:var(--t1);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-
+.prova{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:2px solid var(--verde);border-bottom:2px solid var(--verde);margin:26px 0 0;padding:14px 0}
+.prova div{text-align:center}
+.prova b{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.prova span{display:block;font-size:14px;color:#1f2a28;font-weight:600;line-height:1.3;margin-top:5px}
+/* mockup */
+.mock{display:block;width:calc(100% + 24px);margin:0 -12px;height:auto}
+/* depoimentos */
+.dep{border:1px solid var(--linha);border-radius:10px;padding:16px 16px 14px;margin:0 0 12px;background:#fff;box-shadow:0 6px 16px -12px rgba(0,0,0,.35)}
+.dep .st{color:#f5b301;letter-spacing:2px;font-size:15px;line-height:1;margin-bottom:8px}
+.dep p{margin:0;font-size:18.5px;line-height:1.45;font-style:italic}
+.dep p b{font-style:normal}
+.vc{font-size:21px;font-weight:900;text-align:center;line-height:1.25;margin:20px 0 0}
+.vc em{display:block;font-style:normal;color:var(--verde2)}
+/* caixa pessoal */
+.carta{background:#fffbea;border:2px dashed #e7c95a;border-radius:12px;padding:22px 18px 6px;margin:0 -4px}
+.carta .mao{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:30px;line-height:1.1;text-align:center;margin:0 0 4px}
+.carta .mao2{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:17px;text-align:center;color:#5b4a12;margin:0 0 14px}
+/* módulos em caixa (molde dos bônus do Russell) */
+.mod{border:2px solid var(--verde);border-radius:10px;overflow:hidden;margin:0 0 14px;background:#fff}
+.mod .faixa{background:var(--verde);color:#fff;text-align:center;font-weight:800;font-size:15px;padding:7px 10px;letter-spacing:.02em}
+.mod .faixa b{font-weight:900}
+.mod .in{padding:14px 16px 16px;text-align:center}
+.mod .q{font-size:20px;font-weight:900;line-height:1.22;margin:0}
+.mod img{display:block;width:100%;border-radius:8px;margin:12px 0 0;border:1px solid var(--linha)}
+.mod .leg{font-size:17px;color:#1f2a28;margin:10px 0 0}
+/* objeção */
+.obj{font-size:25px;font-weight:900;text-align:center;line-height:1.2;margin:0 0 14px}
+.obj span{font-weight:600}
+/* não tem pegadinha */
+.razoes{list-style:none;padding:0;margin:0 0 6px}
+.razoes li{position:relative;padding-left:30px;margin:0 0 14px}
+.razoes li:before{content:"";position:absolute;left:2px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(22,163,74,.18)}
 /* garantia */
-.gar{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:24px 18px 18px;margin-top:10px}
-.selo7{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(circle at 35% 30%,#22d3c8,#0b6e68);box-shadow:0 0 0 6px #e7f7f5,0 14px 24px -10px rgba(11,110,104,.6)}
-.selo7 b{display:block;font-size:34px;line-height:1}
-.selo7 span{font:500 10px/1.2 var(--mono);letter-spacing:.12em}
-
-.nao{display:block;text-align:center;margin:18px auto 0;color:#7a8684;font-size:14.5px;text-decoration:underline;max-width:360px;line-height:1.4}
-.ps{font-size:16.5px}
-footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));text-align:center;font-size:12.5px;color:#9aa5a3}
-
-/* barra fixa: preço + botão, só */
-.fixa{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linha);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .35s ease}
+.gar{display:flex;gap:14px;align-items:flex-start;border:2px solid var(--linha);border-radius:12px;padding:16px}
+.selo{flex:none;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2fd06a,var(--verde2));color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--verde),0 10px 18px -8px rgba(0,0,0,.5)}
+.selo b{display:block;font-size:30px}.selo small{display:block;font-size:10px;letter-spacing:.08em;font-weight:800}
+/* tudo o que você leva */
+.tudo{border:3px solid var(--verde);border-radius:14px;overflow:hidden}
+.tudo .topo{background:var(--verde);color:#fff;text-align:center;padding:16px 14px}
+.tudo .topo b{display:block;font-size:22px;line-height:1.2;font-weight:900}
+.tudo .lst{padding:16px 18px 6px;margin:0;list-style:none}
+.tudo .lst li{display:flex;gap:10px;align-items:flex-start;font-size:18px;font-weight:700;line-height:1.35;margin:0 0 12px}
+.tudo .lst li svg{flex:none;width:22px;height:22px;stroke:var(--verde);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.ancora{margin:4px 18px 0;padding:12px 0 0;border-top:1px dashed #cfd8d5;text-align:center;font-size:17px;color:#1f2a28;font-weight:600}
+.ancora s{color:var(--verm);font-weight:800;text-decoration-thickness:2px}
+.preco{text-align:center;padding:10px 18px 18px}
+.preco .hoje{font-size:15px;font-weight:900;letter-spacing:.12em;color:var(--verde2)}
+.preco .val{display:flex;align-items:flex-start;justify-content:center;gap:4px;margin:2px 0 0;line-height:1}
+.preco .val .x{font-size:20px;font-weight:800;margin-top:14px}
+.preco .val .v{font-size:84px;font-weight:900;letter-spacing:-.04em;background:linear-gradient(transparent 62%,#fff200 62%)}
+.preco .val .cc{font-size:30px;font-weight:900;margin-top:10px}
+.preco .pix{font-size:17px;color:#1f2a28;font-weight:700;margin-top:4px}
+.ass{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:28px;margin:4px 0 0}
+.ps{background:#f6f8f7;border-left:4px solid var(--verde);padding:14px 16px;border-radius:0 10px 10px 0}
+.nao{display:block;text-align:center;color:#7a8583;font-size:14px;margin:18px 0 0;text-decoration:underline}
+.final{background:#0f3b37;color:#fff;border-radius:14px;padding:22px 18px 12px;margin-top:10px;text-align:center}
+.final .k{color:#7ee2a0;font-weight:900;font-size:17px}
+.final .t{font-size:30px;font-weight:900;line-height:1.05;margin:4px 0 6px;letter-spacing:-.02em}
+.final p{color:#fff;font-size:17px}
+.rod{padding:30px 18px 120px;text-align:center;font-size:12px;color:#8b9593}
+/* barra fixa */
+.fixa{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--linha);box-shadow:0 -10px 24px -12px rgba(0,0,0,.3);display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
 .fixa.on{transform:none}
-.fixa .pr{font:800 15px/1.1 'DM Sans',sans-serif;white-space:nowrap}
-.fixa .pr small{display:block;font:500 10px/1 var(--mono);letter-spacing:.12em;color:var(--t2);margin-bottom:4px}
-.fixa .btn{padding:14px 12px;font-size:15.5px;animation:none;box-shadow:0 4px 0 #0a6f69}
-@media(prefers-reduced-motion:reduce){.btn,.setas svg,.tela .sel i{animation:none}}
+.fixa .pr{flex:none;line-height:1.15}
+.fixa .pr small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--verde2)}
+.fixa .pr span{font-weight:900;font-size:16px}
+.fixa .btn{flex:1;margin:0;padding:12px 10px;box-shadow:0 4px 0 var(--verde2)}
+.fixa .btn b{font-size:16px}
 </style>
 </head>
 <body>
 
-<div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span id="nome"></span>seu ebook já está a caminho do seu WhatsApp</span></div>
+<div class="alerta">ESPERA! NÃO FECHE ESTA PÁGINA<small><span id="nome"></span>seu ebook já está a caminho do seu WhatsApp e do seu e-mail.</small></div>
+<div class="prog"><div class="tr"><i></i></div><p>PASSO 2 DE 2: COMPLETE O SEU KIT</p></div>
 
 <div class="w">
-  <div class="topo">
-    <span class="pre">ESPERA, ANTES DE ABRIR O EBOOK</span>
-    <div class="kick" style="margin-bottom:10px">Rota da Fluência · curso em vídeo</div>
-    <h1>O caminho que me deixou <span class="tl">fluente em inglês</span>, mostrado na tela, módulo por módulo</h1>
-    <p class="lead">O ebook te mostra <b>por que</b> você ainda não entende inglês. A <b>Rota da Fluência</b> te mostra <span class="mk"><b>o caminho</b></span>, módulo por módulo, com cada ideia acontecendo na tela. O mesmo caminho que me deixou fluente sem nunca ter saído do Brasil.</p>
-  </div>
+<section style="padding-top:18px">
+  <div class="par"><div><small>O EBOOK</small><span>te mostra <b>por que você trava</b></span></div><div class="r"><small>A ROTA</small><span>te mostra <b>como destravar</b></span></div></div>
+  <h1>"Você já vai ver por que <span class="tr">trava</span> no inglês. Agora conheça a <span class="v">Rota que te <span class="dt">destrava</span></span>"</h1>
+  <p class="h1sub">A rota até falar inglês sem traduzir mentalmente.</p>
+  <div class="desce" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 3v30M4 25l8 9 8-9"/></svg></div>
 
   <div class="ap">
     <span class="ap-pill"><i></i>Apresentando</span>
     <div class="ap-nome">Rota da <em>Fluência</em></div>
-    <svg class="ap-rota" viewBox="0 0 260 26" aria-hidden="true"><path d="M8 18 C 60 26, 110 4, 160 12 S 230 20, 246 8" fill="none" stroke="#12B5AC" stroke-width="2.4" stroke-dasharray="1.5 7" stroke-linecap="round"/><circle cx="8" cy="18" r="4" fill="#0B6E68"/><circle cx="246" cy="8" r="7" fill="none" stroke="#3B5BFD" stroke-width="2.4"/><circle cx="246" cy="8" r="2.8" fill="#3B5BFD"/></svg>
-    <p class="ap-sub">O curso em vídeo que vem depois do ebook: <b>10 módulos</b> mostrando, na tela, o caminho até entender inglês de verdade.</p>
+    <svg class="ap-rota" viewBox="0 0 260 26" aria-hidden="true"><path d="M8 18 C 60 26, 110 4, 160 12 S 230 20, 246 8" fill="none" stroke="#12B5AC" stroke-width="2.4" stroke-dasharray="1.5 7" stroke-linecap="round"/><circle cx="8" cy="18" r="4" fill="#0B6E68"/><circle cx="246" cy="8" r="7" fill="none" stroke="#16a34a" stroke-width="2.4"/><circle cx="246" cy="8" r="2.8" fill="#16a34a"/></svg>
+    <p class="ap-sub">O curso em vídeo que vem depois do ebook</p>
   </div>
+  <div class="heroW"><img class="hero" src="/membros/mockup-rota.webp" alt="Rota da Fluência no notebook e no celular" width="900" height="570"></div>
 
-  <!-- o produto: mockup da Rota da Fluência (capa + área de membros + celular, com o ebook junto) -->
-  <div class="mockup"><img src="/membros/mockup-rota.webp" alt="Rota da Fluência: curso em vídeo no notebook e no celular, junto do Ebook da Fluência" width="900" height="570"></div>
-  <div class="chips3"><span>10 módulos em vídeo</span><span>Celular e computador</span><span>Acesso na hora</span></div>
+  <div class="pt"><div class="pt-l"><small>ROTA COMPLETA</small><b>10 módulos em vídeo, acesso na hora</b></div><div class="pt-r"><span class="pt-x">6x</span><span class="pt-rs">R$</span><span class="pt-v">5</span><span class="pt-c">,07</span><em>ou R$ 27 à vista</em></div></div>
+  <a class="btn" href="#" data-checkout><b><svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.4 2H21l-2.2 8.2a2 2 0 0 1-1.9 1.5H8.4a2 2 0 0 1-2-1.6L4.2 2H1V0h4.8z" transform="translate(1 1)"/></svg>SIM! QUERO A ROTA DA FLUÊNCIA</b></a>
 
-  <div class="caps">
-    <div class="hd"><b>Os módulos da Rota</b><span>10 MÓDULOS</span></div>
-    <div class="cap"><span class="n">01</span><span class="t">Por que você sabe a palavra, entende a regra e mesmo assim trava na hora de falar</span></div>
-    <div class="cap"><span class="n">02</span><span class="t">O treino de ouvido que todo músico faz e nenhuma escola de inglês te ensinou</span></div>
-    <div class="cap"><span class="n">03</span><span class="t">O atalho que corta pela metade tudo o que você acha que precisa estudar</span></div>
-    <div class="cap"><span class="n">04</span><span class="t">O erro que você comete logo depois de entender uma frase (e que deixa seu ouvido parado no mesmo lugar)</span></div>
-    <div class="cap on"><span class="n">05</span><span class="t">Por que o seu cérebro traduz tudo pro português, e o momento exato em que ele para</span></div>
-    <div class="cap"><span class="n">06</span><span class="t">Quantas palavras você precisa pra conversar o resto da vida (o número vai te surpreender)</span></div>
-    <div class="cap"><span class="n">07</span><span class="t">Se o seu treino de inglês está fácil, você tem um problema</span></div>
-    <div class="cap"><span class="n">08</span><span class="t">O "nível hard": o treino que faz o americano parar de parecer rápido</span></div>
-    <div class="cap"><span class="n">09</span><span class="t">Coloquei os scripts de Friends numa calculadora, e o resultado mudou o meu jeito de ensinar</span></div>
-    <div class="cap"><span class="n">10</span><span class="t">Por que o inglês some da sua cabeça, e o que fazer pra isso nunca mais acontecer</span></div>
+  <div class="prova">
+    <div><b>420 mil</b><span>pessoas já assistiram à Rota da Fluência</span></div>
+    <div><b>10</b><span>módulos em vídeo, com tudo desenhado na tela</span></div>
+    <div><b>4 mil</b><span>alunos já treinaram com o meu método</span></div>
   </div>
+</section>
 
-  <div class="setas" style="margin-top:26px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
-  <a class="btn cta" href="#oferta">QUERO A ROTA DA FLUÊNCIA</a>
+<section style="padding-top:6px">
+  <p>O ebook é seu, de presente, e ele faz muito bem o papel dele: te mostra <b>por que</b> o seu inglês trava. Quem lê sai entendendo o problema como nunca entendeu.</p>
+  <p>E a pergunta que vem logo depois é sempre a mesma: <b>"tá, e agora, o que eu faço?"</b> A <b>Rota da Fluência</b> é a resposta. Ela começa exatamente onde o ebook termina e te mostra o caminho, módulo por módulo, desenhado na tela.</p>
+  <a class="btn" href="#" data-checkout><b>SIM! QUERO A ROTA DA FLUÊNCIA</b></a><p class="sob">6x de R$ 5,07 ou R$ 27 à vista</p>
+</section>
 
-  <section>
-    <span class="kick">Vamos ser sinceros</span>
-    <h2>Se você já estudou inglês, provavelmente reconhece pelo menos uma destas:</h2>
-    <ul class="dor">
-      <li>"Eu <em>traduzo na cabeça</em> antes de responder."</li>
-      <li>"Eu até entendo um pouquinho, mas <em>não consigo criar frases</em>."</li>
-      <li>"Eu fico nervoso e <em>me dá um branco</em>."</li>
-      <li>"No filme eles falam <em>rápido demais</em>, tudo embolado."</li>
+<div class="sep"></div>
+
+<section class="band cl">
+  <div class="kk"><span><i></i>QUEM JÁ ASSISTIU</span></div>
+  <h2>O que estão dizendo sobre a <i>Rota da Fluência</i>?</h2>
+  <div class="dep"><div class="st">★★★★★</div><p>"Estudo há uns 10 anos por conta própria, parado no nível B2, mas esse é o melhor que eu já vi, é ouro. <b>O falar nunca evoluiu. Agora eu descobri o porquê.</b> Agradeço de coração."</p></div>
+  <div class="dep"><div class="st">★★★★★</div><p>"Meu Deus do CÉU, tanto tempo tentando aprender inglês e a coisa não era como me ensinaram. <b>Essa é a maneira mais eficaz que já ouvi</b>, agora eu irei aprender de verdade."</p></div>
+  <div class="dep"><div class="st">★★★★★</div><p>"O cara deu uma aula de PNL direcionada para o aprendizado do inglês... Show!!"</p></div>
+  <div class="dep"><div class="st">★★★★★</div><p>"Excelente aula, você colocou pontos que eu precisava ouvir e ver como funciona. Eu sou muito visual, e <b>eu estou vendo claramente como aplicar.</b>"</p></div>
+  <div class="dep"><div class="st">★★★★★</div><p>"De chato essa aula não tem nada, excelente didática, fora que <b>motiva demais colocarmos isso tudo em prática.</b>"</p></div>
+  <div class="dep"><div class="st">★★★★★</div><p>"Simplesmente uma das melhores, se não, <b>a melhor aula conceitual que eu já assisti.</b>"</p></div>
+  <div class="dep"><div class="st">★★★★★</div><p>"Deem um Oscar a esse senhor! Eu aprendo assim e funciona!"</p></div>
+  <p class="vc">Como você pode ver...<br>A Rota já ajudou muita gente a destravar o inglês.<em>A pergunta é: você é o próximo?</em></p>
+</section>
+
+<section style="padding-top:4px">
+  <div class="carta">
+    <p class="mao">Deixa eu te mostrar o caminho...</p>
+    <p class="mao2">Eu gravei tudo, módulo por módulo, pra você ver o que eu vi.</p>
+    <p>Com o ebook, você vai ver que <b>o problema nunca foi você</b>. Com a Rota, você vê, na tela, o que fazer a partir de hoje. Um completa o outro.</p>
+    <p>A Rota inteira sai por <b>menos do que um lanche</b>: 6x de R$ 5,07. Você entra na hora e assiste ainda hoje.</p>
+    <a class="btn" href="#" data-checkout><b>SIM! QUERO A ROTA DA FLUÊNCIA</b></a><p class="sob">6x de R$ 5,07 ou R$ 27 à vista</p>
+  </div>
+</section>
+
+<section>
+  <div class="kk"><span><i></i>O MAPA DA ROTA</span></div>
+  <h2 style="margin-bottom:6px">10 paradas entre você e o inglês <span class="verde">destravado</span></h2>
+  <p class="c" style="margin:0 0 20px">Cada módulo é uma parada. Olha o que te espera em cada uma:</p>
+  <div id="mods"></div>
+  <a class="btn" href="#" data-checkout><b>SIM! QUERO A ROTA COMPLETA</b></a><p class="sob">6x de R$ 5,07 ou R$ 27 à vista</p>
+</section>
+
+<section style="padding-top:10px">
+  <p>Agora, eu sei o que você provavelmente está pensando...</p>
+  <p class="obj">"Eu já tenho o ebook <span>(e não sei se tenho tempo pra um curso)</span>"</p>
+  <p>E é exatamente <b>por isso</b> que a Rota foi feita pra você.</p>
+  <p>O ebook e a Rota foram feitos pra andar juntos. O ebook responde <b>"por que eu travo?"</b>. A Rota responde <b>"e agora, o que eu faço?"</b>. Cada ideia aparece desenhada na tela no momento em que eu falo dela. <b>Você não precisa anotar nada: você vê.</b></p>
+  <p>E os módulos são curtos. Dá pra assistir um no ônibus, outro na fila, outro antes de dormir. Em poucos dias você termina a Rota inteira.</p>
+  <p>Ah, e caso você esteja se perguntando...</p>
+</section>
+
+<section class="band cl">
+  <h2>NÃO TEM PEGADINHA!</h2>
+  <div class="sep" style="margin-bottom:18px"></div>
+  <p>Eu sei que tem por aí oferta barata que depois vira cobrança todo mês no seu cartão.</p>
+  <p><b>Esta não é uma delas.</b> É um pagamento só. Sem mensalidade, sem assinatura escondida.</p>
+  <p>E se você está se perguntando por que eu cobro tão pouco, tem alguns motivos:</p>
+  <ul class="razoes">
+    <li><b>É o meu jeito de agradecer</b> por você ter pegado o ebook e me dado a chance de te mostrar o meu trabalho.</li>
+    <li><b>Eu quero que você veja resultado rápido.</b> Quando você vê o caminho funcionando, você confia em mim pros próximos passos.</li>
+    <li><b>Eu ganho no longo prazo.</b> Quem termina a Rota costuma querer continuar treinando comigo, e é aí que a gente segue junto.</li>
+  </ul>
+  <h2 style="margin-top:26px">O tempo conta...</h2>
+  <p>Este preço é <b>só pra quem acabou de pegar o ebook</b>. A Rota não está à venda em nenhum outro lugar do site. Aproveita enquanto está aqui.</p>
+</section>
+
+<section style="padding-top:0">
+  <h2>A minha garantia<br>"pode me cobrar"</h2>
+  <div class="gar"><div class="selo"><span><b>7</b><small>DIAS</small></span></div>
+    <div><p><b>Você tem 7 dias pra assistir à Rota inteira.</b> Se não gostar, por qualquer motivo, pede o reembolso direto pela plataforma de pagamento e recebe 100% de volta.</p><p style="margin:0">Sem falar comigo, sem explicar nada. O risco é todo meu. Justo?</p></div></div>
+</section>
+
+<section style="padding-top:0" id="oferta">
+  <div class="tudo">
+    <div class="topo"><b>Deixa eu te mostrar TUDO o que você leva hoje com a Rota da Fluência</b></div>
+    <ul class="lst">
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Os 10 módulos da Rota da Fluência, em vídeo</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cada ideia desenhada na tela, no momento em que eu falo dela</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Acesso na hora, pelo celular ou computador</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Assiste quantas vezes quiser, no seu ritmo</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Área exclusiva, junto com o seu ebook</li>
+      <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Garantia de 7 dias, sem perguntas</li>
     </ul>
-    <p>Nenhuma delas é falta de esforço nem falta de talento. Tem um motivo, e ele é <b>bem mais simples do que parece</b>.</p>
-    <p>Quase ninguém te conta qual é, porque ele derruba muita coisa que as escolas vendem. Na Rota da Fluência eu mostro, <b>na tela</b>, qual é esse motivo e o que muda quando você entende.</p>
-  </section>
-
-  <section>
-    <span class="kick">Por dentro da Rota</span>
-    <h2>Não é um professor falando na frente de um quadro.</h2>
-    <p>Cada ideia do ebook vira imagem na tela, no momento em que eu falo dela. Você não precisa anotar nada: <b>você vê</b>.</p>
-
-  <!-- a edição rodando -->
-  <div class="player" aria-label="Prévia do curso">
-    <div class="tela">
-      <video src="/aula-completa/previa.mp4" poster="/aula-completa/f7.jpg" autoplay muted loop playsinline preload="auto"></video>
-      <span class="sel"><i></i>PRÉVIA DA ROTA</span>
-    </div>
-    <div class="cap-on"><small>MÓDULO 5 DE 10</small>Por que o seu cérebro traduz tudo pro português, e o momento exato em que ele para</div>
-    <div class="barra"><span class="tri"></span><span class="trilho"><b></b></span><span>HD</span></div>
-  </div>
-
-    <div class="quadro"><img src="/aula-completa/f3.jpg" alt="Quadro da aula: entender o seu primeiro episódio" loading="lazy"><div class="leg"><b>A primeira grande meta</b> que eu dou pra todo aluno, e por que ela muda tudo.</div></div>
-    <div class="quadro"><img src="/aula-completa/f8.jpg" alt="Quadro da aula: você quer rápido" loading="lazy"><div class="leg"><b>O que todo mundo quer</b>, e por que é justamente isso que trava o seu inglês.</div></div>
-    <div class="quadro"><img src="/aula-completa/f5.jpg" alt="Quadro da aula: script de Friends com a palavra you marcada" loading="lazy"><div class="leg"><b>O que eu descobri</b> quando contei as palavras dos scripts de Friends. O resultado me surpreendeu.</div></div>
-    <div class="quadro"><img src="/aula-completa/f9.jpg" alt="Quadro da aula: o mundo abre as portas" loading="lazy"><div class="leg"><b>O que acontece</b> depois que você passa por essa fase. Eu passei, e vi milhares de alunos passarem.</div></div>
-  </section>
-
-  <section>
-    <span class="kick">O que você vai descobrir</span>
-    <h2>O que nenhuma escola te contou, e a Rota da Fluência mostra:</h2>
-    <ul class="bl">
-      <li>Por que você pode <b>tirar 10 na prova de inglês e travar</b> na primeira conversa. (Não é falta de vocabulário.)</li>
-      <li>O que <b>todo músico faz com o ouvido</b> e quase ninguém faz com o inglês.</li>
-      <li>O erro que quase todo mundo comete <b>logo depois de entender um trecho</b>, e que deixa o ouvido parado no mesmo lugar.</li>
-      <li><b>Quantas palavras</b> você precisa de verdade pra conversar o resto da vida. É bem menos do que você imagina.</li>
-      <li>Por que <b>"fácil"</b> é o pior sinal que você pode sentir no seu treino.</li>
-      <li>O que eu descobri quando coloquei <b>os scripts de Friends numa calculadora de palavras</b>.</li>
-      <li>Por que dominar <b>1 episódio</b> vale mais do que assistir a uma temporada inteira.</li>
-      <li>Como eu fiquei fluente <b>sem nunca ter saído do Brasil</b>, e por que você não precisa morar fora.</li>
-    </ul>
-  </section>
-
-  <section>
-    <span class="kick">Assiste de onde quiser</span>
-    <h2>Abre no celular e assiste quantas vezes quiser.</h2>
-    <div class="cel"><span class="ilha"></span><div class="in"><img src="/aula-completa/capa-full.jpg" alt="A aula aberta no celular" loading="lazy"></div></div>
-    <p style="text-align:center;margin-top:14px">Acesso na hora, por e-mail e WhatsApp, logo depois da compra.</p>
-  </section>
-
-  <section>
-    <span class="kick">De onde a Rota nasceu</span>
-    <div class="num"><div class="g">420 mil</div><div class="s">pessoas já assistiram ao conteúdo que deu origem à Rota da Fluência.</div></div>
-    <p>A Rota é a <b>versão completa e reeditada</b>: organizada em módulos, sem enrolação e com cada ideia desenhada na tela pra você entender de primeira.</p>
-  </section>
-
-  <section>
-    <span class="kick">Quem sou eu</span>
-    <div class="quem">
-      <img src="/aula-completa/rosto.jpg" alt="Marcos Lobão" loading="lazy">
-      <div>
-        <h2 style="margin:4px 0 8px">Marcos Lobão</h2>
-        <p>Fiquei fluente em inglês <b>sem nunca ter saído do país</b>. Já trabalhei como vendedor numa empresa dos Estados Unidos, daqui do Brasil mesmo.</p>
-        <p>Hoje sou head da Fluency Route, e mais de <b>4 mil alunos</b> já treinaram com o meu método.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="kb-buy" id="oferta">
-    <div class="kb-card">
-      <span class="kb-tag">O complemento do seu ebook</span>
-      <div class="kb-mini"><img src="/membros/rota-mini.jpg" alt=""><div><b>Rota da Fluência</b><span>Curso em vídeo · 10 módulos</span></div></div>
-      <ul class="kb-lista">
-        <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Os 10 módulos da Rota, com cada ideia desenhada na tela</li>
-        <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Acesso na hora, pelo celular ou computador</li>
-        <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Assiste quantas vezes quiser, no seu ritmo</li>
-      </ul>
-      <div class="kb-preco"><span class="x"><span>6x</span><span class="rs">R$</span></span><span class="v" id="pInt">5</span><span class="c" id="pCent">,07</span></div>
-      <div class="kb-vista">ou à vista no Pix</div>
-      <div class="setas" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
-      <a class="btn cta" href="#" data-checkout>QUERO A ROTA DA FLUÊNCIA</a>
-      <div class="selos"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Compra segura</span><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Acesso imediato</span></div>
+    <p class="ancora">Em aula particular, 10 aulas custariam <s>R$ 900 ou mais</s></p>
+    <div class="preco">
+      <div class="hoje">HOJE VOCÊ LEVA TUDO POR</div>
+      <div class="val"><span class="x">6x R$</span><span class="v" id="pInt">5</span><span class="cc" id="pCent">,07</span></div>
+      <div class="pix">ou R$ 27 à vista no Pix</div>
+      <a class="btn" href="#" data-checkout><b>SIM! QUERO A ROTA DA FLUÊNCIA</b></a><p class="sob">Pagamento único · acesso na hora</p>
     </div>
   </div>
+</section>
 
-  <section style="padding-top:30px">
-    <div class="gar">
-      <div class="selo7"><div><b>7</b><span>DIAS DE<br>GARANTIA</span></div></div>
-      <h2 style="margin:6px 0 4px">Assiste. Se não gostar, o dinheiro volta.</h2>
-      <p style="margin:0">Você tem 7 dias pra assistir à Rota inteira. Se achar que não valeu, é só pedir o reembolso e você recebe 100% de volta.</p>
-    </div>
-  </section>
-
-  <section>
-    <p class="ps"><b>P.S.</b> O ebook te mostra que o problema nunca foi você. A Rota da Fluência te mostra o caminho a partir de hoje. Um sem o outro fica pela metade.</p>
-    <a class="btn cta" href="#" data-checkout>QUERO A ROTA DA FLUÊNCIA</a>
-    <a class="nao" href="#" id="nao">Não, obrigado. Prefiro ficar só com o ebook.</a>
-  </section>
+<section style="padding-top:0">
+  <p>Obrigado por ler esta página até aqui. Eu espero que você aproveite a Rota tanto quanto eu gostei de gravar.</p>
+  <p style="margin:0">Um abraço,</p>
+  <p class="ass">Marcos Lobão</p>
+  <div class="ps" style="margin-top:18px">
+    <p><b>P.S.</b> Se você é do tipo que pula direto pro final (como eu), aqui vai o resumo:</p>
+    <p><b>Você leva a Rota da Fluência, os 10 módulos em vídeo que continuam de onde o ebook parou e mostram, na tela, o caminho que me deixou fluente em inglês sem nunca sair do Brasil, por só 6x de R$ 5,07.</b></p>
+    <p>Pagamento único, sem mensalidade. E se não gostar, tem 7 dias pra pedir o dinheiro de volta.</p>
+    <p style="margin:0">Então, <u><b>toque no botão abaixo e comece ainda hoje.</b></u> Você não vai se arrepender.</p>
+  </div>
+  <div class="final">
+    <div class="k">Complete o seu kit agora:</div>
+    <div class="t">ROTA DA FLUÊNCIA</div>
+    <p>Os 10 módulos em vídeo, com acesso na hora, junto do seu ebook.</p>
+    <a class="btn" href="#" data-checkout><b>SIM! QUERO A ROTA DA FLUÊNCIA</b></a><p class="sob">Só 6x de R$ 5,07 ou R$ 27 à vista</p>
+  </div>
+  <a class="nao" href="#" id="nao">Não, obrigado. Prefiro ficar só com o ebook.</a>
+</section>
 </div>
 
-<footer>Fluency Route · Todos os direitos reservados</footer>
+<div class="rod">Fluency Route · Rota da Fluência<br>Resultados variam de pessoa pra pessoa e dependem do seu treino.</div>
 
-<div class="fixa" id="fixa"><div class="pr"><small>ROTA DA FLUÊNCIA</small><span id="fixaPreco">6x R$ 5,07</span></div><a class="btn cta" href="#" data-checkout>QUERO A ROTA</a></div>
+<div class="fixa" id="fixa"><div class="pr"><small>ROTA DA FLUÊNCIA</small><span id="fixaPreco">6x R$ 5,07</span></div><a class="btn" href="#" data-checkout><b>QUERO A ROTA</b></a></div>
+
+<script>
+// módulos: títulos de curiosidade (os mesmos da área de membros). Nunca revelar o como.
+(function(){
+  var M = [
+    'Por que você sabe a palavra, entende a regra e mesmo assim trava na hora de falar',
+    'O treino de ouvido que todo músico faz e nenhuma escola de inglês te ensinou',
+    'O atalho que corta pela metade tudo o que você acha que precisa estudar',
+    'O erro que você comete logo depois de entender uma frase (e que deixa seu ouvido parado no mesmo lugar)',
+    'Por que o seu cérebro traduz tudo pro português, e o momento exato em que ele para',
+    'Quantas palavras você precisa pra conversar o resto da vida (o número vai te surpreender)',
+    'Se o seu treino de inglês está fácil, você tem um problema',
+    'O "nível hard": o treino que faz o americano parar de parecer rápido',
+    'Coloquei os scripts de Friends numa calculadora, e o resultado mudou o meu jeito de ensinar',
+    'Por que o inglês some da sua cabeça, e o que fazer pra isso nunca mais acontecer'
+  ];
+  var lk = '<i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>';
+  var h = '<div class="rota">';
+  M.forEach(function(t, i){
+    var n = (i < 9 ? '0' : '') + (i + 1);
+    h += '<div class="pa' + (i === 9 ? ' fim' : '') + '"><span class="no">' + n + '</span><div class="cd"><div class="th"><img src="/membros/m' + n + '.jpg" alt="" loading="lazy">' + lk + '</div><div class="tx"><small>MÓDULO ' + n + '</small><b>' + t + '</b></div></div></div>';
+  });
+  h += '<div class="chega"><i><svg viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg></i>Chegada: inglês sem traduzir na cabeça</div></div>';
+  document.getElementById('mods').innerHTML = h;
+})();
+</script>
 
 <script>
 // ── preencher quando o produto existir na Kiwify ──
