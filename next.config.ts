@@ -44,6 +44,10 @@ const nextConfig: NextConfig = {
         { source: '/teste/pronto', destination: '/vsl-friends-pronto.html' },
         { source: '/ebook/pronto', destination: '/vsl-friends-pronto.html' },
         { source: '/ebook/pronto-sl', destination: '/vsl-semlead-pronto.html' },
+        // 10/12 (Marcos): oferta R$27 'Rota da Fluência' (curso em vídeo, Kiwify y3yjhRN) = obrigado do ebook
+        { source: '/ebook/curso', destination: '/aula-completa.html' },
+        // 10/12 (Marcos): área de membros SÓ do funil do ebook (ebook + Curso em Vídeo; o app como próximo degrau). ?l=<id do lead>
+        { source: '/membros', destination: '/membros.html' },
         // 10/12 (Marcos): obrigado = anúncio campeão app-g2-hook como post + "Saiba mais" → /friends (A/B com pronto-sl, chave eb_ab2)
         { source: '/ebook/feed', destination: '/ebook-feed.html' },
         // 10/12 (Marcos): PÁGINA ÚNICA cadastro → anúncio (play no toque do envio) → VSL Friends (play no toque do Saiba mais). scripts/gerar-ebook-feed-unica.js

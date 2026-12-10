@@ -430,7 +430,10 @@ export async function POST(req: NextRequest) {
     // 09/12/2026: o EBOOK DA FLUÊNCIA (low ticket R$19) tem pixel PRÓPRIO (3873282292821989) e webhook próprio
     // (/api/ebook-kiwify-webhook). Venda dele NUNCA entra aqui: senão vira Purchase no pixel 938 do curso
     // (suja a bidcap e põe o comprador do ebook no público de exclusão "compradores") e dispara recuperação do curso.
-    if (/ebook/i.test(String(body.Product?.product_name || body.product_name || ''))) {
+    // 10/12/2026: a "Rota da Fluência" de R$27 (curso em vídeo do funil do ebook, Kiwify 0e9bc1f0-f4b6-11f1-a341-bb7cafa9bfee)
+    // também é low ticket do funil do ebook: vai pro /api/ebook-kiwify-webhook. Reconhecida pelo ID (o nome não tem "ebook").
+    if (String(body.Product?.product_id || body.product_id || '') === '0e9bc1f0-f4b6-11f1-a341-bb7cafa9bfee' ||
+        /ebook/i.test(String(body.Product?.product_name || body.product_name || ''))) {
       return NextResponse.json({ ok: true, skipped: 'ebook_low_ticket' })
     }
 

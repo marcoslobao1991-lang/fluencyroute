@@ -15,7 +15,9 @@ import { createHash } from 'crypto'
 
 const SUPA_URL = 'https://petrtewismhpzidcmmwb.supabase.co'
 const TOKEN = '589d66e6e7feb02b61ea03a3338f8170'
-const PRODUTO = 'Ebook da Fluência'
+const EBOOK = 'Ebook da Fluência'
+const ROTA27_ID = '0e9bc1f0-f4b6-11f1-a341-bb7cafa9bfee' // produto Kiwify "Rota da Fluência" R$27 (o nome não tem "ebook": reconhecido pelo ID)
+const CURSO = 'Curso em Vídeo do Ebook da Fluência' // rótulo INTERNO em orders (o /api/membros libera por ele); nome público = Rota da Fluência. 10/12: R$27, Kiwify y3yjhRN, só cobra; entrega = nossa área /membros
 
 export async function POST(req: NextRequest) {
   const key = process.env.SUPABASE_SERVICE_KEY
@@ -29,9 +31,13 @@ export async function POST(req: NextRequest) {
 
   // trava de produto: webhook com escopo errado não pode misturar outro produto
   const productName = String(body.Product?.product_name || body.Product?.name || body.product_name || '')
-  if (!/ebook/i.test(productName)) {
+  const productId = String(body.Product?.product_id || body.product_id || '')
+  const ehRota27 = productId === ROTA27_ID
+  if (!ehRota27 && !/ebook/i.test(productName)) {
     return NextResponse.json({ ok: true, skipped: 'outro_produto', product: productName.slice(0, 60) })
   }
+  const ehCurso = ehRota27 || /curso em v[ií]deo/i.test(productName)
+  const PRODUTO = ehCurso ? CURSO : EBOOK
 
   const orderId = String(body.order_id || body.Order?.order_id || '')
   if (!orderId) return NextResponse.json({ error: 'no order_id' }, { status: 400 })
@@ -80,7 +86,7 @@ export async function POST(req: NextRequest) {
       utm_content: tp.utm_content || null,
       utm_term: tp.utm_term || null,
       vturb_sck: tp.sck || s1,
-      attribution_source: 'kiwify_ebook',
+      attribution_source: ehCurso ? 'kiwify_curso_ebook' : 'kiwify_ebook',
     }),
   })
   if (ins.status === 409) return NextResponse.json({ ok: true, deduped: true })
@@ -95,7 +101,7 @@ export async function POST(req: NextRequest) {
     headers: { ...headers, Prefer: 'return=minimal' },
     body: JSON.stringify({
       funnel: 'ebook',
-      page: 'obrigado',
+      page: ehCurso ? 'curso' : 'obrigado',
       event: 'purchase',
       detail: `kiwify:${orderId}`,
       value: valueCents ? valueCents / 100 : null,
@@ -137,9 +143,9 @@ export async function POST(req: NextRequest) {
     const ev = {
       event_name: 'Purchase',
       event_time: Math.floor(Date.now() / 1000),
-      event_id: `eb_${orderId}`,
+      event_id: `${ehCurso ? 'cv' : 'eb'}_${orderId}`,
       action_source: 'website',
-      event_source_url: 'https://fluencyroute.com.br/ebook/comprar',
+      event_source_url: ehCurso ? 'https://fluencyroute.com.br/ebook/curso' : 'https://fluencyroute.com.br/ebook/comprar',
       user_data: ud,
       custom_data: { value: valueCents / 100, currency: 'BRL', content_name: PRODUTO, order_id: orderId },
     }
@@ -156,6 +162,14 @@ export async function POST(req: NextRequest) {
     }).catch(() => null)
   } catch (e: any) {
     capi = { error: e?.message }
+  }
+
+  // entrega do CURSO: a área de membros do funil (/membros?l=<id do lead>). Reusa o lead do ebook do mesmo e-mail
+  // (o curso aparece junto do ebook); quem comprou sem ser lead ganha um lead novo (source curso_ebook) e o ebook junto.
+  if (ehCurso) {
+    let entrega: any = null
+    try { entrega = await entregaCurso(headers, c, tp) } catch (e: any) { entrega = e?.message }
+    return NextResponse.json({ ok: true, capi, entrega })
   }
 
   // entrega do ebook: mesmo e-mail da captura grátis, com o link do leitor (id novo por compra)
@@ -176,4 +190,40 @@ export async function POST(req: NextRequest) {
 const PIXEL_ID = '3873282292821989' // EBOOK DA FLUÊNCIA (BM 171646312587574), separado do curso de propósito
 function hash(v: string) {
   return createHash('sha256').update(String(v).toLowerCase().trim()).digest('hex')
+}
+
+// ── entrega do Curso em Vídeo: acha (ou cria) o lead do e-mail e manda o link da área de membros
+async function entregaCurso(headers: Record<string, string>, c: Record<string, any>, tp: Record<string, any>) {
+  const email = String(c.email || '').toLowerCase().trim()
+  if (!email) return 'sem_email'
+  const nomeCompleto = String(c.full_name || c.first_name || '').trim()
+  let id = ''
+  const r = await fetch(`${SUPA_URL}/rest/v1/quiz_leads?email=eq.${encodeURIComponent(email)}&source=in.(ebook_fluencia,curso_ebook)&select=id&order=created_at.desc&limit=1`, { headers })
+  const a = r.ok ? await r.json().catch(() => []) : []
+  if (Array.isArray(a) && a[0]?.id) id = a[0].id
+  if (!id) {
+    id = crypto.randomUUID()
+    await fetch(`${SUPA_URL}/rest/v1/quiz_leads`, {
+      method: 'POST', headers: { ...headers, Prefer: 'return=minimal' },
+      body: JSON.stringify({ id, source: 'curso_ebook', email, name: nomeCompleto || null, phone: String(c.mobile || c.phone || '').replace(/\D/g, '') || null,
+        utms: { utm_source: tp.utm_source || '', utm_campaign: tp.utm_campaign || '', utm_content: tp.utm_content || '' } }),
+    }).catch(() => null)
+  }
+  const link = `https://fluencyroute.com.br/membros?l=${id}&utm_source=email&utm_medium=curso_d0`
+  const primeiro = nomeCompleto.split(/\s+/)[0] || ''
+  if (!process.env.RESEND_API_KEY) return { id, email: 'sem_resend' }
+  const html = `<!doctype html><html><body style="margin:0;background:#fcfbf8;font-family:-apple-system,'Segoe UI',sans-serif;color:#1d1b18">
+  <div style="max-width:480px;margin:0 auto;padding:32px 24px">
+    <p style="font-weight:900;letter-spacing:3px;font-size:12px">FLUENCY <span style="color:#12B5AC">ROUTE</span></p>
+    <h1 style="font-size:24px;font-weight:900;line-height:1.25;margin:22px 0 10px">${primeiro ? primeiro + ', a' : 'A'} Rota da Fluência está liberada.</h1>
+    <p style="font-size:16px;color:#5b5750;line-height:1.6">Os 10 módulos em vídeo já estão na sua área de membros, junto do Ebook da Fluência. Abre no celular ou no computador, sem senha: é só tocar no botão.</p>
+    <a href="${link}" style="display:inline-block;margin:18px 0;background:#0B6E68;color:#fff;font-weight:900;font-size:16px;padding:16px 28px;border-radius:12px;text-decoration:none">ENTRAR NA MINHA ÁREA</a>
+    <p style="font-size:14px;color:#5b5750;line-height:1.6">Guarde este e-mail: o botão é a sua chave de acesso.<br>Marcos Lobão · Fluency Route</p>
+  </div></body></html>`
+  const e = await fetch('https://api.resend.com/emails', {
+    method: 'POST', headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: 'Marcos · Fluency Route <contato@acesso.fluencyroute.com.br>', to: [email],
+      subject: primeiro ? `${primeiro}, a Rota da Fluência está liberada` : 'A Rota da Fluência está liberada', html }),
+  }).catch(() => null)
+  return { id, email: e ? e.status : 'falhou' }
 }

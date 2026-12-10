@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<script>/* 10/12 (Marcos): A/B do anúncio do ebook (?fluxo=vsl), fixo por aparelho (chave eb_ab2). Braço feed = PÁGINA ÚNICA /ebook/unica (cadastro, anúncio app-g2-hook tocando no toque do envio, Saiba mais = play da VSL Friends no mesmo toque). Braço sl = esta captura → /ebook/pronto-sl. ?ty=feed|sl força. */(function(){try{var q=new URLSearchParams(location.search);if(q.get('fluxo')!=='vsl')return;/* 10/12 (Marcos): A/B DESLIGADO, 100% vai pra página única (anúncio → VSL Friends). ?ty=sl ainda abre a captura → VSL longa pra conferir. */if(q.get('ty')!=='sl')location.replace('/ebook/unica'+location.search)}catch(e){}})();</script>
+<script>/* 10/12 (Marcos): A/B do anúncio do ebook (?fluxo=vsl), fixo por aparelho (chave eb_ab2). Braço feed = PÁGINA ÚNICA /ebook/unica (cadastro, anúncio app-g2-hook tocando no toque do envio, Saiba mais = play da VSL Friends no mesmo toque). Braço sl = esta captura → /ebook/pronto-sl. ?ty=feed|sl força. */(function(){try{var q=new URLSearchParams(location.search);if(q.get('fluxo')!=='vsl')return;/* 10/12 (Marcos): A/B DESLIGADO, 100% vai pra página única (anúncio → VSL Friends). ?ty=sl ainda abre a captura → VSL longa pra conferir. *//* 10/12 tarde (Marcos, pode subir): obrigado = página de venda da Rota da Fluência R$27 (/ebook/curso); a página única só com ?ty=unica. */if(q.get('ty')==='unica')location.replace('/ebook/unica'+location.search)}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ebook da Fluência · grátis</title>
@@ -399,7 +399,8 @@ h2{font:900 clamp(26px,6.6vw,34px)/1.12 "DM Sans";letter-spacing:-.02em;margin:0
   function braco(){var b;try{b=localStorage.getItem('eb_ab')}catch(e){}if(b!=='f'&&b!=='s'){b=Math.random()<0.5?'f':'s';try{localStorage.setItem('eb_ab',b)}catch(e){}}return b}
   function abrir(){var p=new URLSearchParams();['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(utm[k])p.set(k,utm[k])});
     // 09/12 (Marcos): A/B encerrado, 100% VSL longa. Lead do ebook na longa: 5 de 6 aos 15 min e 2 checkouts; no Friends 1 de 7 e 1 checkout.
-    if(paraVsl){if(dados.nome)p.set('n',dados.nome);p.set('l',id);location.href='/ebook/pronto-sl?'+p.toString();return}
+    // 10/12 (Marcos): obrigado do ebook = página de venda dedicada da Rota da Fluência (R$27). Quem recusa vai pra /membros (o ebook está lá).
+    if(dados.nome)p.set('n',dados.nome);p.set('l',id);location.href='/ebook/curso?'+p.toString();return;
     p.delete('utm_term');['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(utm[k])p.set(k,utm[k])});p.set('l',id);location.href='/ebook/ler?'+p.toString()}
 
   var tf=document.getElementById('tf'),passos=[].slice.call(tf.querySelectorAll('.tf-passo')),at=0,fixo=document.getElementById('fixo');

@@ -14,7 +14,7 @@ export const runtime = "nodejs";
 const SITE = "https://fluencyroute.com.br";
 
 function emailHtml(id: string, nome: string) {
-  const link = `${SITE}/ebook/ler?utm_source=email&utm_medium=ebook_d0&l=${encodeURIComponent(id)}`;
+  const link = `${SITE}/membros?utm_source=email&utm_medium=ebook_d0&l=${encodeURIComponent(id)}`; // 10/12: o ebook entra pela área de membros do funil
   const oi = nome ? `${nome}, seu ebook chegou.` : "Seu ebook chegou.";
   return `<!doctype html><html><body style="margin:0;background:#fcfbf8;font-family:-apple-system,'Segoe UI',sans-serif;color:#1d1b18">
   <div style="max-width:480px;margin:0 auto;padding:32px 24px">
