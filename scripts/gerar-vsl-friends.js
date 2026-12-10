@@ -309,7 +309,7 @@ const js = `<script>
 // selo "Seu vídeo já começou · Toque para ouvir", e o 1º toque em QUALQUER lugar da página liga o som e volta pro começo.
 var MODO=(new URLSearchParams(location.search).get('modo')||'quiz') /* 18/11: padrão = PRESELL (quiz); ?modo=cadeado volta o anterior */;
 try{window.track&&window.track('play_modo',MODO==='quiz'?'presell':MODO)}catch(e){}
-if(MODO==='cadeado')return;
+/* 10/12 (Marcos): ?som=1 (vem do Saiba mais do /ebook/feed) = sem presell e tenta tocar COM SOM sozinho. Chrome/Android deixa (a pessoa tocou no site na página anterior); iPhone recusa e cai no cadeado de sempre. */if(new URLSearchParams(location.search).get('som')==='1'){document.documentElement.classList.remove('ps-on');var vs=document.getElementById('fr-video');var tenta=function(n){if(!vs)return;if(vs.paused&&n<60){setTimeout(function(){tenta(n+1)},250);return}vs.pause();vs.muted=false;var p=vs.play();if(p&&p.then)p.then(function(){try{track('som_auto','ok')}catch(e){}un.click()},function(){vs.muted=true;vs.play().catch(function(){});try{track('som_auto','recusado')}catch(e){}})};tenta(0);return}if(MODO==='cadeado')return;
 // TESTE DE OUVIDO (17/11, Marcos: "sua sugestão pra pegar mais play tá muito simples"): o play vira uma pergunta.
 // Cena real de Friends rodando sem legenda + "Você entende o que ela falou?" com 2 respostas. Qualquer resposta é o toque
 // que o navegador exige: a VSL (escondida, rodando muda por trás) começa do zero COM SOM. A resposta vai pro painel (teste_ouvido).
