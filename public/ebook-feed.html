@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seu ebook está a caminho</title>
+<meta name="robots" content="noindex">
+<link rel="preload" as="image" href="/ebook/feed-g2.jpg">
+<!-- 10/12/2026 (Marcos): página de obrigado do ebook = o anúncio campeão (app-g2-hook) como post de feed + "Saiba mais" → /friends.
+     A pessoa escolhe ir pra VSL (reenquadramento). Comentários = os mesmos da /friends (yt-comentarios.json).
+     Servida como /ebook/feed. A/B com /ebook/pronto-sl na captura (public/ebook/index.html, chave eb_ab2). -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#fafafa;color:#000;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:470px;margin:0 auto;padding:0 0 40px}
+.topo{background:#fff;padding:22px 20px 18px;text-align:center;border-bottom:1px solid #efefef}
+.topo b{display:block;font-size:clamp(18px,5.2vw,22px);font-weight:900;letter-spacing:.01em}
+.topo span{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:#555}
+.post{background:#fff;margin-top:10px;border-top:1px solid #efefef;border-bottom:1px solid #efefef}
+.cab{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.cab img{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.cab b{font-size:14px;font-weight:600}
+.cab small{display:block;font-size:12px;color:#737373;font-weight:400}
+.vid{position:relative;background:#000;aspect-ratio:9/16;max-height:78vh;margin:0 auto;cursor:pointer}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.som{position:absolute;right:10px;bottom:14px;display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.72);color:#fff;font:600 13px/1 inherit;padding:8px 12px 8px 10px;border-radius:999px;pointer-events:none;transition:opacity .25s}
+.som.off{opacity:0}
+.barra{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}
+.barra i{display:block;height:100%;width:0;background:#fff}
+.fim{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.55)}
+.fim.on{display:flex}
+.fim button{border:0;border-radius:10px;font:700 16px inherit;padding:14px 26px;cursor:pointer}
+.fim .bsm{background:#0095f6;color:#fff}
+.fim .brv{background:transparent;color:#fff;font-weight:600;font-size:14px;padding:6px}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#f0f2f5;text-decoration:none;color:#000}
+.cta p{margin:0;font-size:13px;color:#65676b;line-height:1.3}
+.cta p b{display:block;font-size:15px;color:#050505}
+.cta span{flex:none;background:#0095f6;color:#fff;font-weight:700;font-size:15px;padding:11px 20px;border-radius:8px}
+.leg{padding:10px 12px 2px;font-size:14px;line-height:1.4}
+.cm{background:#fff;margin-top:10px;padding:14px 14px 6px}
+.cm h3{font-size:13px;color:#737373;font-weight:400;margin:0 0 14px}
+.lin{display:flex;gap:10px;margin-bottom:14px}
+.av{width:30px;height:30px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.lin p{font-size:13px;line-height:1.4;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.lin p b{font-weight:600;margin-right:5px}
+.meta{display:flex;gap:14px;font-size:12px;color:#737373;margin-top:4px;font-weight:600}
+.meta button{background:none;border:0;padding:0;font:inherit;color:#737373;cursor:pointer}
+.mais{background:none;border:0;padding:0 0 10px;color:#737373;font:500 13px inherit;cursor:pointer}
+</style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','938768337634102');fbq('track','PageView');</script>
+</head><body>
+<div class="wrap">
+  <div class="topo"><b id="tit">PRONTO!</b><span>Em 5 minutos o seu ebook chega no seu e-mail.</span></div>
+
+  <div class="post">
+    <div class="cab"><img src="/ig-fluencyroute.jpg" alt=""><div><b>fluencyroute</b></div></div>
+    <div class="vid" id="vid">
+      <video id="v" src="/ebook/feed-g2.mp4" poster="/ebook/feed-g2.jpg" muted autoplay loop playsinline webkit-playsinline preload="auto"></video>
+      <div class="som" id="som"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M17 9l4 6M21 9l-4 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Toque para ouvir</div>
+      <div class="barra"><i id="bar"></i></div>
+      <div class="fim" id="fim"><button class="bsm" type="button" id="fimSm">Saiba mais</button><button class="brv" type="button" id="fimRv">Assistir de novo</button></div>
+    </div>
+    <a class="cta" id="cta" href="/friends"><p>fluencyroute.com.br<b>Truque simples pra aprender inglês com Friends</b></p><span>Saiba mais</span></a>
+  </div>
+
+  <div class="cm"><h3 id="cmTit">Comentários</h3><div id="lista"></div></div>
+</div>
+<script>
+(function(){
+'use strict';
+var SUPA='https://petrtewismhpzidcmmwb.supabase.co/rest/v1/funnel_events';
+var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBldHJ0ZXdpc21ocHppZGNtbXdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MDg3NDYsImV4cCI6MjA4OTM4NDc0Nn0.CTGC11dPKawf3tFWrEu9jXgxn2oPmPMXQS9bFcN4o10';
+var qs;try{qs=new URLSearchParams(location.search)}catch(e){qs=new URLSearchParams()}
+function uuid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}return 'x'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)}
+function sid(){try{var v=localStorage.getItem('fr_sid');if(!v){v=uuid();localStorage.setItem('fr_sid',v)}return v}catch(e){return uuid()}}
+function mudo(){try{if(qs.get('fr_no_track')==='1')localStorage.setItem('fr_no_track','1');return localStorage.getItem('fr_no_track')==='1'||/^qa/.test(qs.get('utm_source')||'')}catch(e){return false}}
+function track(ev,d){if(mudo())return;try{fetch(SUPA,{method:'POST',keepalive:true,headers:{apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({funnel:'ebook',page:'feed',event:ev,variant:'ty_feed',detail:d==null?null:String(d).slice(0,200),session_id:sid(),utm_source:qs.get('utm_source'),utm_medium:qs.get('utm_medium'),utm_campaign:qs.get('utm_campaign'),utm_content:qs.get('utm_content'),utm_term:qs.get('utm_term'),referrer:document.referrer||null,path:(location.pathname+location.search).slice(0,500),user_agent:(navigator.userAgent||'').slice(0,500)})}).catch(function(){})}catch(e){}}
+
+var n=(qs.get('n')||'').trim().split(/\s+/)[0].slice(0,20);if(n)document.getElementById('tit').textContent='PRONTO, '+n.toUpperCase()+'!';
+track('pageview','ty_feed');
+
+// Saiba mais → /friends com as UTMs do anúncio do ebook + utm_term=ebook_feed (pra separar as vendas que vêm daqui)
+var p=new URLSearchParams();['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){var v=qs.get(k);if(v)p.set(k,v)});p.set('utm_term','ebook_feed');
+var DEST='/friends?'+p.toString();
+var cta=document.getElementById('cta');cta.href=DEST;
+var V=document.getElementById('v'),som=document.getElementById('som'),bar=document.getElementById('bar'),fim=document.getElementById('fim');
+var comSom=false,marcos={},MAR=[3,10,20,30,40];
+function vai(origem){track('saiba_mais',origem+'@'+Math.round(V.currentTime||0)+(comSom?'_som':'_mudo'));setTimeout(function(){location.href=DEST},120)}
+cta.addEventListener('click',function(e){e.preventDefault();vai('barra')});
+document.getElementById('fimSm').addEventListener('click',function(e){e.stopPropagation();vai('fim')});
+document.getElementById('fimRv').addEventListener('click',function(e){e.stopPropagation();fim.classList.remove('on');V.currentTime=0;V.play().catch(function(){});track('replay')});
+document.getElementById('vid').addEventListener('click',function(){
+  if(fim.classList.contains('on'))return;
+  if(!comSom){comSom=true;V.muted=false;V.loop=false;V.currentTime=0;V.play().catch(function(){});som.classList.add('off');track('video_som');return}
+  if(V.paused){V.play().catch(function(){})}else{V.pause()}
+});
+V.addEventListener('playing',function(){if(!marcos.play){marcos.play=1;track('video_play','auto_mudo')}});
+V.addEventListener('timeupdate',function(){var d=V.duration||42.8;bar.style.width=(V.currentTime/d*100)+'%';if(!comSom)return;MAR.forEach(function(m){if(V.currentTime>=m&&!marcos[m]){marcos[m]=1;track('video_seg',String(m))}})});
+V.addEventListener('ended',function(){if(comSom){fim.classList.add('on');track('video_fim')}});
+var t=V.play();if(t&&t.catch)t.catch(function(){});
+
+// comentários: os mesmos da /friends (comentários reais do YouTube, public/yt-comentarios.json [autor, texto, curtidas])
+var CORES=['#e85d75','#4f8cc9','#9b6bd6','#f08a3c','#2bb3a3','#d6a21e','#6c7a89','#c2569b'];
+var lista=document.getElementById('lista'),tit=document.getElementById('cmTit');
+var cur;try{cur=JSON.parse(localStorage.getItem('fr_com_likes')||'{}')||{}}catch(e){cur={}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function linha(c){var h=0;for(var i=0;i<c[0].length;i++)h=(h*31+c[0].charCodeAt(i))|0;
+  var r=el('div','lin'),a=el('span','av',c[0].charAt(0).toUpperCase());a.style.background=CORES[Math.abs(h)%CORES.length];r.appendChild(a);
+  var col=el('div');col.style.cssText='min-width:0;flex:1';var p=el('p');p.appendChild(el('b',null,'@'+c[0]));
+  var longo=c[1].length>170;p.appendChild(document.createTextNode(longo?c[1].slice(0,150).replace(/\s+\S*$/,'')+'... ':c[1]));
+  if(longo){var m=el('span',null,'mais');m.style.cssText='color:#737373;cursor:pointer';m.onclick=function(){p.lastChild.remove();p.lastChild.textContent=c[1]};p.appendChild(m)}
+  col.appendChild(p);var meta=el('div','meta'),k=c[0]+'|'+c[1].slice(0,40),nn=el('span'),b=el('button');b.type='button';
+  function pinta(){var on=!!cur[k],t=c[2]+(on?1:0);nn.textContent=t>0?t+(t===1?' curtida':' curtidas'):'';cur&&(b.textContent=on?'Curtido':'Curtir');b.style.color=on?'#ed4956':'#737373'}
+  pinta();b.onclick=function(){if(cur[k])delete cur[k];else cur[k]=1;try{localStorage.setItem('fr_com_likes',JSON.stringify(cur))}catch(e){}pinta()};
+  meta.appendChild(nn);meta.appendChild(b);col.appendChild(meta);r.appendChild(col);return r}
+fetch('/yt-comentarios.json').then(function(r){return r.json()}).then(function(L){
+  var pos=0,mais=null;tit.textContent='Comentários · '+L.length;
+  function lote(q){var f=Math.min(L.length,pos+q);for(;pos<f;pos++)lista.appendChild(linha(L[pos]));
+    if(pos>=L.length){if(mais)mais.remove();return}
+    if(!mais){mais=el('button','mais');mais.type='button';mais.onclick=function(){track('com_ver_mais',String(pos));lote(10)};lista.parentNode.appendChild(mais)}
+    mais.textContent='Ver mais comentários ('+(L.length-pos)+')'}
+  lote(5);
+  try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){track('com_visto');io.disconnect()}})},{threshold:.6});io.observe(tit)}catch(e){}
+}).catch(function(){});
+})();
+</script>
+</body></html>

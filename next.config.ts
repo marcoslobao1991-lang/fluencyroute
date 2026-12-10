@@ -44,6 +44,8 @@ const nextConfig: NextConfig = {
         { source: '/teste/pronto', destination: '/vsl-friends-pronto.html' },
         { source: '/ebook/pronto', destination: '/vsl-friends-pronto.html' },
         { source: '/ebook/pronto-sl', destination: '/vsl-semlead-pronto.html' },
+        // 10/12 (Marcos): obrigado = anúncio campeão app-g2-hook como post + "Saiba mais" → /friends (A/B com pronto-sl, chave eb_ab2)
+        { source: '/ebook/feed', destination: '/ebook-feed.html' },
         // 30/11: VSL NOVA de Friends BR com a Manuela Iriany (avatar IA), teste com 5 ads dela. Gerada por scripts/gerar-vsl-friends-manuela.js. A /friends não muda.
         { source: '/friends-m', destination: '/vsl-friends-manuela.html' },
         // 23/11: cópia da /friends pro LINK DA BIO do Instagram (oferta aberta, sem presell, UTM de bio automática). Gerada por scripts/gerar-vsl-friends-bio.js

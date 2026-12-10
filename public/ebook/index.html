@@ -398,7 +398,8 @@ h2{font:900 clamp(26px,6.6vw,34px)/1.12 "DM Sans";letter-spacing:-.02em;margin:0
   function braco(){var b;try{b=localStorage.getItem('eb_ab')}catch(e){}if(b!=='f'&&b!=='s'){b=Math.random()<0.5?'f':'s';try{localStorage.setItem('eb_ab',b)}catch(e){}}return b}
   function abrir(){var p=new URLSearchParams();['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(utm[k])p.set(k,utm[k])});
     // 09/12 (Marcos): A/B encerrado, 100% VSL longa. Lead do ebook na longa: 5 de 6 aos 15 min e 2 checkouts; no Friends 1 de 7 e 1 checkout.
-    if(paraVsl){if(dados.nome)p.set('n',dados.nome);p.set('l',id);location.href='/ebook/pronto-sl?'+p.toString();return}
+    // 10/12 (Marcos): A/B fixo por aparelho (chave eb_ab2): metade /ebook/feed (anúncio app-g2-hook + Saiba mais → /friends), metade /ebook/pronto-sl. ?ty=feed|sl força.
+    if(paraVsl){if(dados.nome)p.set('n',dados.nome);p.set('l',id);var ty=qs.get('ty');if(ty!=='feed'&&ty!=='sl'){try{ty=localStorage.getItem('eb_ab2')}catch(e){}if(ty!=='feed'&&ty!=='sl'){ty=Math.random()<0.5?'feed':'sl';try{localStorage.setItem('eb_ab2',ty)}catch(e){}}}location.href=(ty==='feed'?'/ebook/feed?':'/ebook/pronto-sl?')+p.toString();return}
     p.delete('utm_term');['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(utm[k])p.set(k,utm[k])});p.set('l',id);location.href='/ebook/ler?'+p.toString()}
 
   var tf=document.getElementById('tf'),passos=[].slice.call(tf.querySelectorAll('.tf-passo')),at=0,fixo=document.getElementById('fixo');
