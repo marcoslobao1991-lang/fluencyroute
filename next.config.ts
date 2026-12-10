@@ -42,6 +42,9 @@ const nextConfig: NextConfig = {
         { source: '/friends-quiz', destination: '/vsl-friends-quiz.html' },
         // 08/12: VSL de destino do TESTE GRÁTIS guiado do app e do EBOOK (scripts/gerar-vsl-friends-pronto.js). A /friends não muda.
         { source: '/teste/pronto', destination: '/vsl-friends-pronto.html' },
+        // 10/12: CAPTURA do teste grátis (lead magnet irmão do ebook): cadastro → conta com login e senha → teste no app (public/teste-gratis.html)
+        { source: '/teste-gratis', destination: '/teste-gratis.html' },
+        { source: '/teste-de-ingles', destination: '/teste-gratis.html' },
         { source: '/ebook/pronto', destination: '/vsl-friends-pronto.html' },
         { source: '/ebook/pronto-sl', destination: '/vsl-semlead-pronto.html' },
         // 10/12 (Marcos): oferta R$27 'Rota da Fluência' (curso em vídeo, Kiwify y3yjhRN) = obrigado do ebook

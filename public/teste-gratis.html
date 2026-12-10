@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teste grátis do app de inglês com Friends · Fluency Route</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap">
+<!--
+  10/12 CAPTURA DO TESTE GRÁTIS (Marcos: "o teste grátis é a lead magnet irmã do ebook; antes dele vem uma página de captura;
+  o link que estava no anúncio vira o link que a pessoa recebe após o cadastro; recebimento e acesso premium, com senha,
+  pra pessoa sentir que já está no APP").
+  Capa (molde da capa do teste, que é o molde da presell validada da /friends) → cadastro 1 pergunta por tela
+  (e-mail → nome → WhatsApp) → /api/teste-conta cria a conta (login + senha) e manda por e-mail e WhatsApp →
+  cartão "seu acesso está pronto" → o toque em ENTRAR NO APP abre o teste já começando
+  (app.fluencyroute.com.br/teste-gratis?direto=1&l=<id>). /teste-de-ingles = ângulo "teste o seu inglês".
+  Pixel 938: PageView, TesteFormAberto, Lead (eventID tlead_<id>, dedup com a CAPI). Eventos: funnel teste, page captura.
+-->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if(!/[?&](fr_no_track|qa)=/.test(location.search)&&!navigator.webdriver){fbq('init','938768337634102');fbq('track','PageView');}
+</script>
+<style>
+:root{--bg:#FAFAF6;--ink:#111;--ink2:#666;--teal:#12B5AC;--teal2:#0B6E68;--line:#e6e5df}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100svh}
+@keyframes psIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes psPulso{0%{box-shadow:0 0 0 0 rgba(18,181,172,.55)}70%{box-shadow:0 0 0 18px rgba(18,181,172,0)}100%{box-shadow:0 0 0 0 rgba(18,181,172,0)}}
+@keyframes psSeta{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes psBoia{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(-4deg)}}
+@keyframes psChip{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes psCarimbo{from{opacity:0;transform:rotate(-3deg) scale(1.25)}to{opacity:1;transform:rotate(-3deg) scale(1)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+.capa{max-width:440px;min-height:100svh;margin:0 auto;padding:24px 22px 0;display:flex;flex-direction:column;animation:psIn .45s ease-out both}
+.topo{display:flex;align-items:center;justify-content:space-between;font:800 11px/1 'JetBrains Mono',monospace;letter-spacing:2.5px;color:var(--teal2)}
+.topo span:last-child{color:#9a9a92}
+.barra{height:6px;border-radius:9px;background:var(--line);margin-top:12px;overflow:hidden}.barra i{display:block;width:33%;height:100%;border-radius:9px;background:var(--teal)}
+.tit{margin-top:26px;text-align:center}
+.t1{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(34px,10.2vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.nivel .t1{font-size:clamp(28px,8.4vw,38px)}
+.carimbo{display:inline-block;padding:3px 12px 6px;background:var(--teal);color:#fff;border-radius:11px;box-shadow:0 8px 20px rgba(18,181,172,.35);transform:rotate(-3deg);animation:psCarimbo .5s .25s cubic-bezier(.2,1.6,.4,1) both}
+.t2{margin-top:18px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:clamp(18px,5.4vw,22px);font-weight:800;letter-spacing:-.01em}
+.friends{display:inline-block;background:#111;color:#fff;border-radius:9px;padding:6px 11px 5px;font-weight:900;letter-spacing:.14em;font-size:.86em}
+.t3{margin-top:12px;font-size:clamp(15px,4.4vw,17px);color:#555;line-height:1.4;font-weight:500}
+.t3 b{color:var(--ink)}
+.cel{position:relative;margin:24px auto 0;width:186px;flex:none}
+.cel .glow{position:absolute;inset:-30px -60px;background:radial-gradient(closest-side,rgba(18,181,172,.2),rgba(18,181,172,0));pointer-events:none}
+.fone{position:relative;width:186px;aspect-ratio:540/1168;padding:7px;border-radius:30px;background:linear-gradient(160deg,#2e2e35,#0d0d10);box-shadow:0 26px 50px rgba(0,0,0,.28),0 0 0 2px rgba(255,255,255,.5);animation:psBoia 4s ease-in-out infinite;box-sizing:content-box}
+.fone .tela{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#fff}
+.fone video,.fone img{width:100%;height:100%;object-fit:cover;display:block}
+.fone img{object-position:top}
+.fone .ilha{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:56px;height:15px;border-radius:99px;background:#000}
+.chip{position:absolute;display:flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:9px 13px 9px 10px;font:800 13px/1 Inter,sans-serif;color:#111;box-shadow:0 10px 26px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04);white-space:nowrap;animation:psChip 3s ease-in-out infinite}
+.chip i{width:22px;height:22px;border-radius:50%;background:#e3f7f5;display:flex;align-items:center;justify-content:center}
+.pe{margin-top:auto;padding:28px 22px max(14px,env(safe-area-inset-bottom));margin-left:-22px;margin-right:-22px;position:sticky;bottom:0;background:linear-gradient(rgba(250,250,246,0),var(--bg) 38%)}
+.bt{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;border:0;border-radius:18px;background:var(--teal);color:#fff;font:900 17px/1 Inter,sans-serif;letter-spacing:.01em;white-space:nowrap;padding:22px 16px;cursor:pointer;animation:psPulso 1.8s infinite;transition:transform .1s;text-decoration:none}
+.bt:active{transform:scale(.97)}.bt svg{animation:psSeta 1s ease-in-out infinite}
+.bt[disabled]{opacity:.85;animation:none}
+.nota-pe{text-align:center;font-size:12.5px;color:#8a8a82;margin-top:10px;font-weight:600}
+@media (max-height:760px){.cel{transform:scale(.82);transform-origin:top center;margin-bottom:-74px}}
+@media (max-height:660px){.cel{transform:scale(.66);margin-bottom:-138px}}
+
+/* cadastro (camada por cima, 1 pergunta por tela) */
+.cad{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+.cad.on{display:block;animation:psIn .3s ease-out both}
+.cad .in{max-width:440px;margin:0 auto;padding:24px 22px 30px}
+.voltar{border:0;background:none;padding:0;font:inherit;color:var(--teal2);letter-spacing:inherit;cursor:pointer}
+.passos{display:flex;gap:6px;margin-top:12px}.passos i{flex:1;height:6px;border-radius:9px;background:var(--line)}.passos i.on{background:var(--teal)}
+.k{margin-top:34px;font:800 12px/1 'JetBrains Mono',monospace;letter-spacing:2px;color:var(--teal2)}
+.cad h1{margin:12px 0 8px;font-size:28px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
+.cad .s{margin:0;font-size:16px;color:var(--ink2);line-height:1.45}
+.cad input{width:100%;margin-top:22px;font:600 19px Inter,sans-serif;padding:17px 16px;border-radius:14px;border:2px solid var(--teal);background:#fff;outline:none;color:var(--ink)}
+.cad input.err{border-color:#d9534f}
+.erro{color:#c0392b;font-weight:700;font-size:14px;margin-top:8px;min-height:1px}
+.cad .bt{margin-top:16px;animation:none}
+.priv{text-align:center;font-size:12.5px;color:#8a8a82;margin-top:14px;font-weight:600}
+
+/* acesso pronto (cara de app) */
+.ok{position:fixed;inset:0;z-index:30;background:var(--bg);color:var(--ink);overflow-y:auto;display:none}
+.ok.on{display:block;animation:psIn .35s ease-out both}
+.ok .in{max-width:440px;margin:0 auto;padding:30px 22px max(24px,env(safe-area-inset-bottom));min-height:100svh;display:flex;flex-direction:column}
+.marca{font:900 12px/1 Inter,sans-serif;letter-spacing:3px}.marca b{color:#4ECDC4}
+.selo{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:30px;font:800 11px/1 'JetBrains Mono',monospace;letter-spacing:2px;color:var(--teal2);background:rgba(18,181,172,.1);border:1px solid rgba(18,181,172,.3);border-radius:99px;padding:8px 12px}
+.ok h2{margin:16px 0 8px;font-size:30px;line-height:1.12;font-weight:900;letter-spacing:-.02em}
+.ok h2 em{font-style:normal;color:var(--teal2)}.marca b{color:var(--teal)}
+.ok .s{margin:0;color:var(--ink2);font-size:16px;line-height:1.5}
+.cartao{margin-top:24px;border-radius:18px;padding:20px;background:#fff;border:2px solid var(--teal);box-shadow:0 16px 30px -22px rgba(11,110,104,.7)}
+.cartao .lab{font:800 10.5px/1 'JetBrains Mono',monospace;letter-spacing:2px;color:var(--teal2)}
+.cartao .lin{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.cartao .lin:first-of-type{border-top:0;padding-top:0}
+.cartao small{display:block;font-size:12px;color:#8a8a82;margin-bottom:3px}
+.cartao b{font-size:16px;word-break:break-all}
+.cartao .senha{font:800 20px 'JetBrains Mono',monospace;letter-spacing:2px;color:var(--teal2)}
+.copia{flex:none;border:1px solid var(--line);background:#fff;color:#333;border-radius:10px;padding:8px 10px;font:700 12px Inter,sans-serif;cursor:pointer}
+.env{margin-top:14px;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2)}
+.env svg{flex:none}
+.ok .pe2{margin-top:auto;padding-top:26px}
+.ok .bt{background:var(--teal);color:#fff}
+
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:gira .8s linear infinite}
+
+/* 10/12 (Marcos): antes de entrar no app, um chat curto ENSINA a usar (no lugar do tutorial dentro do app) */
+.tour{position:fixed;inset:0;z-index:25;background:var(--bg);display:none;flex-direction:column}
+.tour.on{display:flex;animation:psIn .3s ease-out both}
+.tour .hd{flex:none;display:flex;align-items:center;gap:10px;max-width:440px;width:100%;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px;border-bottom:1px solid var(--line);background:rgba(250,250,246,.92);backdrop-filter:blur(8px)}
+.av{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,var(--teal),var(--teal2));color:#fff;display:grid;place-items:center;font:900 13px/1 Inter,sans-serif;letter-spacing:.5px;box-shadow:0 4px 12px rgba(18,181,172,.35)}
+.hd .nm{flex:1;min-width:0}.hd .nm b{display:block;font-size:15px;font-weight:800}.hd .nm span{font-size:12.5px;color:var(--teal2);font-weight:600}
+.pular{flex:none;border:0;background:none;color:#8a8a82;font:700 12.5px Inter,sans-serif;cursor:pointer;padding:6px 0}
+.msgs{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.msgs .col{max-width:440px;margin:0 auto;padding:18px 16px 0;display:flex;flex-direction:column;gap:9px}
+.esp{flex:none;height:36vh}
+/* capa high tech de Friends no topo do chat (congruência com o anúncio) */
+.hx{position:relative;display:flex;align-items:center;gap:16px;margin:0 0 8px;padding:18px 16px;border-radius:22px;overflow:hidden;background:radial-gradient(80% 90% at 25% 50%,rgba(18,181,172,.30),rgba(109,63,242,.10) 55%,rgba(255,255,255,0) 85%),#fff;border:1px solid #d9ecea;box-shadow:0 18px 34px -24px rgba(11,60,56,.6);animation:psIn .4s ease-out both}
+.hx-g{position:absolute;inset:0;background-image:linear-gradient(rgba(11,110,104,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(11,110,104,.08) 1px,transparent 1px);background-size:20px 20px;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent);pointer-events:none}
+.hx-v{position:absolute;left:0;right:0;height:40px;top:-10%;background:linear-gradient(rgba(18,181,172,0),rgba(18,181,172,.16),rgba(18,181,172,0));animation:hxV 3.6s linear infinite;pointer-events:none}
+@keyframes hxV{to{top:110%}}
+.hx-p{position:relative;flex:none;width:92px;border-radius:12px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 16px 30px -10px rgba(11,60,56,.55),0 0 30px rgba(18,181,172,.35);animation:hxF 4s ease-in-out infinite}
+.hx-p img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+.hx-p i{position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:translateX(-120%) skewX(-20deg);animation:hxB 3.2s ease-in-out infinite}
+@keyframes hxF{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-6px)}}
+@keyframes hxB{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+.hx-t{position:relative;min-width:0}
+.hx-t span{display:inline-flex;align-items:center;gap:7px;font:800 10.5px/1 'JetBrains Mono',monospace;letter-spacing:1.6px;color:var(--teal2);background:rgba(18,181,172,.1);border:1px solid rgba(18,181,172,.28);border-radius:99px;padding:7px 10px}
+.hx-t span b{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.hx-t strong{display:block;margin-top:10px;font:900 30px/1 Inter,sans-serif;letter-spacing:.22em;color:#111}
+.hx-t em{display:block;margin-top:7px;font-style:normal;font-size:13px;font-weight:700;color:#5b6664}
+.bl{align-self:flex-start;max-width:86%;background:#fff;border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:12px 14px;font-size:16.5px;line-height:1.45;color:#1d1d1b;box-shadow:0 6px 16px -12px rgba(0,0,0,.25);animation:psIn .28s ease-out both}
+.bl b{color:var(--ink)}
+.bl .n{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:7px;border-radius:7px;background:var(--teal);color:#fff;font:900 12px/1 'JetBrains Mono',monospace;vertical-align:1px}
+.cel2{align-self:center;position:relative;margin:6px 0 10px;width:min(196px,calc((100svh - 190px) * 390 / 844));animation:psIn .35s ease-out both}
+.cel2 .gl{position:absolute;inset:-24px -50px;background:radial-gradient(closest-side,rgba(18,181,172,.18),rgba(18,181,172,0));pointer-events:none}
+.cel2 .fn{position:relative;padding:7px;border-radius:32px;background:linear-gradient(160deg,#2e2e35,#0d0d10);box-shadow:0 22px 44px -14px rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.6)}
+.cel2 .tl{position:relative;border-radius:25px;overflow:hidden;background:#fff;aspect-ratio:390/844}
+.cel2 .tl img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.cel2 .il{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:58px;height:16px;border-radius:99px;background:#000;z-index:2}
+.cel2 .ch{position:absolute;display:flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:9px 13px 9px 9px;font:800 12.5px/1 Inter,sans-serif;color:#111;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.04);animation:psChip 3s ease-in-out infinite;z-index:3}
+.cel2 .ch i{width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:900 11px/1 'JetBrains Mono',monospace;font-style:normal}
+.cel2 .ch.e{left:-62px}.cel2 .ch.d{right:-62px}
+.esc{align-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 10px;animation:psIn .3s ease-out both}
+.esc span{flex:1;text-align:center;font:800 13.5px/1 'JetBrains Mono',monospace;color:#555;padding:9px 0;border-radius:10px;background:#f2f4f3}
+.esc span.a{background:var(--teal);color:#fff}.esc b{flex:none;color:#b0b8b6;font-size:12px}
+.esc span:last-of-type{background:#6D3FF2;color:#fff}
+.eu{align-self:flex-end;max-width:80%;background:var(--teal);color:#fff;border-radius:18px 4px 18px 18px;padding:11px 14px;font-size:15.5px;font-weight:700;animation:psIn .25s ease-out both}
+.dig{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:14px 16px;display:flex;gap:5px}
+.dig i{width:7px;height:7px;border-radius:50%;background:#b9c4c2;animation:dg 1s infinite}.dig i:nth-child(2){animation-delay:.15s}.dig i:nth-child(3){animation-delay:.3s}
+@keyframes dg{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.resp{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:4px}
+.resp button{border:2px solid var(--teal);background:#fff;color:var(--teal2);border-radius:999px;padding:12px 18px;font:800 15.5px/1.2 Inter,sans-serif;cursor:pointer;animation:psIn .3s ease-out both}
+.resp button:active{transform:scale(.97)}
+.rota5{align-self:stretch;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 8px 12px;animation:psIn .3s ease-out both;position:relative}
+.rota5:before{content:"";position:absolute;left:9%;right:9%;top:31px;border-top:2.5px dotted #9fdcd7}
+.rota5 div{position:relative;text-align:center;font:800 10.5px/1.2 Inter,sans-serif;color:#333}
+.rota5 i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 7px;border-radius:50%;background:var(--teal);color:#fff;font:900 13px/1 'JetBrains Mono',monospace;box-shadow:0 0 0 4px var(--bg)}
+.rota5 div:last-child i{background:#6D3FF2}
+.acx{align-self:stretch;border-radius:18px;padding:16px;background:#fff;border:2px solid var(--teal);box-shadow:0 16px 30px -22px rgba(11,110,104,.7);animation:psIn .3s ease-out both}
+.acx .lab{font:800 10.5px/1 'JetBrains Mono',monospace;letter-spacing:2px;color:var(--teal2)}
+.acx .lin{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.acx .lin:first-of-type{border-top:0;padding-top:0}
+.acx small{display:block;font-size:12px;color:#8a8a82;margin-bottom:3px}.acx b{font-size:16px;word-break:break-all}
+.acx .senha{font:800 20px 'JetBrains Mono',monospace;letter-spacing:2px;color:var(--teal2)}
+.acx .copia2{flex:none;border:1px solid var(--line);background:#fff;color:#333;border-radius:10px;padding:8px 10px;font:700 12px Inter,sans-serif;cursor:pointer}
+.tour .pe3{flex:none;max-width:440px;width:100%;margin:0 auto;padding:10px 18px max(14px,env(safe-area-inset-bottom));display:none}
+.tour .pe3.on{display:block;animation:psIn .35s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="capa" id="capa">
+  <div class="topo"><span>FLUENCY ROUTE</span><span>PASSO 1 DE 3</span></div>
+  <div class="barra"><i></i></div>
+  <div class="tit">
+    <div class="t1"><span class="a1">Teste</span><span class="carimbo a2">Grátis</span></div>
+    <div class="t2"><span class="a3">do app de inglês com</span> <span class="friends">FRIENDS</span></div>
+    <p class="t3 a4">Crie sua conta e treine uma cena de verdade: <b>escuta, repete, fala igual a eles e recebe a sua nota.</b></p>
+  </div>
+  <div class="cel">
+    <div class="glow"></div>
+    <div class="fone"><div class="tela" id="tela"><video id="demo" src="/app/demo-real.mp4?v=2" poster="/app/demo-real-cena.jpg" muted autoplay playsinline preload="auto"></video></div><div class="ilha"></div></div>
+    <div class="chip" style="left:-70px;top:22%"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B6E68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></i><span class="c1">repete a cena</span></div>
+    <div class="chip" style="right:-72px;top:58%;animation-delay:1.2s"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B6E68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></i><span class="c2">treino de fala</span></div>
+  </div>
+  <div class="pe">
+    <button type="button" class="bt" id="abrir"><span>QUERO MEU ACESSO GRÁTIS</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="nota-pe">Grátis · sem cartão · acesso na hora</div>
+  </div>
+</main>
+
+<section class="cad" id="cad" aria-live="polite">
+  <div class="in">
+    <div class="topo"><button type="button" class="voltar" id="volta">‹ VOLTAR</button><span id="pn">PASSO 2 DE 3</span></div>
+    <div class="passos"><i class="on"></i><i id="b2"></i><i id="b3"></i></div>
+    <div class="k">CRIANDO A SUA CONTA</div>
+    <h1 id="q">Qual é o seu melhor e-mail?</h1>
+    <p class="s" id="qs">Ele vai ser o seu login no app.</p>
+    <form id="f" novalidate>
+      <input id="campo" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com">
+      <div class="erro" id="erro"></div>
+      <button type="submit" class="bt" id="enviar">CONTINUAR</button>
+    </form>
+    <p class="priv">Seus dados ficam só com a gente.</p>
+  </div>
+</section>
+
+<section class="tour" id="tour" aria-live="polite">
+  <div class="hd"><div class="av">FR</div><div class="nm"><b>Marcos · Fluency Route</b><span id="tst">online</span></div><button type="button" class="pular" id="pular">Pular</button></div>
+  <div class="msgs" id="msgs"><div class="col" id="col"><div class="hx"><div class="hx-g"></div><div class="hx-v"></div><div class="hx-p"><img src="/teste-gratis/poster-friends.jpg" alt="Friends"><i></i></div><div class="hx-t"><span><b></b>TESTE GRÁTIS DO APP</span><strong>FRIENDS</strong><em>Temporada 1 · Episódio 1 · Cena 1</em></div></div><div class="esp" id="esp"></div></div></div>
+  <div class="pe3" id="pe3"><a class="bt" id="entrar2" href="#"><span>ENTRAR NO APP</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="nota-pe">O seu teste: a 1ª cena de Friends · use fone, se tiver</div></div>
+</section>
+
+<section class="ok" id="ok">
+  <div class="in">
+    <div class="marca">FLUENCY <b>ROUTE</b></div>
+    <span class="selo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B6E68" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span id="selo">CONTA CRIADA</span></span>
+    <h2 id="okT">Pronto! Seu acesso ao app <em>está liberado.</em></h2>
+    <p class="s" id="okS">Guarda os seus dados de acesso: é com eles que você entra no app.</p>
+    <div class="cartao" id="cartao">
+      <div class="lab">SEUS DADOS DE ACESSO</div>
+      <div class="lin" style="margin-top:14px"><div><small>Login</small><b id="okE"></b></div></div>
+      <div class="lin" id="linSenha"><div><small>Senha</small><span class="senha" id="okP"></span></div><button type="button" class="copia" id="copia">Copiar</button></div>
+    </div>
+    <div class="env" id="env"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B6E68" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Mandei também no seu e-mail e no seu WhatsApp.</span></div>
+    <div class="pe2">
+      <a class="bt" id="entrar" href="#"><span>ENTRAR NO APP</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="nota-pe">O seu teste: a 1ª cena de Friends · use fone, se tiver</div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), NIVEL=/teste-de-ingles/.test(location.pathname)||q.get('angulo')==='nivel';
+  var QA=!!(q.get('qa')||q.get('fr_no_track')||navigator.webdriver||(q.get('utm_source')||'').indexOf('qa')===0);
+  var APP='https://app.fluencyroute.com.br/teste-gratis';
+  var SUPA='https://petrtewismhpzidcmmwb.supabase.co/rest/v1/funnel_events';
+  var ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBldHJ0ZXdpc21ocHppZGNtbXdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MDg3NDYsImV4cCI6MjA4OTM4NDc0Nn0.CTGC11dPKawf3tFWrEu9jXgxn2oPmPMXQS9bFcN4o10';
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function uuid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c=='x'?r:(r&3|8)).toString(16)})}}
+  var sid=ls('tg_sid')||uuid();ls('tg_sid',sid);
+  function ev(event,detail){if(QA)return;try{fetch(SUPA,{method:'POST',keepalive:true,headers:{apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({funnel:'teste',page:'captura',event:event,variant:NIVEL?'nivel':'app',detail:detail==null?null:String(detail).slice(0,200),session_id:sid,utm_source:q.get('utm_source'),utm_medium:q.get('utm_medium'),utm_campaign:q.get('utm_campaign'),utm_content:q.get('utm_content'),utm_term:q.get('utm_term'),fbclid:q.get('fbclid'),referrer:document.referrer||null,path:(location.pathname+location.search).slice(0,500),user_agent:(navigator.userAgent||'').slice(0,500)})}).catch(function(){})}catch(e){}}
+  function px(){if(QA||!window.fbq)return;try{fbq.apply(null,arguments)}catch(e){}}
+  function utms(){var o={};q.forEach(function(v,k){if(/^utm_|^fbclid$/.test(k))o[k]=v});if(QA&&!o.utm_source)o.utm_source='qa_captura';return o}
+  function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?m[1]:undefined}
+
+  // ângulo "teste o seu inglês" (/teste-de-ingles): mesmo teste, outra capa
+  if(NIVEL){
+    document.getElementById('capa').classList.add('nivel');
+    document.querySelector('.a1').textContent='Teste seu';document.querySelector('.a2').textContent='Inglês';document.querySelector('.a3').textContent='com o app de';
+    document.querySelector('.c1').textContent='ouvido + fala';document.querySelector('.c2').textContent='sua nota na hora';
+    document.getElementById('tela').innerHTML='<img src="https://app.fluencyroute.com.br/teste/diag.jpg" alt="">';
+    document.title='Teste seu inglês com o app de Friends · Fluency Route';
+  }else{
+    // a gravação do app roda só o trecho 6,5 a 16,5 s em laço (igual à presell da /friends)
+    var v=document.getElementById('demo'),A=6.5,B=16.5;
+    function vai(){try{v.currentTime=A;var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+    v.addEventListener('loadedmetadata',vai);v.addEventListener('ended',vai);v.addEventListener('timeupdate',function(){if(v.currentTime>B||v.currentTime<A-.5)vai()});
+  }
+  ev('visita');
+
+  var id=ls('tg_lead')||uuid();ls('tg_lead',id);
+  var dados={email:'',nome:'',zap:''},i=0;
+  var P=[
+    {k:'email',t:'Qual é o seu melhor e-mail?',s:'Ele vai ser o seu login no app.',ph:'seuemail@exemplo.com',type:'email',im:'email',ac:'email',bt:'CONTINUAR'},
+    {k:'nome',t:'Como você se chama?',s:'Pra eu te chamar pelo nome lá dentro.',ph:'Seu nome',type:'text',im:'text',ac:'given-name',bt:'CONTINUAR'},
+    {k:'zap',t:'E o seu WhatsApp?',s:'Com DDD. Eu te mando o seu acesso por lá também.',ph:'(11) 91234-5678',type:'tel',im:'tel',ac:'tel',bt:'CRIAR MINHA CONTA'}
+  ];
+  var cad=document.getElementById('cad'),campo=document.getElementById('campo'),erro=document.getElementById('erro'),enviar=document.getElementById('enviar');
+  function mostra(){var p=P[i];document.getElementById('q').textContent=p.t;document.getElementById('qs').textContent=p.s;campo.type=p.type;campo.inputMode=p.im;campo.autocomplete=p.ac;campo.placeholder=p.ph;campo.value=dados[p.k]||'';enviar.textContent=p.bt;erro.textContent='';campo.classList.remove('err');
+    document.getElementById('pn').textContent=i>=2?'PASSO 3 DE 3':'PASSO 2 DE 3';document.getElementById('b2').className=i>=1?'on':'';document.getElementById('b3').className=i>=2?'on':'';setTimeout(function(){campo.focus()},60)}
+  function manda(extra){var body=Object.assign({id:id,angulo:NIVEL?'nivel':'app',utm:utms(),fbc:ck('_fbc'),fbp:ck('_fbp'),url:location.href},dados,extra||{});
+    return fetch('/api/teste-conta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:!(extra&&extra.fim)}).then(function(r){return r.json()}).catch(function(){return{ok:false}})}
+
+  document.getElementById('abrir').onclick=function(){
+    var salvo=null;try{salvo=JSON.parse(ls('tg_acesso')||'null')}catch(e){}
+    if(salvo&&salvo.email)return acesso(salvo,true);
+    ev('form_aberto');px('trackCustom','TesteFormAberto');cad.classList.add('on');i=0;mostra()};
+  document.getElementById('volta').onclick=function(){if(i>0){i--;mostra()}else cad.classList.remove('on')};
+  document.getElementById('f').onsubmit=function(e){
+    e.preventDefault();var p=P[i],val=campo.value.trim();
+    var ok=p.k==='email'?/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val):p.k==='nome'?val.length>=2:val.replace(/\D/g,'').length>=10;
+    if(!ok){erro.textContent=p.k==='email'?'Confere o e-mail.':p.k==='nome'?'Escreve o seu nome.':'Confere o número com DDD.';campo.classList.add('err');return}
+    dados[p.k]=p.k==='email'?val.toLowerCase():val;ev('cad_'+p.k);
+    if(i<2){manda();i++;return mostra()}
+    // último passo: cria a conta
+    enviar.disabled=true;enviar.innerHTML='<span class="spin"></span>&nbsp;Criando a sua conta…';
+    var eid='tlead_'+id;px('track','Lead',{content_name:'teste_gratis_app'},{eventID:eid});
+    manda({fim:true,eventId:eid}).then(function(r){
+      enviar.disabled=false;enviar.textContent=P[2].bt;
+      var a={email:dados.email,nome:dados.nome,senha:r&&r.senha||'',aluno:!!(r&&r.aluno),wa:!!(r&&r.wa)};
+      if(a.senha||a.aluno)ls('tg_acesso',JSON.stringify(a));
+      ev('conta',r&&r.ok?(a.aluno?'aluno':'criada'):'falhou');
+      acesso(a,false)})};
+
+  function acesso(a,voltou){
+    var primeiro=(a.nome||'').split(' ')[0];
+    document.getElementById('okE').textContent=a.email;
+    if(a.aluno){
+      document.getElementById('selo').textContent='VOCÊ JÁ É ALUNO';
+      document.getElementById('okT').innerHTML=(primeiro?primeiro+', você':'Você')+' <em>já tem acesso</em> ao app.';
+      document.getElementById('okS').textContent='Entre com a sua senha de sempre. Esqueceu? Lá dentro tem "esqueci a senha".';
+      document.getElementById('linSenha').style.display='none';document.getElementById('env').style.display='none';
+      document.getElementById('entrar').href='https://app.fluencyroute.com.br/';
+    }else if(!a.senha){
+      // conta não saiu (rede ou erro): não trava a pessoa, segue pro teste
+      document.getElementById('okT').innerHTML='Pronto'+(primeiro?', '+primeiro:'')+'! <em>Seu teste está liberado.</em>';
+      document.getElementById('okS').textContent='Os seus dados de acesso chegam no seu e-mail.';
+      document.getElementById('cartao').style.display='none';document.getElementById('env').style.display='none';
+    }else{
+      document.getElementById('okT').innerHTML='Pronto'+(primeiro?', '+primeiro:'')+'! Seu acesso ao app <em>está liberado.</em>';
+      document.getElementById('okP').textContent=a.senha;
+    }
+    if(!a.aluno){var u=new URLSearchParams();q.forEach(function(v,k){if(/^utm_|^fbclid$/.test(k))u.set(k,v)});u.set('direto','1');u.set('l',id);if(NIVEL)u.set('angulo','nivel');document.getElementById('entrar').href=APP+'?'+u.toString()}
+    cad.classList.remove('on');
+    if(!voltou&&!a.aluno){tour(a,primeiro);return}
+    document.getElementById('ok').classList.add('on');window.scrollTo(0,0);
+    ev('acesso_visto',voltou?'voltou':'')}
+
+  // ---------- o chat que ensina a usar o app (antes de entrar) ----------
+  function tour(a,primeiro,rev){a=a||{};
+    var T=document.getElementById('tour'),col=document.getElementById('col'),esp=document.getElementById('esp'),box=document.getElementById('msgs');
+    var href=document.getElementById('entrar').href;document.getElementById('entrar2').href=href;
+    var dir=rev==='direto';T.classList.add('on');ev('tour_inicio',dir?'direto':rev?'revisao':'');if(rev&&!dir){document.querySelector('#entrar2 span').textContent='VOLTAR PRO APP';document.getElementById('pular').textContent='Voltar pro app'}
+    var fila=Promise.resolve(),parou=false;
+    function desce(){var u=esp.previousElementSibling;if(!u)return;var alvo=u.offsetTop+u.offsetHeight-box.clientHeight*0.62;if(alvo>box.scrollTop)box.scrollTo({top:alvo,behavior:'smooth'})}
+    function poe(el){col.insertBefore(el,esp);desce();return el}
+    function espera(ms){return new Promise(function(r){setTimeout(r,ms)})}
+    function fala(html,cls){fila=fila.then(function(){if(parou)return;var d=document.createElement('div');d.className='dig';d.innerHTML='<i></i><i></i><i></i>';poe(d);
+      var n=html.replace(/<[^>]+>/g,'').length,t=Math.min(1900,600+n*11);return espera(t).then(function(){d.remove();var b=document.createElement('div');b.className='bl'+(cls?' '+cls:'');b.innerHTML=html;poe(b);return espera(Math.min(1400,300+n*9))})});return fila}
+    function cel(src,chip,top,lado){return bloco('<div class="gl"></div><div class="fn"><div class="tl"><img src="'+src+'" alt=""></div><div class="il"></div></div>'+(chip?'<div class="ch '+(lado||'e')+'" style="top:'+top+'%"><i>'+chip[0]+'</i>'+chip[1]+'</div>':''),'cel2');fila=fila.then(function(){return espera(700)});return fila}
+    function bloco(html,cls){fila=fila.then(function(){if(parou)return;var d=document.createElement('div');d.className=cls;d.innerHTML=html;col.insertBefore(d,esp);if(cls==='cel2'){var y=d.offsetTop-14;setTimeout(function(){box.scrollTo({top:y,behavior:'smooth'})},30)}else desce();return espera(450)});return fila}
+    function pergunta(op){fila=fila.then(function(){if(parou)return;return new Promise(function(ok){var r=document.createElement('div');r.className='resp';
+      op.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){r.remove();var e=document.createElement('div');e.className='eu';e.textContent=t;poe(e);ok(t)};r.appendChild(b)});var ul=col.querySelector('.cel2:last-of-type');col.insertBefore(r,esp);if(!(ul&&ul===r.previousElementSibling))desce()})});return fila}
+    function passo(n){fila=fila.then(function(){ev('tour_passo',n)});return fila}
+    function fim(){fila=fila.then(function(){if(parou)return;document.getElementById('pe3').classList.add('on');esp.style.height='4vh';setTimeout(desce,60);ev('tour_fim')})}
+
+    if(dir){fala('Oi! O seu <b>teste grátis</b> do app de inglês com Friends já está liberado.');fala('Antes de você entrar, quero te mostrar, em 1 minuto, <b>como tirar o máximo</b> dessa experiência.');}else if(rev){fala('Bora relembrar'+(primeiro?', <b>'+primeiro+'</b>':'')+'? Em 1 minuto eu te mostro <b>o jeito certo de treinar</b> no app.');}else{
+    fala('Prontinho'+(primeiro?', <b>'+primeiro+'</b>':'')+'! Sua conta tá criada e o seu teste grátis <b>já vai começar</b>.');
+    fala('Antes de você entrar, quero te mostrar, em 1 minuto, <b>como tirar o máximo</b> dessa experiência.');}
+    fala('Porque quem entra sem saber faz o que todo mundo faz: assiste a cena uma vez, entende metade e pula pra próxima. Isso é <b>assistir</b>. Aqui a gente vai <b>treinar</b>.');
+    pergunta(['Me mostra']);
+    passo(1);
+    fala('Primeiro, o porquê. O seu problema não é vocabulário: você conhece a maioria das palavras que eles falam. O que falta é <b>ouvir essas palavras no ritmo real e reconhecer na hora</b>.');
+    fala('E isso só vem de um jeito: <b>repetindo a mesma cena</b> até o seu ouvido gravar. É como música: ninguém aprende um solo ouvindo uma vez.');
+    pergunta(['E como eu começo?']);
+    passo(2);
+    fala('<span class="n">1</span>Assiste a 1ª vez na <b>velocidade real, sem legenda</b>. Só o ouvido.');
+    fala('Se não pegar quase nada, tudo bem. É justamente aí que você descobre <b>o que o seu ouvido ainda não reconhece</b>.');
+    cel('/teste-gratis/t0-inicio.jpg',['1','velocidade real'],38,'d');
+    pergunta(['E depois da 1ª vez?']);
+    passo(3);
+    fala('<span class="n">2</span>Quando a cena termina, o app <b>desce sozinho pra 0,5x</b>. Toca em <b>Repetir</b> e escuta devagar.');
+    fala('Abre a legenda em inglês (<b>EN</b>) pra ver o que eles falaram e a tradução (<b>PT</b>) pra entender o sentido.');
+    fala('Devagar, o seu cérebro tem tempo de <b>ligar o som à palavra</b>. É isso que destrava.');
+    cel('/teste-gratis/t-1-ouvido.jpg',['2','desceu pra 0,5x'],58,'e');
+    pergunta(['E depois do 0,5x?']);
+    passo(4);
+    fala('<span class="n">3</span>Agora <b>repete muito</b>, porque aqui <b>repetição é tudo</b>. Liga o <b>Loop</b> e a cena fica repetindo sozinha, contando as suas voltas.');
+    fala('A cada volta, o que era embolado vai virando palavra. Não tem número mágico: <b>repete até ficar fácil</b>. Dá até pra deixar rodando no fone, com a tela desligada.');
+    cel('/teste-gratis/t-2-loop.jpg',['3','conta as voltas'],27,'d');
+    pergunta(['E quando ficar fácil?']);
+    passo(5);
+    fala('<span class="n">4</span>Aí você <b>sobe um degrau</b>. Sempre a mesma regra: tá difícil, repete nessa velocidade; ficou fácil, sobe pro próximo.');
+    bloco('<span class="a">0,5x</span><b>›</b><span>0,75x</span><b>›</b><span>1x</span><b>›</b><span>1,25x</span><b>›</b><span>1,5x</span>','esc');
+    fala('No 1,5x eles falam <b>mais rápido do que na série</b>. Quando você volta pro 1x, parece câmera lenta. É o músico que ensaia o solo mais rápido pra tocar fácil no palco.');
+    cel('/teste-gratis/t-3-velocidade.jpg',['4','um degrau por vez'],55,'e');
+    pergunta(['E depois de dominar a cena?']);
+    passo(6);
+    fala('<span class="n">5</span>Terminou a cena? <b>Marca o quanto você entendeu</b>. O app guarda e traz ela de volta sozinho no dia certo, um pouco antes de você esquecer.');
+    cel('/teste-gratis/t-4-espacada.jpg',['5','volta no dia certo'],70,'d');
+    pergunta(['E a parte de falar?']);
+    passo(7);
+    fala('<span class="n">6</span>Por último, o <b>Shadowing</b>: você fala junto com eles, copiando o ritmo, as pausas e a melodia. Depois segura o botão roxo, fala sozinho e a IA te dá a sua <b>nota de pronúncia</b>, palavra por palavra.');
+    fala('Fala depois de ouvir bastante: com a cena gravada no ouvido, <b>a sua boca já sabe o caminho</b>.');
+    cel('/teste-gratis/t-5-shadowing.jpg',['6','sua nota na hora'],80,'e');
+    fala('Então o caminho de cada cena é esse:');
+    bloco('<div><i>1</i>Ouvir</div><div><i>2</i>0,5x</div><div><i>3</i>Loop</div><div><i>4</i>Subir</div><div><i>5</i>Marcar</div><div><i>6</i>Falar</div>','rota5');
+    fala('No teste grátis você tem <b>a 1ª cena</b> de Friends. Meu conselho: fica nela até ficar fácil em 1,5x. <b>É assim que se treina o episódio inteiro: uma cena de cada vez, até dominar.</b>');
+    fala('E usa fone se tiver. No final, procura um lugar onde dê pra falar em voz alta.');
+    pergunta(['Bora treinar']);
+    passo(8);
+    if(dir){fala('Agora é com você. Toca no botão e começa pela cena 1. <b>Repete sem dó.</b>');fim();}else if(rev){fala('Agora volta pro app e começa pela cena 1. <b>Repete sem dó.</b>');fim();}else{
+    if(a.senha){
+      fala('Aqui estão os seus dados de acesso. Mandei também no seu e-mail e no seu WhatsApp.');
+      bloco('<div class="lab">SEUS DADOS DE ACESSO</div><div class="lin"><div><small>Login</small><b>'+a.email.replace(/</g,'')+'</b></div></div><div class="lin"><div><small>Senha</small><span class="senha">'+String(a.senha).replace(/</g,'')+'</span></div><button type="button" class="copia2">Copiar</button></div>','acx');
+      fila=fila.then(function(){var b=col.querySelector('.copia2');if(b)b.onclick=function(){try{navigator.clipboard.writeText(a.senha).then(function(){b.textContent='Copiado'})}catch(e){}}});
+    }else fala('Os seus dados de acesso chegam no seu e-mail. O seu teste já está liberado.');
+    fala('Agora é com você. Toca no botão e começa pela cena 1. <b>Repete sem dó.</b>');
+    fim();}
+    document.getElementById('pular').onclick=function(){if(rev){ev('tour_pulou',dir?'direto':'revisao');location.href=href;return}parou=true;ev('tour_pulou');col.querySelectorAll('.resp,.dig').forEach(function(x){x.remove()});T.classList.remove('on');document.getElementById('ok').classList.add('on');window.scrollTo(0,0);ev('acesso_visto','pulou_tour')};
+    document.getElementById('entrar2').addEventListener('click',function(){ev('entrar_app','tour');px('trackCustom','TesteEntrouApp')});
+  }
+  document.getElementById('copia').onclick=function(){var t=document.getElementById('okP').textContent,b=this;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado'})}catch(e){}};
+  document.getElementById('entrar').addEventListener('click',function(){ev('entrar_app');px('trackCustom','TesteEntrouApp')});
+  if(q.get('chat')){var ud=new URLSearchParams();q.forEach(function(v,k){if(/^utm_|^fbclid$/.test(k))ud.set(k,v)});ud.set('direto','1');if(NIVEL)ud.set('angulo','nivel');document.getElementById('entrar').href=APP+'?'+ud.toString();document.getElementById('capa').style.display='none';px('track','ViewContent',{content_name:'teste_gratis_chat'});tour({},'','direto')}
+  else if(q.get('tour')){var sv=null;try{sv=JSON.parse(ls('tg_acesso')||'null')}catch(e){}var lid=q.get('l')||id;var uu=new URLSearchParams();uu.set('direto','1');uu.set('l',lid);if(NIVEL)uu.set('angulo','nivel');document.getElementById('entrar').href=APP+'?'+uu.toString();tour(sv||{},sv&&sv.nome?String(sv.nome).split(' ')[0]:'',true)}
+})();
+</script>
+</body>
+</html>

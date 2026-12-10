@@ -23,7 +23,8 @@ const faixa =
   "if(/^\\/ebook/.test(location.pathname)){var n=(q.get('n')||'').trim().split(/\\s+/)[0].slice(0,20);a.textContent=n?'PRONTO, '+n.toUpperCase()+'!':'PRONTO!';" +
   // WhatsApp ainda não entrega (08/12): a faixa promete só o e-mail. Quando o WhatsApp do ebook entrar, trocar por "no seu e-mail e no seu WhatsApp".
   "b.append('Em 5 minutos o seu ebook chega no seu e-mail. Enquanto isso, ',hi('assista essa aula'),':')}" +
-  "else{var t=parseInt(q.get('nota')||'',10);a.textContent=t>0&&t<=100?'SUA NOTA: '+t:'TESTE CONCLUÍDO';" +
+  // 10/12 (Marcos): a nota do Shadowing já aparece no app; repetir na VSL é desnecessário (a faixa toda sai no /teste)
+  "else{document.getElementById('fr-hl').style.display='none';" +
   "b.append('Agora veja como treinar ',hi('o episódio inteiro'),', cena por cena:')}}catch(e){}})();</script>";
 
 const ORIGEM_TAG = "(/^\\/ebook/.test(location.pathname)?'_ebook':'_teste')";
