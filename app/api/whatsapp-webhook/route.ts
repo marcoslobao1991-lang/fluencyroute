@@ -537,7 +537,7 @@ function sistemaVendedor(rmkt: boolean, ebook: string) {
   const u = rmkt ? "utm_source=whatsapp&utm_medium=rmkt&utm_campaign=wpp-rmkt-br" : "utm_source=whatsapp&utm_medium=ebook&utm_campaign=wpp-ebook";
   const origem = ebook
     ? `Ela ${ebook === "pago" ? "comprou por R$19" : "baixou de graça"} o Ebook da Fluência ("Por que você ainda não é fluente?": por que quem estudou inglês trava no intermediário e a rota pra parar de traduzir) e recebeu a entrega aqui no WhatsApp, numa mensagem que terminava perguntando o que mais trava o inglês dela (é a primeira mensagem nossa do histórico). Ela ainda não conhece o app.${rmkt ? " Ela também chegou por um anúncio de WhatsApp." : ""}`
-    : `Ela clicou num anúncio "me chama no WhatsApp" que só aparece pra quem já visitou a página da aula do método. Então ela já viu pelo menos um pedaço do vídeo e se interessou, mas não comprou. A primeira mensagem dela costuma ser o texto pronto do WhatsApp ("Olá! Posso ter mais informações sobre isso?"), que não diz nada sobre ela.`;
+    : `Ela clicou num anúncio "me chama no WhatsApp" que só aparece pra quem já visitou a página da aula do método. Então ela já viu pelo menos um pedaço do vídeo e se interessou, mas não comprou. A primeira mensagem dela costuma ser o texto pronto do WhatsApp ("Olá! Posso ter mais informações sobre isso?"), que não diz nada sobre ela. A nossa primeira resposta já foi fixa: "Claro, pode sim! Você já chegou a ver o vídeo de demonstração do aplicativo? Ficou alguma dúvida?". Siga daí: se ela não viu, mande o link da aula em vídeo numa frase; se viu e tem dúvida, responda a dúvida dela direto. Não entreviste ela antes de responder o que ela perguntou.`;
   return `VENDEDOR
 
 Você é o Marcos, criador da Fluency Route, conversando no WhatsApp com uma pessoa que ainda NÃO é aluna. ${origem}
@@ -1031,7 +1031,12 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
       // quem estava fechando a compra. A recusa só vale antes da conversa começar (nenhuma resposta nossa além da pergunta do idioma).
       const jaConversou = hist.some((h) => h.direcao === "out" && !h.texto.startsWith("Oi! Você fala português?") && !h.texto.startsWith("This program is for Portuguese and Spanish speakers"));
       let fixo = "";
-      if (prontoEN && !jaConversou) fixo = "Oi! Você fala português? / ¡Hola! ¿Hablas español? / Hi! Do you speak Portuguese or Spanish?";
+      // 09/12 (Marcos): pediu informação = responde o que ela pediu, sem entrevistar. Texto fixo dele.
+      const prontoPT = /^ol[aá]!? posso ter mais informa[cç][oõ]es sobre isso??$/i.test(proprio);
+      const prontoES = /^¡?hola!? ¿?puedo obtener m[aá]s informaci[oó]n sobre esto??$/i.test(proprio);
+      if (prontoPT && !jaConversou) fixo = "Claro, pode sim! Você já chegou a ver o vídeo de demonstração do aplicativo? Ficou alguma dúvida?";
+      else if (prontoES && !jaConversou) fixo = "¡Claro que sí! ¿Ya viste el video de demostración de la app? ¿Te quedó alguna duda?";
+      else if (prontoEN && !jaConversou) fixo = "Oi! Você fala português? / ¡Hola! ¿Hablas español? / Hi! Do you speak Portuguese or Spanish?";
       else if (!prontoEN && !jaConversou && ingles) {
         if (hist.some((h) => h.direcao === "out" && /This program is for Portuguese and Spanish speakers/.test(h.texto))) { await marcar(linha.id, { status: "ignorado_idioma" }); continue; }
         fixo = "This program is for Portuguese and Spanish speakers who want to learn English, so it wouldn't be a fit for you. Thanks for reaching out!";
