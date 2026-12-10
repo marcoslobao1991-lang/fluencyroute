@@ -190,6 +190,14 @@ body{touch-action:pan-y}
 .sum{padding:10px 0 0;margin:0}
 .sum h2{margin-bottom:14px}
 .cap{padding:14px 0 0}
+.fig.ib{padding:0;overflow:hidden}
+.fig.ib svg{display:block;width:100%;height:auto;max-height:calc(var(--H,700px)*.62)}
+.ib-leg{display:grid;gap:10px;padding:14px 16px 16px}
+.ib-leg div{display:flex;gap:10px;align-items:flex-start}
+.ib-leg p{margin:0;font-size:.8em;line-height:1.45;color:var(--ink2)}
+.ib-leg .dot{flex-shrink:0;width:11px;height:11px;border-radius:50%;margin-top:5px}
+.ib-leg .dot.hot{background:#E8590C}
+.ib-leg .dot.cool{background:#11707A}
 .fig,.nota,.fala,.fim,.big,.cap-big,.cap h2,.sub-t{break-inside:avoid;-webkit-column-break-inside:avoid}
 .cap h2{break-after:avoid}
 .rio{max-height:calc(var(--H)*.45)}
@@ -622,24 +630,46 @@ html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transf
   <p>O subconsciente.</p>
   <p>Existem estudos que mostraram que o subconsciente chega a ser milhares de vezes mais rápido que o nosso consciente.</p>
 
-  <figure class="fig rv mx mx-cam" data-passos="300,900,1700,2700,3700,4700,5500" data-loop="9800">
-    <p class="fig-t">AS 2 CAMADAS DO SEU CÉREBRO</p>
-    <div class="mx-st">
-      <div class="mx-ouve"><span class="mx-onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span><small>VOCÊ OUVE</small>Where are you going?</span></div>
-      <div class="camadas">
-        <div class="camada c1"><b>Camada 1 · Consciente</b><small>Traduz palavra por palavra. Lenta demais pra uma conversa.</small>
-          <p class="mx-tr" aria-hidden="true"><span><b>Where</b><em>Onde</em></span><span><b>are</b><em>está</em></span><span><b>you</b><em>você</em></span><span><b>going?</b><em>indo?</em></span></p>
-          <div class="mxv"><i></i></div>
-          <p class="mx-tag ruim">… e a próxima frase já passou</p>
-        </div>
-        <div class="camada c2"><b>Camada 2 · Subconsciente</b><small>Entende direto em inglês. Nenhuma palavra passa pelo português.</small>
-          <p class="mx-ok">Where are you going?</p>
-          <div class="mxv"><i></i></div>
-          <p class="mx-tag bom">entendeu na hora, sem traduzir</p>
-        </div>
-      </div>
+  <!-- 10/12 noite (Marcos): iceberg da sales letter (carta.html) na página das 2 camadas -->
+  <figure class="fig ib">
+    <svg viewBox="0 0 400 500" role="img" aria-label="Iceberg: a ponta pequena acima da água é o consciente; a parte enorme debaixo da água é o subconsciente">
+        <defs>
+          <linearGradient id="ib-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6FBFC"/><stop offset="1" stop-color="#E4F2F5"/></linearGradient>
+          <linearGradient id="ib-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2AA9B4"/><stop offset=".45" stop-color="#11707A"/><stop offset="1" stop-color="#06323A"/></linearGradient>
+          <linearGradient id="ib-tip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEEF2"/></linearGradient>
+          <linearGradient id="ib-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFF3F2" stop-opacity=".95"/><stop offset="1" stop-color="#5FD0CB" stop-opacity=".55"/></linearGradient>
+          <linearGradient id="ib-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="400" height="150" fill="url(#ib-sky)"/>
+        <rect y="150" width="400" height="350" fill="url(#ib-sea)"/>
+        <g opacity=".22" stroke="#FFFFFF" stroke-width="1.5" fill="none">
+          <path d="M0 176 Q50 170 100 176 T200 176 T300 176 T400 176"/>
+          <path d="M0 214 Q60 208 120 214 T240 214 T360 214 T480 214"/>
+        </g>
+        <!-- corpo submerso -->
+        <polygon points="128,150 272,150 338,212 360,300 322,392 252,456 168,462 92,404 46,316 64,222" fill="url(#ib-body)"/>
+        <polygon points="128,150 200,150 176,262 92,404 46,316 64,222" fill="#FFFFFF" opacity=".16"/>
+        <polygon points="200,150 272,150 338,212 360,300 250,300" fill="#FFFFFF" opacity=".10"/>
+        <polygon points="176,262 250,300 322,392 252,456 168,462" fill="#04424A" opacity=".18"/>
+        <polygon points="128,150 272,150 338,212 360,300 322,392 252,456 168,462 92,404 46,316 64,222" fill="url(#ib-shine)"/>
+        <!-- ponta -->
+        <polygon points="160,150 182,96 204,70 226,104 240,150" fill="url(#ib-tip)" stroke="#9CC9D1" stroke-width="1.5" stroke-linejoin="round"/>
+        <polygon points="204,70 226,104 240,150 206,150" fill="#C9E4EA"/>
+        <!-- linha d'água -->
+        <line x1="0" y1="150" x2="400" y2="150" stroke="#FFFFFF" stroke-width="2.5" opacity=".9"/>
+        <!-- rótulos -->
+        <rect x="158" y="10" width="84" height="22" rx="4" fill="#E8590C"/><text x="200" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" letter-spacing="2" fill="#FFFFFF">CAMADA 1</text>
+        <text x="200" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" letter-spacing="3" fill="#E8590C">CONSCIENTE</text>
+        <rect x="158" y="206" width="84" height="22" rx="4" fill="#06323A"/><text x="200" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" letter-spacing="2" fill="#FFFFFF">CAMADA 2</text>
+        <text x="200" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" font-weight="800" letter-spacing="3.5" fill="#06323A">SUBCONSCIENTE</text>
+        <text x="200" y="280" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#06323A">onde mora a fluência</text>
+      </svg>
+    <div class="ib-leg">
+      <div><span class="dot hot"></span><p><b>Camada 1 · Consciente.</b> A ponta. Pequena, lenta, precisa pensar. É onde vai tudo que alguém te explica.</p></div>
+      <div><span class="dot cool"></span><p><b>Camada 2 · Subconsciente.</b> O resto do iceberg. Enorme, rápido, automático. É onde fica tudo que você faz sem pensar.</p></div>
     </div>
   </figure>
+
 
   <p>E é com ele que a gente faz uma série de tarefas no automático que a gente não consegue nem explicar direito o que está fazendo.</p>
   <p>A gente pode pensar em coisas simples, como andar de bicicleta ou dirigir um carro.</p>
