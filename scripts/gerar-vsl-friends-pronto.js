@@ -20,7 +20,7 @@ const faixa =
   '<span id="fr-hl-b" style="display:block;margin-top:4px;font-size:clamp(13px,3.8vw,16px)"></span></p>' +
   "<script>(function(){try{var q=new URLSearchParams(location.search),a=document.getElementById('fr-hl-a'),b=document.getElementById('fr-hl-b');" +
   "var hi=function(t){var m=document.createElement('span');m.style.cssText='color:#111;font-weight:800;background:linear-gradient(transparent 62%,#bff9ff 62%)';m.textContent=t;return m};" +
-  "if(/^\\/ebook/.test(location.pathname)){var n=(q.get('n')||'').trim().split(/\\s+/)[0].slice(0,20);a.textContent=n?'PRONTO, '+n.toUpperCase()+'!':'PRONTO!';" +
+  "if(/^\\/ebook\\/pronto/.test(location.pathname)){var n=(q.get('n')||'').trim().split(/\\s+/)[0].slice(0,20);a.textContent=n?'PRONTO, '+n.toUpperCase()+'!':'PRONTO!';" +
   // WhatsApp ainda não entrega (08/12): a faixa promete só o e-mail. Quando o WhatsApp do ebook entrar, trocar por "no seu e-mail e no seu WhatsApp".
   "b.append('Em 5 minutos o seu ebook chega no seu e-mail. Enquanto isso, ',hi('assista essa aula'),':')}" +
   // 10/12 (Marcos): a nota do Shadowing já aparece no app; repetir na VSL é desnecessário (a faixa toda sai no /teste)

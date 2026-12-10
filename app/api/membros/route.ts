@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   if (!/^[0-9a-f-]{36}$/i.test(l) || !key) return Response.json({ ok: false }, { status: 400 });
   const H = { apikey: key, Authorization: `Bearer ${key}` };
   try {
-    const r = await fetch(`${SUPA}/rest/v1/quiz_leads?id=eq.${l}&select=name,email`, { headers: H, cache: "no-store" });
+    const r = await fetch(`${SUPA}/rest/v1/quiz_leads?id=eq.${l}&select=name,email,utms`, { headers: H, cache: "no-store" });
     const rows = r.ok ? await r.json() : [];
     const lead = Array.isArray(rows) ? rows[0] : null;
     if (!lead) return Response.json({ ok: false, motivo: "lead" }, { status: 404 });
@@ -32,8 +32,10 @@ export async function GET(req: Request) {
       const a = o.ok ? await o.json() : [];
       curso = Array.isArray(a) && a.length > 0;
     }
+    // 10/12 noite: lead da campanha de COMPRA (ROTA R$27) é o braço da SLO: aulas trancadas até comprar. Os outros ganham as aulas de bônus.
+    const slo = /120257207229380321/.test(String(lead.utms?.utm_campaign || ""));
     const nome = String(lead.name || "").trim().split(/\s+/)[0] || "";
-    return Response.json({ ok: true, nome, curso }, { headers: { "Cache-Control": "no-store" } });
+    return Response.json({ ok: true, nome, curso, slo }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return Response.json({ ok: false }, { status: 500 });
   }

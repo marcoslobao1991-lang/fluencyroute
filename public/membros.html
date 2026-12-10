@@ -145,6 +145,24 @@ h2{font-size:21px;line-height:1.2;letter-spacing:-.015em;font-weight:900;margin:
 .mk-tag{position:absolute;left:14px;top:10px;font:500 10px/1 var(--mono);letter-spacing:.14em;color:#fff;background:var(--t2);padding:7px 9px;border-radius:7px}
 /* headline do produto: "Apresentando Rota da Fluência" */
 .ap{text-align:center;margin:26px 0 4px}
+.rt{font:900 30px/1.05 'DM Sans',sans-serif !important;letter-spacing:-.03em;margin-top:8px}
+.rt em{font-family:'Fraunces',serif;font-style:italic;font-weight:600;background:linear-gradient(100deg,#12B5AC,#0B6E68 45%,#3B5BFD);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.capa-rota{width:92px;height:138px;flex:none;border-radius:6px;box-shadow:0 12px 22px -10px rgba(0,0,0,.45);background:radial-gradient(120% 90% at 20% 0%,#1d6b65 0%,#0b2523 60%,#08100f 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 8px;position:relative;overflow:hidden}
+.capa-rota small{font:700 7px/1 var(--mono);letter-spacing:.14em;color:#7fe3da}
+.capa-rota b{display:block;font:900 17px/1.02 'DM Sans',sans-serif;letter-spacing:-.03em;margin:8px 0 6px}
+.capa-rota b em{display:block;font-family:'Fraunces',serif;font-style:italic;font-weight:600;color:#7fe3da}
+.capa-rota svg{width:70px;height:18px}
+.capa-rota span{position:absolute;bottom:8px;font:700 7.5px/1 var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.6);text-transform:uppercase}
+.voltar{display:inline-block;margin:18px 0 0;font-weight:800;font-size:14.5px;color:var(--t2);text-decoration:none}
+html.pg-hub #cursoOn,html.pg-hub .voltar{display:none !important}
+html.pg-curso .hub{display:none !important}
+html.braco-slo #cardRota{display:none !important}
+#trilha{display:none !important}
+.ola.hx{text-align:center;padding:30px 0 8px}
+.ola.hx h1{margin:14px 0 0;font:900 44px/1.02 'DM Sans',sans-serif;letter-spacing:-.035em;color:#16201f}
+.ola.hx h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:600;letter-spacing:-.01em;background:linear-gradient(100deg,#12B5AC,#0B6E68 45%,#3B5BFD);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.ola.hx p{margin:10px auto 0;max-width:330px;font-size:16px}
+.ola.hx p b{color:#16201f}
 .ap-pill{display:inline-flex;align-items:center;gap:7px;font:800 11.5px/1 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0B6E68;background:#fff;border:1px solid #c9ece8;border-radius:99px;padding:8px 13px;box-shadow:0 6px 16px -10px rgba(11,110,104,.5)}
 .ap-pill i{width:7px;height:7px;border-radius:50%;background:#12B5AC;box-shadow:0 0 0 4px rgba(18,181,172,.18)}
 .ap-nome{margin:14px 0 0;font:900 46px/1 'DM Sans',sans-serif;letter-spacing:-.035em;color:#16201f}
@@ -194,6 +212,16 @@ h2{font-size:21px;line-height:1.2;letter-spacing:-.015em;font-weight:900;margin:
 .miud{text-align:center;font-size:12.5px;color:#7a8684;margin:10px 0 0}
 
 /* app */
+/* 10/12 noite (Marcos): banner do App Friends logo no topo da área */
+.bnf{display:flex;align-items:center;gap:14px;margin:18px 0 4px;padding:14px;border-radius:18px;text-decoration:none;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#14524d 0%,#0b1a19 62%);box-shadow:0 14px 30px -16px rgba(11,70,65,.6);position:relative;overflow:hidden}
+.bnf:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(127,227,218,.14) 50%,transparent 60%);background-size:250% 100%;animation:bnfB 4.5s ease-in-out infinite}
+@keyframes bnfB{0%{background-position:130% 0}60%,100%{background-position:-30% 0}}
+.bnf img{width:64px;height:96px;object-fit:cover;border-radius:9px;flex:none;box-shadow:0 10px 20px -6px rgba(0,0,0,.7);transform:rotate(-3deg)}
+.bnf .t{flex:1;min-width:0}
+.bnf small{display:inline-block;font:800 10px/1 'DM Mono',monospace;letter-spacing:.14em;color:#7fe3da;border:1px solid rgba(127,227,218,.35);border-radius:99px;padding:5px 8px}
+.bnf b{display:block;font-size:17px;line-height:1.2;font-weight:900;margin:8px 0 4px}
+.bnf p{margin:0 0 10px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.72)}
+.bnf i{display:inline-block;font-style:normal;font-weight:900;font-size:12.5px;background:#7fe3da;color:#0b1a19;border-radius:10px;padding:9px 13px}
 .app{background:linear-gradient(160deg,#0f2b29,#0b1a19 70%);color:#fff;border:0}
 .app .kick{color:#7fe3da}
 .app .sub{color:rgba(255,255,255,.72)}
@@ -208,6 +236,36 @@ h2{font-size:21px;line-height:1.2;letter-spacing:-.015em;font-weight:900;margin:
 footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#9aa5a3}
 .esc{display:none}
 @media(prefers-reduced-motion:reduce){.bt.am{animation:none}}
+
+/* ===== 10/12 noite (Marcos): "deixa mais HIGH TECH" — mesma linguagem da capa do teste grátis (grade, brilho, varredura), fundo claro ===== */
+body{background:radial-gradient(70% 40% at 50% 0%,rgba(18,181,172,.14),transparent 70%),radial-gradient(50% 30% at 100% 30%,rgba(59,91,253,.07),transparent 70%),var(--fundo)}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(11,110,104,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(11,110,104,.055) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%)}
+main,header,footer{position:relative;z-index:1}
+.top{background:rgba(246,247,244,.72)}
+.ap-pill{font-family:var(--mono);letter-spacing:.2em;background:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
+.ap-pill i{animation:htPulse 1.8s ease-in-out infinite}
+@keyframes htPulse{50%{box-shadow:0 0 0 7px rgba(18,181,172,0),0 0 10px #12B5AC}}
+.ola.hx .ap-rota path{animation:htRota 1.6s linear infinite}
+@keyframes htRota{to{stroke-dashoffset:-17}}
+.card.hub,#cursoOn{position:relative;border:1px solid rgba(18,181,172,.22);background:radial-gradient(90% 120% at 0% 50%,rgba(18,181,172,.16),rgba(109,63,242,.06) 55%,rgba(255,255,255,0) 85%),rgba(255,255,255,.86);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 22px 40px -28px rgba(11,60,56,.55)}
+.card.hub:before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(11,110,104,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,110,104,.07) 1px,transparent 1px);background-size:18px 18px;-webkit-mask-image:radial-gradient(60% 90% at 15% 50%,#000,transparent);mask-image:radial-gradient(60% 90% at 15% 50%,#000,transparent)}
+.card.hub:after{content:'';position:absolute;left:0;right:0;height:46px;top:-15%;pointer-events:none;background:linear-gradient(rgba(18,181,172,0),rgba(18,181,172,.13),rgba(18,181,172,0));animation:htScan 4.2s linear infinite}
+#cardRota:after{animation-delay:1.4s}#cardApp:after{animation-delay:2.8s}
+@keyframes htScan{to{top:115%}}
+.card.hub > *{position:relative;z-index:1}
+.cv{position:relative;flex:none;border-radius:8px;overflow:hidden;transform:rotate(-3deg);box-shadow:0 0 0 2px rgba(255,255,255,.95),0 16px 28px -10px rgba(11,60,56,.55),0 0 28px rgba(18,181,172,.32);animation:htFloat 4.2s ease-in-out infinite}
+#cardRota .cv{animation-delay:-1.4s}#cardApp .cv{animation-delay:-2.8s}
+.cv > .capa-rota{display:flex !important}
+.cv > img,.cv > .capa-rota{width:92px !important;height:138px !important;object-fit:cover;border-radius:0 !important;box-shadow:none !important;margin:0}
+.cv > i{position:absolute;top:0;bottom:0;width:45%;left:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:translateX(-130%) skewX(-20deg);animation:htShine 3.4s ease-in-out infinite}
+@keyframes htFloat{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-5px)}}
+@keyframes htShine{0%{transform:translateX(-130%) skewX(-20deg)}60%,100%{transform:translateX(330%) skewX(-20deg)}}
+.card.hub .kick,#cursoOn .kick{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:10px;letter-spacing:.16em;color:var(--t2);background:rgba(18,181,172,.09);border:1px solid rgba(18,181,172,.26);border-radius:99px;padding:6px 9px}
+.card.hub .kick:before,#cursoOn .kick:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--t1);box-shadow:0 0 8px var(--t1)}
+.card.hub .barra{background:rgba(11,110,104,.09)}
+.card.hub .barra i{box-shadow:0 0 10px rgba(18,181,172,.7)}
+.card.hub .bt.cl{background:rgba(255,255,255,.7);border:1.5px solid rgba(18,181,172,.4);box-shadow:0 0 0 4px rgba(18,181,172,.06)}
+.card.hub .bt:not(.cl){background:linear-gradient(100deg,#12B5AC,#0B6E68 60%,#3B5BFD);box-shadow:0 10px 24px -10px rgba(18,181,172,.8),0 0 0 1px rgba(255,255,255,.25) inset}
 </style>
 </head>
 <body>
@@ -215,24 +273,25 @@ footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));text-align:center
 <header class="top"><div class="w"><span class="logo">FLUENCY <span>ROUTE</span></span><span class="tag">ÁREA DE MEMBROS</span></div></header>
 
 <main class="w" id="app">
-  <section class="ola">
-    <span class="kick">Sua área</span>
-    <h1 id="ola">Olá.</h1>
-    <p>Tudo o que é seu do Ebook da Fluência fica aqui. Guarde este link.</p>
+  <section class="ola hx hub">
+    <span class="ap-pill"><i></i>Sua área</span>
+    <h1 id="ola">Olá<span id="olaV"></span> <em id="olaN"></em></h1>
+    <svg class="ap-rota" viewBox="0 0 260 26" aria-hidden="true"><path d="M8 18 C 60 26, 110 4, 160 12 S 230 20, 246 8" fill="none" stroke="#12B5AC" stroke-width="2.4" stroke-dasharray="1.5 7" stroke-linecap="round"/><circle cx="8" cy="18" r="4" fill="#0B6E68"/><circle cx="246" cy="8" r="7" fill="none" stroke="#3B5BFD" stroke-width="2.4"/><circle cx="246" cy="8" r="2.8" fill="#3B5BFD"/></svg>
+    <p>O seu <b>ebook</b> e o seu <b>bônus</b> ficam aqui. Guarde este link.</p>
   </section>
 
-  <div class="trilha" id="trilha" aria-label="Seu caminho">
+  <div class="trilha hub" id="trilha" aria-label="Seu caminho">
     <div class="dg on"><span class="n">PASSO 1</span><b>Ebook da Fluência</b><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Liberado</span></div>
     <div class="dg" id="dg2"><span class="n">PASSO 2</span><b>Rota da Fluência</b><span class="st" id="st2"></span></div>
     <div class="dg trava" id="dg3" hidden><span class="n">PASSO 3</span><b>Treino com episódios</b><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>No app</span></div>
   </div>
 
   <!-- PASSO 1: EBOOK -->
-  <section class="card pad">
+  <section class="card pad hub">
     <div class="eb">
       <img src="/ebook/img/capa-1.jpg" alt="Ebook da Fluência">
       <div style="flex:1;min-width:0">
-        <span class="kick">Passo 1 · Ebook</span>
+        <span class="kick">Seu ebook</span>
         <h2 style="margin-top:6px">Ebook da Fluência</h2>
         <div class="barra"><i id="ebBar"></i></div>
         <span class="mini" id="ebPct">VOCÊ AINDA NÃO COMEÇOU</span>
@@ -241,11 +300,39 @@ footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));text-align:center
     <a class="bt cl" id="ebBtn" href="#" style="margin-top:16px" data-ev="ebook_abrir">Começar a ler</a>
   </section>
 
+  <!-- 10/12 noite (Marcos): hub = 3 capas. Rota abre a área dedicada (/membros/rota), App abre a VSL direto (/ebook/app) -->
+  <section class="card pad hub" id="cardRota">
+    <div class="eb">
+      <div class="capa-rota" aria-hidden="true"><small>BÔNUS</small><b>Rota da <em>Fluência</em></b><svg viewBox="0 0 80 20"><path d="M4 14 C 22 20, 40 2, 58 9 S 72 14, 76 6" fill="none" stroke="#7fe3da" stroke-width="2" stroke-dasharray="1.2 5" stroke-linecap="round"/><circle cx="4" cy="14" r="2.6" fill="#7fe3da"/><circle cx="76" cy="6" r="3.4" fill="none" stroke="#7fe3da" stroke-width="1.6"/></svg><span>10 aulas</span></div>
+      <div style="flex:1;min-width:0">
+        <span class="kick">Seu bônus · grátis</span>
+        <h2 class="rt" style="font-size:24px !important">Rota da <em>Fluência</em></h2>
+        <div class="barra"><i id="rtBar"></i></div>
+        <span class="mini" id="rtPct">BÔNUS LIBERADO · 10 AULAS</span>
+      </div>
+    </div>
+    <a class="bt cl" id="rtBtn" href="/membros/rota" style="margin-top:16px" data-ev="curso_abrir">Assistir aulas</a>
+  </section>
+
+  <section class="card pad hub" id="cardApp">
+    <div class="eb">
+      <img src="/membros/poster-friends.jpg" alt="Friends" style="height:138px;object-fit:cover">
+      <div style="flex:1;min-width:0">
+        <span class="kick">O próximo passo</span>
+        <h2 class="rt" style="font-size:24px !important">App <em>Friends</em></h2>
+        <p class="sub" style="margin:4px 0 0;font-size:14px;line-height:1.4">Aprenda inglês cena por cena com a série, com nota da sua pronúncia.</p>
+      </div>
+    </div>
+    <a class="bt" id="appBtn2" href="/ebook/app?utm_source=membros&amp;utm_medium=capa&amp;utm_campaign=ebook" style="margin-top:16px" data-ev="banner_app">Conhecer o app</a>
+  </section>
+
+  <a class="voltar" id="voltar" href="/membros">&lsaquo; Voltar pra sua área</a>
+
   <!-- PASSO 2: CURSO (liberado) -->
   <section class="card" id="cursoOn" hidden>
-    <div class="pad" style="padding-bottom:12px"><span class="kick">Passo 2 · Curso em vídeo</span><h2>Rota da Fluência</h2><p class="sub" id="progCurso">10 módulos</p></div>
+    <div class="pad" style="padding-bottom:12px"><span class="kick">Seu bônus · Aulas em vídeo</span><h2 class="rt">Rota da <em>Fluência</em></h2><p class="sub" id="progCurso">10 aulas</p></div>
     <div class="tela"><video id="vid" controls playsinline preload="metadata" controlslist="nodownload"></video><button class="cheia" id="cheia" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tela cheia</button></div>
-    <div class="agora"><small id="agN">MÓDULO 1 DE 10</small><b id="agT"></b></div>
+    <div class="agora"><small id="agN">AULA 1 DE 10</small><b id="agT"></b></div>
     <div class="ctrl"><button id="ant">Anterior</button><button id="feito" class="feito">Concluí este</button><button id="prox">Próximo</button></div>
     <div class="mods" id="listaOn"></div>
   </section>
@@ -307,7 +394,8 @@ footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));text-align:center
     </div>
   </section>
 
-  <!-- PASSO 3: O APP -->
+
+  <!-- PASSO 3: O APP (10/12 noite: substituído pelo banner acima, fica escondido) -->
   <section class="card pad app" id="appCard" hidden>
     <span class="kick">Passo 3 · O próximo nível</span>
     <h2 style="color:#fff">Treinar com episódios completos</h2>
@@ -344,6 +432,12 @@ footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));text-align:center
   function ev(nome, det){ if (mudo) return; try { var b = JSON.stringify({ funnel:'membros', page:'area', event:nome, detail:(det||'') + (L ? ' l=' + L : ''), session_id:sid, path:location.pathname, utm_source:q.get('utm_source')||'', utm_medium:q.get('utm_medium')||'' });
     if (!(navigator.sendBeacon && navigator.sendBeacon('/api/funnel-event', new Blob([b], {type:'application/json'})))) fetch('/api/funnel-event', {method:'POST', headers:{'Content-Type':'application/json'}, body:b, keepalive:true}); } catch (e) {} }
   var $ = function(id){ return document.getElementById(id); };
+  document.querySelectorAll('.card.hub .eb').forEach(function(eb){ var c = eb.firstElementChild; if (!c || c.classList.contains('cv')) return; var w = document.createElement('span'); w.className = 'cv'; eb.insertBefore(w, c); w.appendChild(c); w.appendChild(document.createElement('i')); });
+  var PAG_CURSO = /^\/membros\/rota/.test(location.pathname);
+  document.documentElement.classList.add(PAG_CURSO ? 'pg-curso' : 'pg-hub');
+  if (L) { $('rtBtn').href = '/membros/rota?l=' + encodeURIComponent(L); $('voltar').href = '/membros?l=' + encodeURIComponent(L); }
+  (function(){ var f = {}; try { f = JSON.parse(localStorage.getItem('mb_feitos') || '{}'); } catch (e) {} var n = Object.keys(f).length;
+    $('rtBar').style.width = (n * 10) + '%'; if (n) { $('rtPct').textContent = n + ' DE 10 AULAS FEITAS'; $('rtBtn').textContent = 'Continuar as aulas'; } })();
   var ck = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var cad = '<span class="cad"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span>';
   function n2(i){ return (i < 9 ? '0' : '') + (i + 1); }
@@ -384,21 +478,21 @@ footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));text-align:center
     $('st2').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Liberado';
     $('dg2').classList.add('on');
     $('cursoOn').hidden = false;
-    $('dg3').hidden = false; $('trilha').classList.add('tres'); $('appCard').hidden = false;
+    $('dg3').hidden = false; $('trilha').classList.add('tres'); /* appCard fica escondido: o banner do App Friends faz esse papel */
     var feitos = {}; try { feitos = JSON.parse(localStorage.getItem('mb_feitos') || '{}'); } catch (e) {}
     var at = 0; try { at = Math.min(9, Math.max(0, parseInt(localStorage.getItem('mb_atual') || '0', 10) || 0)); } catch (e) {}
     var vid = $('vid');
     function salva(){ try { localStorage.setItem('mb_feitos', JSON.stringify(feitos)); localStorage.setItem('mb_atual', String(at)); } catch (e) {} }
     function lista(){
-      $('listaOn').innerHTML = MODS.map(function(m, i){ return '<button class="mod' + (feitos[i] ? ' feito' : '') + (i === at ? ' atual' : '') + '" data-i="' + i + '"><span class="th"><img src="/membros/m' + n2(i) + '.jpg" alt="" loading="lazy"><span class="ck">' + ck + '</span></span><span class="tx"><small>' + (i === at ? 'ASSISTINDO AGORA' : 'MÓDULO ' + n2(i)) + '</small><b>' + m[0] + '</b></span></button>'; }).join('');
+      $('listaOn').innerHTML = MODS.map(function(m, i){ return '<button class="mod' + (feitos[i] ? ' feito' : '') + (i === at ? ' atual' : '') + '" data-i="' + i + '"><span class="th"><img src="/membros/m' + n2(i) + '.jpg" alt="" loading="lazy"><span class="ck">' + ck + '</span></span><span class="tx"><small>' + (i === at ? 'ASSISTINDO AGORA' : 'AULA ' + n2(i)) + '</small><b>' + m[0] + '</b></span></button>'; }).join('');
       var n = Object.keys(feitos).length;
-      $('progCurso').textContent = n ? n + ' de 10 módulos concluídos' : '10 módulos · comece pelo módulo 1';
+      $('progCurso').textContent = n ? n + ' de 10 aulas concluídas' : '10 aulas · comece pela aula 1';
     }
     function abre(i, tocar){
       at = i; salva();
       vid.src = MIDIA + 'modulo-' + n2(i) + '.mp4';
       vid.poster = '/membros/m' + n2(i) + '.jpg';
-      $('agN').textContent = 'MÓDULO ' + (i + 1) + ' DE 10';
+      $('agN').textContent = 'AULA ' + (i + 1) + ' DE 10';
       $('agT').textContent = MODS[i][0];
       $('ant').disabled = i === 0; $('prox').disabled = i === 9;
       $('feito').textContent = feitos[i] ? 'Concluído' : 'Concluí este';
@@ -417,12 +511,13 @@ footer{padding:26px 0 calc(30px + env(safe-area-inset-bottom));text-align:center
     abre(at, false);
   }
 
-  if (!L) { trancado(); ev('view', 'sem_l'); return; }
+  // 10/12 noite (Marcos): a Rota da Fluência ficou de graça pra todo lead do ebook.
+  if (!L) { liberado(); ev('view', 'sem_l'); return; }
   fetch('/api/membros?l=' + encodeURIComponent(L), { cache:'no-store' }).then(function(r){ return r.json(); }).then(function(j){
-    if (j && j.nome) $('ola').textContent = 'Olá, ' + j.nome.charAt(0).toUpperCase() + j.nome.slice(1).toLowerCase() + '.';
-    if (j && j.curso) liberado(); else trancado();
-    ev('view', j && j.curso ? 'curso' : 'sem_curso');
-  }).catch(function(){ trancado(); });
+    if (j && j.nome) { $('olaV').textContent = ','; $('olaN').textContent = j.nome.charAt(0).toUpperCase() + j.nome.slice(1).toLowerCase(); }
+    if (j && j.slo && !j.curso) { document.documentElement.classList.add('braco-slo'); var op = document.querySelector('.ola.hx p'); if (op) op.innerHTML = 'O seu <b>ebook</b> fica aqui. Guarde este link.'; $('cardApp').parentNode.insertBefore($('cursoOff'), $('cardApp')); trancado(); } else liberado();
+    ev('view', j && j.slo ? (j.curso ? 'slo_comprou' : 'slo_trancado') : 'bonus');
+  }).catch(function(){ liberado(); });
 })();
 </script>
 </body>

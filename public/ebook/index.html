@@ -400,7 +400,9 @@ h2{font:900 clamp(26px,6.6vw,34px)/1.12 "DM Sans";letter-spacing:-.02em;margin:0
   function abrir(){var p=new URLSearchParams();['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(utm[k])p.set(k,utm[k])});
     // 09/12 (Marcos): A/B encerrado, 100% VSL longa. Lead do ebook na longa: 5 de 6 aos 15 min e 2 checkouts; no Friends 1 de 7 e 1 checkout.
     // 10/12 (Marcos): obrigado do ebook = página de venda dedicada da Rota da Fluência (R$27). Quem recusa vai pra /membros (o ebook está lá).
-    if(dados.nome)p.set('n',dados.nome);p.set('l',id);location.href='/ebook/curso?'+p.toString();return;
+    // 10/12 noite (Marcos): obrigado = ÁREA DE MEMBROS (ebook + aulas da Rota de bônus grátis + capa do app Friends).
+    // EXCEÇÃO: quem vem da campanha de COMPRA (ROTA R$27, 120257207229380321) continua na SLO R$27 (/ebook/curso), pra testar se vende.
+    if(dados.nome)p.set('n',dados.nome);p.set('l',id);location.href=(/120257207229380321/.test(utm.utm_campaign||'')?'/ebook/curso?':'/membros?')+p.toString();return;
     p.delete('utm_term');['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(utm[k])p.set(k,utm[k])});p.set('l',id);location.href='/ebook/ler?'+p.toString()}
 
   var tf=document.getElementById('tf'),passos=[].slice.call(tf.querySelectorAll('.tf-passo')),at=0,fixo=document.getElementById('fixo');
