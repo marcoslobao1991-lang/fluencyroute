@@ -317,6 +317,7 @@ body{min-height:100svh}
     if(!a.aluno){var u=new URLSearchParams();q.forEach(function(v,k){if(/^utm_|^fbclid$/.test(k))u.set(k,v)});u.set('direto','1');u.set('l',id);if(NIVEL)u.set('angulo','nivel');document.getElementById('entrar').href=APP+'?'+u.toString()}
     cad.classList.remove('on');
     if(!voltou&&!a.aluno){tour(a,primeiro);return}
+    if(voltou&&!a.aluno){ev('entrar_app','voltou');location.replace(document.getElementById('entrar').href);return} // 10/12: quem volta cai direto no app, sem a tela de dados de acesso
     document.getElementById('ok').classList.add('on');window.scrollTo(0,0);
     ev('acesso_visto',voltou?'voltou':'')}
 
@@ -391,7 +392,7 @@ body{min-height:100svh}
     }else fala('Os seus dados de acesso chegam no seu e-mail. O seu teste já está liberado.');
     fala('Agora é com você. Toca no botão e começa pela cena 1. <b>Repete sem dó.</b>');
     fim();}
-    document.getElementById('pular').onclick=function(){if(rev){ev('tour_pulou',dir?'direto':'revisao');location.href=href;return}parou=true;ev('tour_pulou');col.querySelectorAll('.resp,.dig').forEach(function(x){x.remove()});T.classList.remove('on');document.getElementById('ok').classList.add('on');window.scrollTo(0,0);ev('acesso_visto','pulou_tour')};
+    document.getElementById('pular').onclick=function(){if(rev){ev('tour_pulou',dir?'direto':'revisao');location.href=href;return}parou=true;ev('tour_pulou');ev('entrar_app','pulou');px('trackCustom','TesteEntrouApp');location.href=href};/* 10/12 (Marcos): pular ia pra tela de login/senha e pedia outro toque; agora entra direto no app */
     document.getElementById('entrar2').addEventListener('click',function(){ev('entrar_app','tour');px('trackCustom','TesteEntrouApp')});
   }
   document.getElementById('copia').onclick=function(){var t=document.getElementById('okP').textContent,b=this;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copiado'})}catch(e){}};
