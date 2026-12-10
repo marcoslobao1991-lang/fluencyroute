@@ -155,6 +155,31 @@ section{padding:40px 0}
 .desce svg{width:24px;height:40px;fill:none;stroke:var(--verde);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:dz 1.6s ease-in-out infinite}
 @keyframes dz{50%{transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.desce svg{animation:none}}
+/* oferta de boas-vindas (1ª caixa) */
+.of1{margin:20px 0 0;border-radius:16px;overflow:hidden;background:#fff;border:2px solid var(--verde);box-shadow:0 18px 30px -22px rgba(17,133,59,.8)}
+.of1-t{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0f3b37;color:#fff;padding:9px 12px;font:900 11.5px/1 'DM Sans',sans-serif;letter-spacing:.1em}
+.of1-t span:first-child{display:inline-flex;align-items:center;gap:7px}
+.of1-t i{width:8px;height:8px;border-radius:50%;background:#ff5a4e;box-shadow:0 0 0 4px rgba(255,90,78,.25);animation:pi 1.2s infinite}
+.of1-t .tm{letter-spacing:.04em;font-weight:700;font-size:13px}
+.of1-t .tm b{display:inline-block;min-width:46px;margin-left:3px;background:#fff200;color:#141a19;border-radius:6px;padding:4px 6px;font:800 14px/1 'DM Mono',monospace;text-align:center}
+.of1-in{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 14px 10px}
+.of1-l small{display:block;font-size:11.5px;font-weight:900;letter-spacing:.1em;color:var(--verde2);margin-bottom:6px}
+.of1-l ul{list-style:none;margin:0;padding:0}
+.of1-l li{position:relative;padding-left:20px;font-size:15px;font-weight:700;line-height:1.5}
+.of1-l li:before{content:"";position:absolute;left:2px;top:6px;width:10px;height:6px;border-left:2.5px solid var(--verde);border-bottom:2.5px solid var(--verde);transform:rotate(-45deg)}
+.of1-r{text-align:right;white-space:nowrap}
+.of1-r .de{display:block;font-size:16px;font-weight:700;color:#1f2a28}
+.of1-r .de s{font-size:20px}
+.of1-r .de s{color:var(--verm);font-weight:900;text-decoration-thickness:2px}
+.of1-r .vl{display:flex;align-items:flex-start;justify-content:flex-end;line-height:1;margin-top:2px}
+.of1-r .x{font-size:15px;font-weight:800;margin:10px 3px 0 0}
+.of1-r .v{font-size:56px;font-weight:900;letter-spacing:-.04em;background:linear-gradient(transparent 60%,#fff200 60%)}
+.of1-r .c{font-size:24px;font-weight:900;margin-top:4px}
+.of1-r em{display:block;font-style:normal;font-size:13.5px;font-weight:700;color:#1f2a28;margin-top:2px}
+.of1-e{background:#fff7e0;border-top:1px dashed #efd27a;text-align:center;font-size:14px;font-weight:600;padding:8px 10px;color:#5b4a12}
+.of1+.btn{margin-top:12px}
+.tmb{margin:12px 18px 0;text-align:center;background:#0f3b37;color:#fff;border-radius:10px;padding:9px 10px;font-size:14.5px;font-weight:700}
+.tmb b{display:inline-block;background:#fff200;color:#141a19;border-radius:6px;padding:3px 6px;margin-left:4px;font:800 14px/1 'DM Mono',monospace}
 .sob{text-align:center;font-size:16.5px;font-weight:700;color:#1f2a28;margin:10px 0 0}
 .final .sob{color:#fff}
 .micro{font-size:12.5px;color:#66716f;text-align:center;margin:8px 0 0}
@@ -203,7 +228,7 @@ section{padding:40px 0}
 .tudo .lst li{display:flex;gap:10px;align-items:flex-start;font-size:18px;font-weight:700;line-height:1.35;margin:0 0 12px}
 .tudo .lst li svg{flex:none;width:22px;height:22px;stroke:var(--verde);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
 .ancora{margin:4px 18px 0;padding:12px 0 0;border-top:1px dashed #cfd8d5;text-align:center;font-size:17px;color:#1f2a28;font-weight:600}
-.ancora s{color:var(--verm);font-weight:800;text-decoration-thickness:2px}
+.ancora s{color:var(--verm);font-weight:900;font-size:22px;text-decoration-thickness:2.5px}
 .preco{text-align:center;padding:10px 18px 18px}
 .preco .hoje{font-size:15px;font-weight:900;letter-spacing:.12em;color:var(--verde2)}
 .preco .val{display:flex;align-items:flex-start;justify-content:center;gap:4px;margin:2px 0 0;line-height:1}
@@ -237,7 +262,7 @@ section{padding:40px 0}
 <div class="w">
 <section style="padding-top:18px">
   <div class="par"><div><small>O EBOOK</small><span>te mostra <b>por que você trava</b></span></div><div class="r"><small>A ROTA</small><span>te mostra <b>como destravar</b></span></div></div>
-  <h1>"Você já vai ver por que <span class="tr">trava</span> no inglês. Agora conheça a <span class="v">Rota que te <span class="dt">destrava</span></span>"</h1>
+  <h1>"Você vai ver por que <span class="tr">trava</span> no inglês. Agora conheça a <span class="v">Rota que te <span class="dt">destrava</span></span>"</h1>
   <p class="h1sub">A rota até falar inglês sem traduzir mentalmente.</p>
   <div class="desce" aria-hidden="true"><svg viewBox="0 0 24 40"><path d="M12 3v30M4 25l8 9 8-9"/></svg></div>
 
@@ -249,7 +274,14 @@ section{padding:40px 0}
   </div>
   <div class="heroW"><img class="hero" src="/membros/mockup-rota.webp" alt="Rota da Fluência no notebook e no celular" width="900" height="570"></div>
 
-  <div class="pt"><div class="pt-l"><small>ROTA COMPLETA</small><b>10 módulos em vídeo, acesso na hora</b></div><div class="pt-r"><span class="pt-x">6x</span><span class="pt-rs">R$</span><span class="pt-v">5</span><span class="pt-c">,07</span><em>ou R$ 27 à vista</em></div></div>
+  <div class="of1">
+    <div class="of1-t"><span><i></i>OFERTA DE BOAS-VINDAS</span><span class="tm">expira em <b data-timer>15:00</b></span></div>
+    <div class="of1-in">
+      <div class="of1-l"><small>ROTA DA FLUÊNCIA COMPLETA</small><ul><li>10 módulos em vídeo</li><li>Acesso na hora</li><li>Garantia de 7 dias</li></ul></div>
+      <div class="of1-r"><span class="de">de <s>R$ 297</s> por</span><div class="vl"><span class="x">6x R$</span><span class="v">5</span><span class="c">,07</span></div><em>ou R$ 27 à vista</em></div>
+    </div>
+    <div class="of1-e"><b>Últimas vagas com desconto</b></div>
+  </div>
   <a class="btn" href="#" data-checkout><b><svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.4 2H21l-2.2 8.2a2 2 0 0 1-1.9 1.5H8.4a2 2 0 0 1-2-1.6L4.2 2H1V0h4.8z" transform="translate(1 1)"/></svg>SIM! QUERO A ROTA DA FLUÊNCIA</b></a>
 
   <div class="prova">
@@ -260,8 +292,8 @@ section{padding:40px 0}
 </section>
 
 <section style="padding-top:6px">
-  <p>O ebook é seu, de presente, e ele faz muito bem o papel dele: te mostra <b>por que</b> o seu inglês trava. Quem lê sai entendendo o problema como nunca entendeu.</p>
-  <p>E a pergunta que vem logo depois é sempre a mesma: <b>"tá, e agora, o que eu faço?"</b> A <b>Rota da Fluência</b> é a resposta. Ela começa exatamente onde o ebook termina e te mostra o caminho, módulo por módulo, desenhado na tela.</p>
+  <p>O ebook é seu, de presente, e faz muito bem o papel dele: te mostra <b>por que</b> o seu inglês trava, de um jeito que você nunca tinha entendido antes.</p>
+  <p>E logo depois vem sempre a mesma pergunta: <b>"tá, e agora, o que eu faço?"</b> É aí que entra a <b>Rota da Fluência</b>, que começa exatamente onde o ebook termina e te mostra o caminho, módulo por módulo, desenhado na tela.</p>
   <a class="btn" href="#" data-checkout><b>SIM! QUERO A ROTA DA FLUÊNCIA</b></a><p class="sob">6x de R$ 5,07 ou R$ 27 à vista</p>
 </section>
 
@@ -277,15 +309,15 @@ section{padding:40px 0}
   <div class="dep"><div class="st">★★★★★</div><p>"De chato essa aula não tem nada, excelente didática, fora que <b>motiva demais colocarmos isso tudo em prática.</b>"</p></div>
   <div class="dep"><div class="st">★★★★★</div><p>"Simplesmente uma das melhores, se não, <b>a melhor aula conceitual que eu já assisti.</b>"</p></div>
   <div class="dep"><div class="st">★★★★★</div><p>"Deem um Oscar a esse senhor! Eu aprendo assim e funciona!"</p></div>
-  <p class="vc">Como você pode ver...<br>A Rota já ajudou muita gente a destravar o inglês.<em>A pergunta é: você é o próximo?</em></p>
+  <p class="vc">Como você pode ver, a Rota já ajudou muita gente a destravar o inglês...<em>e a pergunta é: você é o próximo?</em></p>
 </section>
 
 <section style="padding-top:4px">
   <div class="carta">
     <p class="mao">Deixa eu te mostrar o caminho...</p>
     <p class="mao2">Eu gravei tudo, módulo por módulo, pra você ver o que eu vi.</p>
-    <p>Com o ebook, você vai ver que <b>o problema nunca foi você</b>. Com a Rota, você vê, na tela, o que fazer a partir de hoje. Um completa o outro.</p>
-    <p>A Rota inteira sai por <b>menos do que um lanche</b>: 6x de R$ 5,07. Você entra na hora e assiste ainda hoje.</p>
+    <p>Com o ebook você vai ver que <b>o problema nunca foi você</b>, e com a Rota você vê, na tela, o que fazer a partir de hoje, porque um completa o outro.</p>
+    <p>E a Rota inteira sai por <b>menos do que um lanche</b>, só 6x de R$ 5,07, com acesso na hora pra você assistir ainda hoje.</p>
     <a class="btn" href="#" data-checkout><b>SIM! QUERO A ROTA DA FLUÊNCIA</b></a><p class="sob">6x de R$ 5,07 ou R$ 27 à vista</p>
   </div>
 </section>
@@ -293,7 +325,7 @@ section{padding:40px 0}
 <section>
   <div class="kk"><span><i></i>O MAPA DA ROTA</span></div>
   <h2 style="margin-bottom:6px">10 paradas entre você e o inglês <span class="verde">destravado</span></h2>
-  <p class="c" style="margin:0 0 20px">Cada módulo é uma parada. Olha o que te espera em cada uma:</p>
+  <p class="c" style="margin:0 0 20px">Cada módulo é uma parada, e olha o que te espera em cada uma:</p>
   <div id="mods"></div>
   <a class="btn" href="#" data-checkout><b>SIM! QUERO A ROTA COMPLETA</b></a><p class="sob">6x de R$ 5,07 ou R$ 27 à vista</p>
 </section>
@@ -301,31 +333,21 @@ section{padding:40px 0}
 <section style="padding-top:10px">
   <p>Agora, eu sei o que você provavelmente está pensando...</p>
   <p class="obj">"Eu já tenho o ebook <span>(e não sei se tenho tempo pra um curso)</span>"</p>
-  <p>E é exatamente <b>por isso</b> que a Rota foi feita pra você.</p>
-  <p>O ebook e a Rota foram feitos pra andar juntos. O ebook responde <b>"por que eu travo?"</b>. A Rota responde <b>"e agora, o que eu faço?"</b>. Cada ideia aparece desenhada na tela no momento em que eu falo dela. <b>Você não precisa anotar nada: você vê.</b></p>
-  <p>E os módulos são curtos. Dá pra assistir um no ônibus, outro na fila, outro antes de dormir. Em poucos dias você termina a Rota inteira.</p>
-  <p>Ah, e caso você esteja se perguntando...</p>
+  <p>E é exatamente <b>por isso</b> que a Rota foi feita pra você...</p>
+  <p>porque o ebook e a Rota foram feitos pra andar juntos: o ebook responde <b>"por que eu travo?"</b> e a Rota responde <b>"e agora, o que eu faço?"</b>, com cada ideia desenhada na tela no momento em que eu falo dela. <b>Você não precisa anotar nada, você só vê.</b></p>
+  <p>E os módulos são curtos, dá pra assistir um no ônibus, outro na fila, outro antes de dormir, e em poucos dias você termina a Rota inteira.</p>
 </section>
 
 <section class="band cl">
-  <h2>NÃO TEM PEGADINHA!</h2>
-  <div class="sep" style="margin-bottom:18px"></div>
-  <p>Eu sei que tem por aí oferta barata que depois vira cobrança todo mês no seu cartão.</p>
-  <p><b>Esta não é uma delas.</b> É um pagamento só. Sem mensalidade, sem assinatura escondida.</p>
-  <p>E se você está se perguntando por que eu cobro tão pouco, tem alguns motivos:</p>
-  <ul class="razoes">
-    <li><b>É o meu jeito de agradecer</b> por você ter pegado o ebook e me dado a chance de te mostrar o meu trabalho.</li>
-    <li><b>Eu quero que você veja resultado rápido.</b> Quando você vê o caminho funcionando, você confia em mim pros próximos passos.</li>
-    <li><b>Eu ganho no longo prazo.</b> Quem termina a Rota costuma querer continuar treinando comigo, e é aí que a gente segue junto.</li>
-  </ul>
-  <h2 style="margin-top:26px">O tempo conta...</h2>
-  <p>Este preço é <b>só pra quem acabou de pegar o ebook</b>. A Rota não está à venda em nenhum outro lugar do site. Aproveita enquanto está aqui.</p>
+  <h2>O tempo conta...</h2>
+  <div class="tmb" style="margin:0 0 16px">Sua oferta de boas-vindas expira em <b data-timer>15:00</b></div>
+  <p>Este preço é <b>só pra quem acabou de pegar o ebook</b>, e a Rota não está à venda em nenhum outro lugar do site, então aproveita enquanto está aqui.</p>
 </section>
 
 <section style="padding-top:0">
-  <h2>A minha garantia<br>"pode me cobrar"</h2>
+  <h2>Garantia de 7 dias</h2>
   <div class="gar"><div class="selo"><span><b>7</b><small>DIAS</small></span></div>
-    <div><p><b>Você tem 7 dias pra assistir à Rota inteira.</b> Se não gostar, por qualquer motivo, pede o reembolso direto pela plataforma de pagamento e recebe 100% de volta.</p><p style="margin:0">Sem falar comigo, sem explicar nada. O risco é todo meu. Justo?</p></div></div>
+    <div><p><b>Você tem 7 dias pra assistir à Rota inteira</b>, e se não gostar, por qualquer motivo, pede o reembolso direto pela plataforma de pagamento e recebe 100% de volta.</p><p style="margin:0">Sem falar comigo e sem precisar explicar nada.</p></div></div>
 </section>
 
 <section style="padding-top:0" id="oferta">
@@ -339,7 +361,8 @@ section{padding:40px 0}
       <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Área exclusiva, junto com o seu ebook</li>
       <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Garantia de 7 dias, sem perguntas</li>
     </ul>
-    <p class="ancora">Em aula particular, 10 aulas custariam <s>R$ 900 ou mais</s></p>
+    <p class="ancora">Valor normal da Rota: <s>R$ 297</s></p>
+    <div class="tmb">Esta oferta de boas-vindas expira em <b data-timer>15:00</b></div>
     <div class="preco">
       <div class="hoje">HOJE VOCÊ LEVA TUDO POR</div>
       <div class="val"><span class="x">6x R$</span><span class="v" id="pInt">5</span><span class="cc" id="pCent">,07</span></div>
@@ -350,14 +373,14 @@ section{padding:40px 0}
 </section>
 
 <section style="padding-top:0">
-  <p>Obrigado por ler esta página até aqui. Eu espero que você aproveite a Rota tanto quanto eu gostei de gravar.</p>
+  <p>Obrigado por ler esta página até aqui, e espero que você aproveite a Rota tanto quanto eu gostei de gravar.</p>
   <p style="margin:0">Um abraço,</p>
   <p class="ass">Marcos Lobão</p>
   <div class="ps" style="margin-top:18px">
     <p><b>P.S.</b> Se você é do tipo que pula direto pro final (como eu), aqui vai o resumo:</p>
     <p><b>Você leva a Rota da Fluência, os 10 módulos em vídeo que continuam de onde o ebook parou e mostram, na tela, o caminho que me deixou fluente em inglês sem nunca sair do Brasil, por só 6x de R$ 5,07.</b></p>
-    <p>Pagamento único, sem mensalidade. E se não gostar, tem 7 dias pra pedir o dinheiro de volta.</p>
-    <p style="margin:0">Então, <u><b>toque no botão abaixo e comece ainda hoje.</b></u> Você não vai se arrepender.</p>
+    <p>Pagamento único, sem mensalidade, e se não gostar você tem 7 dias pra pedir o dinheiro de volta.</p>
+    <p style="margin:0">Então <u><b>toque no botão abaixo e comece ainda hoje</b></u>, você não vai se arrepender.</p>
   </div>
   <div class="final">
     <div class="k">Complete o seu kit agora:</div>
@@ -374,19 +397,29 @@ section{padding:40px 0}
 <div class="fixa" id="fixa"><div class="pr"><small>ROTA DA FLUÊNCIA</small><span id="fixaPreco">6x R$ 5,07</span></div><a class="btn" href="#" data-checkout><b>QUERO A ROTA</b></a></div>
 
 <script>
+// contador da oferta de boas-vindas: 15 min a partir da 1ª visita neste aparelho
+(function(){
+  var K = 'rota_of_ate', fim;
+  try { fim = +localStorage.getItem(K); if (!fim || fim < Date.now() - 864e5) { fim = Date.now() + 15 * 60e3; localStorage.setItem(K, fim); } } catch (e) { fim = Date.now() + 15 * 60e3; }
+  var els = document.querySelectorAll('[data-timer]');
+  function t(){ var r = Math.max(0, fim - Date.now()), m = Math.floor(r / 60e3), x = Math.floor(r % 60e3 / 1e3);
+    var v = r > 0 ? (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x : '00:00';
+    for (var i = 0; i < els.length; i++) els[i].textContent = v; }
+  t(); setInterval(t, 1000);
+})();
 // módulos: títulos de curiosidade (os mesmos da área de membros). Nunca revelar o como.
 (function(){
   var M = [
-    'Por que você sabe a palavra, entende a regra e mesmo assim trava na hora de falar',
-    'O treino de ouvido que todo músico faz e nenhuma escola de inglês te ensinou',
-    'O atalho que corta pela metade tudo o que você acha que precisa estudar',
-    'O erro que você comete logo depois de entender uma frase (e que deixa seu ouvido parado no mesmo lugar)',
-    'Por que o seu cérebro traduz tudo pro português, e o momento exato em que ele para',
-    'Quantas palavras você precisa pra conversar o resto da vida (o número vai te surpreender)',
-    'Se o seu treino de inglês está fácil, você tem um problema',
-    'O "nível hard": o treino que faz o americano parar de parecer rápido',
-    'Coloquei os scripts de Friends numa calculadora, e o resultado mudou o meu jeito de ensinar',
-    'Por que o inglês some da sua cabeça, e o que fazer pra isso nunca mais acontecer'
+    'Por que você sabe a palavra, entende a regra e mesmo assim dá branco na hora de falar (não tem nada a ver com vocabulário)',
+    'O que o ouvido de um músico sabe sobre inglês que nenhuma escola te contou',
+    'O atalho que o nativo usa em toda conversa sem perceber, e que corta pela metade tudo o que você acha que precisa estudar',
+    'O erro que quase todo aluno comete no segundo seguinte a entender uma frase, e que deixa o ouvido travado por anos',
+    'A diferença de velocidade de 30.000 vezes que explica por que você traduz tudo na cabeça (e o momento exato em que isso para)',
+    'Com quantas palavras dá pra conversar em inglês pelo resto da vida? O número é tão pequeno que parece piada',
+    'Fácil é igual a fraco: o sinal de que o seu estudo de inglês está te deixando parado no mesmo lugar',
+    'O treino do “nível hard” que faz o americano parar de parecer que fala rápido demais',
+    'Joguei os roteiros de Friends numa calculadora: “you” aparece 200 vezes em um episódio, e isso muda todo o seu treino',
+    'Por que o inglês some da sua cabeça em poucos dias, e como fazer cada frase voltar sozinha um pouco antes de você esquecer'
   ];
   var lk = '<i><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>';
   var h = '<div class="rota">';
