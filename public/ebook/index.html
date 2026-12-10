@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<script>/* 10/12 (Marcos): A/B do anúncio do ebook (?fluxo=vsl), fixo por aparelho (chave eb_ab2). Braço feed = PÁGINA ÚNICA /ebook/unica (cadastro, anúncio app-g2-hook tocando no toque do envio, Saiba mais = play da VSL Friends no mesmo toque). Braço sl = esta captura → /ebook/pronto-sl. ?ty=feed|sl força. */(function(){try{var q=new URLSearchParams(location.search);if(q.get('fluxo')!=='vsl')return;var ty=q.get('ty');if(ty!=='feed'&&ty!=='sl'){ty=localStorage.getItem('eb_ab2');if(ty!=='feed'&&ty!=='sl'){ty=Math.random()<0.5?'feed':'sl';localStorage.setItem('eb_ab2',ty)}}if(ty==='feed')location.replace('/ebook/unica'+location.search)}catch(e){}})();</script>
+<script>/* 10/12 (Marcos): A/B do anúncio do ebook (?fluxo=vsl), fixo por aparelho (chave eb_ab2). Braço feed = PÁGINA ÚNICA /ebook/unica (cadastro, anúncio app-g2-hook tocando no toque do envio, Saiba mais = play da VSL Friends no mesmo toque). Braço sl = esta captura → /ebook/pronto-sl. ?ty=feed|sl força. */(function(){try{var q=new URLSearchParams(location.search);if(q.get('fluxo')!=='vsl')return;/* 10/12 (Marcos): A/B DESLIGADO, 100% vai pra página única (anúncio → VSL Friends). ?ty=sl ainda abre a captura → VSL longa pra conferir. */if(q.get('ty')!=='sl')location.replace('/ebook/unica'+location.search)}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ebook da Fluência · grátis</title>
