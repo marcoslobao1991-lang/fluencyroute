@@ -58,15 +58,10 @@ function emailHtml(nome: string, email: string, senha: string, link: string) {
   return `<!doctype html><html><body style="margin:0;background:#0A0A0A;font-family:-apple-system,'Segoe UI',sans-serif;color:#fff">
   <div style="max-width:480px;margin:0 auto;padding:32px 24px">
     <p style="font-weight:900;letter-spacing:3px;font-size:12px;margin:0">FLUENCY <span style="color:#4ECDC4">ROUTE</span></p>
-    <h1 style="font-size:24px;font-weight:900;line-height:1.25;margin:22px 0 10px">${nome ? nome + ", seu" : "Seu"} acesso ao teste grátis está pronto.</h1>
+    <h1 style="font-size:24px;font-weight:900;line-height:1.25;margin:22px 0 10px">${nome ? nome + ", seu" : "Seu"} teste grátis está liberado.</h1>
     <p style="font-size:16px;color:rgba(255,255,255,.7);line-height:1.6;margin:0 0 18px">É o app de verdade, com a cena de Friends: você escuta, repete, fala igual a eles e recebe a sua nota de pronúncia.</p>
-    <div style="background:#151515;border:1px solid rgba(78,205,196,.25);border-radius:14px;padding:18px 20px">
-      <p style="margin:0 0 4px;font-size:11px;letter-spacing:2px;color:#4ECDC4;font-weight:700">SEUS DADOS DE ACESSO</p>
-      <p style="margin:8px 0 0;font-size:15px">Login: <b>${email}</b></p>
-      <p style="margin:6px 0 0;font-size:15px">Senha: <code style="background:rgba(78,205,196,.15);color:#4ECDC4;padding:2px 8px;border-radius:4px;font-size:16px;letter-spacing:1px">${senha}</code></p>
-    </div>
-    <a href="${link}" style="display:inline-block;margin:22px 0;background:#4ECDC4;color:#0A0A0A;font-weight:900;font-size:16px;padding:16px 28px;border-radius:12px;text-decoration:none">ENTRAR NO APP E FAZER O TESTE</a>
-    <p style="font-size:13px;color:rgba(255,255,255,.5);line-height:1.6">O teste é 1 cena completa. Use fone, se tiver.<br>Marcos Lobão · Fluency Route</p>
+    <a href="${link}" style="display:inline-block;margin:22px 0;background:#4ECDC4;color:#0A0A0A;font-weight:900;font-size:16px;padding:16px 28px;border-radius:12px;text-decoration:none">FAZER MEU TESTE GRÁTIS</a>
+    <p style="font-size:13px;color:rgba(255,255,255,.5);line-height:1.6">É só tocar no botão: não precisa de senha. Use fone, se tiver.<br>Marcos Lobão · Fluency Route</p>
   </div></body></html>`;
 }
 
@@ -107,17 +102,9 @@ export async function POST(req: Request) {
   // 2) conta no app
   let uid = await userIdPorEmail(email);
   if (uid && (await temAssinatura(uid))) return res({ ok: true, aluno: true, email });
-  const senha = senhaNova();
-  const meta = { full_name: nome, phone: zap, teste: true, teste_lead: id };
-  if (uid) {
-    await fetch(`${SUPA}/auth/v1/admin/users/${uid}`, { method: "PUT", headers: H, body: JSON.stringify({ password: senha, user_metadata: meta }) }).catch(() => null);
-  } else {
-    const r = await fetch(`${SUPA}/auth/v1/admin/users`, { method: "POST", headers: H, body: JSON.stringify({ email, password: senha, email_confirm: true, user_metadata: meta }) }).catch(() => null);
-    const j = r ? await r.json().catch(() => ({})) : {};
-    uid = j?.id || null;
-    if (!uid) { console.error("[TESTE-CONTA] criar usuário:", JSON.stringify(j).slice(0, 300)); return res({ ok: false, erro: "conta" }, 500); }
-  }
-  const link = `${APP}/teste-gratis?l=${id}`;
+  // 10/12 (Marcos): o teste NÃO usa senha. Não cria nem troca senha de conta; o acesso é o link direto do teste.
+  const senha = "";
+  const link = `${APP}/teste-gratis?direto=1&l=${id}`;
   const primeiro = nome.split(" ")[0] || "";
 
   // 3) acesso por e-mail (login + senha) e WhatsApp (modelo sem senha) — leads de teste (qa) não recebem
@@ -125,7 +112,7 @@ export async function POST(req: Request) {
     await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: "Marcos · Fluency Route <contato@acesso.fluencyroute.com.br>", to: [email],
-        subject: primeiro ? `${primeiro}, seu acesso ao teste grátis do app` : "Seu acesso ao teste grátis do app", html: emailHtml(primeiro, email, senha, link) }),
+        subject: primeiro ? `${primeiro}, seu teste grátis do app está liberado` : "Seu teste grátis do app está liberado", html: emailHtml(primeiro, email, senha, link) }),
     }).then(async (r) => { if (!r.ok) console.error("[TESTE-CONTA] resend:", r.status, await r.text()); }).catch(() => null);
   }
   let waOk = false;
@@ -159,5 +146,5 @@ export async function POST(req: Request) {
     }).catch(() => null);
   }
 
-  return res({ ok: true, email, senha, wa: waOk });
+  return res({ ok: true, email, wa: waOk });
 }

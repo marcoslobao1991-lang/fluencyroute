@@ -265,9 +265,9 @@ body{min-height:100svh}
   var id=ls('tg_lead')||uuid();ls('tg_lead',id);
   var dados={email:'',nome:'',zap:''},i=0;
   var P=[
-    {k:'email',t:'Qual é o seu melhor e-mail?',s:'Ele vai ser o seu login no app.',ph:'seuemail@exemplo.com',type:'email',im:'email',ac:'email',bt:'CONTINUAR'},
+    {k:'email',t:'Qual é o seu melhor e-mail?',s:'É por ele que eu te mando o link do seu teste.',ph:'seuemail@exemplo.com',type:'email',im:'email',ac:'email',bt:'CONTINUAR'},
     {k:'nome',t:'Como você se chama?',s:'Pra eu te chamar pelo nome lá dentro.',ph:'Seu nome',type:'text',im:'text',ac:'given-name',bt:'CONTINUAR'},
-    {k:'zap',t:'E o seu WhatsApp?',s:'Com DDD. Eu te mando o seu acesso por lá também.',ph:'(11) 91234-5678',type:'tel',im:'tel',ac:'tel',bt:'CRIAR MINHA CONTA'}
+    {k:'zap',t:'E o seu WhatsApp?',s:'Com DDD. Eu te mando o link do teste por lá também.',ph:'(11) 91234-5678',type:'tel',im:'tel',ac:'tel',bt:'LIBERAR MEU TESTE'}
   ];
   var cad=document.getElementById('cad'),campo=document.getElementById('campo'),erro=document.getElementById('erro'),enviar=document.getElementById('enviar');
   function mostra(){var p=P[i];document.getElementById('q').textContent=p.t;document.getElementById('qs').textContent=p.s;campo.type=p.type;campo.inputMode=p.im;campo.autocomplete=p.ac;campo.placeholder=p.ph;campo.value=dados[p.k]||'';enviar.textContent=p.bt;erro.textContent='';campo.classList.remove('err');
@@ -291,8 +291,8 @@ body{min-height:100svh}
     var eid='tlead_'+id;px('track','Lead',{content_name:'teste_gratis_app'},{eventID:eid});
     manda({fim:true,eventId:eid}).then(function(r){
       enviar.disabled=false;enviar.textContent=P[2].bt;
-      var a={email:dados.email,nome:dados.nome,senha:r&&r.senha||'',aluno:!!(r&&r.aluno),wa:!!(r&&r.wa)};
-      if(a.senha||a.aluno)ls('tg_acesso',JSON.stringify(a));
+      var a={email:dados.email,nome:dados.nome,senha:r&&r.senha||'',aluno:!!(r&&r.aluno),wa:!!(r&&r.wa),ok:!!(r&&r.ok)};
+      if(a.senha||a.aluno||a.ok)ls('tg_acesso',JSON.stringify(a));
       ev('conta',r&&r.ok?(a.aluno?'aluno':'criada'):'falhou');
       acesso(a,false)})};
 
@@ -308,7 +308,7 @@ body{min-height:100svh}
     }else if(!a.senha){
       // conta não saiu (rede ou erro): não trava a pessoa, segue pro teste
       document.getElementById('okT').innerHTML='Pronto'+(primeiro?', '+primeiro:'')+'! <em>Seu teste está liberado.</em>';
-      document.getElementById('okS').textContent='Os seus dados de acesso chegam no seu e-mail.';
+      document.getElementById('okS').textContent='Mandei o link do teste no seu e-mail e no seu WhatsApp.';
       document.getElementById('cartao').style.display='none';document.getElementById('env').style.display='none';
     }else{
       document.getElementById('okT').innerHTML='Pronto'+(primeiro?', '+primeiro:'')+'! Seu acesso ao app <em>está liberado.</em>';
@@ -340,7 +340,7 @@ body{min-height:100svh}
     function fim(){fila=fila.then(function(){if(parou)return;document.getElementById('pe3').classList.add('on');esp.style.height='4vh';setTimeout(desce,60);ev('tour_fim')})}
 
     if(dir){fala('Oi! O seu <b>teste grátis</b> do app de inglês com Friends já está liberado.');fala('Antes de você entrar, quero te mostrar, em 1 minuto, <b>como tirar o máximo</b> dessa experiência.');}else if(rev){fala('Bora relembrar'+(primeiro?', <b>'+primeiro+'</b>':'')+'? Em 1 minuto eu te mostro <b>o jeito certo de treinar</b> no app.');}else{
-    fala('Prontinho'+(primeiro?', <b>'+primeiro+'</b>':'')+'! Sua conta tá criada e o seu teste grátis <b>já vai começar</b>.');
+    fala('Prontinho'+(primeiro?', <b>'+primeiro+'</b>':'')+'! O seu teste grátis <b>já está liberado</b>.');
     fala('Antes de você entrar, quero te mostrar, em 1 minuto, <b>como tirar o máximo</b> dessa experiência.');}
     fala('Porque quem entra sem saber faz o que todo mundo faz: assiste a cena uma vez, entende metade e pula pra próxima. Isso é <b>assistir</b>. Aqui a gente vai <b>treinar</b>.');
     pergunta(['Me mostra']);
@@ -389,7 +389,7 @@ body{min-height:100svh}
       fala('Aqui estão os seus dados de acesso. Mandei também no seu e-mail e no seu WhatsApp.');
       bloco('<div class="lab">SEUS DADOS DE ACESSO</div><div class="lin"><div><small>Login</small><b>'+a.email.replace(/</g,'')+'</b></div></div><div class="lin"><div><small>Senha</small><span class="senha">'+String(a.senha).replace(/</g,'')+'</span></div><button type="button" class="copia2">Copiar</button></div>','acx');
       fila=fila.then(function(){var b=col.querySelector('.copia2');if(b)b.onclick=function(){try{navigator.clipboard.writeText(a.senha).then(function(){b.textContent='Copiado'})}catch(e){}}});
-    }else fala('Os seus dados de acesso chegam no seu e-mail. O seu teste já está liberado.');
+    }else fala('Mandei o link do seu teste no seu e-mail e no seu WhatsApp, pra você voltar quando quiser.');
     fala('Agora é com você. Toca no botão e começa pela cena 1. <b>Repete sem dó.</b>');
     fim();}
     document.getElementById('pular').onclick=function(){if(rev){ev('tour_pulou',dir?'direto':'revisao');location.href=href;return}parou=true;ev('tour_pulou');ev('entrar_app','pulou');px('trackCustom','TesteEntrouApp');location.href=href};/* 10/12 (Marcos): pular ia pra tela de login/senha e pedia outro toque; agora entra direto no app */
