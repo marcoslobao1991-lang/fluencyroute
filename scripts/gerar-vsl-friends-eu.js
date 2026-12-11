@@ -3,7 +3,7 @@
 // Mesmo layout, presell, player e seções da /es/friends; troca:
 //  - VSL = Friends IT/FR da Manuela (HLS em media.srv1198551.hstgr.cloud/vsl-it | vsl-fr, VPS primeiro); botão no instante em que ela diz
 //    "clica no botão aqui embaixo" (calculado do words.ts + cortes.ts da composição em ~/my-video/src/friends-<lg>, igual aos 759 s da LATAM)
-//  - oferta €97 pagamento único na Hotmart (produto/oferta de cada língua), garantia 30 dias + 90
+//  - oferta €67 (era €97 até 11/12) pagamento único na Hotmart (produto/oferta de cada língua), garantia 30 dias + 90
 //  - pixel FLUENCY EUROPA 1575894534373314 + CAPI /api/track-eu, funnel_events 'ingles-it' / 'ingles-fr', país pelo fuso
 //  - comentários reais neutros (os mesmos da LATAM), traduzidos fiéis: public/<lg>-yt-comentarios.json
 // Uso: node scripts/gerar-vsl-friends-eu.js   (gera as duas)
@@ -12,7 +12,7 @@ const path = require("path");
 const PUB = path.join(__dirname, "..", "public");
 const BASE = fs.readFileSync(path.join(PUB, "es-friends.html"), "utf8");
 const PIXEL = "1575894534373314";
-// Hotmart (11/12): produto + oferta €97 de cada língua. Preencher quando criar na Hotmart.
+// Hotmart (11/12): produto + oferta €67 (era €97 até 11/12) de cada língua. Preencher quando criar na Hotmart.
 const CHECK = {
   it: process.env.HOTMART_IT || "https://pay.hotmart.com/D108906993Y?off=qrafnhsf", // produto 9223387
   fr: process.env.HOTMART_FR || "https://pay.hotmart.com/M108907015G?off=9zc64hqs", // produto 9223400
@@ -42,7 +42,7 @@ const T = [
   ["<b>Tu tutora</b> conoce tu nivel", "<b>La tua tutor</b> conosce il tuo livello", "<b>Ta tutrice</b> connaît ton niveau"],
   ['<span class="fr-de">De <span', '<span class="fr-de">Invece di <span', '<span class="fr-de">Au lieu de <span'],
   ['line-through; color: rgb(255, 107, 107);">USD 197</span>', 'line-through; color: rgb(255, 107, 107);">297 €</span>', 'line-through; color: rgb(255, 107, 107);">297 €</span>'],
-  ['<span class="fr-v">USD 47</span>', '<span class="fr-v">97 €</span>', '<span class="fr-v">97 €</span>'],
+  ['<span class="fr-v">USD 47</span>', '<span class="fr-v">67 €</span>', '<span class="fr-v">67 €</span>'],
   ['<span class="fr-parc">Plan Anual · pago único</span>', '<span class="fr-parc">Piano annuale · pagamento unico</span>', '<span class="fr-parc">Plan annuel · paiement unique</span>'],
   ["Hoy por solo:", "Oggi a soli:", "Aujourd'hui pour seulement :"],
   ["QUIERO SER PARTE", "VOGLIO ENTRARE", "JE VEUX EN FAIRE PARTIE"],
@@ -151,7 +151,7 @@ function gera(lg) {
   const ck = CHECK[lg];
   todas("https://pay.hotmart.com/P94218659Y?off=eun6d9uv&amp;checkoutMode=10", ck.replace(/&/g, "&amp;") + "&amp;checkoutMode=10");
   todas("https://pay.hotmart.com/P94218659Y?off=eun6d9uv&checkoutMode=10", ck + "&checkoutMode=10");
-  troca("var VALUE=47.00;", "var VALUE=97.00;");
+  troca("var VALUE=47.00;", "var VALUE=67.00;");
   todas("currency:'USD'", "currency:'EUR'");
   todas("content_name:'Ruta de la Fluidez Esencial'", "content_name:'Fluency Route " + lg.toUpperCase() + "'");
   todas("content_ids:['fluency-latam-annual']", "content_ids:['fluency-" + lg + "']");
