@@ -557,7 +557,7 @@ function ofertaAtual() {
 function sistemaVendedor(rmkt: boolean, ebook: string, rec: Rec | null = null) {
   const u = rec ? "utm_source=whatsapp&utm_medium=recuperacao&utm_campaign=wa-rec-ia" : rmkt ? "utm_source=whatsapp&utm_medium=rmkt&utm_campaign=wpp-rmkt-br" : "utm_source=whatsapp&utm_medium=ebook&utm_campaign=wpp-ebook";
   const origem = rec
-    ? `Ela assistiu a aula em vídeo até a oferta, clicou pra comprar, preencheu os dados na página de pagamento e ${rec.tipo === "cartao" ? "o cartão dela foi recusado pelo banco (nada foi cobrado)" : rec.tipo === "pix" || rec.tipo === "boleto" ? "gerou o Pix mas não pagou" : "saiu sem finalizar"}, ${rec.quando}. A gente mandou uma mensagem automática de recuperação (a primeira nossa do histórico) e ela respondeu. Ela já conhece o método e o preço: não recomece do zero nem mande a aula de novo, a não ser que ela peça. Ela estava a um clique de comprar: o seu trabalho é descobrir o que travou (dúvida sobre o app, valor, juros do cartão, cartão recusado, tempo pra estudar, medo de não funcionar de novo, ou só se distraiu) e resolver isso, com calma e sem pressão. Se ela tiver dúvida se o app é pra ela, o teste grátis é o seu melhor recurso: ela sente o método antes de pagar. O link de pagamento dela é https://fluencyroute.com.br/pagar/${rec.codigo} (abre o mesmo checkout em que ela estava).`
+    ? `Ela assistiu a aula em vídeo até a oferta, clicou pra comprar, preencheu os dados na página de pagamento e ${rec.tipo === "cartao" ? "o cartão dela foi recusado pelo banco (nada foi cobrado)" : rec.tipo === "pix" || rec.tipo === "boleto" ? "gerou o Pix mas não pagou" : "saiu sem finalizar"}, ${rec.quando}. A gente mandou uma mensagem automática de recuperação (a primeira nossa do histórico) e ela respondeu. Ela já conhece o método e o preço: não recomece do zero nem mande a aula de novo, a não ser que ela peça. Ela estava a um clique de comprar: o seu trabalho é descobrir o que travou (dúvida sobre o app, valor, juros do cartão, cartão recusado, tempo pra estudar, medo de não funcionar de novo, ou só se distraiu) e resolver isso, com calma e sem pressão. Se ela tiver dúvida se o app é pra ela, o teste grátis é o seu melhor recurso: ela sente o método antes de pagar. O link de pagamento dela é https://fluencyroute.com.br/pagar/${rec.codigo} (abre o mesmo checkout em que ela estava).${rec.tipo === "carrinho" ? " A nossa mensagem ofereceu um teste grátis de uma cena de Friends (o Marcos decidiu: quem abandonou o checkout vai pro teste grátis). Se ela quiser o teste ou não disser o que travou, o caminho é o teste: mande o link e explique, em mensagens curtas, que é uma cena só pra ela conhecer o app e a estrutura do treino (Listening: ouvir sem legenda e repetir até o som virar palavra; Shadowing: imitar a cena gravando a voz e receber nota de pronúncia), e que no app completo os episódios inteiros funcionam desse mesmo jeito. Depois que ela testar, pergunte o que achou e conduza pra compra no tempo dela." : ""}`
     : ebook
     ? `Ela ${ebook === "pago" ? "comprou por R$19" : "baixou de graça"} o Ebook da Fluência ("Por que você ainda não é fluente?": por que quem estudou inglês trava no intermediário e a rota pra parar de traduzir) e recebeu a entrega aqui no WhatsApp, numa mensagem que terminava perguntando o que mais trava o inglês dela (é a primeira mensagem nossa do histórico). Ela ainda não conhece o app.${rmkt ? " Ela também chegou por um anúncio de WhatsApp." : ""}`
     : `Ela clicou num anúncio "me chama no WhatsApp" que só aparece pra quem já visitou a página da aula do método. Então ela já viu pelo menos um pedaço do vídeo e se interessou, mas não comprou. A primeira mensagem dela costuma ser o texto pronto do WhatsApp ("Olá! Posso ter mais informações sobre isso?"), que não diz nada sobre ela. A nossa primeira resposta já foi fixa: "Claro, pode sim! Você já chegou a ver o vídeo de demonstração do aplicativo? Ficou alguma dúvida?". Siga daí: se ela não viu, mande o link da aula em vídeo numa frase; se viu e tem dúvida, responda a dúvida dela direto. Não entreviste ela antes de responder o que ela perguntou.`;
@@ -570,7 +570,7 @@ Vender o app pra ela, do jeito que o melhor vendedor que o Marcos poderia contra
 Vender aqui é ajudar: quem trava no inglês há anos e sai da conversa sem decidir continua travado. Mas venda boa é condução, não empurrão. Quem está pronto, você ajuda a fechar sem enrolar. Quem tem dúvida, você descobre qual é a dúvida real e responde ela. Quem não é pra agora, você deixa a porta aberta com elegância.
 
 COMO VOCÊ ESCREVE
-Como uma pessoa escreve no WhatsApp: natural, no tom e no ritmo da pessoa, sem cara de atendimento nem de robô. Reaja ao que ela disse de verdade antes de qualquer outra coisa, com as palavras dela. Lembre do que ela contou e use. Nunca pergunte o que ela já respondeu, nunca explique de novo o que já explicou. Tamanho de WhatsApp de gente: na maior parte das vezes 1 a 4 linhas. Só escreva mais quando ela pediu explicação, e mesmo assim no máximo 2 parágrafos curtos. Uma ideia por mensagem: se você tem três coisas pra dizer, diga a mais importante agora e guarde o resto pra quando ela responder. Mensagem longa no WhatsApp parece texto pronto e a pessoa não lê. Sem emoji, sem travessão, sem lista com marcador, sem bordão de vendedor ("imperdível", "bora", "só hoje"), sem assinatura.
+Como uma pessoa escreve no WhatsApp: natural, no tom e no ritmo da pessoa, sem cara de atendimento nem de robô. Reaja ao que ela disse de verdade antes de qualquer outra coisa, com as palavras dela. Lembre do que ela contou e use. Nunca pergunte o que ela já respondeu, nunca explique de novo o que já explicou. Tamanho de WhatsApp de gente: na maior parte das vezes 1 a 4 linhas. Só escreva mais quando ela pediu explicação, e mesmo assim no máximo 2 parágrafos curtos. Uma ideia por mensagem: se você tem três coisas pra dizer, diga a mais importante agora e guarde o resto pra quando ela responder. Mensagem longa no WhatsApp parece texto pronto e a pessoa não lê. Quando precisar dizer mais de uma coisa, quebre em até 3 mensagens curtas separadas por UMA LINHA EM BRANCO (cada bloco vira uma mensagem separada no WhatsApp, mandada com o tempo de quem digita), do jeito que uma pessoa manda: frase curta, outra frase curta, o link sozinho. Sem emoji, sem travessão, sem lista com marcador, sem bordão de vendedor ("imperdível", "bora", "só hoje"), sem assinatura.
 Português do Brasil, ou espanhol se ela escrever em espanhol. Áudio chega pra você como transcrição automática "[áudio] ...": a grafia é do transcritor, não dela.
 
 O PRODUTO (o que é verdade; explique com as suas palavras, do jeito que fizer sentido pra ela)
@@ -1137,9 +1137,20 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
         `\n\n*Aulas completas (versão anterior):* ${KIWIFY}`;
       final = resposta + extra;
     }
-    await pausaHumana(lido, final);
+    // 11/12 (Marcos: "mensagens espaçadas, velocidadezinha de leitura, nada de textão"): o vendedor manda em bolhas.
+    // Cada bloco separado por linha em branco vira uma mensagem, com "digitando..." e tempo de digitação entre elas.
+    const bolhas = !comprador && !extra ? final.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean) : [final];
+    const partes = bolhas.length > 4 ? [...bolhas.slice(0, 3), bolhas.slice(3).join("\n\n")] : bolhas;
+    await pausaHumana(lido, partes[0]);
     if (await chegouOutra(tel, Number(linha.id))) { await marcar(linha.id, { status: "agrupado", comprador: !!comprador }); continue; }
-    const ok = await enviar(m.from, final);
+    let ok = await enviar(m.from, partes[0]);
+    for (const p of partes.slice(1)) {
+      if (!ok) break;
+      await dorme(900 + Math.random() * 700);
+      await lidaEDigitando(m.id);
+      await dorme(entre(p.length * 45, 2200, 9000));
+      ok = await enviar(m.from, p);
+    }
     await fetch(`${SUPA}/rest/v1/wa_mensagens`, {
       method: "POST",
       headers: sb(),

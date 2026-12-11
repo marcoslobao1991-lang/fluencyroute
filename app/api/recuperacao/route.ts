@@ -44,7 +44,8 @@ function montar(l: Linha): { name: string; components: unknown[]; reserva?: { na
   // 11/12 (Marcos: "atendente vendedor"): carrinho abandonado = puxar CONVERSA (o vendedor IA assume quando ela responde),
   // depois o teste grátis do app, depois o valor no Pix. Só o nome entra; se o template novo não estiver aprovado, cai no rec_carrinho.
   const so = { type: "body", parameters: [{ type: "text", text: nome }] };
-  if (l.etapa === 0) return { name: "rec_carrinho_conversa", components: [so, ...botao], reserva: { name: "rec_carrinho", components: [body, ...botao] } };
+  // 11/12 (Marcos): a 1ª já oferece o teste grátis de uma cena; os botões são resposta rápida e caem no vendedor IA
+  if (l.etapa === 0) return { name: "rec_carrinho_teste_gratis", components: [so], reserva: { name: "rec_carrinho", components: [body, ...botao] } };
   if (l.etapa === 1) return { name: "rec_carrinho_teste", components: [so], reserva: { name: "rec_carrinho", components: [body, ...botao] } };
   return { name: "rec_carrinho_valor", components: [so, ...botao], reserva: null };
 }
