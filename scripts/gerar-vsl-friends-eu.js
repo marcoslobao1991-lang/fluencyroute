@@ -14,8 +14,8 @@ const BASE = fs.readFileSync(path.join(PUB, "es-friends.html"), "utf8");
 const PIXEL = "1575894534373314";
 // Hotmart (11/12): produto + oferta €97 de cada língua. Preencher quando criar na Hotmart.
 const CHECK = {
-  it: process.env.HOTMART_IT || "https://pay.hotmart.com/PRODUTO_IT?off=OFERTA_IT",
-  fr: process.env.HOTMART_FR || "https://pay.hotmart.com/PRODUTO_FR?off=OFERTA_FR",
+  it: process.env.HOTMART_IT || "https://pay.hotmart.com/D108906993Y?off=qrafnhsf", // produto 9223387
+  fr: process.env.HOTMART_FR || "https://pay.hotmart.com/M108907015G?off=9zc64hqs", // produto 9223400
 };
 const FRASE_BOTAO = { it: "E adesso puoi già cliccare", fr: "Et maintenant, tu peux déjà cliquer" };
 let tempoFrase = null;
@@ -176,7 +176,7 @@ function gera(lg) {
   // apóstrofo tipográfico (’): o texto também entra em string JS de aspas simples
   for (const row of T) { const a = row[0], b = row[k].replace(/([A-Za-zÀ-ÿ])\\?'([A-Za-zÀ-ÿ])/g, "$1’$2"); if (a === b) continue; todas(a, b); }
   // robots: não indexar
-  if (!/name="robots"/.test(s)) troca("<head>", '<head><meta name="robots" content="noindex,nofollow">');
+  if (/name="robots"/.test(s)) s = s.replace(/<meta name="robots"[^>]*>/, "<meta name=\"robots\" content=\"noindex,nofollow\">"); else troca("<head>", "<head><meta name=\"robots\" content=\"noindex,nofollow\">");
   return { s, delay };
 }
 
