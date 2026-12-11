@@ -14,7 +14,7 @@ export const AGENDA: Record<string, number[]> = {
   pix: [15, 120, 60 * 24],
   boleto: [60, 60 * 24],
   cartao: [5, 60 * 3],
-  carrinho: [30, 60 * 24],
+  carrinho: [30, 60 * 24, 60 * 72], // 11/12: 3 toques (conversa, teste grátis, valor) e o vendedor IA assume quando ela responde
 };
 
 // deno-lint-ignore no-explicit-any

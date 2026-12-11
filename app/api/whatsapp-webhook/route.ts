@@ -437,6 +437,27 @@ async function ebookMsg(tel: string): Promise<string> {
   const r = await sql<{ texto: string }>(`select texto from wa_mensagens where right(tel,8)='${fim}' and direcao='out' and texto like '[ebook enviado%' order by id desc limit 1`);
   return r[0]?.texto || "[ebook enviado] Oi! Aqui é o Marcos, da Fluency Route. O seu Ebook da Fluência chegou. E me conta uma coisa: hoje, o que mais te trava no inglês?";
 }
+type Rec = { tipo: string; codigo: string; quando: string; msg: string };
+async function recuperacaoDe(tel: string): Promise<Rec | null> {
+  const fim = tel.replace(/\D/g, "").slice(-8);
+  if (fim.length < 8) return null;
+  const r = await sql<{ tipo: string; nome: string; checkout_url: string | null; criado_em: string }>(
+    `select tipo, nome, checkout_url, criado_em from recuperacao where right(tel,8)='${fim}' and etapa > 0 and status <> 'pago' and criado_em > now() - interval '7 days' order by id desc limit 1`,
+  ).catch(() => []);
+  const l = r[0];
+  if (!l) return null;
+  const codigo = (l.checkout_url || "").match(/pay\.kiwify\.com\.br\/([A-Za-z0-9]{5,12})/)?.[1] || "ZovrcCY";
+  const h = Math.round((Date.now() - new Date(l.criado_em).getTime()) / 3600000);
+  const quando = h < 2 ? "há pouco" : h < 36 ? `há umas ${h} horas` : `há ${Math.round(h / 24)} dias`;
+  const n = l.nome ? l.nome.charAt(0).toUpperCase() + l.nome.slice(1).toLowerCase() : "";
+  const msg = l.tipo === "cartao"
+    ? `[recuperação: cartão recusado] Oi ${n}, aqui é da Fluency Route. O banco não aprovou o pagamento no cartão, então fica tranquilo: nada foi cobrado. Dá pra concluir no Pix ou em outro cartão. Se tiver alguma dúvida, responde aqui.`
+    : l.tipo === "pix" || l.tipo === "boleto"
+    ? `[recuperação: pix não pago] Oi ${n}, o seu Pix do app de inglês da Fluency Route foi gerado mas o pagamento ainda não caiu. Qualquer dúvida, responde aqui.`
+    : `[recuperação: carrinho abandonado] Oi ${n}, aqui é o Marcos, da Fluency Route. Vi que você chegou na página de pagamento do app e não finalizou. Ficou alguma dúvida? Me conta aqui que eu te respondo.`;
+  return { tipo: l.tipo, codigo, quando, msg };
+}
+
 function modoEbook(tipo: string) {
   const obj = modoVenda();
   const regrasObjecao = obj.slice(obj.indexOf("   OBJEÇÕES"));
@@ -533,9 +554,11 @@ function ofertaAtual() {
 // formulário. Pra quem NÃO é aluno e veio do anúncio de WhatsApp ou do ebook, o prompt agora é um BRIEFING de vendedor:
 // quem é a pessoa, o produto, os recursos, o objetivo e só os limites que protegem dinheiro e verdade. O resto é juízo dele.
 // Cérebro: Claude Opus 5.5 pensando de verdade (effort high, até ~90 s, "o tempo normal de um ser humano pensar").
-function sistemaVendedor(rmkt: boolean, ebook: string) {
-  const u = rmkt ? "utm_source=whatsapp&utm_medium=rmkt&utm_campaign=wpp-rmkt-br" : "utm_source=whatsapp&utm_medium=ebook&utm_campaign=wpp-ebook";
-  const origem = ebook
+function sistemaVendedor(rmkt: boolean, ebook: string, rec: Rec | null = null) {
+  const u = rec ? "utm_source=whatsapp&utm_medium=recuperacao&utm_campaign=wa-rec-ia" : rmkt ? "utm_source=whatsapp&utm_medium=rmkt&utm_campaign=wpp-rmkt-br" : "utm_source=whatsapp&utm_medium=ebook&utm_campaign=wpp-ebook";
+  const origem = rec
+    ? `Ela assistiu a aula em vídeo até a oferta, clicou pra comprar, preencheu os dados na página de pagamento e ${rec.tipo === "cartao" ? "o cartão dela foi recusado pelo banco (nada foi cobrado)" : rec.tipo === "pix" || rec.tipo === "boleto" ? "gerou o Pix mas não pagou" : "saiu sem finalizar"}, ${rec.quando}. A gente mandou uma mensagem automática de recuperação (a primeira nossa do histórico) e ela respondeu. Ela já conhece o método e o preço: não recomece do zero nem mande a aula de novo, a não ser que ela peça. Ela estava a um clique de comprar: o seu trabalho é descobrir o que travou (dúvida sobre o app, valor, juros do cartão, cartão recusado, tempo pra estudar, medo de não funcionar de novo, ou só se distraiu) e resolver isso, com calma e sem pressão. Se ela tiver dúvida se o app é pra ela, o teste grátis é o seu melhor recurso: ela sente o método antes de pagar. O link de pagamento dela é https://fluencyroute.com.br/pagar/${rec.codigo} (abre o mesmo checkout em que ela estava).`
+    : ebook
     ? `Ela ${ebook === "pago" ? "comprou por R$19" : "baixou de graça"} o Ebook da Fluência ("Por que você ainda não é fluente?": por que quem estudou inglês trava no intermediário e a rota pra parar de traduzir) e recebeu a entrega aqui no WhatsApp, numa mensagem que terminava perguntando o que mais trava o inglês dela (é a primeira mensagem nossa do histórico). Ela ainda não conhece o app.${rmkt ? " Ela também chegou por um anúncio de WhatsApp." : ""}`
     : `Ela clicou num anúncio "me chama no WhatsApp" que só aparece pra quem já visitou a página da aula do método. Então ela já viu pelo menos um pedaço do vídeo e se interessou, mas não comprou. A primeira mensagem dela costuma ser o texto pronto do WhatsApp ("Olá! Posso ter mais informações sobre isso?"), que não diz nada sobre ela. A nossa primeira resposta já foi fixa: "Claro, pode sim! Você já chegou a ver o vídeo de demonstração do aplicativo? Ficou alguma dúvida?". Siga daí: se ela não viu, mande o link da aula em vídeo numa frase; se viu e tem dúvida, responda a dúvida dela direto. Não entreviste ela antes de responder o que ela perguntou.`;
   return `VENDEDOR
@@ -685,11 +708,11 @@ function jsonDe(t: string): Record<string, any> {
   }
 }
 
-async function redigir(texto: string, c: Comprador | null, historico: Turno[], lead = false, ebook = "") {
+async function redigir(texto: string, c: Comprador | null, historico: Turno[], lead = false, ebook = "", rec: Rec | null = null) {
   let bruto = "";
-  if (!c && (lead || ebook)) {
+  if (!c && (lead || ebook || rec)) {
     // 09/12: não-aluno vindo do anúncio ou do ebook = vendedor (briefing + Opus pensando); reserva: o prompt antigo no gpt-5.2
-    bruto = await cerebroVendedor(sistemaVendedor(lead, ebook), historico, texto);
+    bruto = await cerebroVendedor(sistemaVendedor(lead, ebook, rec), historico, texto);
     if (!jsonDe(bruto).resposta && !jsonDe(bruto).ignorar) bruto = "";
   }
   const o = jsonDe(bruto || await cerebro(sistema(c, c ? await pagamentosDe(c.email).catch(() => "") : "", lead, ebook), historico, texto));
@@ -1051,7 +1074,12 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
     // 09/12: recebeu o Ebook da Fluência pelo WhatsApp (cadastro ou compra) e não é aluno → modo ebook (diagnóstico humano → app → aula)
     const ebook = comprador ? "" : await ebookDe(tel);
     if (ebook && !historico.some((h) => h.role === "assistant" && h.content.startsWith("[ebook enviado"))) historico.unshift({ role: "assistant", content: await ebookMsg(tel) });
-    let { resposta, revisar, motivo, ignorar, vitalicio } = await redigir(texto, comprador, historico, veioAnuncio, ebook);
+    // 11/12 (Marcos: "o que a gente tem que ligar é um atendente vendedor"): quem respondeu a mensagem de recuperação
+    // (carrinho abandonado, cartão recusado, pix não pago) nos últimos 7 dias e não comprou vai pro VENDEDOR, não pro atendente.
+    // Antes 21 de 122 carrinhos responderam e caíram no atendimento genérico (1 venda recuperada em 15 dias).
+    const rec = comprador ? null : await recuperacaoDe(tel);
+    if (rec && !historico.some((h) => h.role === "assistant" && h.content.startsWith("[recuperação"))) historico.unshift({ role: "assistant", content: rec.msg });
+    let { resposta, revisar, motivo, ignorar, vitalicio } = await redigir(texto, comprador, historico, veioAnuncio, ebook, rec);
     if (ignorar) { await marcar(linha.id, { status: "ignorado_robo" }); continue; } // robô de outra empresa
     // 27/11: reembolso/cancelamento SEMPRE vai pra revisão também aqui (o bot acolhe e resolve o motivo, o Marcos fica sabendo na hora)
     if (/reembols|cancel|devolu|estorno|chargeback/i.test(texto) && !/reembolso\.kiwify|consumer\.hotmart\.com/.test(resposta || "")) { revisar = true; motivo = motivo || "pedido de reembolso"; }

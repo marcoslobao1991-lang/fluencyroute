@@ -30,7 +30,7 @@ function produtoBonito(p: string) {
 }
 
 // qual template em cada etapa
-function montar(l: Linha) {
+function montar(l: Linha): { name: string; components: unknown[]; reserva?: { name: string; components: unknown[] } | null } {
   const nome = nomeBonito(l.nome), prod = produtoBonito(l.produto), cod = codigoCheckout(l.checkout_url);
   const botao = [{ type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: cod }] }];
   if (l.tipo === "pix" && l.etapa === 0 && l.pix_code)
@@ -40,7 +40,12 @@ function montar(l: Linha) {
   if (l.tipo === "pix" || l.tipo === "boleto") return { name: "rec_pix_expirou", components: [body, ...botao] };
   // 26/11 Marcos: cartão recusado assusta, a mensagem tem que devolver a confiança (nada cobrado, Kiwify, garantia 7 dias)
   if (l.tipo === "cartao") return { name: "rec_cartao_seguro", components: [body, ...botao] };
-  return { name: "rec_carrinho", components: [body, ...botao] };
+  // 11/12 (Marcos: "atendente vendedor"): carrinho abandonado = puxar CONVERSA (o vendedor IA assume quando ela responde),
+  // depois o teste grátis do app, depois o valor no Pix. Só o nome entra; se o template novo não estiver aprovado, cai no rec_carrinho.
+  const so = { type: "body", parameters: [{ type: "text", text: nome }] };
+  if (l.etapa === 0) return { name: "rec_carrinho_conversa", components: [so, ...botao], reserva: { name: "rec_carrinho", components: [body, ...botao] } };
+  if (l.etapa === 1) return { name: "rec_carrinho_teste", components: [so], reserva: { name: "rec_carrinho", components: [body, ...botao] } };
+  return { name: "rec_carrinho_valor", components: [so, ...botao], reserva: null };
 }
 
 export async function GET(req: Request) {
@@ -67,14 +72,25 @@ export async function GET(req: Request) {
         continue;
       }
     }
-    const tpl = montar(l);
+    // 11/12: ela respondeu alguma mensagem nossa depois do evento = a conversa está viva com o vendedor IA; para a sequência
+    if (l.etapa > 0 && l.tel) {
+      const fim = l.tel.replace(/\D/g, "").slice(-8);
+      const c = await fetch(`${SUPA}/rest/v1/wa_mensagens?select=id&direcao=eq.in&tel=like.*${fim}&criado_em=gte.${encodeURIComponent(l.criado_em)}&limit=1`, { headers: sb(), cache: "no-store" });
+      if (c.ok && (await c.json()).length) {
+        await fetch(`${SUPA}/rest/v1/recuperacao?id=eq.${l.id}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ status: "conversa" }) });
+        res.push(`${l.id} conversa`);
+        continue;
+      }
+    }
+    let tpl = montar(l);
     const tel = l.tel.length <= 11 ? "55" + l.tel : l.tel;
-    const env = await fetch(`https://graph.facebook.com/v21.0/${PH}/messages`, {
+    const manda = (t: { name: string; components: unknown[] }) => fetch(`https://graph.facebook.com/v21.0/${PH}/messages`, {
       method: "POST",
       headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ messaging_product: "whatsapp", to: tel, type: "template", template: { name: tpl.name, language: { code: "pt_BR" }, components: tpl.components } }),
-    });
-    const j = await env.json().catch(() => ({}));
+      body: JSON.stringify({ messaging_product: "whatsapp", to: tel, type: "template", template: { name: t.name, language: { code: "pt_BR" }, components: t.components } }),
+    }).then((r) => r.json()).catch(() => ({}));
+    let j = await manda(tpl);
+    if (!j?.messages?.[0]?.id && tpl.reserva) { tpl = { ...tpl.reserva, reserva: null }; j = await manda(tpl); }
     const ok = !!j?.messages?.[0]?.id;
     const prox = AGENDA[l.tipo]?.[l.etapa + 1];
     await fetch(`${SUPA}/rest/v1/recuperacao?id=eq.${l.id}`, {
