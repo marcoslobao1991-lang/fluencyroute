@@ -92,6 +92,9 @@ const nextConfig: NextConfig = {
         { source: '/es/aberta', destination: '/es-friends-quiz-bio.html' },
         // 04/12: REMARKETING LATAM (anúncio) = typebot em espanhol sem rastreio de bio, igual à /friends-quiz do Brasil (scripts/gerar-es-friends-quiz.cjs)
         { source: '/es/friends-quiz', destination: '/es-friends-quiz.html' },
+        // 11/12: EUROPA = a /es/friends em italiano e francês (VSL da Manuela IT/FR, €97 Hotmart, pixel FLUENCY EUROPA). scripts/gerar-vsl-friends-eu.js
+        { source: '/it/friends', destination: '/it-friends.html' },
+        { source: '/fr/friends', destination: '/fr-friends.html' },
         // 01/12: a Central de dados do Google Ads só aceita URL terminando em .csv (importação diária de vendas, auth Basic)
         { source: '/google-vendas.csv', destination: '/api/google-conversions' },
         { source: '/google-vendas-latam.csv', destination: '/api/google-conversions?m=latam' },
