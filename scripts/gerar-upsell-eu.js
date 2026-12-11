@@ -1,0 +1,237 @@
+// 11/12/2026 (Marcos: "fazer o upsell igual dos outros no padrão de vitalício"): upsell VITALÍCIO da Itália e da França.
+// Mesma carta do /es/vitalicio (LATAM), traduzida. O CSS e o molde vêm direto de app/es/vitalicio/page.tsx (layout idêntico).
+// Página estática (como /it/friends) pra não carregar o pixel BR do layout: aqui só o pixel EUROPA 1575894534373314.
+// Hotmart: produto Fluency Route - Premium Coaching (2066736), ofertas IT z9t9ts81 (€27) e FR lginy87z (€27), à vista.
+// Funis "ITALIA VITALIZIO" (produto 9223387) e "FRANCE A VIE" (9223400): up1 = oferta acima; aceitar/recusar -> /it/grazie | /fr/merci.
+// Uso: node scripts/gerar-upsell-eu.js  -> public/it-a-vita.html, public/fr-a-vie.html, public/it-grazie.html, public/fr-merci.html
+const fs = require('fs')
+const path = require('path')
+
+const raiz = path.join(__dirname, '..')
+const tsx = fs.readFileSync(path.join(raiz, 'app/es/vitalicio/page.tsx'), 'utf8')
+const styles = tsx.match(/const styles = `([\s\S]*?)`/)[1]
+const ok = '<i><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></i>'
+const PIXEL = '1575894534373314'
+const SUPA_URL = 'https://petrtewismhpzidcmmwb.supabase.co/rest/v1/funnel_events'
+const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBldHJ0ZXdpc21ocHppZGNtbXdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MDg3NDYsImV4cCI6MjA4OTM4NDc0Nn0.CTGC11dPKawf3tFWrEu9jXgxn2oPmPMXQS9bFcN4o10'
+
+const L = {
+  it: {
+    lang: 'it', funnel: 'ingles-it', arq: 'it-a-vita.html', arqObr: 'it-grazie.html',
+    title: 'Complimenti! · Rotta della Fluidità', anual: '69 €', vit: '27', colA: '52px',
+    faixa: 'Il tuo acquisto è stato approvato. <b>Non chiudere ancora questa pagina.</b>',
+    h1: 'Complimenti! Sei dentro la Rotta della Fluidità.',
+    lead: 'Il tuo accesso è già attivo ed è arrivato nella tua email. Prima di andare, <span class="mk">c\'è 1 condizione che esiste solo adesso, in questa pagina.</span>',
+    fatos: ['Il tuo Piano annuale ha una data di scadenza.', 'Solo il 1° episodio di Friends ha <span class="mk">277 scene</span>. E poi arrivano altri 69 episodi, in 3 serie.', 'E la vita va avanti: lavoro, figli, viaggi.'],
+    kick: 'Per questo, solo per chi è appena entrato',
+    h2a: 'Per stare tranquillo al 100%,<br><span class="pv">aggiungi l\'accesso a vita al tuo piano.</span>',
+    p1: 'Paghi <span class="mk">1 sola volta</span> e l\'app è tua. Per sempre. Senza rinnovo, senza scadenza, senza orologio che corre.',
+    p2: 'Ogni nuova serie e ogni nuovo episodio che entra nell\'app, lo ricevi senza pagare nient\'altro.',
+    sempre: [['Settimana pesante e non ti sei allenato?', 'L\'app è lì.'], ['Ti sei fermato 3 mesi per il lavoro?', 'L\'app è lì, da dove l\'avevi lasciata.'], ['Parti per un viaggio e vuoi ripassare prima?', 'L\'app è lì.'], ['Tra 5 anni?', 'L\'app è lì, con più serie di oggi.']],
+    h2b: 'Guarda la differenza<br><span class="pv">nei prossimi 3 anni.</span>',
+    sem: 'Senza l\'accesso a vita', com: 'Con l\'accesso a vita', anos: ['Anno 1', 'Anno 2', 'Anno 3'], hoje: 'Oggi',
+    grande: 'Meno della metà di 1 anno. <span class="mk">E mai più.</span>',
+    recibo: ['Il tuo piano con l\'accesso a vita', ['Prodotto', 'Rotta della Fluidità'], ['Nuove serie', 'Incluse'], ['Quando vuoi', 'L\'app è lì'], ['Il tuo accesso scade', 'MAI']],
+    tag: 'Solo in questa pagina', kbh: 'Rotta della Fluidità <span class="kb-pill">a vita</span>', kbsub: 'l\'app lì, ogni volta che la vuoi',
+    de: 'invece di <s>69 € ogni anno</s>, solo', paga: 'paghi', vista: 'pagamento unico · una sola volta',
+    lista: ['L\'app intera, senza data di scadenza', 'Fermati e torna quando vuoi, senza perdere nulla', 'Ogni nuova serie ed episodio che entra, senza pagare nulla', 'Mai più rinnovi'],
+    seguro: 'Acquisto sicuro', garantia: 'Garanzia di 30 giorni',
+    urgT: 'Questa condizione vale solo in questo momento.',
+    urg1: 'L\'accesso a vita <b>non si vende da nessun\'altra parte</b>: né sul sito, né nell\'app, né su WhatsApp. Compare solo qui, una volta, subito dopo il tuo acquisto.',
+    urg2: '<span class="mkr">Se chiudi questa pagina, l\'offerta sparisce</span> e non torna più.',
+    urgBtn: 'Voglio aggiungere l\'accesso a vita adesso',
+    obrigado: 'Grazie per la fiducia, e benvenuto nella Rotta.',
+    ps: '<b>P.S.</b> Tocca il pulsante verde e l\'accesso a vita entra nella stessa email dell\'acquisto che hai appena fatto. Se preferisci non aggiungerlo, va bene lo stesso: il tuo accesso è già attivo.',
+    rodape: 'Fluency Route · Rotta della Fluidità',
+    // página de obrigado (aceitou ou recusou)
+    oTitle: 'Acquisto confermato · Rotta della Fluidità', oKick: 'Acquisto confermato', oH1: 'Benvenuto nella Rotta!',
+    oP: 'Il tuo accesso è stato elaborato. Nei prossimi minuti riceverai un\'email con i tuoi dati di accesso e il primo passo del programma.',
+    oPasso: 'Prossimo passo:', oPasso2: 'Controlla la tua casella di posta (anche lo spam). L\'email contiene il link di accesso e la prima lezione per iniziare oggi stesso.',
+  },
+  fr: {
+    lang: 'fr', funnel: 'ingles-fr', arq: 'fr-a-vie.html', arqObr: 'fr-merci.html',
+    title: 'Félicitations ! · Route de la Fluidité', anual: '67 €', vit: '27', colA: '86px',
+    faixa: 'Ton achat a été approuvé. <b>Ne ferme pas encore cette page.</b>',
+    h1: 'Félicitations&nbsp;! Te voilà sur la Route de la Fluidité.',
+    lead: 'Ton accès est déjà activé et il est arrivé dans ta boîte mail. Avant de partir, <span class="mk">il y a 1 condition qui n\'existe que maintenant, sur cette page.</span>',
+    fatos: ['Ton Plan annuel a une date d\'expiration.', 'Rien que le 1er épisode de Friends compte <span class="mk">277 scènes</span>. Et ensuite, il reste 69 épisodes, dans 3 séries.', 'Et la vie continue&nbsp;: le travail, les enfants, les voyages.'],
+    kick: 'C\'est pour ça, seulement pour ceux qui viennent d\'entrer',
+    h2a: 'Pour être totalement tranquille,<br><span class="pv">ajoute l\'accès à vie à ton plan.</span>',
+    p1: 'Tu paies <span class="mk">1 seule fois</span> et l\'app est à toi. Pour toujours. Sans renouvellement, sans date d\'expiration, sans compte à rebours.',
+    p2: 'Chaque nouvelle série et chaque nouvel épisode ajouté à l\'app, tu les reçois sans rien payer de plus.',
+    sempre: [['Semaine chargée et tu ne t\'es pas entraîné&nbsp;?', 'L\'app est là.'], ['Tu as fait une pause de 3 mois à cause du travail&nbsp;?', 'L\'app est là, là où tu t\'étais arrêté.'], ['Tu pars en voyage et tu veux réviser avant&nbsp;?', 'L\'app est là.'], ['Dans 5 ans&nbsp;?', 'L\'app est là, avec plus de séries qu\'aujourd\'hui.']],
+    h2b: 'Regarde la différence<br><span class="pv">sur les 3 prochaines années.</span>',
+    sem: 'Sans l\'accès à vie', com: 'Avec l\'accès à vie', anos: ['Année 1', 'Année 2', 'Année 3'], hoje: 'Aujourd\'hui',
+    grande: 'Moins de la moitié d\'une année. <span class="mk">Et plus jamais.</span>',
+    recibo: ['Ton plan avec l\'accès à vie', ['Produit', 'Route de la Fluidité'], ['Nouvelles séries', 'Incluses'], ['Quand tu veux', 'L\'app est là'], ['Ton accès expire', 'JAMAIS']],
+    tag: 'Seulement sur cette page', kbh: 'Route de la Fluidité <span class="kb-pill">à vie</span>', kbsub: 'l\'app là, chaque fois que tu en as envie',
+    de: 'au lieu de <s>67 € chaque année</s>, seulement', paga: 'tu paies', vista: 'paiement unique · une seule fois',
+    lista: ['L\'app complète, sans date d\'expiration', 'Fais une pause et reviens quand tu veux, sans rien perdre', 'Chaque nouvelle série et chaque nouvel épisode, sans rien payer', 'Plus jamais de renouvellement'],
+    seguro: 'Paiement sécurisé', garantia: 'Garantie de 30 jours',
+    urgT: 'Cette condition n\'existe qu\'en ce moment.',
+    urg1: 'L\'accès à vie <b>n\'est vendu nulle part ailleurs</b>&nbsp;: ni sur le site, ni dans l\'app, ni sur WhatsApp. Il n\'apparaît qu\'ici, une seule fois, juste après ton achat.',
+    urg2: '<span class="mkr">Si tu fermes cette page, l\'offre disparaît</span> et ne revient plus.',
+    urgBtn: 'Je veux ajouter l\'accès à vie maintenant',
+    obrigado: 'Merci pour ta confiance, et bienvenue sur la Route.',
+    ps: '<b>P.-S.</b> Touche simplement le bouton vert et l\'accès à vie arrive dans le même e-mail que l\'achat que tu viens de faire. Si tu préfères ne pas l\'ajouter, pas de souci&nbsp;: ton accès est déjà activé.',
+    rodape: 'Fluency Route · Route de la Fluidité',
+    oTitle: 'Achat confirmé · Route de la Fluidité', oKick: 'Achat confirmé', oH1: 'Bienvenue sur la Route&nbsp;!',
+    oP: 'Ton accès a été traité. Dans quelques minutes, tu vas recevoir un e-mail avec tes identifiants et la première étape du programme.',
+    oPasso: 'Prochaine étape&nbsp;:', oPasso2: 'Vérifie ta boîte de réception (et les spams). L\'e-mail contient le lien d\'accès et la première leçon pour commencer dès aujourd\'hui.',
+  },
+}
+
+// pixel EUROPA (PageView dual: navegador + CAPI /api/track-eu, mesmo eventID) + evento no painel (funnel_events)
+function rastreio(t, page) {
+  return `<script>
+(function(){function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):undefined}
+function uuid(){try{return crypto.randomUUID()}catch(e){return Date.now()+'-'+Math.random().toString(36).slice(2)}}
+var qp=new URLSearchParams(location.search);var eid=Date.now()+'-'+Math.random().toString(36).slice(2,10);
+var ext=ck('_fluency_eu_uid');if(!ext){ext=uuid();document.cookie='_fluency_eu_uid='+encodeURIComponent(ext)+'; path=/; max-age=63072000; SameSite=Lax'}
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','${PIXEL}');fbq('track','PageView',{},{eventID:eid});
+try{var body=JSON.stringify({event:'PageView',eventId:eid,fbc:ck('_fbc'),fbp:ck('_fbp'),external_id:ext});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/track-eu',new Blob([body],{type:'application/json'}))))fetch('/api/track-eu',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:body})}catch(e){}
+try{var sid=localStorage.getItem('fr_sid')||uuid();localStorage.setItem('fr_sid',sid);fetch('${SUPA_URL}',{method:'POST',keepalive:true,headers:{'apikey':'${ANON}','Authorization':'Bearer ${ANON}','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({funnel:'${t.funnel}',page:'${page}',event:'pageview',variant:'A',session_id:sid,utm_source:qp.get('utm_source'),utm_campaign:qp.get('utm_campaign'),utm_content:qp.get('utm_content'),path:(location.pathname+location.search).slice(0,500),referrer:document.referrer||null,user_agent:(navigator.userAgent||'').slice(0,500)})}).catch(function(){})}catch(e){}
+})();
+</script>`
+}
+
+function upsell(t) {
+  const oferta = `
+<div class="kb-buy" id="oferta"><div class="kb-card">
+  <span class="kb-tag">${t.tag}</span>
+  <p class="kb-h">${t.kbh}</p>
+  <p class="kb-sub"><span>${t.kbsub}</span></p>
+  <p class="kb-de">${t.de}</p>
+  <div class="kb-preco"><span class="x"><span>${t.paga}</span><span class="rs">€</span></span><span class="v">${t.vit}</span></div>
+  <p class="kb-vista">${t.vista}</p>
+  <div id="hotmart-sales-funnel" class="hm-widget"></div>
+  <ul class="kb-lista">
+${t.lista.map((x) => `    <li>${ok}${x}</li>`).join('\n')}
+  </ul>
+  <div class="kb-selos"><span><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>${t.seguro}</span><span><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>${t.garantia}</span></div>
+</div></div>`
+  const carta = `
+<div class="faixa">${t.faixa}</div>
+<main class="carta">
+  <h1>${t.h1}</h1>
+  <p class="lead">${t.lead}</p>
+  <div class="fatos">
+${t.fatos.map((x) => `    <p>${x}</p>`).join('\n')}
+  </div>
+  <span class="kick">${t.kick}</span>
+  <h2>${t.h2a}</h2>
+  <p>${t.p1}</p>
+  <p>${t.p2}</p>
+  <div class="sempre">
+${t.sempre.map(([q, r]) => `    <div class="q">${q}</div><div class="r">${ok}${r}</div>`).join('\n')}
+  </div>
+  <h2>${t.h2b}</h2>
+  <div class="conta">
+    <div class="bloco">
+      <p class="tit">${t.sem}</p>
+${t.anos.map((a) => `      <div class="ano"><span class="a">${a}</span><span class="b r">${t.anual}</span></div>`).join('\n')}
+    </div>
+    <div class="bloco">
+      <p class="tit">${t.com}</p>
+      <div class="ano"><span class="a">${t.hoje}</span><span class="b v">${t.vit} €</span></div>
+      <div class="ano"><span class="a">${t.anos[1]}</span><span class="b z">0 €</span></div>
+      <div class="ano"><span class="a">${t.anos[2]}</span><span class="b z">0 €</span></div>
+    </div>
+  </div>
+  <p class="grande">${t.grande}</p>
+  <div class="recibo vit">
+    <div class="topo">${ok}${t.recibo[0]}</div>
+${t.recibo.slice(1).map(([a, b], i) => `    <div class="lin${i === 3 ? ' fim' : ''}"><span>${a}</span><span>${b}</span></div>`).join('\n')}
+  </div>
+  ${oferta}
+  <div class="urg">
+    <p class="urg-t">${t.urgT}</p>
+    <p>${t.urg1}</p>
+    <p>${t.urg2}</p>
+    <a class="urg-btn" href="#oferta">${t.urgBtn}</a>
+  </div>
+  <div class="assin">
+    <p>${t.obrigado}</p>
+    <p class="nome">Manuela</p>
+    <p class="cargo">Fluency Route</p>
+  </div>
+  <div class="ps">
+    <p>${t.ps}</p>
+  </div>
+  <p class="rodape">${t.rodape}</p>
+</main>`
+  return `<!DOCTYPE html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>${t.title}</title>
+<link rel="preconnect" href="https://checkout.hotmart.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>${styles}
+  .up .conta .ano .a{flex:0 0 ${t.colA}}
+  html,body{margin:0}
+</style>
+</head>
+<body>
+<div class="up">${carta}
+</div>
+<!-- widget do funil de vendas da Hotmart: botões aceitar/recusar de 1 clique -->
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js" async></script>
+<script>
+(function(){var n=0;var iv=setInterval(function(){var el=document.getElementById('hotmart-sales-funnel');
+if(window.checkoutElements&&el&&!el.childElementCount){try{window.checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')}catch(e){}}
+if((el&&el.childElementCount)||++n>40)clearInterval(iv)},300)})();
+</script>
+${rastreio(t, 'upsell')}
+</body>
+</html>
+`
+}
+
+function obrigado(t) {
+  return `<!DOCTYPE html>
+<html lang="${t.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>${t.oTitle}</title>
+<style>
+  html,body{margin:0;background:#0A0A0A}
+  .g{min-height:100vh;color:#fff;display:flex;align-items:center;justify-content:center;padding:40px 24px;box-sizing:border-box;font-family:'DM Sans',system-ui,-apple-system,sans-serif}
+  .g main{max-width:560px;width:100%;text-align:center}
+  .g .ck{width:80px;height:80px;border-radius:50%;background:rgba(15,118,110,.15);border:2px solid #0F766E;margin:0 auto 24px;display:flex;align-items:center;justify-content:center}
+  .g .k{font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700;color:#0F766E;margin:0 0 16px}
+  .g h1{font-size:clamp(28px,6vw,40px);font-weight:800;line-height:1.15;letter-spacing:-.03em;margin:0 0 20px}
+  .g .p{font-size:16px;line-height:1.65;color:rgba(255,255,255,.72);margin:0 0 28px}
+  .g .box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px 24px;text-align:left;font-size:14px;color:rgba(255,255,255,.7);line-height:1.6}
+  .g .box b{display:block;color:#fff;margin:0 0 8px}
+  .g .rod{margin-top:48px;font-size:11px;color:rgba(255,255,255,.3);letter-spacing:2px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="g"><main>
+  <div class="ck"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+  <p class="k">${t.oKick}</p>
+  <h1>${t.oH1}</h1>
+  <p class="p">${t.oP}</p>
+  <div class="box"><b>${t.oPasso}</b>${t.oPasso2}</div>
+  <p class="rod">Fluency Route</p>
+</main></div>
+${rastreio(t, 'obrigado')}
+</body>
+</html>
+`
+}
+
+for (const t of Object.values(L)) {
+  fs.writeFileSync(path.join(raiz, 'public', t.arq), upsell(t))
+  fs.writeFileSync(path.join(raiz, 'public', t.arqObr), obrigado(t))
+  console.log('ok', t.arq, t.arqObr)
+}

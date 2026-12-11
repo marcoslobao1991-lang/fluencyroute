@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Acquisto confermato · Rotta della Fluidità</title>
+<style>
+  html,body{margin:0;background:#0A0A0A}
+  .g{min-height:100vh;color:#fff;display:flex;align-items:center;justify-content:center;padding:40px 24px;box-sizing:border-box;font-family:'DM Sans',system-ui,-apple-system,sans-serif}
+  .g main{max-width:560px;width:100%;text-align:center}
+  .g .ck{width:80px;height:80px;border-radius:50%;background:rgba(15,118,110,.15);border:2px solid #0F766E;margin:0 auto 24px;display:flex;align-items:center;justify-content:center}
+  .g .k{font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700;color:#0F766E;margin:0 0 16px}
+  .g h1{font-size:clamp(28px,6vw,40px);font-weight:800;line-height:1.15;letter-spacing:-.03em;margin:0 0 20px}
+  .g .p{font-size:16px;line-height:1.65;color:rgba(255,255,255,.72);margin:0 0 28px}
+  .g .box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px 24px;text-align:left;font-size:14px;color:rgba(255,255,255,.7);line-height:1.6}
+  .g .box b{display:block;color:#fff;margin:0 0 8px}
+  .g .rod{margin-top:48px;font-size:11px;color:rgba(255,255,255,.3);letter-spacing:2px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="g"><main>
+  <div class="ck"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+  <p class="k">Acquisto confermato</p>
+  <h1>Benvenuto nella Rotta!</h1>
+  <p class="p">Il tuo accesso è stato elaborato. Nei prossimi minuti riceverai un'email con i tuoi dati di accesso e il primo passo del programma.</p>
+  <div class="box"><b>Prossimo passo:</b>Controlla la tua casella di posta (anche lo spam). L'email contiene il link di accesso e la prima lezione per iniziare oggi stesso.</div>
+  <p class="rod">Fluency Route</p>
+</main></div>
+<script>
+(function(){function ck(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):undefined}
+function uuid(){try{return crypto.randomUUID()}catch(e){return Date.now()+'-'+Math.random().toString(36).slice(2)}}
+var qp=new URLSearchParams(location.search);var eid=Date.now()+'-'+Math.random().toString(36).slice(2,10);
+var ext=ck('_fluency_eu_uid');if(!ext){ext=uuid();document.cookie='_fluency_eu_uid='+encodeURIComponent(ext)+'; path=/; max-age=63072000; SameSite=Lax'}
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1575894534373314');fbq('track','PageView',{},{eventID:eid});
+try{var body=JSON.stringify({event:'PageView',eventId:eid,fbc:ck('_fbc'),fbp:ck('_fbp'),external_id:ext});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/track-eu',new Blob([body],{type:'application/json'}))))fetch('/api/track-eu',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:body})}catch(e){}
+try{var sid=localStorage.getItem('fr_sid')||uuid();localStorage.setItem('fr_sid',sid);fetch('https://petrtewismhpzidcmmwb.supabase.co/rest/v1/funnel_events',{method:'POST',keepalive:true,headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBldHJ0ZXdpc21ocHppZGNtbXdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MDg3NDYsImV4cCI6MjA4OTM4NDc0Nn0.CTGC11dPKawf3tFWrEu9jXgxn2oPmPMXQS9bFcN4o10','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBldHJ0ZXdpc21ocHppZGNtbXdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MDg3NDYsImV4cCI6MjA4OTM4NDc0Nn0.CTGC11dPKawf3tFWrEu9jXgxn2oPmPMXQS9bFcN4o10','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({funnel:'ingles-it',page:'obrigado',event:'pageview',variant:'A',session_id:sid,utm_source:qp.get('utm_source'),utm_campaign:qp.get('utm_campaign'),utm_content:qp.get('utm_content'),path:(location.pathname+location.search).slice(0,500),referrer:document.referrer||null,user_agent:(navigator.userAgent||'').slice(0,500)})}).catch(function(){})}catch(e){}
+})();
+</script>
+</body>
+</html>
