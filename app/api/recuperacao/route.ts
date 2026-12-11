@@ -16,8 +16,9 @@ function sb() {
 type Linha = { id: number; criado_em: string; tipo: string; email: string; tel: string; nome: string; produto: string; pix_code: string | null; checkout_url: string | null; etapa: number };
 
 function codigoCheckout(u: string | null) {
-  const m = (u || "").match(/pay\.kiwify\.com\.br\/([A-Za-z0-9]{5,12})/);
-  return m ? m[1] : "DlmRal3";
+  // 11/12: o webhook grava só o código (ZovrcCY, kSlC9xJ); antes isto caía sempre no DlmRal3 (até pra quem tentava o vitalício)
+  const m = (u || "").match(/^([A-Za-z0-9]{5,12})$/) || (u || "").match(/pay\.kiwify\.com\.br\/([A-Za-z0-9]{5,12})/);
+  return m ? m[1] : "ZovrcCY";
 }
 
 function nomeBonito(n: string) {

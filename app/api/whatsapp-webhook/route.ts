@@ -446,7 +446,7 @@ async function recuperacaoDe(tel: string): Promise<Rec | null> {
   ).catch(() => []);
   const l = r[0];
   if (!l) return null;
-  const codigo = (l.checkout_url || "").match(/pay\.kiwify\.com\.br\/([A-Za-z0-9]{5,12})/)?.[1] || "ZovrcCY";
+  const codigo = (l.checkout_url || "").match(/^([A-Za-z0-9]{5,12})$/)?.[1] || (l.checkout_url || "").match(/pay\.kiwify\.com\.br\/([A-Za-z0-9]{5,12})/)?.[1] || "ZovrcCY";
   const h = Math.round((Date.now() - new Date(l.criado_em).getTime()) / 3600000);
   const quando = h < 2 ? "há pouco" : h < 36 ? `há umas ${h} horas` : `há ${Math.round(h / 24)} dias`;
   const n = l.nome ? l.nome.charAt(0).toUpperCase() + l.nome.slice(1).toLowerCase() : "";
