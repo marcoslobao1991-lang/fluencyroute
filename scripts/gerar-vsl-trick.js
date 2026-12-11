@@ -49,6 +49,11 @@ troca("track('video_reveal','friends')", "track('video_reveal','trick')");
 troca("fetch('/yt-comentarios.json')", "fetch('/trick/comentarios.json')"); /* 10/12: sem os que falam de inglês/português ou do apresentador homem */
 todas("facebook.com/tr?id=938768337634102", "facebook.com/tr?id=690970750622464");
 
+// a VSL da Trick só existe no servidor próprio (VPS), não no R2: VPS primeiro, poster de lá
+troca("ORIGINS=['https://video.fluencyroute.com.br/'+VSLS[VSLV].dir,'https://media.srv1198551.hstgr.cloud/'+VSLS[VSLV].dir]", "ORIGINS=['https://media.srv1198551.hstgr.cloud/'+VSLS[VSLV].dir,'https://video.fluencyroute.com.br/'+VSLS[VSLV].dir]");
+troca("video.poster='https://video.fluencyroute.com.br/'+VSLS[VSLV].dir+'/thumbnail.jpg'", "video.poster='https://media.srv1198551.hstgr.cloud/'+VSLS[VSLV].dir+'/poster.jpg'");
+todas("https://video.fluencyroute.com.br/" + VSL.dir + "/poster.jpg", "https://media.srv1198551.hstgr.cloud/" + VSL.dir + "/poster.jpg");
+
 // ── 2) Black Friday fora (era do BR) ──
 corta("<!--bf-banner-->", "<!--/bf-banner-->");
 todas('<span class="bf-tag">BLACK FRIDAY</span><br>', "");
