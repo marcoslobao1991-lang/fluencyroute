@@ -216,7 +216,7 @@ async function entregaCurso(headers: Record<string, string>, c: Record<string, a
   <div style="max-width:480px;margin:0 auto;padding:32px 24px">
     <p style="font-weight:900;letter-spacing:3px;font-size:12px">FLUENCY <span style="color:#12B5AC">ROUTE</span></p>
     <h1 style="font-size:24px;font-weight:900;line-height:1.25;margin:22px 0 10px">${primeiro ? primeiro + ', a' : 'A'} Rota da Fluência está liberada.</h1>
-    <p style="font-size:16px;color:#5b5750;line-height:1.6">Os 10 módulos em vídeo já estão na sua área de membros, junto do Ebook da Fluência. Abre no celular ou no computador, sem senha: é só tocar no botão.</p>
+    <p style="font-size:16px;color:#5b5750;line-height:1.6">A aula completa em vídeo e o material em slides já estão na sua área de membros, junto do Ebook da Fluência. Abre no celular ou no computador, sem senha: é só tocar no botão.</p>
     <a href="${link}" style="display:inline-block;margin:18px 0;background:#0B6E68;color:#fff;font-weight:900;font-size:16px;padding:16px 28px;border-radius:12px;text-decoration:none">ENTRAR NA MINHA ÁREA</a>
     <p style="font-size:14px;color:#5b5750;line-height:1.6">Guarde este e-mail: o botão é a sua chave de acesso.<br>Marcos Lobão · Fluency Route</p>
   </div></body></html>`

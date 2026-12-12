@@ -55,6 +55,8 @@ const nextConfig: NextConfig = {
         { source: '/membros', destination: '/membros.html' },
         // 10/12 noite: área DEDICADA do curso Rota da Fluência (mesma página, modo curso pelo caminho)
         { source: '/membros/rota', destination: '/membros.html' },
+        // 12/12 (Marcos): material da aula em slides, junto do vídeo único da Rota da Fluência
+        { source: '/membros/slides', destination: '/membros-slides.html' },
         // 10/12 (Marcos): obrigado = anúncio campeão app-g2-hook como post + "Saiba mais" → /friends (A/B com pronto-sl, chave eb_ab2)
         { source: '/ebook/feed', destination: '/ebook-feed.html' },
         // 10/12 (Marcos): PÁGINA ÚNICA cadastro → anúncio (play no toque do envio) → VSL Friends (play no toque do Saiba mais). scripts/gerar-ebook-feed-unica.js

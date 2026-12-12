@@ -272,6 +272,22 @@ main,header,footer{position:relative;z-index:1}
 .cv{animation:none !important}
 /* 10/12 noite: capas verticais por aula (a01..a10, 9:16 igual ao vídeo) */
 #listaOn .mod .th{width:58px;height:103px;border-radius:9px}
+/* 12/12 (Marcos): bônus = 1 vídeo só (a aula inteira) + material em slides; saíram os 10 módulos */
+.cv > img{display:block}
+.slb{margin-top:10px}
+.tocar{position:absolute;inset:0;z-index:3;border:0;padding:0;background:#eef2ff;display:block;width:100%;height:100%}
+.tocar[hidden],.cheia[hidden]{display:none}
+.tocar img{width:100%;height:100%;object-fit:cover}
+.tocar .pl{position:absolute;left:18px;right:18px;bottom:18px;min-height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font:900 18px/1.1 'DM Sans',sans-serif;background:linear-gradient(100deg,#12B5AC,#0B6E68 60%,#3B5BFD);box-shadow:0 14px 28px -12px rgba(11,60,56,.8)}
+.tocar .pl svg{width:26px;height:26px;flex:none}
+.mat{display:flex;gap:16px;align-items:center;margin:18px 14px 16px;padding:14px;border-radius:20px;background:#fff;border:1.5px solid #cfe6e3;text-decoration:none;color:var(--tx)}
+.mat img{width:96px;height:128px;object-fit:cover;border-radius:10px;flex:none;box-shadow:0 12px 22px -12px rgba(8,40,38,.8)}
+.mat span{flex:1;min-width:0}
+.mat small{font:500 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--t2)}
+.mat b{display:block;font-size:20px;line-height:1.15;font-weight:900;letter-spacing:-.02em;margin:7px 0 4px}
+.mat i{display:block;font-style:normal;font-size:14.5px;line-height:1.35;color:var(--sub)}
+.mat u{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 15px;border-radius:12px;background:var(--t2);color:#fff;font-weight:800;font-size:14.5px;text-decoration:none}
+.tocar:focus-visible,.mat:focus-visible{outline:3px solid #3B5BFD;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -309,15 +325,16 @@ main,header,footer{position:relative;z-index:1}
   <!-- 10/12 noite (Marcos): hub = 3 capas. Rota abre a área dedicada (/membros/rota), App abre a VSL direto (/ebook/app) -->
   <section class="card pad hub" id="cardRota">
     <div class="eb">
-      <div class="capa-rota" aria-hidden="true"><small>BÔNUS</small><b>Rota da <em>Fluência</em></b><svg viewBox="0 0 80 20"><path d="M4 14 C 22 20, 40 2, 58 9 S 72 14, 76 6" fill="none" stroke="#7fe3da" stroke-width="2" stroke-dasharray="1.2 5" stroke-linecap="round"/><circle cx="4" cy="14" r="2.6" fill="#7fe3da"/><circle cx="76" cy="6" r="3.4" fill="none" stroke="#7fe3da" stroke-width="1.6"/></svg><span>10 aulas</span></div>
+      <img src="/membros/aula-capa-mini.jpg" alt="Aula Rota da Fluência">
       <div style="flex:1;min-width:0">
         <span class="kick">Seu bônus · grátis</span>
         <h2 class="rt" style="font-size:24px !important">Rota da <em>Fluência</em></h2>
         <div class="barra"><i id="rtBar"></i></div>
-        <span class="mini" id="rtPct">BÔNUS LIBERADO · 10 AULAS</span>
+        <span class="mini" id="rtPct">AULA COMPLETA EM VÍDEO</span>
       </div>
     </div>
-    <a class="bt cl" id="rtBtn" href="/membros/rota" style="margin-top:16px" data-ev="curso_abrir">Assistir aulas</a>
+    <a class="bt cl" id="rtBtn" href="/membros/rota" style="margin-top:16px" data-ev="curso_abrir">Assistir a aula</a>
+    <a class="bt cl slb" id="slBtnHub" href="/membros/slides" data-ev="slides_hub">Ver a aula em slides</a>
   </section>
 
   <section class="card pad hub" id="cardApp">
@@ -336,11 +353,8 @@ main,header,footer{position:relative;z-index:1}
 
   <!-- PASSO 2: CURSO (liberado) -->
   <section class="card" id="cursoOn" hidden>
-    <div class="pad" style="padding-bottom:12px"><span class="kick">Seu bônus · Aulas em vídeo</span><h2 class="rt">Rota da <em>Fluência</em></h2><p class="sub" id="progCurso">10 aulas</p></div>
-    <div class="tela"><video id="vid" controls playsinline preload="metadata" controlslist="nodownload"></video><button class="cheia" id="cheia" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tela cheia</button></div>
-    <div class="agora"><small id="agN">AULA 1 DE 10</small><b id="agT"></b></div>
-    <div class="ctrl"><button id="ant">Anterior</button><button id="feito" class="feito">Concluí este</button><button id="prox">Próximo</button></div>
-    <div class="mods" id="listaOn"></div>
+    <div class="tela" style="margin-top:14px"><video id="vid" playsinline preload="metadata" controlslist="nodownload" poster="/membros/aula-capa.jpg"></video><button class="tocar" id="tocar" type="button" aria-label="Assistir a aula"><img src="/membros/aula-capa.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2l11 6.8-11 6.8z" fill="#fff"/></svg><b id="tocarT">Assistir a aula</b></span></button><button class="cheia" id="cheia" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tela cheia</button></div>
+    <a class="mat" id="mat" href="/membros/slides" data-ev="slides_aula"><img src="/membros/slides-capa.jpg" alt="" width="96" height="128"><span><small>MATERIAL DA AULA</small><b>A aula em slides</b><i id="slPct">Uma ideia por tela, com desenho</i><u>Abrir os slides</u></span></a>
   </section>
 
   <!-- PASSO 2: CURSO (trancado = a oferta) -->
@@ -416,7 +430,7 @@ main,header,footer{position:relative;z-index:1}
 
 <script>
 (function(){
-  var MIDIA = 'https://media.srv1198551.hstgr.cloud/aulas/curso-ebook/';
+  var AULA = /^(localhost|127\.)/.test(location.hostname) ? '/rota-completa.mp4' : 'https://media.srv1198551.hstgr.cloud/aulas/curso-ebook/rota-completa.mp4';
   var CHECKOUT = 'https://pay.kiwify.com.br/y3yjhRN';
   var MODS = [
     ["Por que você sabe a palavra, entende a regra e mesmo assim dá branco na hora de falar (não tem nada a ver com vocabulário)","4:03"],
@@ -441,9 +455,10 @@ main,header,footer{position:relative;z-index:1}
   document.querySelectorAll('.card.hub .eb').forEach(function(eb){ var c = eb.firstElementChild; if (!c || c.classList.contains('cv')) return; var w = document.createElement('span'); w.className = 'cv'; eb.insertBefore(w, c); w.appendChild(c); w.appendChild(document.createElement('i')); });
   var PAG_CURSO = /^\/membros\/rota/.test(location.pathname);
   document.documentElement.classList.add(PAG_CURSO ? 'pg-curso' : 'pg-hub');
-  if (L) { $('rtBtn').href = '/membros/rota?l=' + encodeURIComponent(L); $('voltar').href = '/membros?l=' + encodeURIComponent(L); }
-  (function(){ var f = {}; try { f = JSON.parse(localStorage.getItem('mb_feitos') || '{}'); } catch (e) {} var n = Object.keys(f).length;
-    $('rtBar').style.width = (n * 10) + '%'; if (n) { $('rtPct').textContent = n + ' DE 10 AULAS FEITAS'; $('rtBtn').textContent = 'Continuar as aulas'; } })();
+  if (L) { $('rtBtn').href = '/membros/rota?l=' + encodeURIComponent(L); $('mat').href = $('slBtnHub').href = '/membros/slides?l=' + encodeURIComponent(L); $('voltar').href = '/membros?l=' + encodeURIComponent(L); }
+  (function(){ var p = 0, v = 0; try { p = parseInt(localStorage.getItem('mb_aula_p') || '0', 10) || 0; v = parseInt(localStorage.getItem('mb_slide_max') || '0', 10) || 0; } catch (e) {}
+    $('rtBar').style.width = p + '%'; if (p >= 97) { $('rtPct').textContent = 'AULA ASSISTIDA'; $('rtBtn').textContent = 'Assistir de novo'; } else if (p > 0) { $('rtPct').textContent = p + '% ASSISTIDO'; $('rtBtn').textContent = 'Continuar a aula'; }
+    if (v >= 100) $('slPct').textContent = 'Você já viu todos os slides'; else if (v > 3) $('slPct').textContent = 'Você já viu ' + v + '% dos slides'; })();
   var ck = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var cad = '<span class="cad"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span>';
   function n2(i){ return (i < 9 ? '0' : '') + (i + 1); }
@@ -485,36 +500,24 @@ main,header,footer{position:relative;z-index:1}
     $('dg2').classList.add('on');
     $('cursoOn').hidden = false;
     $('dg3').hidden = false; $('trilha').classList.add('tres'); /* appCard fica escondido: o banner do App Friends faz esse papel */
-    var feitos = {}; try { feitos = JSON.parse(localStorage.getItem('mb_feitos') || '{}'); } catch (e) {}
-    var at = 0; try { at = Math.min(9, Math.max(0, parseInt(localStorage.getItem('mb_atual') || '0', 10) || 0)); } catch (e) {}
-    var vid = $('vid');
-    function salva(){ try { localStorage.setItem('mb_feitos', JSON.stringify(feitos)); localStorage.setItem('mb_atual', String(at)); } catch (e) {} }
-    function lista(){
-      $('listaOn').innerHTML = MODS.map(function(m, i){ return '<button class="mod' + (feitos[i] ? ' feito' : '') + (i === at ? ' atual' : '') + '" data-i="' + i + '"><span class="th"><img src="/membros/a' + n2(i) + '.jpg" alt="" loading="lazy"><span class="ck">' + ck + '</span></span><span class="tx"><small>' + (i === at ? 'ASSISTINDO AGORA' : 'AULA ' + n2(i)) + '</small><b>' + m[0] + '</b></span></button>'; }).join('');
-      var n = Object.keys(feitos).length;
-      $('progCurso').textContent = n ? n + ' de 10 aulas concluídas' : '10 aulas · comece pela aula 1';
-    }
-    function abre(i, tocar){
-      at = i; salva();
-      vid.src = MIDIA + 'modulo-' + n2(i) + '.mp4';
-      vid.poster = '/membros/a' + n2(i) + '.jpg';
-      $('agN').textContent = 'AULA ' + (i + 1) + ' DE 10';
-      $('agT').textContent = MODS[i][0];
-      $('ant').disabled = i === 0; $('prox').disabled = i === 9;
-      $('feito').textContent = feitos[i] ? 'Concluído' : 'Concluí este';
-      $('feito').classList.toggle('ok', !!feitos[i]);
-      lista();
-      if (tocar) { vid.play().catch(function(){}); ev('curso_modulo', 'm' + (i + 1)); }
-    }
-    $('listaOn').addEventListener('click', function(e){ var b = e.target.closest('[data-i]'); if (!b) return; abre(+b.getAttribute('data-i'), true); $('cursoOn').scrollIntoView({ behavior:'smooth' }); });
-    $('ant').onclick = function(){ if (at > 0) abre(at - 1, true); };
-    $('prox').onclick = function(){ if (at < 9) abre(at + 1, true); };
-    $('feito').onclick = function(){ feitos[at] = 1; salva(); ev('curso_feito', 'm' + (at + 1)); if (at < 9) abre(at + 1, false); else abre(at, false); };
-    vid.addEventListener('ended', function(){ feitos[at] = 1; salva(); ev('curso_fim_modulo', 'm' + (at + 1)); if (at < 9) abre(at + 1, true); else lista(); });
-    $('cheia').onclick = function(){ ev('curso_tela_cheia', 'm' + (at + 1));
-      var el = vid; try { if (el.requestFullscreen) el.requestFullscreen(); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else if (el.webkitEnterFullscreen) el.webkitEnterFullscreen(); } catch (e) {}
+    // 1 vídeo só: guarda onde parou (mb_aula_t), quanto já viu (mb_aula_p) e abre no ponto pedido pelos slides (?t=segundos)
+    var vid = $('vid'), tocar = $('tocar'), ini = 0, marcos = {}, ult = 0;
+    var doSlide = parseInt(q.get('t') || '', 10);
+    if (doSlide >= 0) ini = doSlide; else try { ini = Math.max(0, parseInt(localStorage.getItem('mb_aula_t') || '0', 10) || 0); } catch (e) {}
+    vid.src = AULA;
+    if (doSlide >= 0) $('tocarT').textContent = 'Ver esta parte da aula'; else if (ini > 20) $('tocarT').textContent = 'Continuar a aula';
+    function posiciona(){ if (ini > 0 && Math.abs(vid.currentTime - ini) > 1) vid.currentTime = ini; }
+    if (vid.readyState >= 1) posiciona(); else vid.addEventListener('loadedmetadata', posiciona, { once:true });
+    tocar.onclick = function(){ tocar.hidden = true; $('cheia').hidden = false; vid.controls = true; vid.play().catch(function(){}); ev('aula_play', 't' + ini + (doSlide >= 0 ? ' slide' : '')); };
+    function salva(){ if (!vid.duration || tocar.hidden === false) return; var p = Math.round(vid.currentTime / vid.duration * 100);
+      try { localStorage.setItem('mb_aula_t', p >= 99 ? '0' : String(Math.floor(vid.currentTime))); localStorage.setItem('mb_aula_p', String(Math.max(p, parseInt(localStorage.getItem('mb_aula_p') || '0', 10) || 0))); } catch (e) {} }
+    vid.addEventListener('timeupdate', function(){ var t = vid.currentTime; if (Math.abs(t - ult) < 4) return; ult = t; salva();
+      var p = vid.duration ? t / vid.duration * 100 : 0; [5, 10, 25, 50, 75, 95].forEach(function(m){ if (p >= m && p < m + 5 && !marcos[m]) { marcos[m] = 1; ev('aula_pct', 'p' + m); } }); });
+    vid.addEventListener('pause', salva); addEventListener('pagehide', salva);
+    vid.addEventListener('ended', function(){ try { localStorage.setItem('mb_aula_t', '0'); localStorage.setItem('mb_aula_p', '100'); } catch (e) {} ev('aula_fim'); });
+    $('cheia').onclick = function(){ ev('curso_tela_cheia', 'aula');
+      try { if (vid.requestFullscreen) vid.requestFullscreen(); else if (vid.webkitRequestFullscreen) vid.webkitRequestFullscreen(); else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen(); } catch (e) {}
       if (vid.paused) vid.play().catch(function(){}); };
-    abre(at, false);
   }
 
   // 10/12 noite (Marcos): a Rota da Fluência ficou de graça pra todo lead do ebook.
