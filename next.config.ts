@@ -38,8 +38,6 @@ const nextConfig: NextConfig = {
         { source: '/vsl', destination: '/vsl.html' },
         // 17/11: site novo da VSL de Friends (gerado por scripts/gerar-vsl-friends.js), R$19/mês, checkout ESzq5JN (R$193). Não toca a /vsl
         { source: '/friends', destination: '/vsl-friends.html' },
-        // 10/12 (Marcos): /trick = página nova modelada na /friends (scripts/gerar-vsl-trick.js), VSL Sophia US$297, oferta Hotmart m3q2gmes. A versão React (app/trick, $147) fica atrás deste rewrite
-        { source: '/trick', destination: '/vsl-trick.html' },
         // 24/11: TESTE PARALELO = a /friends com o quiz demo-app por cima (scripts/gerar-friends-quiz.js). A /friends não muda.
         { source: '/friends-quiz', destination: '/vsl-friends-quiz.html' },
         // 08/12: VSL de destino do TESTE GRÁTIS guiado do app e do EBOOK (scripts/gerar-vsl-friends-pronto.js). A /friends não muda.
