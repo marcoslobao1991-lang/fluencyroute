@@ -42,7 +42,7 @@ const T = [
   ["<b>Tu tutora</b> conoce tu nivel", "<b>La tua tutor</b> conosce il tuo livello", "<b>Ta tutrice</b> connaît ton niveau"],
   ['<span class="fr-de">De <span', '<span class="fr-de">Invece di <span', '<span class="fr-de">Au lieu de <span'],
   ['line-through; color: rgb(255, 107, 107);">USD 197</span>', 'line-through; color: rgb(255, 107, 107);">297 €</span>', 'line-through; color: rgb(255, 107, 107);">297 €</span>'],
-  ['<span class="fr-v">USD 47</span>', '<span class="fr-v">69 €</span>', '<span class="fr-v">71 €</span>'], // 11/12 Marcos: IT mostra 69 (67 + IVA 4% = 69,68 no checkout), FR mostra 71 (67 + TVA 5,5% = 70,69 no checkout),
+  ['<span class="fr-v">USD 47</span>', '<span class="fr-v">67 €</span>', '<span class="fr-v">67 €</span>'], // 11/12 noite: imposto EMBUTIDO na oferta Hotmart (IT e FR), checkout cobra 67 redondo
   ['<span class="fr-parc">Plan Anual · pago único</span>', '<span class="fr-parc">Piano annuale · pagamento unico</span>', '<span class="fr-parc">Plan annuel · paiement unique</span>'],
   ["Hoy por solo:", "Oggi a soli:", "Aujourd'hui pour seulement :"],
   ["QUIERO SER PARTE", "VOGLIO ENTRARE", "JE VEUX EN FAIRE PARTIE"],
