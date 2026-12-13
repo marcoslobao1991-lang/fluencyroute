@@ -178,6 +178,11 @@ function gera(lg) {
   // ── textos ──
   // apóstrofo tipográfico (’): o texto também entra em string JS de aspas simples
   for (const row of T) { const a = row[0], b = row[k].replace(/([A-Za-zÀ-ÿ])\\?'([A-Za-zÀ-ÿ])/g, "$1’$2"); if (a === b) continue; todas(a, b); }
+  // 13/12 (Marcos): asterisco no preço + aviso em letra miúda de imposto incluso (checkout IT cobra 49,00 € com IVA incluso)
+  if (lg === "it") {
+    todas('<span class="fr-v">49 €</span>', '<span class="fr-v">49 €<sup style="font-size:.45em;font-weight:700;letter-spacing:0;vertical-align:super;line-height:0;-webkit-text-fill-color:#C9B8FF;color:#C9B8FF">*</sup></span>');
+    todas('<p class="fr-urg"></p>', '<p class="fr-urg"></p><p style="font-size:11px;line-height:1.4;color:rgba(255,255,255,.55);margin-top:10px">*IVA inclusa. Paghi 49 €, senza costi aggiuntivi.</p>');
+  }
   // robots: não indexar
   if (/name="robots"/.test(s)) s = s.replace(/<meta name="robots"[^>]*>/, "<meta name=\"robots\" content=\"noindex,nofollow\">"); else troca("<head>", "<head><meta name=\"robots\" content=\"noindex,nofollow\">");
   return { s, delay };
