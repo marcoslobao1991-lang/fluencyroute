@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { tipoDo, capturar, pagou } from '../../lib/recuperacao'
+import { valorKiwifyEmReais } from '../../lib/valor-kiwify'
 
 // ── Meta CAPI ──
 const PIXEL_ID = '938768337634102'
@@ -523,8 +524,8 @@ export async function POST(req: NextRequest) {
     await pagou(email, phone).catch(() => {})
 
     // Kiwify sends monetary values in CENTS (integer). Normalize both units.
-    const rawValue = body.Commissions?.charge_amount ?? body.Product?.price ?? 0
-    const valueCents = typeof rawValue === 'string' ? parseInt(rawValue, 10) || 0 : Math.round(Number(rawValue) || 0)
+    // Compra de fora do Brasil vem na moeda do comprador: aqui vira sempre real.
+    const { cents: valueCents } = valorKiwifyEmReais(body)
     const valueReais = valueCents / 100
     const productName = body.Product?.product_name || 'Fluency Route'
     const eventId = `kiwify-${orderId}`

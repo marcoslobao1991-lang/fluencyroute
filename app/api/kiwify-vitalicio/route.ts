@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { tipoDo } from '../../lib/recuperacao'
+import { valorKiwifyEmReais } from '../../lib/valor-kiwify'
 
 // Webhook do UPSELL "Fluency Route: Acesso Vitalício" (produto Kiwify d7acaf90, checkout kSlC9xJ, R$96).
 // Rota própria (token próprio) pra não tocar no webhook principal:
@@ -135,8 +136,8 @@ export async function POST(req: NextRequest) {
     if (!email) return NextResponse.json({ error: 'sem_email' }, { status: 400 })
     if (isTest) return NextResponse.json({ ok: true, mode: 'test_skipped' })
 
-    const rawValue = body.Commissions?.charge_amount ?? body.Product?.price ?? 0
-    const valueCents = typeof rawValue === 'string' ? parseInt(rawValue, 10) || 0 : Math.round(Number(rawValue) || 0)
+    // Compra de fora do Brasil vem na moeda do comprador: aqui vira sempre real.
+    const { cents: valueCents } = valorKiwifyEmReais(body)
     const productName = body.Product?.product_name || 'Fluency Route: Acesso Vitalício'
 
     // dedup atômico pelo UNIQUE de orders.pagarme_order_id
