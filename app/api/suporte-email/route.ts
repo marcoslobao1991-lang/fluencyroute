@@ -109,6 +109,66 @@ REGRAS:
   return (j?.choices?.[0]?.message?.content || "").trim();
 }
 
+// 13/12/2026 QUEM NÃO É COMPRADOR: descobre a língua (pela 1ª mensagem que a pessoa mandou, porque depois ela pode só estar
+// acompanhando a língua em que respondemos) e o tipo do pedido. Dúvida antes de comprar é venda: responde a pergunta, não pede e-mail de compra.
+type Tipo = "duvida_antes_de_comprar" | "acesso" | "reembolso" | "outro";
+async function classificar(texto: string, assunto: string, primeira: string): Promise<{ lang: Lang; tipo: Tipo }> {
+  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "gpt-4.1-mini", temperature: 0, response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: `Classifique um e-mail de suporte de um app de idiomas. Responda só JSON: {"idioma_primeira":"pt|es|it|fr|en","idioma_atual":"pt|es|it|fr|en","tipo":"duvida_antes_de_comprar|acesso|reembolso|outro"}.
+idioma_primeira = língua em que está escrita a PRIMEIRA MENSAGEM, olhando só para ela. idioma_atual = língua da MENSAGEM ATUAL. As duas podem ser diferentes. Outra língua = "en".
+tipo: duvida_antes_de_comprar = ainda não comprou e pergunta sobre preço, pagamento, prazo, garantia ou como funciona; perguntar como é a garantia ou o reembolso antes de comprar também é duvida_antes_de_comprar. acesso = já comprou e não consegue entrar. reembolso = já comprou e quer o dinheiro de volta ou cancelar.` },
+        { role: "user", content: `PRIMEIRA MENSAGEM:\n${primeira || "(vazia)"}\n\nMENSAGEM ATUAL (assunto: ${assunto}):\n${texto || "(vazia)"}` },
+      ],
+    }),
+  });
+  const j = await r.json().catch(() => ({}));
+  let o: { idioma_primeira?: string; idioma_atual?: string; tipo?: string } = {};
+  try { o = JSON.parse(j?.choices?.[0]?.message?.content || "{}"); } catch {}
+  const id = (primeira ? o.idioma_primeira : o.idioma_atual) || "";
+  const lang = (["pt", "es", "it", "fr", "en"].includes(id) ? id : "pt") as Lang;
+  const tipo = (["duvida_antes_de_comprar", "acesso", "reembolso"].includes(o.tipo || "") ? o.tipo : "outro") as Tipo;
+  return { lang, tipo };
+}
+
+async function primeiraMensagem(email: string) {
+  const r = await fetch(`${SUPA}/rest/v1/suporte_emails?select=texto&de=eq.${encodeURIComponent(email)}&order=id.asc&limit=1`, { headers: sb(), cache: "no-store" });
+  const j = r.ok ? await r.json() : [];
+  return String(j?.[0]?.texto || "").slice(0, 1500);
+}
+
+const EUROPA = "Custa 67 €, imposto incluído, em pagamento ÚNICO: não há renovação automática nem cobrança depois. O acesso dura 12 MESES (plano anual), NÃO é vitalício. Garantia incondicional de 30 dias: reembolso integral, mesmo que a pessoa já tenha usado o app e começado as aulas, sem precisar explicar o motivo, pedido direto na Hotmart. Há ainda uma garantia estendida de 90 dias para quem aplica o método.";
+const OFERTA: Record<Lang, string> = {
+  fr: EUROPA,
+  it: EUROPA,
+  es: "Pagamento ÚNICO, sem renovação automática. O acesso dura 12 MESES (plano anual), NÃO é vitalício. Garantia de 7 dias com reembolso integral, pedido direto na Hotmart. O preço na moeda da pessoa aparece na página de pagamento: não escreva valor.",
+  pt: "O acesso do plano principal dura 12 MESES, NÃO é vitalício. Garantia de 7 dias com reembolso integral. O preço e o parcelamento aparecem na página de pagamento: não escreva valor.",
+  en: "O preço, o prazo de acesso e a garantia estão na página de pagamento. Não afirme nenhum desses números: se a pessoa perguntar, diga que alguém da equipe confirma por aqui.",
+};
+
+async function redigirSemCompra(texto: string, assunto: string, lang: Lang, tipo: Tipo) {
+  const sys = `Você responde o e-mail de suporte da Fluency Route. Escreva SOMENTE em ${IDIOMA[lang]}, mesmo que a mensagem esteja em outra língua. Tom humano, caloroso e direto, frases curtas, sem emoji, sem travessão, sem saudação de abertura (ela já vem) e sem assinatura.
+FATOS DO PRODUTO:
+- ${lang === "en" ? "Temos apps de idiomas com cenas de séries (inglês e espanhol)." : "É um app de inglês com cenas de séries como Friends: ouvir, repetir e treinar a pronúncia com nota."} Abre no navegador do celular, não precisa baixar em loja.
+- ${OFERTA[lang]}
+SITUAÇÃO:
+- ${tipo === "duvida_antes_de_comprar" ? "A pessoa AINDA NÃO COMPROU e quer tirar dúvidas. Responda TODAS as perguntas dela, uma a uma, só com os fatos acima. Não peça e-mail de compra, não fale como se ela já tivesse pedido reembolso e não mande testar nada." : tipo === "reembolso" ? "A pessoa quer reembolso ou cancelamento e não achamos compra com este e-mail. Não negue, não discuta, não peça para testar nada. Diga que o pedido foi recebido e que uma pessoa da equipe vai cuidar dele, e peça o e-mail usado na compra. Não prometa prazo. No máximo 4 frases." : tipo === "acesso" ? "Não achamos compra com este e-mail. Peça o e-mail usado na compra (pode ser outro, o que aparece no recibo da compra) para liberar o acesso. No máximo 4 frases." : "Se for agradecimento ou recado, agradeça em uma ou duas frases. Se não der para entender o pedido, pergunte em uma frase o que ela precisa."}
+REGRAS:
+- NUNCA invente preço, prazo, bônus ou funcionalidade. Se a resposta não está nos fatos, diga que alguém da equipe vai confirmar por aqui.
+- NUNCA escreva senha, código ou link.`;
+  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model: "gpt-4.1" temperature: 0.3, messages: [{ role: "system", content: sys }, { role: "user", content: `Assunto: ${assunto}\n\n${texto || "(e-mail vazio)"}` }] }),
+  });
+  const j = await r.json().catch(() => ({}));
+  return (j?.choices?.[0]?.message?.content || "").trim();
+}
+
 async function senhaNova(email: string) {
   const r = await fetch(`${SUPA}/rest/v1/rpc/get_user_id_by_email`, { method: "POST", headers: sb(), body: JSON.stringify({ p_email: email }) });
   let uid = r.ok ? await r.json() : null;
@@ -202,10 +262,11 @@ export async function POST(req: Request) {
   const prodKiwify = await comprador(de);
   const hot = prodKiwify ? null : await compradorHotmart(de);
   const produto = prodKiwify || hot?.produto || null;
-  const lang: Lang = hot?.lang || "pt";
+  const sem = produto ? null : await classificar(texto, assunto, await primeiraMensagem(de));
+  const lang: Lang = hot?.lang || sem?.lang || "pt";
   const tx = T[lang];
-  const querReembolso = !!hot && PEDE_REEMBOLSO.test(texto);
-  const resposta = hot ? await redigirHotmart(texto, assunto, hot, querReembolso) : await redigir(texto, assunto, produto);
+  const querReembolso = hot ? PEDE_REEMBOLSO.test(texto) : sem?.tipo === "reembolso";
+  const resposta = hot ? await redigirHotmart(texto, assunto, hot, querReembolso) : sem ? await redigirSemCompra(texto, assunto, sem.lang, sem.tipo) : await redigir(texto, assunto, produto);
   if (!resposta) {
     await fetch(`${SUPA}/rest/v1/suporte_emails?id=eq.${linha.id}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ comprador: !!produto, produto, status: "revisar", nota: "IA sem resposta" }) });
     return NextResponse.json({ ok: true, revisar: true });
@@ -249,8 +310,8 @@ ${bloco}
       produto,
       resposta,
       respondido_em: env.ok ? new Date().toISOString() : null,
-      status: !env.ok || querReembolso ? "revisar" : produto ? "respondido" : "aguardando_email_compra",
-      nota: !env.ok ? `envio ${env.status}` : querReembolso ? "pediu reembolso (Hotmart)" : null,
+      status: !env.ok || querReembolso ? "revisar" : produto || (sem && sem.tipo !== "acesso") ? "respondido" : "aguardando_email_compra",
+      nota: !env.ok ? `envio ${env.status}` : querReembolso ? (hot ? "pediu reembolso (Hotmart)" : "pediu reembolso, compra não encontrada") : sem?.tipo === "duvida_antes_de_comprar" ? `dúvida antes de comprar (${sem.lang})` : null,
     }),
   });
   return NextResponse.json({ ok: true });
