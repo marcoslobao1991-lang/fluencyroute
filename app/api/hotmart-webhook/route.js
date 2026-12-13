@@ -335,6 +335,19 @@ export async function POST(request) {
 
     // ── evento ──
     const event = String(pick(body, 'event', 'status') || '').toUpperCase()
+    // 13/12: reembolso/chargeback → o painel tira a venda do lucro (tabela reembolsos_hotmart, casada pela transação). Só registra; não mexe em acesso.
+    if (event === 'PURCHASE_REFUNDED' || event === 'PURCHASE_CHARGEBACK') {
+      const tx = pick(body, 'data.purchase.transaction', 'data.transaction', 'transaction', 'purchase.transaction')
+      const teste = /@example\.com$/i.test(String(pick(body, 'data.buyer.email', 'buyer.email', 'email') || ''))
+      if (!tx || teste) return new Response(JSON.stringify({ ok: true, ignored: teste ? 'teste' : 'no-transaction' }), { status: 200 })
+      const g = await fetch(`${SUPA_URL}/rest/v1/reembolsos_hotmart?on_conflict=tx`, {
+        method: 'POST',
+        headers: { apikey: SUPA_SERVICE_KEY, Authorization: `Bearer ${SUPA_SERVICE_KEY}`, 'Content-Type': 'application/json', Prefer: 'resolution=ignore-duplicates,return=minimal' },
+        body: JSON.stringify({ tx: String(tx), tipo: event }),
+      })
+      if (!g.ok) console.error('[HOTMART-WEBHOOK] reembolso', tx, g.status)
+      return new Response(JSON.stringify({ ok: g.ok, reembolso: true }), { status: g.ok ? 200 : 500 }) // 500 = a Hotmart tenta de novo
+    }
     if (!PURCHASE_EVENTS.has(event)) {
       return new Response(JSON.stringify({ ok: true, ignored: event || 'no-event' }), { status: 200 })
     }

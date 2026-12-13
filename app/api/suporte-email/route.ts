@@ -54,6 +54,61 @@ async function comprador(email: string) {
   return Array.isArray(j) && j.length ? (j as { product: string }[]).map((o) => o.product).join(", ") : null;
 }
 
+// 13/12/2026 HOTMART: quem compra pela Hotmart não está em orders. LATAM/IT/FR = subscriptions (transação HP…) com user_metadata.lang;
+// espanhol (Trick) = spanish_access. Antes caíam em "não achamos sua compra", e em português.
+type Lang = "pt" | "es" | "it" | "fr" | "en";
+type Hotmart = { produto: string; lang: Lang; ativo: boolean; link: string; senha: boolean };
+
+async function compradorHotmart(email: string): Promise<Hotmart | null> {
+  const t = await fetch(`${SUPA}/rest/v1/spanish_access?select=token&email=ilike.${encodeURIComponent(email)}&limit=1`, { headers: sb(), cache: "no-store" });
+  const tj = t.ok ? await t.json() : [];
+  if (Array.isArray(tj) && tj[0]?.token)
+    return { produto: "Essential Spanish Fluency (Hotmart)", lang: "en", ativo: true, link: `https://fluencyroute.com.br/spanish-app.html?k=${tj[0].token}`, senha: false };
+  const r = await fetch(`${SUPA}/rest/v1/rpc/get_user_id_by_email`, { method: "POST", headers: sb(), body: JSON.stringify({ p_email: email }) });
+  let uid = r.ok ? await r.json() : null;
+  if (Array.isArray(uid)) uid = uid[0]?.id || uid[0];
+  if (uid && typeof uid === "object") uid = (uid as { id?: string }).id;
+  if (!uid) return null;
+  const q = await fetch(`${SUPA}/rest/v1/subscriptions?select=status&user_id=eq.${uid}&pagarme_order_id=like.HP*`, { headers: sb(), cache: "no-store" });
+  const subs = q.ok ? await q.json() : [];
+  if (!Array.isArray(subs) || !subs.length) return null;
+  const u = await fetch(`${SUPA}/auth/v1/admin/users/${uid}`, { headers: sb(), cache: "no-store" }).then((x) => x.json()).catch(() => null);
+  const l = u?.user_metadata?.lang;
+  const lang: Lang = l === "it" || l === "fr" ? l : "es";
+  return { produto: "Fluency Route app (Hotmart)", lang, ativo: subs.some((x: { status: string }) => x.status === "active"), link: `https://ruta-fluency-es.vercel.app/manu?lang=${lang}`, senha: true };
+}
+
+const T: Record<Lang, { oi: string; correo: string; senha: string; botao: string; fim: string; abraco: string; assina: string }> = {
+  pt: { oi: "Oi,", correo: "E-mail", senha: "Senha nova", botao: "ENTRAR NO APP PELO CELULAR", fim: "Qualquer coisa, é só responder este e-mail.", abraco: "Um abraço,", assina: "Suporte Fluency Route" },
+  es: { oi: "Hola,", correo: "Correo", senha: "Contraseña nueva", botao: "ENTRAR A LA APP", fim: "Cualquier cosa, solo responde este correo.", abraco: "Un abrazo,", assina: "Soporte Fluency Route" },
+  it: { oi: "Ciao,", correo: "Email", senha: "Nuova password", botao: "ENTRA NELL'APP", fim: "Per qualsiasi cosa, rispondi pure a questa email.", abraco: "Un abbraccio,", assina: "Assistenza Fluency Route" },
+  fr: { oi: "Bonjour,", correo: "E-mail", senha: "Nouveau mot de passe", botao: "ENTRER DANS L'APP", fim: "Pour toute question, réponds simplement à cet e-mail.", abraco: "À bientôt,", assina: "Support Fluency Route" },
+  en: { oi: "Hi,", correo: "Email", senha: "New password", botao: "OPEN THE APP", fim: "If you need anything else, just reply to this email.", abraco: "Best,", assina: "Fluency Route Support" },
+};
+const IDIOMA: Record<Lang, string> = { pt: "português do Brasil", es: "espanhol neutro da América Latina (tuteo)", it: "italiano", fr: "francês (tu)", en: "inglês americano" };
+const PEDE_REEMBOLSO = /reembols|rembols|rermbols|refund|rimbors|devoluci|devuelv|money back|chargeback|reclamo|cancel|annul/i;
+
+async function redigirHotmart(texto: string, assunto: string, c: Hotmart, querReembolso: boolean) {
+  const sys = `Você responde o e-mail de suporte da Fluency Route. Escreva SOMENTE em ${IDIOMA[c.lang]}, tom humano, caloroso e direto, no máximo 5 frases curtas, sem emoji, sem travessão, sem saudação de abertura (ela já vem) e sem assinatura.
+FATOS:
+- Esta pessoa É compradora e a compra foi pela Hotmart. NUNCA peça o e-mail da compra nem diga que não achou a compra.
+- ${c.lang === "en" ? "O produto é um app de espanhol" : "O produto é um app de inglês com cenas de séries"}, abre no navegador do celular, não precisa baixar em loja.
+- ${querReembolso ? "A pessoa pediu reembolso ou cancelamento. Não fale de senha, botão nem link." : !c.ativo ? "O acesso dela não está ativo: diga que uma pessoa da equipe vai conferir." : c.senha ? "Logo abaixo da sua resposta o sistema coloca sozinho uma senha nova e o botão de entrar. A senha da Hotmart não serve no app." : "Logo abaixo da sua resposta o sistema coloca sozinho o botão que entra direto, sem senha."}
+- NUNCA escreva uma senha, um código ou um link: diga só que estão logo abaixo.
+- O app pode ser salvo na tela inicial do celular.
+REGRAS:
+- Reembolso ou cancelamento: só fale disso se a pessoa pediu. Se pediu, não negue, não discuta, não peça para testar nada: diga que o pedido foi recebido e que uma pessoa da equipe vai cuidar dele e responder por aqui. Não prometa prazo nem que o dinheiro já voltou.
+- Nunca invente preço, prazo, bônus ou funcionalidade fora dos fatos.
+- Se não der pra entender o pedido, pergunte em uma frase o que ela precisa.`;
+  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model: "gpt-4.1-mini", temperature: 0.3, messages: [{ role: "system", content: sys }, { role: "user", content: `Assunto: ${assunto}\n\n${texto || "(e-mail vazio)"}` }] }),
+  });
+  const j = await r.json().catch(() => ({}));
+  return (j?.choices?.[0]?.message?.content || "").trim();
+}
+
 async function senhaNova(email: string) {
   const r = await fetch(`${SUPA}/rest/v1/rpc/get_user_id_by_email`, { method: "POST", headers: sb(), body: JSON.stringify({ p_email: email }) });
   let uid = r.ok ? await r.json() : null;
@@ -138,28 +193,39 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, ignorado: "automatico" });
   }
 
-  const produto = await comprador(de);
-  const resposta = await redigir(texto, assunto, produto);
+  // aviso das próprias plataformas (venda, reembolso): não responder, fica pra revisão
+  if (/@([\w-]+\.)*(hotmart|kiwify)\.com(\.br)?$/i.test(de)) {
+    await fetch(`${SUPA}/rest/v1/suporte_emails?id=eq.${linha.id}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ status: "revisar", nota: "aviso da plataforma" }) });
+    return NextResponse.json({ ok: true, revisar: "plataforma" });
+  }
+
+  const prodKiwify = await comprador(de);
+  const hot = prodKiwify ? null : await compradorHotmart(de);
+  const produto = prodKiwify || hot?.produto || null;
+  const lang: Lang = hot?.lang || "pt";
+  const tx = T[lang];
+  const querReembolso = !!hot && PEDE_REEMBOLSO.test(texto);
+  const resposta = hot ? await redigirHotmart(texto, assunto, hot, querReembolso) : await redigir(texto, assunto, produto);
   if (!resposta) {
     await fetch(`${SUPA}/rest/v1/suporte_emails?id=eq.${linha.id}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ comprador: !!produto, produto, status: "revisar", nota: "IA sem resposta" }) });
     return NextResponse.json({ ok: true, revisar: true });
   }
-  const pass = produto ? await senhaNova(de) : null;
+  const pass = hot ? (hot.senha && hot.ativo && !querReembolso ? await senhaNova(de) : null) : produto ? await senhaNova(de) : null;
 
-  const bloco = produto
+  const bloco = produto && !querReembolso && (!hot || hot.ativo)
     ? `<div style="background:#EFFBFA;border:1px solid #BFEDE9;border-radius:12px;padding:16px 18px;margin:16px 0">
-<p style="margin:0 0 6px"><b>E-mail:</b> ${esc(de)}</p>
-${pass ? `<p style="margin:0"><b>Senha nova:</b> <span style="font-family:monospace;font-size:17px;background:#fff;padding:2px 8px;border-radius:4px">${pass}</span></p>` : ""}
+<p style="margin:0 0 6px"><b>${tx.correo}:</b> ${esc(de)}</p>
+${pass ? `<p style="margin:0"><b>${tx.senha}:</b> <span style="font-family:monospace;font-size:17px;background:#fff;padding:2px 8px;border-radius:4px">${pass}</span></p>` : ""}
 </div>
-<p style="text-align:center;margin:20px 0"><a href="${APP}" style="display:inline-block;background:#12B5AC;color:#fff;font-weight:700;padding:15px 28px;border-radius:10px;text-decoration:none">ENTRAR NO APP PELO CELULAR</a></p>
-<p>Sem senha: <a href="https://fluencyroute.com.br/acesso">fluencyroute.com.br/acesso</a>, digite este e-mail e você entra na hora.</p>`
+<p style="text-align:center;margin:20px 0"><a href="${hot ? hot.link : APP}" style="display:inline-block;background:#12B5AC;color:#fff;font-weight:700;padding:15px 28px;border-radius:10px;text-decoration:none">${tx.botao}</a></p>
+${hot ? "" : `<p>Sem senha: <a href="https://fluencyroute.com.br/acesso">fluencyroute.com.br/acesso</a>, digite este e-mail e você entra na hora.</p>`}`
     : "";
   const html = `<div style="font-family:Inter,Arial,sans-serif;max-width:540px;margin:0 auto;color:#1a1a1a;font-size:15px;line-height:1.65">
-<p>Oi,</p>
+<p>${tx.oi}</p>
 ${resposta.split(/\n{2,}|\n/).filter(Boolean).map((p: string) => `<p>${esc(p)}</p>`).join("\n")}
 ${bloco}
-<p>Qualquer coisa, é só responder este e-mail.</p>
-<p>Um abraço,<br>Suporte Fluency Route</p>
+<p>${tx.fim}</p>
+<p>${tx.abraco}<br>${tx.assina}</p>
 </div>`;
 
   const env = await fetch("https://api.resend.com/emails", {
@@ -169,7 +235,7 @@ ${bloco}
       from: FROM,
       to: de,
       reply_to: "contato@acesso.fluencyroute.com.br",
-      subject: /^re:/i.test(assunto) ? assunto : `Re: ${assunto || "seu acesso"}`,
+      subject: /^re:/i.test(assunto) ? assunto : `Re: ${assunto || "Fluency Route"}`,
       html,
       headers: messageId ? { "In-Reply-To": messageId, References: messageId } : undefined,
     }),
@@ -183,8 +249,8 @@ ${bloco}
       produto,
       resposta,
       respondido_em: env.ok ? new Date().toISOString() : null,
-      status: env.ok ? (produto ? "respondido" : "aguardando_email_compra") : "revisar",
-      nota: env.ok ? null : `envio ${env.status}`,
+      status: !env.ok || querReembolso ? "revisar" : produto ? "respondido" : "aguardando_email_compra",
+      nota: !env.ok ? `envio ${env.status}` : querReembolso ? "pediu reembolso (Hotmart)" : null,
     }),
   });
   return NextResponse.json({ ok: true });
