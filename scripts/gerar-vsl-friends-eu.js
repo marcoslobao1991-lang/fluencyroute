@@ -17,6 +17,7 @@ const CHECK = {
   it: process.env.HOTMART_IT || "https://pay.hotmart.com/D108906993Y?off=qrafnhsf", // produto 9223387
   fr: process.env.HOTMART_FR || "https://pay.hotmart.com/M108907015G?off=9zc64hqs", // produto 9223400
 };
+const PRECO = { it: 49, fr: 67 }; // 13/12: IT 67 → 49 (teste de ticket)
 const FRASE_BOTAO = { it: "E adesso puoi già cliccare", fr: "Et maintenant, tu peux déjà cliquer" };
 let tempoFrase = null;
 try { tempoFrase = require("C:/Users/Asus/vsl-europa/tempo-frase.cjs"); } catch (e) { /* fora da máquina do Marcos: usa o valor salvo abaixo */ }
@@ -41,8 +42,8 @@ const T = [
   ["La app que entrena tu oído con Friends", "L'app che allena il tuo orecchio con Friends", "L'appli qui entraîne ton oreille avec Friends"],
   ["<b>Tu tutora</b> conoce tu nivel", "<b>La tua tutor</b> conosce il tuo livello", "<b>Ta tutrice</b> connaît ton niveau"],
   ['<span class="fr-de">De <span', '<span class="fr-de">Invece di <span', '<span class="fr-de">Au lieu de <span'],
-  ['line-through; color: rgb(255, 107, 107);">USD 197</span>', 'line-through; color: rgb(255, 107, 107);">297 €</span>', 'line-through; color: rgb(255, 107, 107);">297 €</span>'],
-  ['<span class="fr-v">USD 47</span>', '<span class="fr-v">67 €</span>', '<span class="fr-v">67 €</span>'], // 11/12 noite: imposto EMBUTIDO na oferta Hotmart (IT e FR), checkout cobra 67 redondo
+  ['line-through; color: rgb(255, 107, 107);">USD 197</span>', 'line-through; color: rgb(255, 107, 107);">67 €</span>', 'line-through; color: rgb(255, 107, 107);">297 €</span>'], // 13/12: IT "de 67 por 49" (a VSL fala 67)
+  ['<span class="fr-v">USD 47</span>', '<span class="fr-v">49 €</span>', '<span class="fr-v">67 €</span>'], // 11/12 noite: imposto EMBUTIDO na oferta Hotmart (IT e FR), checkout cobra 67 redondo
   ['<span class="fr-parc">Plan Anual · pago único</span>', '<span class="fr-parc">Piano annuale · pagamento unico</span>', '<span class="fr-parc">Plan annuel · paiement unique</span>'],
   ["Hoy por solo:", "Oggi a soli:", "Aujourd'hui pour seulement :"],
   ["QUIERO SER PARTE", "VOGLIO ENTRARE", "JE VEUX EN FAIRE PARTIE"],
@@ -151,7 +152,9 @@ function gera(lg) {
   const ck = CHECK[lg];
   todas("https://pay.hotmart.com/P94218659Y?off=eun6d9uv&amp;checkoutMode=10", ck.replace(/&/g, "&amp;") + "&amp;checkoutMode=10");
   todas("https://pay.hotmart.com/P94218659Y?off=eun6d9uv&checkoutMode=10", ck + "&checkoutMode=10");
-  troca("var VALUE=47.00;", "var VALUE=67.00;");
+  troca("var VALUE=47.00;", "var VALUE=" + PRECO[lg] + ".00;");
+  // 13/12 (Marcos): teste de preço na Itália, 49 € com o selo "últimas vagas com desconto" em cima do preço; a VSL continua falando 67
+  if (lg === "it") todas('<span class="fr-de">', '<span style="display:inline-block;margin-bottom:12px;padding:7px 14px;border-radius:999px;background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.5);color:#FF9B9B;font-size:14px;font-weight:800;line-height:1.2">Ultimi posti con lo sconto</span><br><span class="fr-de">');
   todas("currency:'USD'", "currency:'EUR'");
   todas("content_name:'Ruta de la Fluidez Esencial'", "content_name:'Fluency Route " + lg.toUpperCase() + "'");
   todas("content_ids:['fluency-latam-annual']", "content_ids:['fluency-" + lg + "']");

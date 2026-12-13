@@ -18,7 +18,7 @@ const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 const L = {
   it: {
     lang: 'it', funnel: 'ingles-it', arq: 'it-a-vita.html', arqObr: 'it-grazie.html',
-    title: 'Complimenti! · Rotta della Fluidità', anual: '69 €', vit: '27', colA: '52px',
+    title: 'Complimenti! · Rotta della Fluidità', anual: '49 €', vit: '27', colA: '52px',
     faixa: 'Il tuo acquisto è stato approvato. <b>Non chiudere ancora questa pagina.</b>',
     h1: 'Complimenti! Sei dentro la Rotta della Fluidità.',
     lead: 'Il tuo accesso è già attivo ed è arrivato nella tua email. Prima di andare, <span class="mk">c\'è 1 condizione che esiste solo adesso, in questa pagina.</span>',
@@ -33,7 +33,7 @@ const L = {
     grande: 'Meno della metà di 1 anno. <span class="mk">E mai più.</span>',
     recibo: ['Il tuo piano con l\'accesso a vita', ['Prodotto', 'Rotta della Fluidità'], ['Nuove serie', 'Incluse'], ['Quando vuoi', 'L\'app è lì'], ['Il tuo accesso scade', 'MAI']],
     tag: 'Solo in questa pagina', kbh: 'Rotta della Fluidità <span class="kb-pill">a vita</span>', kbsub: 'l\'app lì, ogni volta che la vuoi',
-    de: 'invece di <s>69 € ogni anno</s>, solo', paga: 'paghi', vista: 'pagamento unico · una sola volta',
+    de: 'invece di <s>49 € ogni anno</s>, solo', paga: 'paghi', vista: 'pagamento unico · una sola volta',
     lista: ['L\'app intera, senza data di scadenza', 'Fermati e torna quando vuoi, senza perdere nulla', 'Ogni nuova serie ed episodio che entra, senza pagare nulla', 'Mai più rinnovi'],
     seguro: 'Acquisto sicuro', garantia: 'Garanzia di 30 giorni',
     urgT: 'Questa condizione vale solo in questo momento.',

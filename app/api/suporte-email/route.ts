@@ -141,10 +141,10 @@ async function primeiraMensagem(email: string) {
   return String(j?.[0]?.texto || "").slice(0, 1500);
 }
 
-const EUROPA = "Custa 67 €, imposto incluído, em pagamento ÚNICO: não há renovação automática nem cobrança depois. O acesso dura 12 MESES (plano anual), NÃO é vitalício. Garantia incondicional de 30 dias: reembolso integral, mesmo que a pessoa já tenha usado o app e começado as aulas, sem precisar explicar o motivo, pedido direto na Hotmart. Há ainda uma garantia estendida de 90 dias para quem aplica o método.";
+const EUROPA = (preco: string) => `Custa ${preco}, imposto incluído, em pagamento ÚNICO: não há renovação automática nem cobrança depois. O acesso dura 12 MESES (plano anual), NÃO é vitalício. Garantia incondicional de 30 dias: reembolso integral, mesmo que a pessoa já tenha usado o app e começado as aulas, sem precisar explicar o motivo, pedido direto na Hotmart. Há ainda uma garantia estendida de 90 dias para quem aplica o método.`;
 const OFERTA: Record<Lang, string> = {
-  fr: EUROPA,
-  it: EUROPA,
+  fr: EUROPA("67 €"),
+  it: EUROPA("49 € (preço com desconto; o vídeo fala em 67 €, mas hoje a pessoa paga 49 €)"),
   es: "Pagamento ÚNICO, sem renovação automática. O acesso dura 12 MESES (plano anual), NÃO é vitalício. Garantia de 7 dias com reembolso integral, pedido direto na Hotmart. O preço na moeda da pessoa aparece na página de pagamento: não escreva valor.",
   pt: "O acesso do plano principal dura 12 MESES, NÃO é vitalício. Garantia de 7 dias com reembolso integral. O preço e o parcelamento aparecem na página de pagamento: não escreva valor.",
   en: "O preço, o prazo de acesso e a garantia estão na página de pagamento. Não afirme nenhum desses números: se a pessoa perguntar, diga que alguém da equipe confirma por aqui.",
