@@ -18,6 +18,7 @@ const CHECK = {
   fr: process.env.HOTMART_FR || "https://pay.hotmart.com/M108907015G?off=9zc64hqs", // produto 9223400
 };
 const PRECO = { it: 49, fr: 67 }; // 13/12: IT 67 → 49 (teste de ticket)
+const SELO_IT = '<div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.045)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span style="text-align:left;font-size:13px;line-height:1.35;color:rgba(255,255,255,.8)"><b style="color:#fff">Checkout sicuro</b><br>Pagamento protetto da</span><img src="/hotmart-logo.svg" alt="Hotmart" width="85" height="24" style="flex:none;display:block"></div><p style="font-size:12px;line-height:1.4;color:rgba(255,255,255,.6);text-align:center;margin-top:12px">IVA inclusa. Paghi 49 €, senza costi aggiuntivi.</p>';
 const FRASE_BOTAO = { it: "E adesso puoi già cliccare", fr: "Et maintenant, tu peux déjà cliquer" };
 let tempoFrase = null;
 try { tempoFrase = require("C:/Users/Asus/vsl-europa/tempo-frase.cjs"); } catch (e) { /* fora da máquina do Marcos: usa o valor salvo abaixo */ }
@@ -154,7 +155,7 @@ function gera(lg) {
   todas("https://pay.hotmart.com/P94218659Y?off=eun6d9uv&checkoutMode=10", ck + "&checkoutMode=10");
   troca("var VALUE=47.00;", "var VALUE=" + PRECO[lg] + ".00;");
   // 13/12 (Marcos): teste de preço na Itália, 49 € com o selo "últimas vagas com desconto" em cima do preço; a VSL continua falando 67
-  if (lg === "it") todas('<span class="fr-de">', '<span style="display:inline-block;margin-bottom:12px;padding:7px 14px;border-radius:999px;background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.5);color:#FF9B9B;font-size:14px;font-weight:800;line-height:1.2">Ultimi posti con lo sconto</span><br><span class="fr-de">');
+  if (lg === "it") todas('<span class="fr-de">', '<span style="display:inline-block;margin-bottom:12px;padding:7px 14px;border-radius:999px;background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.5);color:#FF9B9B;font-size:14px;font-weight:800;line-height:1.2">*ultimi posti con lo sconto</span><br><span class="fr-de">');
   todas("currency:'USD'", "currency:'EUR'");
   todas("content_name:'Ruta de la Fluidez Esencial'", "content_name:'Fluency Route " + lg.toUpperCase() + "'");
   todas("content_ids:['fluency-latam-annual']", "content_ids:['fluency-" + lg + "']");
@@ -178,10 +179,11 @@ function gera(lg) {
   // ── textos ──
   // apóstrofo tipográfico (’): o texto também entra em string JS de aspas simples
   for (const row of T) { const a = row[0], b = row[k].replace(/([A-Za-zÀ-ÿ])\\?'([A-Za-zÀ-ÿ])/g, "$1’$2"); if (a === b) continue; todas(a, b); }
-  // 13/12 (Marcos): asterisco no preço + aviso em letra miúda de imposto incluso (checkout IT cobra 49,00 € com IVA incluso)
+  // 13/12 (Marcos): asterisco + minúscula na tarja vermelha; embaixo do botão, selo de checkout seguro da Hotmart e "IVA inclusa"
   if (lg === "it") {
-    todas('<span class="fr-v">49 €</span>', '<span class="fr-v">49 €<sup style="font-size:.45em;font-weight:700;letter-spacing:0;vertical-align:super;line-height:0;-webkit-text-fill-color:#C9B8FF;color:#C9B8FF">*</sup></span>');
-    todas('<p class="fr-urg"></p>', '<p class="fr-urg"></p><p style="font-size:11px;line-height:1.4;color:rgba(255,255,255,.55);margin-top:10px">*IVA inclusa. Paghi 49 €, senza costi aggiuntivi.</p>');
+    let n = 0;
+    s = s.replace(/(<p class="fr-urg"><\/p><\/div><div style="margin-top: 24px;"><a [\s\S]*?<\/a>)/g, (m) => { n++; return m + SELO_IT; });
+    if (n !== 2) falha("botões do bloco de preço: " + n);
   }
   // robots: não indexar
   if (/name="robots"/.test(s)) s = s.replace(/<meta name="robots"[^>]*>/, "<meta name=\"robots\" content=\"noindex,nofollow\">"); else troca("<head>", "<head><meta name=\"robots\" content=\"noindex,nofollow\">");
