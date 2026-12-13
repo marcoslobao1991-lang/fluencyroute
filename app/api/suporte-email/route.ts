@@ -163,7 +163,7 @@ REGRAS:
   const r = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "gpt-4.1" temperature: 0.3, messages: [{ role: "system", content: sys }, { role: "user", content: `Assunto: ${assunto}\n\n${texto || "(e-mail vazio)"}` }] }),
+    body: JSON.stringify({ model: "gpt-4.1", temperature: 0.3, messages: [{ role: "system", content: sys }, { role: "user", content: `Assunto: ${assunto}\n\n${texto || "(e-mail vazio)"}` }] }),
   });
   const j = await r.json().catch(() => ({}));
   return (j?.choices?.[0]?.message?.content || "").trim();
