@@ -47,7 +47,7 @@ const nextConfig: NextConfig = {
         { source: '/teste-de-ingles', destination: '/teste-gratis.html' },
         { source: '/ebook/pronto', destination: '/vsl-friends-pronto.html' },
         // 10/12 noite (Marcos): banner do App Friends na área de membros abre a VSL DIRETO (sem presell, sem faixa). Conta como _ebook no player.
-        { source: '/ebook/app', destination: '/vsl-friends-pronto.html' },
+        { source: '/ebook/app', destination: '/vsl-friends-pronto-quiz.html' } /* 14/12 (Marcos): com o typebot antes da VSL; pra voltar: /vsl-friends-pronto.html */,
         { source: '/ebook/pronto-sl', destination: '/vsl-semlead-pronto.html' },
         // 10/12 (Marcos): oferta R$27 'Rota da Fluência' (curso em vídeo, Kiwify y3yjhRN) = obrigado do ebook
         { source: '/ebook/curso', destination: '/aula-completa.html' },
@@ -95,6 +95,9 @@ const nextConfig: NextConfig = {
         // 11/12: EUROPA = a /es/friends em italiano e francês (VSL da Manuela IT/FR, €97 Hotmart, pixel FLUENCY EUROPA). scripts/gerar-vsl-friends-eu.js
         { source: '/it/friends', destination: '/it-friends.html' },
         { source: '/fr/friends', destination: '/fr-friends.html' },
+        // 14/12 (Marcos): TYPEBOT em italiano e francês por cima da VSL, pros anúncios (scripts/gerar-typebot-eu.cjs)
+        { source: '/it/friends-quiz', destination: '/it-friends-quiz.html' },
+        { source: '/fr/friends-quiz', destination: '/fr-friends-quiz.html' },
         // 11/12: upsell VITALÍCIO IT/FR (clone do /es/vitalicio, €27, funil Hotmart) + obrigado. scripts/gerar-upsell-eu.js
         { source: '/it/a-vita', destination: '/it-a-vita.html' },
         { source: '/fr/a-vie', destination: '/fr-a-vie.html' },
@@ -121,16 +124,16 @@ const nextConfig: NextConfig = {
         { source: '/es/ebook', destination: '/es-ebook/index.html' },
         { source: '/es/ebook/area', destination: '/es-ebook/area.html' },
         { source: '/es/ebook/leer', destination: '/es-ebook/ler.html' },
-        { source: '/es/ebook/app', destination: '/es-ebook/app.html' },
+        { source: '/es/ebook/app', destination: '/es-ebook/app-quiz.html' } /* 14/12: typebot antes da VSL; pra voltar: app.html */,
         { source: '/fr/ebook', destination: '/fr-ebook/index.html' },
         { source: '/fr/ebook/area', destination: '/fr-ebook/area.html' },
         { source: '/fr/ebook/lire', destination: '/fr-ebook/ler.html' },
-        { source: '/fr/ebook/app', destination: '/fr-ebook/app.html' },
+        { source: '/fr/ebook/app', destination: '/fr-ebook/app-quiz.html' } /* 14/12: typebot antes da VSL; pra voltar: app.html */,
         // 14/12 (Marcos): Itália, mesmo funil
         { source: '/it/ebook', destination: '/it-ebook/index.html' },
         { source: '/it/ebook/area', destination: '/it-ebook/area.html' },
         { source: '/it/ebook/leggi', destination: '/it-ebook/ler.html' },
-        { source: '/it/ebook/app', destination: '/it-ebook/app.html' },
+        { source: '/it/ebook/app', destination: '/it-ebook/app-quiz.html' } /* 14/12: typebot antes da VSL; pra voltar: app.html */,
         { source: '/lead', destination: '/funil/comecar.html' },
         { source: '/treino', destination: '/funil/treino.html' },
         { source: '/treino-ultra', destination: '/funil/treino-ultra.html' },

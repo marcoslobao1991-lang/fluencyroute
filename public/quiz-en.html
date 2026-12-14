@@ -226,11 +226,6 @@ html,body{background:#F5F6F8}
 (function(){
   var $=function(i){return document.getElementById(i)},msgs=$('msgs'),resp=$('resp'),st=$('st');
   var R={},E='',semF=false,P={mae:0,aut:0,ado:0,rot:0},pct=0;
-  var NOME={mae:'Modo Mãe',aut:'Autoestima',ado:'Desejo Adormecido',rot:'Rotina Congelada'};
-  var DESC={mae:'O desejo dela não sumiu. Está soterrado debaixo da função de mãe: casa, filho, cansaço. Faz tempo que ela não se sente mulher.',
-    aut:'Ela até quer, mas está em guerra com o próprio corpo. Enquanto se esconder do espelho, vai se esconder de você.',
-    ado:'Anos juntos e o tesão dela entrou no automático. Não é falta de amor: é falta de história.',
-    rot:'O WhatsApp de vocês virou lugar de boleto e recado. Hoje ela não tem nenhum lugar onde possa ser desejada.'};
   function tr(e,d){try{window.frTrack&&window.frTrack(e,d)}catch(x){}}
   function hora(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
   function fim(){msgs.scrollTop=msgs.scrollHeight}

@@ -172,10 +172,11 @@ function gera(lg) {
   if (tempoFrase) { try { delay = Math.round(tempoFrase("C:/Users/Asus/my-video/src/friends-" + lg, FRASE_BOTAO[lg])); } catch (e) { console.warn(`[${lg}] tempo do botão: usando o salvo (${delay})`, e.message); } }
   troca("var VSLS={latam:{dir:'vsl-friends-latam',delay:759,scroll:969,rate:1},latamsm:{dir:'vsl-friends-latam-sm',delay:759,scroll:969,rate:1},", `var VSLS={${lg}:{dir:'vsl-${lg}',delay:${delay},scroll:${delay + 210},rate:1},`);
   troca("return 'latam'})();", `return '${lg}'})();`);
-  todas("https://video.fluencyroute.com.br/vsl-friends-latam/thumbnail.jpg", `https://media.srv1198551.hstgr.cloud/vsl-${lg}/poster.jpg`);
-  // ORIGINS: VPS primeiro (igual à /trick)
+  todas("https://video.fluencyroute.com.br/vsl-friends-latam/thumbnail.jpg", `https://video.fluencyroute.com.br/vsl-${lg}-cf/thumbnail.jpg`);
+  // ORIGINS: 14/12 Cloudflare primeiro (pasta vsl-<lg>-cf; a VPS caiu às 12h40 e derrubou IT/FR); VPS de reserva
   const o1 = "ORIGINS=['https://video.fluencyroute.com.br/'+VSLS[VSLV].dir,'https://media.srv1198551.hstgr.cloud/'+VSLS[VSLV].dir]";
-  if (s.includes(o1)) s = s.replace(o1, "ORIGINS=['https://media.srv1198551.hstgr.cloud/'+VSLS[VSLV].dir,'https://video.fluencyroute.com.br/'+VSLS[VSLV].dir]");
+  if (s.includes(o1)) s = s.replace(o1, "ORIGINS=['https://video.fluencyroute.com.br/'+VSLS[VSLV].dir+'-cf','https://media.srv1198551.hstgr.cloud/'+VSLS[VSLV].dir]");
+  todas("video.poster='https://video.fluencyroute.com.br/'+VSLS[VSLV].dir+'/thumbnail.jpg'", "video.poster='https://video.fluencyroute.com.br/'+VSLS[VSLV].dir+'-cf/thumbnail.jpg'");
   // ── textos ──
   // apóstrofo tipográfico (’): o texto também entra em string JS de aspas simples
   for (const row of T) { const a = row[0], b = row[k].replace(/([A-Za-zÀ-ÿ])\\?'([A-Za-zÀ-ÿ])/g, "$1’$2"); if (a === b) continue; todas(a, b); }
