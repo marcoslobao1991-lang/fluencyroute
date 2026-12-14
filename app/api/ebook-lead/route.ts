@@ -15,7 +15,7 @@ const SITE = "https://fluencyroute.com.br";
 
 // 13/12/2026 (Marcos): o mesmo funil em espanhol (LATAM) e francês (França). A página manda lg:"es"|"fr"; sem lg = Brasil, nada muda.
 // Telefone es/fr já chega com o código do país. source próprio pra não misturar com o Brasil.
-type Lg = "es" | "fr";
+type Lg = "es" | "fr" | "it"; // it = 14/12
 const EU: Record<Lg, { source: string; capa: string; area: string; oi: (n: string) => string; p: string; bt: string; fim: string; rod: string; alt: string; de: string; assunto: (n: string) => string; tpl: string; tplLang: string; wa: string; semNome: string }> = {
   es: {
     source: "ebook_fluencia_es", capa: "/es-ebook/img/capa-1.jpg", area: "/es/ebook/area",
@@ -36,6 +36,16 @@ const EU: Record<Lg, { source: string; capa: string; area: string; oi: (n: strin
     assunto: (n) => (n ? `${n}, ton Ebook de la fluidité est arrivé` : "Ton Ebook de la fluidité est arrivé"),
     tpl: "ebook_fluidite_entrega", tplLang: "fr", semNome: "ça va ?",
     wa: "Salut {{1}} ! C’est Marcos, de Fluency Route. Ton Ebook de la fluidité est arrivé : touche le bouton ci-dessous pour le lire sur ton téléphone.\n\nEt dis-moi une chose, pour mieux t’aider : aujourd’hui, qu’est-ce qui te bloque le plus en anglais ?",
+  },
+  it: {
+    source: "ebook_fluencia_it", capa: "/it-ebook/img/capa-1.jpg", area: "/it/ebook/area",
+    oi: (n) => (n ? `${n}, il tuo ebook è arrivato.` : "Il tuo ebook è arrivato."),
+    p: "Perché non parli ancora un inglese fluente? La rotta per sbloccare il tuo inglese intermedio e non tradurre mai più nella testa. Si apre sul telefono e lo leggi una pagina alla volta, come su un Kindle. Il libro ricorda dove sei arrivato.",
+    bt: "LEGGI L’EBOOK", fim: "Buona lettura,", rod: "Ricevi questa e-mail perché hai richiesto l’Ebook della fluidità.", alt: "Ebook della fluidità",
+    de: "Marcos · Fluency Route <contato@acesso.fluencyroute.com.br>",
+    assunto: (n) => (n ? `${n}, il tuo Ebook della fluidità è arrivato` : "Il tuo Ebook della fluidità è arrivato"),
+    tpl: "ebook_fluidita_consegna", tplLang: "it", semNome: "a te",
+    wa: "Ciao {{1}}! Sono Marcos, di Fluency Route. L’Ebook della fluidità che hai richiesto è pronto: tocca il pulsante qui sotto per leggerlo sul telefono.\n\nPer aiutarti meglio, rispondi qui: oggi cosa ti blocca di più in inglese?",
   },
 };
 function emailEu(lg: Lg, id: string, nome: string) {
@@ -75,7 +85,7 @@ export async function POST(req: Request) {
 
   const id = (body.id || "").trim();
   if (!/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.json({ ok: false }, { status: 400 });
-  const lg: Lg | null = body.lg === "es" || body.lg === "fr" ? body.lg : null;
+  const lg: Lg | null = body.lg === "es" || body.lg === "fr" || body.lg === "it" ? body.lg : null;
   const email = (body.email || "").trim().toLowerCase().slice(0, 200);
   const nome = (body.nome || "").trim().replace(/\s+/g, " ").slice(0, 120);
   const zap = (body.zap || "").replace(/\D/g, "").slice(0, 20);

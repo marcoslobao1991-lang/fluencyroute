@@ -126,6 +126,11 @@ const nextConfig: NextConfig = {
         { source: '/fr/ebook/area', destination: '/fr-ebook/area.html' },
         { source: '/fr/ebook/lire', destination: '/fr-ebook/ler.html' },
         { source: '/fr/ebook/app', destination: '/fr-ebook/app.html' },
+        // 14/12 (Marcos): Itália, mesmo funil
+        { source: '/it/ebook', destination: '/it-ebook/index.html' },
+        { source: '/it/ebook/area', destination: '/it-ebook/area.html' },
+        { source: '/it/ebook/leggi', destination: '/it-ebook/ler.html' },
+        { source: '/it/ebook/app', destination: '/it-ebook/app.html' },
         { source: '/lead', destination: '/funil/comecar.html' },
         { source: '/treino', destination: '/funil/treino.html' },
         { source: '/treino-ultra', destination: '/funil/treino-ultra.html' },

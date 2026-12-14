@@ -49,7 +49,7 @@ export async function GET(req: Request) {
       const historico = hist.reverse().map((h) => ({ role: (h.direcao === "in" ? "user" : "assistant") as "user" | "assistant", content: h.texto }));
       const eb = await ebookDe(tel); // 09/12: quem recebeu o ebook pelo WhatsApp retoma no modo ebook
       if (eb && !historico.some((h) => h.content.startsWith("[ebook enviado"))) historico.unshift({ role: "assistant", content: await ebookMsg(tel) });
-      const o = jsonDe(await (/-(es|fr)$/.test(eb) ? cerebroVendedor : cerebro)(/-(es|fr)$/.test(eb) ? sistemaVendedor(false, eb) : sistema(null, "", true, eb), historico,
+      const o = jsonDe(await (/-(es|fr|it)$/.test(eb) ? cerebroVendedor : cerebro)(/-(es|fr|it)$/.test(eb) ? sistemaVendedor(false, eb) : sistema(null, "", true, eb), historico,
         "[AVISO DO SISTEMA, não é a pessoa falando: ela parou de responder há algumas horas. Escreva UMA retomada curta (1 a 2 frases), no idioma dela, como um vendedor atencioso faria no WhatsApp: retome exatamente do ponto em que a conversa parou (a dúvida, a objeção ou o link que você mandou) e termine com uma pergunta fácil de responder. Não repita o link se ele já foi mandado, não pressione, não invente prazo nem desconto, não diga que é uma mensagem automática. Se ela disse não, se despediu, já disse que pagou ou a conversa terminou bem, devolva {\"resposta\": \"\", \"ignorar\": true}.]"));
       // grava antes de enviar: se outro disparo pegar o mesmo número, n_ret já é 1
       const pula = !!o.ignorar || !o.resposta;
@@ -430,7 +430,7 @@ async function ebookDe(tel: string): Promise<string> {
   const fim = tel.replace(/\D/g, "").slice(-8);
   if (fim.length < 8) return "";
   const r = await sql<{ texto: string }>(`select texto from wa_mensagens where right(tel,8)='${fim}' and direcao='out' and texto like '[ebook enviado%' and criado_em > now() - interval '14 days' order by id desc limit 1`);
-  return r[0] ? (/comprou/.test(r[0].texto) ? "pago" : /^\[ebook enviado: [^\]]*· fr\]/.test(r[0].texto) ? "gratis-fr" : /^\[ebook enviado: [^\]]*· es\]/.test(r[0].texto) ? "gratis-es" : "gratis") : "";
+  return r[0] ? (/comprou/.test(r[0].texto) ? "pago" : /^\[ebook enviado: [^\]]*· fr\]/.test(r[0].texto) ? "gratis-fr" : /^\[ebook enviado: [^\]]*· es\]/.test(r[0].texto) ? "gratis-es" : /^\[ebook enviado: [^\]]*· it\]/.test(r[0].texto) ? "gratis-it" : "gratis") : "";
 }
 async function ebookMsg(tel: string): Promise<string> {
   const fim = tel.replace(/\D/g, "").slice(-8);
@@ -568,6 +568,13 @@ Ela baixou o ebook em FRANCÊS. Escreva SEMPRE em francês, com "tu", natural co
 O exemplo do "oncevai" vira um exemplo francês: "je ne sais pas" vira "chépa".
 A aula em vídeo pra ela: https://fluencyroute.com.br/fr/ebook/app?utm_source=whatsapp&utm_medium=ebook-fr&utm_campaign=wpp-ebook-fr
 A compra pra ela: La Route de la Fluidité Essentielle, 67 € com imposto incluído, plano anual, 12 meses, pagamento único (de 297 €). Link: https://pay.hotmart.com/M108907015G?off=9zc64hqs&checkoutMode=10&sck=wpp-ebook-fr
+Garantia pra ela: 30 dias incondicional (é a Hotmart que garante) e 90 dias de garantia estendida. Depois do pagamento o acesso chega por e-mail. O teste grátis do app, o Pix, a Kiwify e a regra do vitalício NÃO valem pra ela: não mencione.`
+    : ebook === "gratis-it"
+    ? `\n\nESTA PESSOA É DA ITÁLIA (esta parte vence tudo que for diferente no resto do texto)
+Ela baixou o ebook em ITALIANO. Escreva SEMPRE em italiano, com "tu", natural como um italiano escreve no WhatsApp. Não fale português nem espanhol com ela e nunca diga que o programa é só pra quem fala português ou espanhol: o app tem versão italiana.
+O exemplo do "oncevai" vira um exemplo italiano: "non lo so" vira "nolloso".
+A aula em vídeo pra ela: https://fluencyroute.com.br/it/ebook/app?utm_source=whatsapp&utm_medium=ebook-it&utm_campaign=wpp-ebook-it
+A compra pra ela: Il Percorso della Fluenza Essenziale, 49 € com imposto incluído, plano anual, 12 meses, pagamento único (antes 67 €). Link: https://pay.hotmart.com/D108906993Y?off=qrafnhsf&checkoutMode=10&sck=wpp-ebook-it
 Garantia pra ela: 30 dias incondicional (é a Hotmart que garante) e 90 dias de garantia estendida. Depois do pagamento o acesso chega por e-mail. O teste grátis do app, o Pix, a Kiwify e a regra do vitalício NÃO valem pra ela: não mencione.`
     : ebook === "gratis-es"
     ? `\n\nESTA PESSOA BAIXOU O EBOOK EM ESPANHOL (esta parte vence tudo que for diferente no resto do texto)
