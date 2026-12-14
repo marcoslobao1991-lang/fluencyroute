@@ -17,15 +17,19 @@ async function autorizado(req: Request) {
 export async function POST(req: Request) {
   if (!(await autorizado(req))) return new Response("no", { status: 401 });
   // 09/12: { template: "nome_aprovado" } manda um modelo aprovado SEM variáveis (fora da janela de 24 h); texto = o que fica no histórico
-  const { tel, texto, template } = (await req.json()) as { tel?: string; texto?: string; template?: string };
+  // 14/12: { documento: "https://fluencyroute.com.br/….pdf" } manda o arquivo com o texto como legenda (caso do ebook que não abria)
+  const { tel, texto, template, documento } = (await req.json()) as { tel?: string; texto?: string; template?: string; documento?: string };
   if (!tel || !/^\d{10,15}$/.test(tel) || !texto) return Response.json({ erro: "tel e texto" }, { status: 400 });
   if (template && !/^[a-z0-9_]{3,60}$/.test(template)) return Response.json({ erro: "template" }, { status: 400 });
+  if (documento && !/^https:\/\/fluencyroute\.com\.br\/[\w\/-]+\.pdf$/.test(documento)) return Response.json({ erro: "documento" }, { status: 400 });
   const r = await fetch(`https://graph.facebook.com/v21.0/${PH}/messages`, {
     method: "POST",
     headers: { Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
     body: JSON.stringify(
       template
         ? { messaging_product: "whatsapp", to: tel, type: "template", template: { name: template, language: { code: "pt_BR" } } }
+        : documento
+        ? { messaging_product: "whatsapp", to: tel, type: "document", document: { link: documento, filename: documento.split("/").pop(), caption: texto } }
         : { messaging_product: "whatsapp", to: tel, type: "text", text: { body: texto, preview_url: true } },
     ),
   });
@@ -33,7 +37,7 @@ export async function POST(req: Request) {
   await fetch(`${SUPA}/rest/v1/wa_mensagens`, {
     method: "POST",
     headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ tel, direcao: "out", texto, status: r.ok ? "enviado_manual" : "falhou" }),
+    body: JSON.stringify({ tel, direcao: "out", texto: documento ? `[arquivo enviado: ${documento}]\n${texto}` : texto, status: r.ok ? "enviado_manual" : "falhou" }),
   }).catch(() => null);
   return Response.json({ ok: r.ok, meta: j }, { status: r.ok ? 200 : 502 });
 }
