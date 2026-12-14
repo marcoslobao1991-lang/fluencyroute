@@ -46,10 +46,12 @@ async function probeUrl(url: string, marca: string) {
 
 async function avisa(msg: string) {
   await sendAlert(msg).catch(() => null);
+  // destinatário: variável ALERTA_EMAIL na Vercel, preenchida pelo Marcos. Sem ela, só grava o estado em video_watch.
+  if (!process.env.ALERTA_EMAIL) return false;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY || ""}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: "Vigia Fluency <contato@acesso.fluencyroute.com.br>", to: "marcoslobao1991@gmail.com", subject: msg.split("\n")[0].replace(/\*/g, ""), text: msg.replace(/\*/g, "") }),
+    body: JSON.stringify({ from: "Vigia Fluency <contato@acesso.fluencyroute.com.br>", to: process.env.ALERTA_EMAIL, subject: msg.split("\n")[0].replace(/\*/g, ""), text: msg.replace(/\*/g, "") }),
   }).catch(() => null);
   return !!r && r.ok;
 }
