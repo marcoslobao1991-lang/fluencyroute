@@ -298,16 +298,9 @@ main,header,footer{position:relative;z-index:1}
     <span class="ap-pill"><i></i>Tu área</span>
     <h1 id="ola">Hola<span id="olaV"></span> <em id="olaN"></em></h1>
     <svg class="ap-rota" viewBox="0 0 260 26" aria-hidden="true"><path d="M8 18 C 60 26, 110 4, 160 12 S 230 20, 246 8" fill="none" stroke="#12B5AC" stroke-width="2.4" stroke-dasharray="1.5 7" stroke-linecap="round"/><circle cx="8" cy="18" r="4" fill="#0B6E68"/><circle cx="246" cy="8" r="7" fill="none" stroke="#3B5BFD" stroke-width="2.4"/><circle cx="246" cy="8" r="2.8" fill="#3B5BFD"/></svg>
-    <p>Tu <b>ebook</b> y tu <b>bono</b> están aquí. Guarda este enlace.</p>
+    <p>Tu <b>ebook</b> está aquí. Guarda este enlace.</p>
   </section>
 
-  <div class="trilha hub" id="trilha" aria-label="Tu camino">
-    <div class="dg on"><span class="n">PASO 1</span><b>Ebook de la Fluidez</b><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Listo</span></div>
-    <div class="dg" id="dg2"><span class="n">PASO 2</span><b>Ruta de la Fluidez</b><span class="st" id="st2"></span></div>
-    <div class="dg trava" id="dg3" hidden><span class="n">PASO 3</span><b>Entrenar con episodios</b><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>En la app</span></div>
-  </div>
-
-  <!-- PASSO 1: EBOOK -->
   <section class="card pad hub">
     <div class="eb">
       <img src="/es-ebook/img/capa-1.jpg" alt="Ebook de la Fluidez">
@@ -322,19 +315,6 @@ main,header,footer{position:relative;z-index:1}
   </section>
 
   <!-- 10/12 noite (Marcos): hub = 3 capas. Rota abre a área dedicada (/membros/rota), App abre a VSL direto (/ebook/app) -->
-  <section class="card pad hub" id="cardRota">
-    <div class="eb">
-      <img src="/es-ebook/img/aula-capa-mini.jpg" alt="Clase Ruta de la Fluidez">
-      <div style="flex:1;min-width:0">
-        <span class="kick">Tu bono · gratis</span>
-        <h2 class="rt" style="font-size:24px !important">Ruta de la <em>Fluidez</em></h2>
-        <div class="barra"><i id="rtBar"></i></div>
-        <span class="mini" id="rtPct">CLASE COMPLETA EN 32 PANTALLAS</span>
-      </div>
-    </div>
-    <a class="bt cl" id="rtBtn" href="/es/ebook/slides" style="margin-top:16px" data-ev="slides_hub">Ver la clase</a>
-      </section>
-
   <section class="card pad hub" id="cardApp">
     <div class="eb">
       <img src="/membros/poster-friends.jpg" alt="Friends" style="height:138px;object-fit:cover">
@@ -367,14 +347,11 @@ function poe(){[].forEach.call(document.querySelectorAll('[data-app]'),function(
   function nome(n){n=(n||'').trim().split(/\s+/)[0].slice(0,24);if(!n)return;$('olaV').textContent=',';$('olaN').textContent=n.charAt(0).toUpperCase()+n.slice(1).toLowerCase()}
   nome(q.get('n'));
   // ebook: progresso que o leitor guarda · aula: até que tela a pessoa chegou
-  var pos=0,v=0;try{pos=Math.max(0,Math.min(1,parseFloat(localStorage.getItem('ebook_pos_es')||'0')||0));v=parseInt(localStorage.getItem('mb_es_slide_max')||'0',10)||0}catch(e){}
+  var pos=0;try{pos=Math.max(0,Math.min(1,parseFloat(localStorage.getItem('ebook_pos_es')||'0')||0))}catch(e){}
   var pct=Math.round(pos*100);$('ebBar').style.width=pct+'%';
   $('ebPct').textContent=pct>=98?'LEÍDO HASTA EL FINAL':pct>0?pct+'% LEÍDO':'TODAVÍA NO EMPEZASTE';
   $('ebBtn').textContent=pct>=98?'Leer otra vez':pct>0?'Seguir leyendo':'Empezar a leer';
-  var l=L?'?l='+encodeURIComponent(L):'';$('ebBtn').href='/es/ebook/leer'+l;$('rtBtn').href='/es/ebook/slides'+l;
-  $('rtBar').style.width=v+'%';if(v>=100){$('rtPct').textContent='CLASE COMPLETADA';$('rtBtn').textContent='Ver otra vez'}else if(v>3){$('rtPct').textContent=v+'% VISTO';$('rtBtn').textContent='Continuar la clase'}
-  $('dg2').classList.add('on');$('st2').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Listo';
-  $('dg3').hidden=false;$('trilha').classList.add('tres');
+  var l=L?'?l='+encodeURIComponent(L):'';$('ebBtn').href='/es/ebook/leer'+l;
   document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(a)ev(a.getAttribute('data-ev'))});
   if(!L){ev('view','sem_l');return}
   fetch('/api/membros?l='+encodeURIComponent(L),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.nome)nome(j.nome);ev('view','bonus')}).catch(function(){});
