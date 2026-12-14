@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ebook de la fluidité</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+
+:root{color-scheme:light;--bg:#fcfbf8;--card:#fffefb;--ink:#1d1b18;--ink2:#5b5750;--line:#e6e2da;--teal:#12B5AC;--teal2:#0B6E68;--tealbg:#e4f5f3;--warm:#f3efe7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.72 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--teal2)}
+.prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--teal);z-index:20}
+.top{position:fixed;left:0;right:0;top:0;z-index:10;background:rgba(252,251,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top div{max-width:660px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 13px/1.2 "DM Mono",monospace;color:var(--ink2)}
+.top b{color:var(--ink);font-family:"DM Sans";font-weight:800;letter-spacing:.02em}
+.wrap{max-width:660px;margin:0 auto;padding:0 20px}
+
+/* capa */
+.capa{padding:48px 0 28px}
+.kick{font:500 13px/1.3 "DM Mono",monospace;color:var(--teal2);letter-spacing:.04em;margin:0 0 18px}
+.capa h1{font-size:clamp(38px,9vw,56px);line-height:1.04;font-weight:900;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.capa .sub{font-size:21px;line-height:1.45;color:var(--ink2);margin:0 0 26px;text-wrap:balance}
+.rio{display:block;width:100%;height:auto;border-radius:18px;background:var(--tealbg)}
+.capa .meta{font:500 13px/1.5 "DM Mono",monospace;color:var(--ink2);margin-top:14px}
+
+/* sumário */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 10px;margin:28px 0 8px}
+.sum h2{font-size:15px;font-family:"DM Mono",monospace;font-weight:500;color:var(--ink2);margin:0 0 10px}
+.sum ol{list-style:none;margin:0;padding:0}
+.sum li{border-top:1px solid var(--line)}
+.sum a{display:flex;gap:14px;align-items:baseline;padding:12px 0;text-decoration:none;color:var(--ink);font-weight:600;font-size:17px;line-height:1.35}
+.sum a span{font:500 13px "DM Mono",monospace;color:var(--teal2);flex:none;width:28px}
+
+/* capítulos */
+.cap{padding:56px 0 8px}
+.cap-n{font:500 13px/1 "DM Mono",monospace;color:var(--teal2);margin:0 0 10px}
+.cap h2{font-size:clamp(30px,7vw,40px);line-height:1.08;font-weight:900;letter-spacing:-.015em;margin:0 0 24px;text-wrap:balance}
+p{margin:0 0 20px}
+.big{font-size:24px;line-height:1.4;font-weight:800;letter-spacing:-.01em;margin:32px 0;text-wrap:balance}
+.big em{font-style:normal;color:var(--teal2)}
+.nota{border-left:4px solid var(--teal);background:var(--card);padding:16px 20px;border-radius:0 14px 14px 0;margin:28px 0;font-size:17px}
+.nota b{display:block;font:500 12px "DM Mono",monospace;color:var(--teal2);margin-bottom:4px;letter-spacing:.05em}
+.fala{background:var(--warm);border-radius:14px;padding:18px 20px;margin:28px 0}
+.fala p{margin:0 0 6px;font-style:italic;color:var(--ink2)}
+.fala p:last-child{margin:0}
+.sub-t{font-size:22px;font-weight:800;margin:40px 0 14px;line-height:1.25}
+
+/* figuras */
+.fig{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:32px 0}
+.fig-t{font:500 12px "DM Mono",monospace;color:var(--ink2);margin:0 0 16px;letter-spacing:.04em}
+.camadas{display:grid;gap:12px}
+.camada{border-radius:14px;padding:16px 18px}
+.camada b{display:block;font-size:18px}
+.camada small{display:block;color:var(--ink2);font-size:15px;line-height:1.45;margin-top:2px}
+.c1{background:var(--warm)}
+.c2{background:var(--tealbg)}
+.vel{height:10px;border-radius:6px;background:rgba(0,0,0,.06);margin-top:12px;overflow:hidden}
+.vel i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.c1 .vel i{background:#c9b89a}
+.c2 .vel i{background:var(--teal)}
+.on .c1 .vel i{width:3%}
+.on .c2 .vel i{width:100%}
+.barra{margin:0 0 18px}
+.barra:last-child{margin:0}
+.barra .lab{display:flex;justify-content:space-between;gap:10px;font-size:16px;font-weight:700;margin-bottom:6px}
+.barra .lab span{color:var(--teal2);white-space:nowrap}
+.barra .tr{height:14px;border-radius:8px;background:var(--warm);overflow:hidden}
+.barra .tr i{display:block;height:100%;width:0;background:var(--teal);border-radius:8px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.on .barra .tr i{width:var(--w)}
+.alvo{display:grid;gap:14px}
+.alvo div{display:flex;align-items:center;gap:16px}
+.alvo svg{flex:none}
+.alvo b{display:block;font-size:17px}
+.alvo small{color:var(--ink2);font-size:15px}
+.rep{display:grid;gap:12px}
+.rep div{border-radius:14px;padding:16px 18px;background:var(--warm)}
+.rep div:first-child{background:var(--tealbg)}
+.rep b{display:block;font-size:18px}
+.rep small{display:block;color:var(--ink2);font-size:15px;line-height:1.5;margin-top:4px}
+.dots{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--teal);opacity:0;transform:scale(.4);transition:opacity .4s,transform .4s}
+.on .dots i{opacity:1;transform:none}
+.funil{display:grid;gap:8px}
+.funil div{margin:0 auto;border-radius:12px;padding:12px 14px;text-align:center;font-weight:700;font-size:16px;background:var(--warm);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.funil div:last-child{background:var(--teal);color:#fff}
+.on .funil div{opacity:1;transform:none}
+
+/* CTA */
+.fim{background:var(--teal2);color:#fff;border-radius:22px;padding:30px 24px;margin:48px 0 24px}
+.fim h3{font-size:26px;line-height:1.2;margin:0 0 12px;font-weight:900}
+.fim p{color:rgba(255,255,255,.86);margin:0 0 20px}
+.btn{display:block;text-align:center;background:#fff;color:var(--teal2);font-weight:900;font-size:17px;padding:17px 20px;border-radius:14px;text-decoration:none;min-height:44px}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.assina{font-size:22px;font-weight:800;margin:30px 0 70px}
+
+/* entrada suave */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+@keyframes corre{to{stroke-dashoffset:-40}}
+.agua{stroke-dasharray:14 26;animation:corre 2.2s linear infinite}
+.agua.lenta{animation-duration:6s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.agua{animation:none}.vel i,.barra .tr i,.dots i,.funil div{transition:none}}
+@media (max-width:600px){body{font-size:17px}.big{font-size:21px}.capa .sub{font-size:19px}}
+
+/* LIVRO: capa, folha de rosto, sumário de livro, aberturas de capítulo */
+.top{transform:translateY(-100%);transition:transform .35s}
+.top.vis{transform:none}
+.cover{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:40px 20px;background:radial-gradient(120% 80% at 50% 30%,#fffefb 0%,#f1ede4 100%)}
+.stage{perspective:1400px}
+.book{position:relative;width:min(300px,74vw);aspect-ratio:2/3;transform-style:preserve-3d;transform:rotateY(-22deg) rotateX(4deg);animation:flutua 6s ease-in-out infinite;filter:drop-shadow(30px 36px 30px rgba(40,30,10,.28))}
+@keyframes flutua{50%{transform:rotateY(-14deg) rotateX(2deg) translateY(-8px)}}
+.front{position:absolute;inset:0;border-radius:3px 10px 10px 3px;overflow:hidden;background:linear-gradient(160deg,#0f8a82 0%,#0B6E68 55%,#08514d 100%);color:#fcfbf8;padding:11% 10% 9%;display:flex;flex-direction:column;box-shadow:inset 6px 0 10px rgba(0,0,0,.25)}
+.spine{position:absolute;top:0;bottom:0;left:0;width:34px;transform:translateX(-34px) rotateY(-90deg);transform-origin:right;background:#074641;display:flex;align-items:center;justify-content:center;border-radius:3px 0 0 3px}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 10px "DM Mono",monospace;letter-spacing:.2em;color:#8fe3da}
+.sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%);transform:translateX(-120%);animation:brilho 6s ease-in-out infinite}
+@keyframes brilho{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.b-serie{font:500 clamp(9px,2.6vw,11px)/1 "DM Mono",monospace;letter-spacing:.22em;color:#8fe3da;margin:0 0 auto}
+.b-title{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(25px,7.6vw,33px);line-height:1.04;letter-spacing:-.01em;margin:0 0 6%}
+.b-rio{width:100%;height:auto;margin:0 0 6%;border-radius:4px}
+.b-sub{font-size:clamp(11px,3.1vw,13px);line-height:1.42;color:rgba(252,251,248,.82);margin:0 0 auto}
+.b-pub{font:500 10px "DM Mono",monospace;letter-spacing:.25em;color:rgba(252,251,248,.7);margin:0;padding-top:8%;border-top:1px solid rgba(255,255,255,.2)}
+.b-pub b,.r-pub b{color:#8fe3da;font-weight:500}
+.abrir{font:500 13px "DM Mono",monospace;letter-spacing:.12em;color:var(--teal2);text-decoration:none;padding:12px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.rosto{max-width:660px;margin:0 auto;padding:110px 24px 90px;text-align:center}
+.r-serie{font:500 12px "DM Mono",monospace;letter-spacing:.22em;color:var(--teal2);margin:0 0 26px}
+.rosto h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(36px,9vw,52px);line-height:1.06;margin:0 0 20px;text-wrap:balance}
+.r-sub{font-size:19px;line-height:1.5;color:var(--ink2);margin:0 auto 60px;max-width:440px;text-wrap:balance}
+.r-pub{font:500 11px "DM Mono",monospace;letter-spacing:.25em;color:var(--ink2);margin:0}
+.r-pub b{color:var(--teal2)}
+.sum{max-width:620px;margin:0 auto 20px;background:none;border:0;padding:20px 24px 60px}
+.sum h2{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:600;color:var(--ink);text-align:center;margin:0 0 26px}
+.sum li{border:0}
+.sum a{display:flex;align-items:baseline;gap:12px;padding:9px 0;font-weight:500}
+.sum a .n{font:500 13px "DM Mono",monospace;color:var(--teal2);width:26px;flex:none}
+.sum a .t{width:auto;font:500 17px/1.35 "DM Sans",sans-serif;color:inherit;flex:1;display:flex;align-items:baseline;gap:8px}
+.sum a .t::after{content:"";flex:1;border-bottom:1px dotted #c9c3b6;transform:translateY(-4px)}
+.sum a:hover .t{color:var(--teal2)}
+.cap{padding:90px 0 8px}
+.cap-n{font:500 12px/1 "DM Mono",monospace;letter-spacing:.2em;color:var(--teal2);margin:0 0 6px}
+.cap-n::before{content:"CHAPITRE "}
+#c0 .cap-n::before{content:"INTRODUCTION · "}
+.cap-big{display:block;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:96px;line-height:.9;color:var(--teal);opacity:.35;margin:0 0 8px}
+.cap h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.cap h2 + p::first-letter{float:left;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:66px;line-height:.86;margin:6px 10px 0 0;color:var(--teal2)}
+.orn{text-align:center;color:var(--teal);letter-spacing:.6em;margin:48px 0 0;font-size:14px}
+.prox{display:block;margin:26px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink)}
+.prox small{display:block;font:500 11px "DM Mono",monospace;letter-spacing:.15em;color:var(--teal2);margin-bottom:4px}
+.prox b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px}
+@media (prefers-reduced-motion:reduce){.book,.sheen{animation:none}}
+.folhear{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.fo-cena{position:relative;width:180px;height:70px}
+.fo-seta{position:absolute;left:30px;top:6px;width:120px;height:24px;fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 7}
+.fo-mao{position:absolute;left:118px;top:14px;width:40px;height:54px;fill:#fffefb;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;transform:rotate(-8deg)}
+.fo-t{margin:0;font-size:16px;line-height:1.3;color:var(--ink)}.fo-t b{color:var(--teal2)}
+.fo-s{margin:0;font:500 11px "DM Mono",monospace;letter-spacing:.06em;color:var(--ink2)}
+.k-dica{position:fixed;right:6px;top:50%;z-index:6;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--teal);box-shadow:0 6px 18px rgba(11,110,104,.35);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .4s}
+.k-dica svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.k-dica.some{opacity:0}
+.front{padding:0}.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.book{width:min(320px,78vw)}.sheen{opacity:.6}
+
+/* ===== MODO KINDLE: páginas que viram ===== */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{touch-action:pan-y}
+.k-top,.k-bot{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;background:var(--bg);font:500 12px/1 "DM Mono",monospace;color:var(--ink2)}
+.k-top{top:0;height:48px;border-bottom:1px solid var(--line)}
+.k-bot{bottom:0;height:44px;border-top:1px solid var(--line)}
+.k-volta{flex:none;display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 10px 0 6px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:700 13px "DM Sans",sans-serif;color:var(--teal2);text-decoration:none}
+.k-volta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.k-top b{flex:1;min-width:0;font-family:"DM Sans";font-weight:800;color:var(--ink);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-btns{display:flex;gap:6px;flex:none}
+.k-btns button{min-width:40px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:10px;font:600 13px "DM Sans";color:var(--ink);cursor:pointer;padding:0 10px}
+.k-bar{position:absolute;left:0;top:-1px;height:2px;background:var(--teal);width:0;transition:width .3s}
+#frame{cursor:pointer;-webkit-user-select:none;user-select:none;position:fixed;top:48px;bottom:44px;left:50%;transform:translateX(-50%);overflow:hidden;width:var(--F)}
+#livro{position:relative;height:var(--H);margin:18px var(--p) 0;column-width:var(--C);column-gap:calc(var(--p)*2);column-fill:auto;transition:transform .38s cubic-bezier(.25,.8,.25,1);will-change:transform}
+#livro.sem-anim{transition:none}
+.cover,.rosto,.sum,.cap{break-before:column;-webkit-column-break-before:always}
+.cover{break-before:auto;min-height:0;height:var(--H);padding:0;gap:22px;background:none}
+.book{width:min(300px,64vw,calc(var(--H)*.52))}
+.rosto{height:var(--H);display:flex;flex-direction:column;justify-content:center;padding:0}
+.sum{padding:10px 0 0;margin:0}
+.sum h2{margin-bottom:14px}
+.cap{padding:14px 0 0}
+.fig.ib{padding:0;overflow:hidden}
+.fig.ib svg{display:block;width:100%;height:auto;max-height:calc(var(--H,700px)*.62)}
+.ib-leg{display:grid;gap:10px;padding:14px 16px 16px}
+.ib-leg div{display:flex;gap:10px;align-items:flex-start}
+.ib-leg p{margin:0;font-size:.8em;line-height:1.45;color:var(--ink2)}
+.ib-leg .dot{flex-shrink:0;width:11px;height:11px;border-radius:50%;margin-top:5px}
+.ib-leg .dot.hot{background:#E8590C}
+.ib-leg .dot.cool{background:#11707A}
+.fig,.nota,.fala,.fim,.big,.cap-big,.cap h2,.sub-t{break-inside:avoid;-webkit-column-break-inside:avoid}
+.cap h2{break-after:avoid}
+.rio{max-height:calc(var(--H)*.45)}
+.prox{display:none}
+.orn{margin:28px 0 0}
+.abrir{border:0;background:none;padding:0;font-size:11px;letter-spacing:.08em;color:var(--ink2)}
+.rv{opacity:1;transform:none}
+.virar{position:fixed;top:48px;bottom:44px;width:30%;z-index:3;border:0;background:none;padding:0;cursor:pointer}
+.virar.esq{left:0}.virar.dir{right:0;width:40%}
+#livro a,#livro button{position:relative;z-index:4}
+
+/* lead magnet: ilustrações, pra levar, perguntas, plano */
+.cap-img{margin:10px 0 18px;break-inside:avoid}
+.cap-img img{display:block;width:100%;height:auto;max-height:calc(var(--H)*.36);object-fit:cover;border-radius:14px;background:#0B6E68}
+.levar{break-inside:avoid;-webkit-column-break-inside:avoid;background:var(--tealbg);border-radius:16px;padding:18px 20px 8px;margin:30px 0 8px}
+.levar-t{font:500 11px "DM Mono",monospace;letter-spacing:.14em;color:var(--teal2);margin:0 0 10px}
+.levar ul{list-style:none;margin:0;padding:0}
+.levar li{position:relative;padding-left:26px;margin:0 0 12px;font-size:.92em;line-height:1.5;font-weight:600}
+.levar li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
+.faq{break-inside:avoid;-webkit-column-break-inside:avoid;border-top:1px solid var(--line);padding:16px 0 2px}
+.faq-q{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.1em;line-height:1.3;margin:0 0 8px;color:var(--teal2)}
+.faq p:last-child{margin-bottom:10px}
+.plano{list-style:none;margin:6px 0 8px;padding:0;counter-reset:p}
+.plano li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.plano label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;cursor:pointer;font-size:.95em;line-height:1.45}
+.plano input{position:absolute;opacity:0;pointer-events:none}
+.ck{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--teal);margin-top:1px;position:relative;transition:background .2s}
+.ck::after{content:"";position:absolute;left:7px;top:3px;width:7px;height:12px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(45deg) scale(0);transition:transform .2s}
+.plano input:checked + .ck{background:var(--teal)}
+.plano input:checked + .ck::after{transform:rotate(45deg) scale(1)}
+.plano input:checked ~ .pt{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--teal)}
+.plano input:focus-visible + .ck{outline:3px solid var(--teal);outline-offset:2px}
+.plano-st{font:500 12px "DM Mono",monospace;color:var(--teal2);margin:8px 0 0}
+
+.fig-leg{font-size:.8em;color:var(--ink2);margin:12px 0 0;line-height:1.45}
+.g-escada,.g-curva{display:block;width:100%;height:auto}
+.g-escada .deg rect{fill:var(--tealbg);transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.g-escada .deg rect.topo{fill:var(--teal)}
+.on .g-escada .deg rect{transform:scaleY(1)}
+.g-escada .deg rect:nth-child(2){transition-delay:.12s}.g-escada .deg rect:nth-child(3){transition-delay:.24s}.g-escada .deg rect:nth-child(4){transition-delay:.36s}.g-escada .deg rect:nth-child(5){transition-delay:.48s}
+.g-escada text{font:600 12px "DM Sans",sans-serif;fill:var(--teal2);text-anchor:middle}
+.g-curva .eixo{stroke:var(--line);stroke-width:1.5}
+.g-curva .zona{fill:var(--warm)}
+.g-curva .linha{fill:none;stroke:var(--teal);stroke-width:4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.6s ease}
+.on .g-curva .linha{stroke-dashoffset:0}
+.g-curva .marco{fill:#fff;stroke:var(--teal2);stroke-width:3}
+.g-curva text{font:600 12px "DM Sans",sans-serif}
+.g-curva .tz{fill:var(--ink2);text-anchor:middle}.g-curva .tm{fill:var(--teal2)}.g-curva .tl{fill:var(--teal2)}
+.prof{display:grid;gap:16px}
+.prof b{display:block;font-size:17px}.prof small{display:block;color:var(--ink2);font-size:14px;margin:2px 0 8px}
+.barras{position:relative;display:flex;align-items:flex-start;gap:5px;height:84px;border-top:2px solid var(--ink2)}
+.barras::after{content:"";position:absolute;left:0;right:0;top:56px;border-top:2px dashed var(--teal)}
+.barras i{display:block;width:22px;height:0;background:var(--teal);border-radius:0 0 5px 5px;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+.on .barras i{height:var(--h)}
+.ciclo{list-style:none;margin:0;padding:0;counter-reset:c}
+.ciclo li{counter-increment:c;position:relative;padding:0 0 16px 46px}
+.ciclo li::before{content:counter(c);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--tealbg);color:var(--teal2);font:700 15px/32px "DM Sans";text-align:center}
+.ciclo li::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;border-left:2px dotted var(--teal)}
+.ciclo li:last-child::after{display:none}
+.ciclo li.prox-c::before{background:var(--teal);color:#fff}
+.ciclo b{display:block;font-size:17px;line-height:1.3}.ciclo small{display:block;color:var(--ink2);font-size:14px;line-height:1.4}
+.ciclo li{opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .4s}
+.on .ciclo li{opacity:1;transform:none}
+.ciclo li:nth-child(2){transition-delay:.12s}.ciclo li:nth-child(3){transition-delay:.24s}.ciclo li:nth-child(4){transition-delay:.36s}.ciclo li:nth-child(5){transition-delay:.48s}
+.rep .ruim{background:#fbecea}.rep .ruim b{color:#a3402f}
+.ordem{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ordem li{display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center;background:var(--warm);border-radius:12px;padding:10px 14px}
+.ordem li:last-child{background:var(--teal);color:#fff}.ordem li:last-child small{color:rgba(255,255,255,.8)}
+.ordem span{grid-row:span 2;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--teal2);font:700 15px/34px "DM Sans";text-align:center}
+.ordem b{font-size:16px;line-height:1.2}.ordem small{font-size:13px;color:var(--ink2)}
+.ordem li{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}.on .ordem li{opacity:1;transform:none}
+.ordem li:nth-child(2){transition-delay:.12s}.ordem li:nth-child(3){transition-delay:.24s}.ordem li:nth-child(4){transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){.g-escada .deg rect,.g-curva .linha,.barras i,.ciclo li,.ordem li{transition:none}}
+
+/* ===== FIGURAS ANIMADAS DO MECANISMO (10/12) =====
+   .mx roda uma linha do tempo enquanto a página está à vista: o JS põe p1, p2... e no fim 'fim' (some) e recomeça. */
+.mx .mx-st{transition:opacity .45s}
+.mx.fim .mx-st{opacity:0}
+.mx-tag{font:600 12px/1.2 "DM Mono",monospace;letter-spacing:.02em;margin:8px 0 0;opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
+.mx-tag.ruim{color:#a3402f}.mx-tag.bom{color:var(--teal2)}
+.mx-onda{display:inline-flex;gap:3px;align-items:center;height:20px;flex:none}
+.mx-onda i{width:3px;height:5px;border-radius:2px;background:currentColor;opacity:.85}
+@keyframes mxOnda{0%,100%{height:5px}50%{height:var(--oh,18px)}}
+.mx-onda i:nth-child(3n+1){--oh:12px}.mx-onda i:nth-child(3n+2){--oh:19px}.mx-onda i:nth-child(4n){--oh:9px}
+.mx-onda i:nth-child(2){animation-delay:-.1s}.mx-onda i:nth-child(3){animation-delay:-.3s}.mx-onda i:nth-child(4){animation-delay:-.2s}.mx-onda i:nth-child(5){animation-delay:-.45s}.mx-onda i:nth-child(6){animation-delay:-.05s}
+.mx-onda i:nth-child(7){animation-delay:-.35s}.mx-onda i:nth-child(8){animation-delay:-.15s}.mx-onda i:nth-child(9){animation-delay:-.5s}.mx-onda i:nth-child(10){animation-delay:-.25s}
+
+/* 1. as 2 camadas */
+.mx-ouve{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:16px 16px 16px 4px;padding:10px 16px;font-weight:800;font-size:17px;line-height:1.2;width:max-content;max-width:100%;margin:0 0 14px;color:#fff;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .35s,transform .35s}
+.mx-ouve .mx-onda{color:#8fe3da}
+.mx-ouve small{display:block;font:500 10px "DM Mono",monospace;letter-spacing:.14em;color:#8fe3da;margin-bottom:2px}
+.p1 .mx-ouve{opacity:1;transform:none}
+.p1:not(.p3) .mx-ouve .mx-onda i{animation:mxOnda .6s ease-in-out infinite}
+.mx-tr{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;font-size:15px}
+.mx-tr span{display:inline-grid;padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.7);font-weight:700;transition:background .3s}
+.mx-tr b,.mx-tr em{grid-area:1/1;font-style:normal;font-size:15px;display:block;transition:opacity .3s,transform .3s}
+.mx-tr em{opacity:0;transform:translateY(6px);color:#8a6d3b}
+.p3 .mx-tr span:nth-child(1) b,.p4 .mx-tr span:nth-child(2) b,.p5 .mx-tr span:nth-child(3) b,.p6 .mx-tr span:nth-child(4) b{opacity:0;transform:translateY(-6px)}
+.p3 .mx-tr span:nth-child(1) em,.p4 .mx-tr span:nth-child(2) em,.p5 .mx-tr span:nth-child(3) em,.p6 .mx-tr span:nth-child(4) em{opacity:1;transform:none}
+.p2:not(.p3) .mx-tr span:nth-child(1),.p3:not(.p4) .mx-tr span:nth-child(2),.p4:not(.p5) .mx-tr span:nth-child(3),.p5:not(.p6) .mx-tr span:nth-child(4){background:#fff;box-shadow:0 0 0 2px #c9b89a}
+.mxv{height:8px;border-radius:6px;background:rgba(0,0,0,.07);margin-top:10px;overflow:hidden}
+.mxv i{display:block;height:100%;width:0;border-radius:6px}
+.mx-cam .c1 .mxv i{background:#c9b89a}.mx-cam .c2 .mxv i{background:var(--teal)}
+.p2 .c1 .mxv i{width:100%;transition:width 4.2s linear}
+.p2 .c2 .mxv i{width:6%;transition:width .2s}
+.mx-ok{margin:10px 0 0;font-weight:800;font-size:16px;color:var(--teal2);opacity:0;transform:scale(.96);transform-origin:left;transition:opacity .25s,transform .25s}
+.p2 .mx-ok{opacity:1;transform:none}
+.p2 .c2 .mx-tag,.p7 .c1 .mx-tag{opacity:1;transform:none}
+
+/* 2. pressa × repetição */
+.mx-prof .barras i{height:0;transition:none}
+.mx-prof .barras{height:92px}
+.mx-prof .barras::after{top:60px}
+@keyframes mxEsq{0%{height:0}30%{height:36%}100%{height:9%;opacity:.45}}
+.p1 .mx-l i{animation:mxEsq 1.5s ease-out both;animation-delay:calc(var(--i)*.34s)}
+@keyframes mxDir{0%{height:0}7%{height:13%}11%{height:11%}18%{height:26%}22%{height:24%}29%{height:39%}33%{height:37%}40%{height:51%}44%{height:49%}51%{height:63%}55%{height:61%}62%{height:76%}66%{height:74%}73%{height:88%}77%{height:86%}88%,100%{height:100%;background:var(--teal2)}}
+.p1 .mx-r i{animation:mxDir 4.4s ease-out both}
+.p1 .mx-r i:nth-child(2){animation-delay:.12s}
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+.mx-cont{--n:12;counter-reset:n var(--n);font-weight:800;color:var(--teal2)}
+.mx-cont::before{content:counter(n)}
+@keyframes mxConta{from{--n:0}to{--n:12}}
+.p1 .mx-cont{animation:mxConta 4.2s linear both}
+.p2 .mx-prof .mx-tag,.mx-prof.p2 .mx-tag{opacity:1;transform:none}
+
+/* 3. o rio: o barquinho rema devagar e depois a correnteza leva */
+.mx-barco{transform-box:view-box}
+@keyframes mxBarco{0%{transform:translate(0,0);opacity:1}48%{transform:translate(120px,2px)}80%{transform:translate(440px,8px)}87%{transform:translate(476px,70px);opacity:1}90%,100%{transform:translate(476px,80px);opacity:0}}
+@keyframes mxBalanca{50%{transform:translateY(3px)}}
+.p1 .mx-barco{animation:mxBarco 6.6s linear both}
+.p1 .mx-barco > g > g{animation:mxBalanca 1.1s ease-in-out infinite}
+.mx-rio text{transition:opacity .4s,font-weight .4s}
+.mx-rio .t2{opacity:.35}.p2 .mx-rio .t2{opacity:1}
+.p2 .mx-rio .t1{opacity:.35}
+
+/* 4. curva da memória */
+.mx-curva svg{display:block;width:100%;height:auto}
+.mx-curva .eixo{stroke:var(--line);stroke-width:1.5}
+.mx-curva .ty,.mx-curva .tx{font:500 10px "DM Mono",monospace;fill:var(--ink2)}
+.mx-curva .tx{text-anchor:middle}
+.mx-curva path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.mx-curva .zig{stroke:var(--teal2);stroke-width:3.5}
+.mx-curva .sem{stroke:#c9b89a;stroke-width:3}
+.mx-curva .esp{stroke:var(--teal);stroke-width:3.5}
+.p1 .zig{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s ease}
+.p2 .sem{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s ease-out}
+.p3 .esp{stroke-dashoffset:0;transition:stroke-dashoffset 3.4s linear}
+.mx-curva .d{fill:#fff;stroke:var(--teal2);stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity .3s,transform .3s}
+.p4 .d1,.p5 .d2,.p6 .d3{opacity:1;transform:none}
+.mx-curva .tl{font:700 11px "DM Sans",sans-serif;opacity:0;transition:opacity .4s}
+.mx-curva .l1{fill:var(--teal2)}.mx-curva .l2{fill:#a3402f}.mx-curva .l3{fill:var(--teal2)}
+.p1 .l1,.p2 .l2,.p7 .l3{opacity:1}
+.mx-leg{display:grid;gap:8px;margin-top:10px}
+.mx-leg p{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:14px;line-height:1.4;color:var(--ink2);opacity:.35;transition:opacity .4s}
+.mx-leg b{color:var(--ink)}
+.mx-leg i{flex:none;width:22px;height:4px;border-radius:3px;margin-top:8px}
+.mx-leg .zz{background:var(--teal2)}.mx-leg .pp{background:var(--teal)}
+.p1 .mx-leg .a,.p3 .mx-leg .b{opacity:1}
+
+/* 5. a frase das 100 palavras */
+.mx-fr{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.mx-fr small{display:block;font:500 11px "DM Mono",monospace;letter-spacing:.1em;color:var(--ink2);margin-bottom:8px}
+.mx-fr p{margin:0;font-size:22px;font-weight:800;line-height:1.5}
+.mx-fr span{border-radius:6px;padding:0 3px;transition:background .25s,color .25s}
+.p1 .mx-fr span:nth-child(1),.p2 .mx-fr span:nth-child(2),.p3 .mx-fr span:nth-child(3),.p4 .mx-fr span:nth-child(4),.p5 .mx-fr span:nth-child(5),.p6 .mx-fr span:nth-child(6),.p7 .mx-fr span:nth-child(7){background:var(--teal);color:#fff}
+.mx-fr em{display:block;font:600 13px "DM Mono",monospace;font-style:normal;color:var(--teal2);margin-top:8px;opacity:0;transition:opacity .4s}
+.p8 .mx-fr em{opacity:1}
+
+/* 6. o ciclo de cada cena */
+.mx-palco{position:relative;height:178px;overflow:hidden;margin:0 0 14px;border-radius:14px;background:var(--ink)}
+.mx-card{position:absolute;inset:0;padding:14px 16px;color:#fff;transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity .6s}
+.mx-card.b{transform:translateX(105%)}
+.p7 .mx-card.a{transform:translateX(-100%);opacity:0}
+.p7 .mx-card.b{transform:none}
+.mx-k{display:flex;align-items:center;gap:10px;margin:0;font:500 11px "DM Mono",monospace;letter-spacing:.12em;color:#8fe3da}
+.mx-vez i{display:none;font-style:normal;color:#fff;background:rgba(255,255,255,.12);padding:3px 8px;border-radius:99px;letter-spacing:.04em}
+.p1 .mx-card.a .mx-vez i:nth-child(1),.p2 .mx-card.a .mx-vez i:nth-child(1){display:inline}
+.p2 .mx-card.a .mx-vez i:nth-child(1){display:none}.p2 .mx-card.a .mx-vez i:nth-child(2){display:inline}
+.p3 .mx-card.a .mx-vez i:nth-child(2){display:none}.p3 .mx-card.a .mx-vez i:nth-child(3){display:inline}
+.p4 .mx-card.a .mx-vez i:nth-child(3){display:none}.p4 .mx-card.a .mx-vez i:nth-child(4){display:inline}
+.mx-vel{opacity:0;background:var(--teal);color:#fff;padding:3px 8px;border-radius:99px;letter-spacing:.04em;transition:opacity .3s}
+.p5 .mx-vel{opacity:1}
+.mx-leg2{margin:14px 0 10px;font-size:23px;font-weight:800;line-height:1.2;filter:blur(7px);transition:filter .8s}
+.p2 .mx-card.a .mx-leg2{filter:blur(4.5px)}.p3 .mx-card.a .mx-leg2{filter:blur(2px)}.p4 .mx-card.a .mx-leg2{filter:none}
+.p4 .mx-card.a .mx-leg2::after{content:"";display:inline-block;width:8px;height:15px;margin-left:10px;border-right:3px solid #8fe3da;border-bottom:3px solid #8fe3da;transform:rotate(45deg) translateY(-3px)}
+.mx-ondas p{display:flex;align-items:center;gap:8px;margin:0 0 4px;color:#8fe3da}
+.mx-ondas small{font:500 9px "DM Mono",monospace;letter-spacing:.12em;width:40px;flex:none}
+.mx-ondas .voce{color:#ffd28a;opacity:0;transition:opacity .4s}
+.p6 .mx-ondas .voce{opacity:1}
+.p1 .mx-card.a .mx-ondas p:first-child .mx-onda i{animation:mxOnda .55s ease-in-out infinite}
+.p5 .mx-card.a .mx-ondas p:first-child .mx-onda i{animation-duration:.4s}
+.p6 .mx-ondas .voce .mx-onda i{animation:mxOnda .55s ease-in-out infinite;animation-delay:.12s}
+.p7 .mx-card.a .mx-onda i{animation:none!important}
+.mx-rev{font:600 12px "DM Mono",monospace;color:#8fe3da;margin:0;opacity:0;transition:opacity .4s .5s}
+.p7 .mx-rev{opacity:1}
+.mx-ciclo .ciclo li{padding-bottom:10px;border-radius:10px;transition:opacity .4s,transform .4s,background .3s}
+.mx-ciclo .ciclo b{font-size:16px}.mx-ciclo .ciclo small{font-size:13px}
+.mx-ciclo .ciclo li.prox-c::before{background:var(--tealbg);color:var(--teal2)}
+.mx-ciclo .ciclo li::before{transition:background .3s,color .3s,transform .3s}
+.p1 .ciclo li:nth-child(1)::before,.p4 .ciclo li:nth-child(2)::before,.p5 .ciclo li:nth-child(3)::before,.p6 .ciclo li:nth-child(4)::before,.p7 .ciclo li:nth-child(5)::before{background:var(--teal);color:#fff;transform:scale(1.12)}
+.p4 .ciclo li:nth-child(1)::before,.p5 .ciclo li:nth-child(2)::before,.p6 .ciclo li:nth-child(3)::before,.p7 .ciclo li:nth-child(4)::before{background:var(--tealbg);color:var(--teal2);transform:none}
+.mx-ciclo .ciclo li b{transition:color .3s}
+.p1:not(.p4) .ciclo li:nth-child(1) b,.p4:not(.p5) .ciclo li:nth-child(2) b,.p5:not(.p6) .ciclo li:nth-child(3) b,.p6:not(.p7) .ciclo li:nth-child(4) b,.p7 .ciclo li:nth-child(5) b{color:var(--teal2)}
+
+/* sem animação (preferência do aparelho ou modo rolagem): mostra o estado final */
+@media (prefers-reduced-motion:reduce){.mx *{animation:none!important;transition:none!important}}
+
+/* LIVRO ESTÁTICO (10/12): nada se mexe; gráficos no estado final */
+#livro *,#livro *::before,#livro *::after{animation:none!important;transition:none!important}
+.mx-onda i{height:var(--oh,12px)}
+.mx-prof .mx-l i{height:16%;opacity:.5}.mx-prof .mx-r i{height:100%;background:var(--teal2)}
+.mx-rio text{opacity:1!important}
+.mx-ok::after{content:"";display:inline-block;width:7px;height:13px;margin-left:10px;border-right:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(45deg) translateY(-3px)}
+.mx-tr span{display:flex!important;flex-direction:column;align-items:center;line-height:1.15;padding:4px 10px}.mx-tr b{opacity:1!important;transform:none!important;font:500 11px "DM Mono",monospace;color:var(--ink2)}.mx-tr em{opacity:1!important;transform:none!important}.mx-tr b::after{content:"";display:block;width:0;height:0;margin:2px auto 1px;border:4px solid transparent;border-top:5px solid #c9b89a;border-bottom:0}
+.mx-ciclo .ciclo li::before{background:var(--tealbg)!important;color:var(--teal2)!important;transform:none!important}.mx-ciclo .ciclo li.prox-c::before{background:var(--teal)!important;color:#fff!important}.mx-ciclo .ciclo li b{color:var(--ink)!important}
+
+html.rolagem,html.rolagem body{overflow:auto;height:auto}
+html.rolagem .k-top,html.rolagem .k-bot,html.rolagem .k-dica{display:none}
+html.rolagem #frame{position:static;transform:none;width:auto;max-width:700px;margin:0 auto;overflow:visible}
+html.rolagem #livro{columns:auto;height:auto;transform:none;margin:0 22px}
+html.rolagem .cover,html.rolagem .rosto{height:auto;min-height:0;padding:40px 0}
+html.rolagem .fig,html.rolagem .ciclo li,html.rolagem .ordem li{opacity:1;transform:none}
+.barras::before{content:"subconscient";position:absolute;right:0;top:62px;font:500 10px "DM Mono",monospace;letter-spacing:.06em;color:var(--teal2)}
+.barras i{flex:none}
+
+.big{font-family:Fraunces,Georgia,serif;font-weight:500;font-style:italic;font-size:1.32em;line-height:1.35;color:var(--teal2);letter-spacing:0;margin:30px 0;padding:18px 0 18px 20px;border-left:3px solid var(--teal);break-inside:avoid;text-wrap:pretty}
+.big em{font-style:italic;color:var(--teal2);font-weight:600}
+.sub-t{font-family:Fraunces,Georgia,serif;font-weight:650;font-size:1.36em;line-height:1.2;letter-spacing:-.01em;color:var(--ink);margin:38px 0 12px;break-after:avoid;-webkit-column-break-after:avoid;break-inside:avoid}
+.sub-t::before{content:"";display:block;width:28px;height:3px;border-radius:2px;background:var(--teal);margin:0 0 12px}
+
+.demo{break-before:column;-webkit-column-break-before:always;break-inside:avoid;background:linear-gradient(170deg,#e4f5f3,#f4fbfa);border:1px solid #cfe9e6;border-radius:22px;padding:20px 18px 18px;text-align:center}
+.demo-k{font:800 11px "DM Sans",sans-serif;letter-spacing:.14em;color:var(--teal2);margin:0 0 8px}
+.demo h3{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.3em;line-height:1.15;margin:0 0 8px;color:var(--ink)}
+.demo-p{font-size:.86em;line-height:1.4;color:#55514a;margin:0 0 12px}
+@keyframes dpasso{from{opacity:0;transform:translateY(6px)}}
+.demo-fone{margin:0 auto;width:min(150px,38vw);aspect-ratio:1170/2532;border-radius:26px;background:#151515;padding:6px;box-shadow:0 18px 30px rgba(11,70,65,.25),inset 0 0 0 1.5px #333;position:relative}
+.demo-fone::before{content:"";position:absolute;top:10px;left:50%;width:40px;height:10px;border-radius:6px;background:#151515;transform:translateX(-50%);z-index:3}
+.demo-tela{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#fff}
+.demo-tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:translateX(14%);transition:opacity .5s,transform .6s cubic-bezier(.25,.8,.25,1)}
+.demo-tela img.at{opacity:1;transform:none}
+.demo-tela img.sai{opacity:0;transform:translateX(-14%)}
+.demo-toque{position:absolute;left:50%;top:58%;width:30px;height:30px;margin:-15px;border-radius:50%;background:rgba(18,181,172,.4);opacity:0;z-index:2}
+.demo-toque.vai{animation:dtoque .7s ease}
+@keyframes dtoque{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(18,181,172,.5)}100%{opacity:0;box-shadow:0 0 0 16px rgba(18,181,172,0)}}
+.demo-passos{list-style:none;margin:12px 0 12px;padding:0;min-height:2.6em;display:flex;justify-content:center;align-items:center}
+.demo-passos li{display:none;align-items:center;gap:10px;font:600 .82em/1.3 "DM Sans",sans-serif;color:#8a857c;padding:6px 10px;border-radius:10px;transition:background .3s,color .3s}
+.demo-passos li b{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.85em;background:#dcd6cb;color:#fff;transition:background .3s}
+.demo-passos li.at{display:flex;animation:dpasso .4s ease;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(11,70,65,.08)}
+.demo-passos li.at b{background:var(--teal)}
+.demo .btn{margin:0;display:block;text-align:center;background:linear-gradient(180deg,#12B5AC,#0B6E68);color:#fff;border:0;box-shadow:0 4px 0 #074641,0 10px 18px rgba(11,110,104,.28)}
+</style>
+</head>
+<body>
+<header class="k-top"><a class="k-volta" id="kvolta" href="/fr/ebook/area" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg><span>Retour</span></a><b id="kcap">Ebook de la fluidité</b><div class="k-btns"><button id="ksum" aria-label="Sommaire">Sommaire</button><button id="kmenos" aria-label="Réduire la taille du texte">A-</button><button id="kmais" aria-label="Augmenter la taille du texte">A+</button></div></header>
+<div id="frame"><div id="livro">
+<section class="cover" id="topo">
+  <div class="stage">
+    <div class="book" role="img" aria-label="Couverture du livre Ebook de la fluidité : Pourquoi tu ne parles pas encore couramment ?">
+      <div class="spine"><span>EBOOK DE LA FLUIDITÉ</span></div>
+      <div class="front"><img src="/fr-ebook/img/capa-1.jpg" alt="" width="800" height="1200"><div class="sheen"></div></div>
+    </div>
+  </div>
+  <div class="folhear" aria-label="Glisse avec le doigt sur le côté pour tourner la page"><div class="fo-cena" aria-hidden="true"><svg class="fo-seta" viewBox="0 0 120 24"><path d="M112 12 H14"></path><path d="M24 3 L12 12 L24 21"></path></svg><svg class="fo-mao" viewBox="0 0 48 64"><path d="M19 6c0-3 5-3 5 0v22l2-1c0-3 5-3 5 0v2c0-3 5-3 5 0v2c0-3 5-3 5 0v12c0 9-5 17-14 17h-4c-6 0-9-3-12-8L4 37c-2-3 2-6 5-4l6 6 4 1z"></path></svg></div><p class="fo-t"><b>Glisse avec le doigt</b> sur le côté pour tourner la page</p><p class="fo-s">ou touche le côté droit de l’écran</p></div>
+</section>
+
+<section class="rosto" id="rosto">
+  <p class="r-serie">EBOOK DE LA FLUIDITÉ</p>
+  <h1>Pourquoi tu ne parles pas encore couramment ?</h1>
+  <p class="r-sub">La route pour débloquer ton anglais intermédiaire et ne plus jamais traduire dans ta tête</p>
+  <p class="r-pub">FLUENCY <b>ROUTE</b></p>
+</section>
+
+<nav class="sum" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#c0"><span class="n">00</span><span class="t">Avant de commencer</span></a></li>
+    <li><a href="#c1"><span class="n">01</span><span class="t">La fluidité comme objectif</span></a></li>
+    <li><a href="#c2"><span class="n">02</span><span class="t">Apprendre l’anglais ou entraîner ton anglais</span></a></li>
+    <li><a href="#c3"><span class="n">03</span><span class="t">Comment mettre l’anglais dans ton subconscient</span></a></li>
+    <li><a href="#c4"><span class="n">04</span><span class="t">Le courant de la fluidité</span></a></li>
+    <li><a href="#c5"><span class="n">05</span><span class="t">Les 2 types de répétition</span></a></li>
+    <li><a href="#c6"><span class="n">06</span><span class="t">La fluidité essentielle</span></a></li>
+    <li><a href="#c7"><span class="n">07</span><span class="t">Ton premier épisode sans sous-titres</span></a></li>
+    <li><a href="#c8"><span class="n">08</span><span class="t">Et parler ? Le shadowing</span></a></li>
+    <li><a href="#c9"><span class="n">09</span><span class="t">Lecture, écriture et conversation</span></a></li>
+    <li><a href="#c10"><span class="n">10</span><span class="t">Les questions que tous mes élèves me posent</span></a></li>
+    <li><a href="#c11"><span class="n">11</span><span class="t">Ton seul objectif</span></a></li>
+    <li><a href="#c12"><span class="n">12</span><span class="t">Ton plan pour le premier épisode</span></a></li>
+  </ol>
+</nav>
+
+
+<!-- 00 -->
+<section class="cap page" id="c0" data-t="Avant de commencer">
+  <p class="cap-n">00</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c0.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>Avant de commencer</h2>
+  <p>J’ai passé DES HEURES à me demander comment commencer ce livre, parce que je voulais trouver la meilleure façon de te montrer, une bonne fois pour toutes, ce que tu dois faire pour apprendre l’anglais pour de bon.</p>
+  <p>Et j’ai compris que le meilleur moyen, c’était de te dire SANS FILTRE tout ce que je pense sur le sujet.</p>
+  <p>Donc je ne vais pas seulement te parler de ce que tu dois faire, mais aussi de ce que tu ne dois pas faire, et de ce que tu dois fuir.</p>
+  <p>Et je sais que, quand on en parle, ça paraît même un peu étrange. Pourquoi est-ce que ça a l’air si difficile d’apprendre l’anglais ?</p>
+  <p>Et pourquoi tant de gens disent que c’est si facile ?</p>
+  <p>Quelle est la différence entre ces gens-là ? Est-ce que certains sont vraiment plus intelligents que d’autres ?</p>
+  <p>Moi, je n’y crois pas, et c’est de ça qu’on va parler.</p>
+  <p>C’est comme essayer d’aller quelque part sans connaître le chemin : tu peux faire tous les efforts du monde, sans la route, tu vas te perdre.</p>
+  <p>Avec l’anglais, ça se passe à peu près pareil.</p>
+  <p class="big">Prendre le mauvais chemin peut te coûter plus cher que d’apprendre lentement. <em>Ça peut te coûter de ne jamais apprendre.</em></p>
+  <p>J’espère que cette lecture va te plaire, que tu vas en profiter et en ressortir avec un nouveau regard, celui qui rend le chemin vers la fluidité léger et, j’irais presque jusqu’à dire, garanti.</p>
+  <p>C’EST PARTI !</p>
+
+  <aside class="levar"><p class="levar-t">À RETENIR DE CE CHAPITRE</p><ul><li>Le problème, ce n’est pas l’intelligence : c’est la route.</li><li>Prendre le mauvais chemin peut te coûter de ne jamais apprendre.</li></ul></aside>
+</section>
+
+<!-- 01 -->
+<section class="cap page" id="c1" data-t="La fluidité comme objectif">
+  <p class="cap-n">01</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c1.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>La fluidité comme objectif</h2>
+  <p>Quand tu penses à parler couramment, je sais que tu t’imagines tout de suite en train de discuter avec un Américain, de réussir un entretien en anglais ou même de partir à l’étranger et d’y vivre un truc vraiment incroyable.</p>
+  <p>Sauf que là, je veux te montrer à quel point prendre la fluidité comme objectif retarde, et pas qu’un peu, les résultats de beaucoup de gens.</p>
+  <h3 class="sub-t">La leçon de la guitare</h3>
+  <p>Je viens d’une famille de musiciens, alors j’adore faire des comparaisons avec les instruments de musique, parce que, dans les deux cas, ce sont des compétences qui demandent beaucoup d’entraînement et de répétition.</p>
+  <p>Alors voilà la première, rien que pour toi.</p>
+  <p>Vouloir apprendre la guitare avec l’OBJECTIF de devenir guitariste professionnel, pourquoi pas. Mais si c’est la seule chose que tu attends de l’instrument, je peux te garantir que tu vas abandonner avant d’avoir joué ta première chanson. Et avec l’anglais, c’est la même chose.</p>
+  <p>Attends, je t’explique mieux.</p>
+  <p>Quand tu veux parler couramment et que ton niveau actuel en est encore très loin, tu envoies un signal à ton cerveau : la seule chose amusante et agréable, c’est de parler couramment, et tout ce qui est en dessous est pénible, à éviter si possible.</p>
+  <p>Et c’est exactement cette idée qui fait qu’un tas de gens ne s’amusent pas et ne profitent pas du chemin.</p>
+  <p>Tu vois la différence ?</p>
+  <p>Tout le monde veut parler couramment, mais presque personne ne veut vivre le chemin qui y mène. C’est pour ça que les gens abandonnent vite et gobent toutes les salades qu’on trouve sur internet, vendues par des gens qui leur promettent exactement ce dont ils rêvent : parler couramment vite, sans effort et en y passant le moins de temps possible.</p>
+  <p>Sauf que ça ne marche pas comme ça. Et, pour rester sur notre comparaison avec un instrument de musique :</p>
+  <p>Imagine 2 personnes qui apprennent la guitare, par exemple.</p>
+  <p>La 1re veut apprendre pour impressionner les gens.</p>
+  <p>L’autre veut apprendre pour le plaisir de jouer les chansons qu’elle aime.</p>
+  <p>La différence de résultat est énorme !</p>
+  <p>Et je sais que, pour certains, ça paraît impossible, tellement apprendre l’anglais a l’air pénible.</p>
+  <p>Mais ne t’inquiète pas, je vais te montrer une autre façon de voir les choses qui va changer ton regard pour toujours.</p>
+  <h3 class="sub-t">Remplace l’objectif par des victoires</h3>
+  <p>Ce que je voudrais que tu comprennes maintenant, c’est que vouloir parler anglais couramment comme seul objectif, c’est vraiment contre-productif.</p>
+  <p>Il te faut un objectif plus bas et plus solide.</p>
+  <p>Ce que j’appelle une victoire.</p>
+  <p>Regarde bien : dans n’importe quelle compétence, la carrière d’un professionnel ne passe jamais de 0 à 100. Elle est faite d’innombrables victoires.</p>
+  <figure class="fig rv">
+    <p class="fig-t">PERSONNE NE PASSE DE 0 À 100</p>
+    <svg class="g-escada" viewBox="0 0 320 170" role="img" aria-label="Un escalier de victoires qui monte jusqu’à la fluidité">
+      <g class="deg"><rect x="10" y="130" width="56" height="30" rx="6"></rect><rect x="72" y="105" width="56" height="55" rx="6"></rect><rect x="134" y="80" width="56" height="80" rx="6"></rect><rect x="196" y="55" width="56" height="105" rx="6"></rect><rect x="258" y="20" width="56" height="140" rx="6" class="topo"></rect></g>
+      <g class="rot"><text x="38" y="122">1re</text><text x="100" y="97">2e</text><text x="162" y="72">3e</text><text x="224" y="47">...</text><text x="286" y="12">fluide</text></g>
+    </svg>
+    <p class="fig-leg">Chaque marche est une victoire. La fluidité n’est que la dernière.</p>
+  </figure>
+  <p>À la guitare, par exemple, ça peut être la première chanson que tu arrives à jouer. C’est une victoire qui paraît peut-être minuscule à certains, mais tous ceux qui aiment la guitare savent de quoi je parle.</p>
+  <p>C’est une sensation de victoire, même quand on est encore à des années d’être musicien professionnel, tu comprends ?</p>
+  <p>Sauf qu’en anglais, les gens étudient avec l’envie de parler couramment, mais sans aucune victoire en cours de route qui leur donne le plaisir de voir qu’ils progressent.</p>
+  <h3 class="sub-t">La meilleure première victoire</h3>
+  <p>Alors je veux te montrer ce qui est, pour moi, l’une des plus belles victoires que tu puisses décrocher :</p>
+  <p class="big">Comprendre 1 épisode de série <em>100 % en anglais, sans sous-titres.</em></p>
+  <p>J’en parle beaucoup sur internet, mais c’est parce que je crois vraiment que rien ne vaut la victoire du premier épisode de série.</p>
+  <p>20 minutes de conversation et toi qui comprends tout, tu imagines ?</p>
+  <p>Quand tu y arrives, il se passe plusieurs choses.</p>
+  <p><b>D’abord</b>, c’est beaucoup plus concret que « parler couramment », qui reste subjectif. D’ailleurs, remplis une salle de Français qui parlent couramment anglais, fais-leur passer un test de lecture, d’écriture, d’écoute et de conversation, et je te garantis que personne n’aura la même note.</p>
+  <p><b>Ensuite</b>, c’est une victoire qui te donne vraiment l’élan pour continuer à apprendre l’anglais.</p>
+  <p>Pense à la différence entre apprendre par cœur une liste de verbes et comprendre un épisode entier sans sous-titres.</p>
+  <p>Le plaisir n’a rien à voir, et il commence à te servir de boussole : tu vas dans la bonne direction.</p>
+  <p><b>Enfin</b>, apprendre l’anglais devient de plus en plus sympa. Ça mérite qu’on s’y arrête, et je te montrerai plus loin ce qui se passe vraiment quand tu décroches ta première victoire importante. Mais, pour l’instant, je veux juste te dire que toutes les compétences fonctionnent à peu près pareil.</p>
+  <h3 class="sub-t">Au début, tout est pénible</h3>
+  <p>Au début, c’est pénible et maladroit, tu ne sais rien faire. Puis, à force d’entraînement et de répétition, tu prends le coup de main et tu commences à t’amuser.</p>
+  <p>C’est comme ça avec un sport, avec un instrument ou avec n’importe quelle compétence que tu peux imaginer.</p>
+  <p>Au début c’est pénible, et après ça devient sympa.</p>
+  <figure class="fig rv">
+    <p class="fig-t">LE PLAISIR DE S’ENTRAÎNER, AU FIL DU TEMPS</p>
+    <svg class="g-curva" viewBox="0 0 320 170" role="img" aria-label="Courbe : au début le plaisir est faible, après la première victoire il monte">
+      <line x1="20" y1="150" x2="310" y2="150" class="eixo"></line><line x1="20" y1="150" x2="20" y2="10" class="eixo"></line>
+      <rect x="20" y="10" width="110" height="140" class="zona"></rect>
+      <path d="M20 135 C60 138 100 136 130 128 C170 112 200 60 240 40 C265 28 290 22 310 20" class="linha"></path>
+      <circle cx="130" cy="128" r="7" class="marco"></circle>
+      <text x="75" y="30" class="tz">phase pénible</text><text x="138" y="146" class="tm">1re victoire</text><text x="230" y="70" class="tl">ça devient fun</text>
+    </svg>
+  </figure>
+  <p>Et si les gens ne sortent pas de la phase pénible de l’anglais, c’est justement parce qu’ils n’ont jamais décroché de VICTOIRES importantes, de celles qui te donnent envie d’en avoir d’autres, pour le pur plaisir de gagner.</p>
+  <p>Tu remarques qu’à ce moment-là, tu ne penses même plus à parler couramment ? Tu penses seulement à ta prochaine victoire.</p>
+  <p>Comme un musicien concentré à 100 % sur un nouveau solo, et pas en train de se lamenter parce qu’il ne joue pas encore dans un groupe connu.</p>
+  <p>Quand tu commences à ressentir ça, entraîner ton anglais devient ton nouveau hobby.</p>
+  <p>Et bien sûr, tu peux atteindre cet objectif de plusieurs façons. Celle que je considère comme la meilleure, c’est précisément le sujet de ce livre.</p>
+  <p>Et tout ce que je vais te dire ici, je n’ai besoin de le dire que parce que tu n’as pas encore décroché de vraie victoire en anglais.</p>
+  <p>Sinon, tout ce qu’on va voir ici n’aurait aucun intérêt, et ton entraînement en anglais te prendrait bien trop de temps pour lire ce livre.</p>
+  <p>Et c’est justement pour ça que mon plus grand but ici, c’est qu’avec cette lecture tu comprennes une seule chose :</p>
+  <div class="nota"><b>LA SEULE CHOSE</b>Tu as besoin de ta première vraie victoire. Point final.</div>
+  <h3 class="sub-t">La première victoire est la plus difficile</h3>
+  <p>Le seul problème, c’est que c’est aussi la plus pénible, la plus lente, celle qui te fait te demander 1 000 fois si ce que tu fais donne des résultats ou pas.</p>
+  <p>Encore une fois, exactement comme quelqu’un qui apprend sa première chanson à la guitare.</p>
+  <p>Il est là, à répéter le même petit bout, et il a l’impression de ne jamais avancer.</p>
+  <p>Tout paraît difficile, les doigts font mal, il appuie sur les mauvaises notes, ses doigts sont lents, et 1 journée entière d’entraînement semble n’avoir servi à rien.</p>
+  <p>Mais celui qui continue, petit à petit, commence à voir qu’il progresse, et bientôt il S’AMUSE en jouant sa première chanson. Puis il passe à la deuxième, à la troisième, et toute sa façon d’apprendre la guitare se transforme.</p>
+  <p>C’est de ça que je veux te parler.</p>
+  <p>Comment garder la motivation, en sachant que ton seul vrai défi pour parler couramment, c’est de décrocher ta première vraie victoire.</p>
+  <p>Parce que tout le reste va venir de plus en plus naturellement, jusqu’au jour où tu vas te regarder et te dire…</p>
+  <p>Attends, mais je parle couramment !!</p>
+  <p>Une transition aussi douce que celle d’un bébé qui, en un clin d’œil, court déjà dans la maison, part pour son premier jour d’école et se retrouve bientôt à la fac.</p>
+  <p>Alors on commence !!!</p>
+
+  <aside class="levar"><p class="levar-t">À RETENIR DE CE CHAPITRE</p><ul><li>Avec la fluidité comme seul objectif, tu abandonnes avant la première chanson.</li><li>Remplace le grand objectif par des victoires.</li><li>Ta première victoire : comprendre 1 épisode de série 100 % en anglais, sans sous-titres.</li></ul></aside>
+</section>
+
+<!-- 02 -->
+<section class="cap page" id="c2" data-t="Apprendre ou entraîner">
+  <p class="cap-n">02</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c2.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>Apprendre l’anglais ou entraîner ton anglais</h2>
+  <p>Si tu as déjà étudié l’anglais, même un peu, tu n’en reviendrais pas de découvrir que tu as sans doute déjà étudié largement assez pour parler anglais pendant des heures, dans n’importe quel type de conversation.</p>
+  <p>Ce que tu n’as pas fait, c’est ENTRAÎNER TON ANGLAIS, et je vais te montrer la différence entre les deux d’une façon que tu n’oublieras plus jamais.</p>
+  <h3 class="sub-t">Les 2 couches de l’apprentissage</h3>
+  <p>Tout le monde ne le sait pas, mais notre cerveau a en réalité 2 couches d’apprentissage.</p>
+  <p>La première est une couche lente, ce qu’on appelle le conscient, et étudier l’anglais, c’est exactement ce qui laisse l’anglais dans cette couche lente.</p>
+  <p>Tu veux une preuve ?</p>
+  <p>Tu vois ces reels super sympas avec plein de phrases « les plus utilisées », qui ont l’air de t’aider ?</p>
+  <p>Sur le moment, ça a l’air cool et tu as l’impression d’apprendre l’anglais. Sauf que, comme ces connaissances partent dans la couche lente de ton cerveau, tu n’as pas la vitesse pour utiliser cet anglais dans une conversation, ni même pour le comprendre en situation réelle, devant une série, un film ou quand quelqu’un te parle.</p>
+  <p>Et pour parler de ça, j’aime bien prendre des exemples un peu plus dramatiques, parce que tu vas voir qu’apprendre l’anglais, c’est comme apprendre n’importe quelle autre compétence.</p>
+  <p>Alors allons-y.</p>
+  <h3 class="sub-t">Le pilote qui n’a lu que le manuel</h3>
+  <p>Imagine que tu as lu tout le tutoriel pour piloter et poser un avion.</p>
+  <p>Tu as étudié et tu as eu 20/20 à l’examen.</p>
+  <p>Et juste après, le pilote t’emmène même dans le cockpit et te montre tous les instruments et tout ce qu’il faut faire, en pratique, pour réussir l’atterrissage.</p>
+  <p>Officiellement, tu sais poser cet avion.</p>
+  <p>Vraiment ?</p>
+  <p>Alors je te pose la question :</p>
+  <p>Tu aurais le courage de poser cet avion ?</p>
+  <p>Bien sûr que non.</p>
+  <p>Parce que ces connaissances sont dans la couche superficielle de ton cerveau, c’est-à-dire dans ton conscient.</p>
+  <h3 class="sub-t">La couche qui parle à ta place</h3>
+  <p>Et pour mieux comprendre, parlons maintenant de la couche 2 :</p>
+  <p>Le subconscient.</p>
+  <p>Des études ont montré que le subconscient peut être des milliers de fois plus rapide que notre conscient.</p>
+
+  <!-- 10/12 noite (Marcos): iceberg da sales letter (carta.html) na página das 2 camadas -->
+  <figure class="fig ib">
+    <svg viewBox="0 0 400 500" role="img" aria-label="Iceberg : la petite pointe au-dessus de l’eau est le conscient ; l’énorme partie sous l’eau est le subconscient">
+        <defs>
+          <linearGradient id="ib-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6FBFC"></stop><stop offset="1" stop-color="#E4F2F5"></stop></linearGradient>
+          <linearGradient id="ib-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2AA9B4"></stop><stop offset=".45" stop-color="#11707A"></stop><stop offset="1" stop-color="#06323A"></stop></linearGradient>
+          <linearGradient id="ib-tip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#DCEEF2"></stop></linearGradient>
+          <linearGradient id="ib-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFF3F2" stop-opacity=".95"></stop><stop offset="1" stop-color="#5FD0CB" stop-opacity=".55"></stop></linearGradient>
+          <linearGradient id="ib-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient>
+        </defs>
+        <rect width="400" height="150" fill="url(#ib-sky)"></rect>
+        <rect y="150" width="400" height="350" fill="url(#ib-sea)"></rect>
+        <g opacity=".22" stroke="#FFFFFF" stroke-width="1.5" fill="none">
+          <path d="M0 176 Q50 170 100 176 T200 176 T300 176 T400 176"></path>
+          <path d="M0 214 Q60 208 120 214 T240 214 T360 214 T480 214"></path>
+        </g>
+        <!-- corpo submerso -->
+        <polygon points="128,150 272,150 338,212 360,300 322,392 252,456 168,462 92,404 46,316 64,222" fill="url(#ib-body)"></polygon>
+        <polygon points="128,150 200,150 176,262 92,404 46,316 64,222" fill="#FFFFFF" opacity=".16"></polygon>
+        <polygon points="200,150 272,150 338,212 360,300 250,300" fill="#FFFFFF" opacity=".10"></polygon>
+        <polygon points="176,262 250,300 322,392 252,456 168,462" fill="#04424A" opacity=".18"></polygon>
+        <polygon points="128,150 272,150 338,212 360,300 322,392 252,456 168,462 92,404 46,316 64,222" fill="url(#ib-shine)"></polygon>
+        <!-- ponta -->
+        <polygon points="160,150 182,96 204,70 226,104 240,150" fill="url(#ib-tip)" stroke="#9CC9D1" stroke-width="1.5" stroke-linejoin="round"></polygon>
+        <polygon points="204,70 226,104 240,150 206,150" fill="#C9E4EA"></polygon>
+        <!-- linha d'água -->
+        <line x1="0" y1="150" x2="400" y2="150" stroke="#FFFFFF" stroke-width="2.5" opacity=".9"></line>
+        <!-- rótulos -->
+        <rect x="158" y="10" width="84" height="22" rx="4" fill="#E8590C"></rect><text x="200" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" letter-spacing="2" fill="#FFFFFF">COUCHE 1</text>
+        <text x="200" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="800" letter-spacing="3" fill="#E8590C">CONSCIENT</text>
+        <rect x="158" y="206" width="84" height="22" rx="4" fill="#06323A"></rect><text x="200" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800" letter-spacing="2" fill="#FFFFFF">COUCHE 2</text>
+        <text x="200" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" font-weight="800" letter-spacing="3.5" fill="#06323A">SUBCONSCIENT</text>
+        <text x="200" y="280" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#06323A">là où vit la fluidité</text>
+      </svg>
+    <div class="ib-leg">
+      <div><span class="dot hot"></span><p><b>Couche 1 · Conscient.</b> La pointe. Petite, lente, elle a besoin de réfléchir. C’est là que va tout ce qu’on t’explique.</p></div>
+      <div><span class="dot cool"></span><p><b>Couche 2 · Subconscient.</b> Le reste de l’iceberg. Énorme, rapide, automatique. C’est là que se trouve tout ce que tu fais sans réfléchir.</p></div>
+    </div>
+  </figure>
+
+
+  <p>Et c’est avec lui qu’on fait plein de choses en automatique, sans même réussir à bien expliquer ce qu’on est en train de faire.</p>
+  <p>On peut penser à des choses simples, comme faire du vélo ou conduire une voiture.</p>
+  <p>Aujourd’hui ça te paraît peut-être facile, mais si tu arrives à le faire sans réfléchir, c’est grâce à ton subconscient.</p>
+  <p>On peut aussi prendre des exemples un peu plus dramatiques, comme les instruments de musique.</p>
+  <p>Tout le monde admire un musicien qui joue et se demande comment il arrive à faire ça. Et lui, pendant ce temps, il se demande s’il a bien fermé la porte avant de partir de chez lui.</p>
+  <p>C’est presque comme si ses doigts bougeaient tout seuls.</p>
+  <p>Ça, c’est le subconscient en action.</p>
+  <p class="big">Et la fluidité en anglais se joue exactement au même endroit et de la même manière.</p>
+  <p>C’est pour ça que ceux qui parlent couramment arrivent à penser en anglais instantanément.</p>
+  <p>Comprendre ne demande aucun effort. C’est comme faire du vélo.</p>
+  <p>OK, d’accord… mais quel rapport avec ta fluidité à toi ?</p>
+  <p>TOUT.</p>
+  <p>Parce que ça nous amène à la grande question : si c’est le subconscient qui a la vitesse nécessaire pour parler anglais et comprendre sans rien traduire dans ta tête, alors…</p>
+
+  <aside class="levar"><p class="levar-t">À RETENIR DE CE CHAPITRE</p><ul><li>Étudier laisse l’anglais dans la couche lente : le conscient.</li><li>La fluidité vit dans le subconscient, là où tout est automatique.</li><li>Connaître la théorie, ce n’est pas savoir poser l’avion.</li></ul></aside>
+</section>
+
+<!-- 03 -->
+<section class="cap page" id="c3" data-t="Le subconscient">
+  <p class="cap-n">03</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c3.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>Comment mettre l’anglais dans ton subconscient ?</h2>
+  <p>La réponse est facile : il suffit de penser à la façon dont tu y as mis tout ce qui s’y trouve déjà.</p>
+  <p>Et pour parler de ça, il suffit de parler de <b>RÉPÉTITION</b>.</p>
+  <p>Prends n’importe quelle compétence, même la plus simple : elle suit toujours le même schéma.</p>
+  <p>Au début c’est difficile, on croit même que c’est impossible. Puis, à force de répétition, ça devient si facile que tu le fais sans y penser.</p>
+  <p>La répétition est la base pour mettre l’anglais dans ton subconscient, et tout ce qu’on a vu jusqu’ici va commencer à prendre tout son sens.</p>
+  <p>Et c’est justement à cause de la répétition que tu dois baisser ton objectif et apprendre à aimer le chemin.</p>
+  <h3 class="sub-t">Le paradoxe de la précipitation</h3>
+  <p>Et là, attention, c’est un point extrêmement important si tu prends ta fluidité au sérieux.</p>
+  <p>C’est presque un paradoxe :</p>
+  <div class="nota"><b>LE PARADOXE DE LA PRÉCIPITATION</b>Plus tu veux parler couramment vite, plus tu risques de tout faire de travers et de ne jamais y arriver.</div>
+  <p>Suis-moi bien, parce que c’est facile à corriger. Il faut juste que tu saches comment ce piège silencieux fonctionne.</p>
+  <p>Quand on veut absolument parler couramment au plus vite, on a tendance à vouloir étudier le plus de choses possible, le plus vite possible.</p>
+  <p>Sauf qu’avec ce raisonnement, on ne répète rien suffisamment pour l’amener vraiment jusqu’au subconscient.</p>
+  <figure class="fig rv mx mx-prof" data-passos="300,4900" data-loop="8500">
+    <p class="fig-t">TOUT ÉTUDIER VITE × RÉPÉTER PEU À FOND</p>
+    <div class="prof mx-st">
+      <div><b>Ceux qui se précipitent</b><small>Plein de choses, une fois chacune. Ça disparaît avant d’arriver.</small><div class="barras mx-l"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i></div><p class="mx-tag ruim">oublié</p></div>
+      <div><b>Ceux qui répètent</b><small>Peu de choses, <span class="mx-cont"></span> répétitions. Ça arrive au bout.</small><div class="barras mx-r"><i></i><i></i></div><p class="mx-tag bom">automatique</p></div>
+    </div>
+    <p class="fig-leg">La ligne pointillée, c’est le subconscient : seul ce qui est vraiment répété la franchit.</p>
+  </figure>
+  <p>Et qu’est-ce qui se passe, alors ?</p>
+  <p>On reste coincé au niveau intermédiaire. Ce sont des gens qui ont pas mal de connaissances en anglais, qui connaissent beaucoup de verbes et de règles, et certains se débrouillent même bien en lecture.</p>
+  <p>Mais ils n’arrivent pas à comprendre un Américain, et encore moins à parler, parce que tout ce qu’ils savent est superficiel et reste bloqué dans le conscient.</p>
+  <p>Et c’est là que ça devient un paradoxe : bien souvent, c’est exactement l’inverse qui se produit.</p>
+  <h3 class="sub-t">Ceux qui parlent couramment sans étudier</h3>
+  <p>Des gens qui ne se souciaient pas du tout de la fluidité se mettent à parler couramment, naturellement, et souvent sans même étudier.</p>
+  <p>Ça peut être quelqu’un qui aimait une série pleine de structures répétitives, de ces phrases toutes faites qu’on entend sans arrêt, qui la regardait juste pour procrastiner et qui, sans même y penser, s’est mis à parler couramment.</p>
+  <p>Ou un ado accro à un jeu en ligne, qui commence à discuter encore et encore du même sujet, le jeu, et qui finit par parler couramment.</p>
+  <p class="big">On connaît presque tous quelqu’un qui parle couramment sans avoir étudié, et quelqu’un qui a beaucoup étudié et qui n’y est jamais arrivé.</p>
+  <p>Si tu es là avec moi à lire ce livre, je sais que tu es dans le deuxième cas. Alors je vais insister lourdement, pour que, si tu ne retiens qu’une chose de cette lecture, ce soit celle-ci : plus tu vises la fluidité, plus tu risques de rater ton tir.</p>
+  <h3 class="sub-t">Vise la bonne cible</h3>
+  <p>Pense à une cible. Qu’est-ce qui est le plus facile : toucher une cible à 5 km ou une cible à 10 mètres ?</p>
+
+  <figure class="fig rv">
+    <p class="fig-t">QUELLE CIBLE EST LA PLUS FACILE À TOUCHER ?</p>
+    <div class="alvo">
+      <div><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="6" fill="none" stroke="#c9b89a" stroke-width="2"></circle><circle cx="27" cy="27" r="2" fill="#c9b89a"></circle></svg><span><b>À 5 km : « parler couramment »</b><small>Grande, lointaine et subjective.</small></span></div>
+      <div><svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="#e4f5f3" stroke="#12B5AC" stroke-width="2"></circle><circle cx="27" cy="27" r="16" fill="none" stroke="#12B5AC" stroke-width="2"></circle><circle cx="27" cy="27" r="7" fill="#12B5AC"></circle></svg><span><b>À 10 mètres : la première victoire</b><small>1 épisode de série, 100 % en anglais.</small></span></div>
+    </div>
+  </figure>
+
+  <p>La réponse est évidente. Sauf que, dès qu’il s’agit de parler couramment, presque personne ne respecte ce principe de VICTOIRE et d’OBJECTIFS.</p>
+  <p>On continue !</p>
+  <p>Si la répétition est la clé pour mettre l’anglais dans ton subconscient, ta prochaine question devrait être : répéter quoi, et répéter comment ?</p>
+  <p>Je t’en parle dans un instant. Mais avant, je veux ajouter une idée qu’il est très important que tu comprennes, parce qu’elle a tout à voir avec ta motivation pendant le chemin.</p>
+  <p>Tu commences sûrement à voir que mon plus grand but ici, c’est vraiment de te motiver à faire ce qu’il y a à faire, non ? Parce que ça, c’est encore plus important que ce qu’il y a à faire.</p>
+
+  <aside class="levar"><p class="levar-t">À RETENIR DE CE CHAPITRE</p><ul><li>Le chemin vers le subconscient, c’est la répétition.</li><li>À vouloir aller trop vite, tu ne répètes rien assez et tu restes au niveau intermédiaire.</li><li>Vise la cible à 10 mètres, pas celle à 5 km.</li></ul></aside>
+</section>
+
+<!-- 04 -->
+<section class="cap page" id="c4" data-t="Le courant">
+  <p class="cap-n">04</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c4.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>Le courant de la fluidité</h2>
+  <p>Parlons un peu de ce qu’est la fluidité, parce que même là-dessus les avis divergent, et chacun la voit à sa façon.</p>
+  <p>Je ne vais pas me lancer dans un débat universitaire sur ce que veut dire parler couramment, parce que tu vas voir que ça n’a pas tant d’importance. Ce qui compte le plus, c’est où tu en es en anglais et ce que tu dois faire pour passer à la phase suivante.</p>
+  <p>Et maintenant, je veux te parler d’un truc que j’aime appeler <b>le chemin sans retour</b>.</p>
+  <h3 class="sub-t">Le chemin sans retour</h3>
+  <p>Imagine une rivière dont le courant t’emmène jusqu’à une cascade…</p>
+  <p>Au début, l’eau paraît immobile, et pour faire avancer ta petite barque, tu dois ramer beaucoup.</p>
+  <p>Mais une fois que tu es dans le courant, plus tu t’approches de la cascade, plus il devient fort, et il arrive un moment où, même si tu voulais faire demi-tour, tu ne pourrais plus ramer en sens inverse.</p>
+  <p>Et à ce moment-là, tu n’as plus rien à faire pour arriver à la cascade.</p>
+
+  <figure class="fig rv mx mx-rio" data-passos="300,3300" data-loop="7800">
+    <p class="fig-t">LE CHEMIN SANS RETOUR</p>
+    <svg class="rio" viewBox="0 0 620 230" role="img" aria-label="Une petite barque sur une rivière à l’eau calme qui devient un courant jusqu’à la cascade">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#cfeeea"></stop><stop offset="1" stop-color="#8fd9d1"></stop></linearGradient></defs>
+      <rect width="620" height="230" fill="#e4f5f3"></rect>
+      <path d="M0 150 C120 140 240 160 360 150 S540 130 560 140 L560 230 L0 230Z" fill="url(#g)"></path>
+      <path d="M560 140 L600 140 L600 230 L560 230Z" fill="#12B5AC" opacity=".55"></path>
+      <path d="M560 140 C575 170 585 200 590 230" stroke="#fff" stroke-width="3" fill="none" class="agua"></path>
+      <path d="M572 140 C585 172 594 205 600 230" stroke="#fff" stroke-width="2" fill="none" class="agua" opacity=".7"></path>
+      <path d="M30 175 H200" stroke="#fff" stroke-width="3" class="agua lenta" opacity=".8"></path>
+      <path d="M60 195 H230" stroke="#fff" stroke-width="2" class="agua lenta" opacity=".6"></path>
+      <path d="M330 172 H540" stroke="#fff" stroke-width="3" class="agua"></path>
+      <path d="M300 194 H550" stroke="#fff" stroke-width="2" class="agua" opacity=".7"></path>
+      <g class="mx-barco"><g transform="translate(96 132)"><g><path d="M0 14 H56 L46 26 H10Z" fill="#0B6E68"></path><path d="M28 14 V-20 L50 10Z" fill="#fffefb"></path><path d="M28 -20 V14" stroke="#1d1b18" stroke-width="2"></path></g></g></g>
+      <text x="40" y="60" font-family="DM Mono,monospace" font-size="15" fill="#0B6E68" class="t1">eau calme : tu rames</text>
+      <text x="330" y="96" font-family="DM Mono,monospace" font-size="15" fill="#0B6E68" class="t2">courant : il te porte</text>
+      <path d="M200 120 C230 108 270 104 310 104" stroke="#0B6E68" stroke-width="1.5" fill="none" stroke-dasharray="4 5"></path>
+    </svg>
+  </figure>
+
+  <p>Appliquons la même idée à ta fluidité. Aujourd’hui, tu es exactement dans l’eau calme : tout paraît fatigant et tu dois ramer beaucoup pour avancer.</p>
+  <p>Et rien qu’en pensant à ton objectif, tu te demandes déjà si tu vas y arriver, ou si tu auras la volonté de ramer autant.</p>
+  <p>Ce que tu ne vois pas, c’est que tu ne vas pas ramer jusqu’à la cascade, et que tu n’en as même pas besoin. Tu dois seulement ramer jusqu’à l’endroit où le courant commence à te porter.</p>
+  <p>Ça fait un peu trop philosophique, tout ça, non ? Je sais, mais j’insiste pour que tu commences à voir la fluidité comme n’importe quelle autre compétence, ou comme beaucoup d’autres choses de la vie. Parce que, si ça coince aujourd’hui, c’est forcément qu’il y a encore une partie de tout ça, ou une bonne partie, que tu n’as pas vue.</p>
+  <p>Et dans ce cas, ça ne servira à rien de fermer ce livre et de continuer à étudier l’anglais. Ce sera comme te débattre dans l’eau sans aller nulle part : tu vas juste t’épuiser, et tu ne parleras jamais couramment.</p>
+  <p>Alors on y va.</p>
+  <p>Si je t’ai raconté tout ça, c’est pour que tu comprennes que parler couramment, c’est comme arriver à la cascade.</p>
+  <p>Au début tu fais énormément d’efforts, c’est fatigant, on dirait que ça ne donne rien. Mais au fur et à mesure que tu décroches tes premières vraies victoires, tu entres dans le courant, et tout commence à devenir facile, agréable et même plus rapide.</p>
+  <p>Quand on est déjà dans le courant de la fluidité, on ne se demande plus si on va parler couramment ou pas, parce que le courant donne déjà la réponse. Et on ne se lasse plus de s’entraîner, parce que le courant nous porte de plus en plus vite.</p>
+  <p>Et ce serait la meilleure façon pour toi de voir ce que sont vraiment ces victoires importantes : elles sont comme arriver jusqu’au courant.</p>
+  <p class="big">Tu n’as pas besoin de vouloir arriver à la cascade. <em>Tu as juste besoin d’arriver jusqu’au courant…</em></p>
+  <p>Qu’est-ce que ça change pour toi ? Tout !</p>
+  <p>Parce que tout le monde croit que l’effort qu’il faut pour démarrer, au tout début, est exactement le même que celui qu’il faudra fournir jusqu’à parler couramment. Et ce n’est pas comme ça que ça marche.</p>
+  <h3 class="sub-t">Le courant à la guitare</h3>
+  <p>Bon, assez parlé de courant et de cascade, comparons ça à d’autres compétences bien concrètes.</p>
+  <p>On garde l’exemple de la guitare.</p>
+  <p>Quand quelqu’un dit « je veux apprendre la guitare », il ne sait pas comment tenir l’instrument, il ne connaît pas les cordes, il ne connaît aucun accord, ses doigts sont raides et maladroits.</p>
+  <p>C’est la phase qui demande le plus d’efforts, mais s’il suit une route et répète le même mouvement, les choses commencent à devenir plus faciles.</p>
+  <p>Jusqu’au jour où il joue sa première chanson, puis la deuxième, et boum !</p>
+  <p>Il entre dans un chemin sans retour, exactement comme dans le courant, parce qu’à partir de là il n’arrête plus de progresser : jouer de la guitare devient sympa, apprendre de nouvelles chansons est plus rapide et plus amusant, et il n’arrêtera plus jamais d’apprendre.</p>
+  <p>Par contre, quelqu’un qui ne s’intéresse pas au chemin et qui veut juste le résultat final trouve tout pesant. Il commence à trouver ça trop difficile et ne franchit pas la seule vraie barrière qu’il avait devant lui, celle de la première phase.</p>
+  <p>Et je te dis ça pour t’encourager, hein ? Parce que, si tu comprends cette idée, tu vas voir pourquoi je te dis que parler couramment doit être le cadet de tes soucis.</p>
+  <p>Quand tu comprends ça, tu peux te concentrer sur ce qui compte vraiment : entrer dans le courant de ta fluidité.</p>
+  <p>Et comment y arriver, c’est exactement le sujet du reste de ce livre.</p>
+
+  <aside class="levar"><p class="levar-t">À RETENIR DE CE CHAPITRE</p><ul><li>Tu n’as pas besoin de ramer jusqu’à la cascade, seulement jusqu’au courant.</li><li>L’effort du début n’est pas l’effort de tout le chemin.</li></ul></aside>
+</section>
+
+<!-- 05 -->
+<section class="cap page" id="c5" data-t="Les 2 types de répétition">
+  <p class="cap-n">05</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c5.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>Les 2 types de répétition</h2>
+  <p>Et pour ça, parlons de répétition.</p>
+  <p>Il y a 2 types de répétition que tu vas utiliser le plus pour ta première victoire en anglais :</p>
+
+  <figure class="fig rv mx mx-curva" data-passos="300,2000,3300,4300,5300,6300,7000" data-loop="11000">
+    <p class="fig-t">LES 2 TYPES DE RÉPÉTITION</p>
+    <div class="mx-st">
+    <svg viewBox="0 0 320 196" role="img" aria-label="Courbe de la mémoire : sans révision, ce que tu as entraîné chute ; avec des révisions espacées, ça baisse de plus en plus lentement">
+      <line x1="30" y1="170" x2="314" y2="170" class="eixo"></line><line x1="30" y1="170" x2="30" y2="16" class="eixo"></line>
+      <text x="26" y="24" class="ty" text-anchor="end">100%</text><text x="26" y="172" class="ty" text-anchor="end">0</text>
+      <text x="80" y="188" class="tx">séance</text><text x="125" y="188" class="tx">jour 3</text><text x="190" y="188" class="tx">jour 7</text><text x="260" y="188" class="tx">jour 15</text>
+      <path d="M80 30 C110 110 160 150 312 160" class="sem" pathLength="1"></path>
+      <path d="M30 170 L38 122 L44 136 L52 92 L58 106 L66 62 L72 76 L80 30" class="zig" pathLength="1"></path>
+      <path d="M80 30 C95 70 110 82 125 88 L125 30 C150 60 170 66 190 70 L190 30 C220 46 245 50 260 52 L260 30 C280 36 300 38 312 40" class="esp" pathLength="1"></path>
+      <circle cx="125" cy="30" r="5" class="d d1"></circle><circle cx="190" cy="30" r="5" class="d d2"></circle><circle cx="260" cy="30" r="5" class="d d3"></circle>
+      <text x="84" y="16" class="tl l1">net</text>
+      <text x="312" y="152" class="tl l2" text-anchor="end">sans révision : oubli</text>
+      <text x="312" y="62" class="tl l3" text-anchor="end">révisé : ça reste</text>
+    </svg>
+    <div class="mx-leg">
+      <p class="a"><i class="zz"></i><span><b>Continue :</b> la même scène plusieurs fois dans la même séance, jusqu’à ce qu’elle soit nette.</span></p>
+      <p class="b"><i class="pp"></i><span><b>Espacée :</b> y revenir de temps en temps. À chaque révision, la mémoire baisse plus lentement.</span></p>
+    </div>
+    </div>
+    <p class="fig-leg">À titre d’illustration.</p>
+  </figure>
+
+  <h3 class="sub-t">La répétition continue</h3>
+  <p>Parlons d’abord de la répétition continue.</p>
+  <p>La répétition continue, c’est quand, pendant une même séance, tu répètes plusieurs fois la même chose, pour la rendre à chaque fois un petit peu plus nette.</p>
+  <p>Quand tu entraînes ton oreille, répéter, c’est simplement réécouter. C’est ça l’entraînement, OK ?</p>
+  <p>Les spécialistes de la répétition continue, ce sont les musiciens. Ils ne passent pas leur temps à jouer un tas de choses différentes : ils répètent la même chose, et à chaque fois ils la jouent un peu mieux.</p>
+  <p>Donc, pour comprendre un épisode de série, par exemple, tu vas prendre chaque scène de cet épisode et la répéter plusieurs fois dans la même séance, pour la comprendre de mieux en mieux.</p>
+  <h3 class="sub-t">La répétition espacée</h3>
+  <p>Ensuite, il y a la répétition espacée. Elle te sert à revenir régulièrement sur ce que tu as déjà entraîné, pour continuer à t’améliorer et garder tout ça dans ta mémoire à long terme.</p>
+  <p>Donc, d’abord, tu répètes plusieurs fois la même chose, parfois plusieurs jours de suite, comme un musicien qui apprend un morceau. Une fois que tu l’as compris, tu passes à la répétition espacée pour ne plus l’oublier et le garder dans ta mémoire à long terme, comme un musicien qui, une fois le morceau appris, peut le rejouer de temps en temps, et ça suffit pour ne plus l’oublier.</p>
+      <h3 class="sub-t">Répéter quoi ?</h3>
+  <p>Et c’est là que cette histoire de comprendre ton premier épisode de série se relie à tout le reste.</p>
+  <p><b>D’abord</b>, parce que c’est une vraie victoire, sur laquelle tu peux mettre toute ton attention, et où tu peux sentir et mesurer tes progrès.</p>
+  <p><b>Ensuite</b>, parce qu’elle te met dans le courant de la fluidité. Dès que tu comprendras ton premier épisode de série, tu vas commencer à voir à quel point l’anglais est répétitif. Et si tu as déjà étudié un peu l’anglais, tu vas aussi voir que tu connais déjà la plupart des mots prononcés : il te manquait juste de les entendre nettement.</p>
+  <p>Et comment tu vas faire, alors ?</p>
+  <p>Tu vas découper cet épisode en morceaux, scène par scène, répéter ces scènes jusqu’à tout comprendre et assembler, pièce par pièce, ton premier épisode de série.</p>
+  <p>Je sais que ça peut paraître pénible et même un peu fade, mais la bonne nouvelle, c’est que le seul épisode pénible et laborieux où tu devras faire ça, c’est le premier.</p>
+  <p>Et c’est pour ça que j’ai passé autant de temps à t’expliquer le courant de la fluidité : tu n’auras pas à faire ça jusqu’à parler couramment, tu comprends ?</p>
+  <p>Mais au début, c’est important, parce que si tu veux apprendre l’anglais pour de vrai, c’est la meilleure façon que je connaisse d’atteindre ton premier objectif.</p>
+  <p>Il y en a d’autres ? Bien sûr. Mais soit elles sont trop aléatoires et te laissent peu de contrôle, soit elles prennent trop de temps.</p>
+  <p>C’est la meilleure façon que je connaisse de garder le contrôle de tes progrès et de savoir exactement où t’emmène ton entraînement.</p>
+  <p>Ne pas le faire, ce serait comme essayer d’apprendre la guitare sans jamais jouer une chanson. C’est possible ? Certainement ! C’est le meilleur chemin ? J’en doute.</p>
+
+  <aside class="levar"><p class="levar-t">À RETENIR DE CE CHAPITRE</p><ul><li>Répétition continue : la même scène plusieurs fois dans la même séance.</li><li>Répétition espacée : y revenir de temps en temps pour retenir à long terme.</li><li>Découpe l’épisode en scènes et assemble-les pièce par pièce.</li></ul></aside>
+</section>
+
+<!-- 06 -->
+<section class="cap page" id="c6" data-t="La fluidité essentielle">
+  <p class="cap-n">06</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c6.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>La fluidité essentielle</h2>
+  <p>Et pour mieux comprendre ça, parlons un peu de la fluidité essentielle.</p>
+  <h3 class="sub-t">Ce qu’Oxford a découvert</h3>
+  <p>Le dictionnaire d’anglais d’Oxford a fait une analyse très intéressante, qui change beaucoup notre façon de penser le vocabulaire en anglais.</p>
+  <p>Ils voulaient cartographier la langue anglaise, et ils ont trouvé que 10 mots sont présents 25 % du temps dans n’importe quelle conversation.</p>
+  <p>Autrement dit, sur 4 mots prononcés, 1 fait partie d’une liste de 10 mots que tu connais sans doute déjà.</p>
+  <p>Et avec une liste de 100 mots, tu as déjà le vocabulaire utilisé environ 50 % du temps, avec des mots dont je suis certain que tu connais aussi la plupart.</p>
+
+  <figure class="fig rv mx mx-frase" data-passos="900,1300,1700,2100,2500,2900,3300,3900" data-loop="8500">
+    <p class="fig-t">LA PART D’UNE CONVERSATION COUVERTE PAR CES MOTS</p>
+    <div class="barra"><div class="lab">Les 10 mots les plus utilisés<span>25 %</span></div><div class="tr"><i style="--w:25%"></i></div></div>
+    <div class="barra"><div class="lab">Les 100 mots les plus utilisés<span>50 %</span></div><div class="tr"><i style="--w:50%;transition-delay:.25s"></i></div></div>
+    <div class="mx-st mx-fr">
+      <small>UNE PHRASE DE CONVERSATION AU HASARD</small>
+      <p><span>Do</span> <span>you</span> <span>want</span> <span>to</span> <span>go</span> <span>with</span> <span>me?</span></p>
+      <em>7 sur 7 font partie des 100 plus utilisés</em>
+    </div>
+  </figure>
+
+  <p class="big">Ce qui nous amène à cette conclusion : ça ne vaut pas le coup d’élargir ton vocabulaire si tu n’es pas encore à l’aise avec cet <em>essentiel</em>, le plus utilisé de la langue.</p>
+  <p>Et où le trouver, cet anglais essentiel ? Justement dans la série avec laquelle tu vas t’entraîner.</p>
+  <p>Tu vois, tu commences déjà à savoir ce que tu dois faire. Maintenant, mon plus grand but, c’est de te montrer pourquoi ça marche et de te convaincre d’une chose : tu vas devoir ramer au début. Ça ne sert à rien d’écouter tous ceux qui te proposent un chemin facile et sans effort : si ton anglais n’est pas encore arrivé au courant, tu vas juste perdre du temps et faire du surplace !</p>
+  <h3 class="sub-t">1 épisode de série en chiffres</h3>
+  <p>On continue ! J’avais déjà cette idée que, dans les séries de conversation, on trouverait forcément le plus de répétitions des phrases principales et du vocabulaire essentiel. Mais je voulais te le montrer avec des chiffres, alors j’ai pris le script d’une saison de Friends pour compter le nombre de mots différents prononcés.</p>
+  <p>Et la liste exacte des mots repérés par Oxford revenait sans arrêt.</p>
+
+  <figure class="fig rv">
+    <p class="fig-t">1 ÉPISODE DE FRIENDS</p>
+    <div class="barra"><div class="lab">I et YOU<span>plus de 100× chacun</span></div><div class="tr"><i style="--w:100%"></i></div></div>
+    <div class="barra"><div class="lab">Mots différents dans tout l’épisode<span>~800</span></div><div class="tr"><i style="--w:62%;transition-delay:.25s"></i></div></div>
+  </figure>
+
+  <p>Donc des mots comme I et YOU dépassent les 100 fois dans un seul épisode, THAT, IT et ME apparaissent des dizaines de fois, et on tourne autour de 800 mots différents par épisode. Dit comme ça, ça peut paraître beaucoup, mais tu n’en reviendrais pas de savoir que tu en connais sans doute déjà UNE BONNE PARTIE.</p>
+  <p>C’est pour ça qu’on utilise des séries : elles te donnent le contexte quotidien des conversations essentielles, avec exactement le vocabulaire dont tu as le plus besoin pour débloquer ton anglais.</p>
+  <p>C’est comme apprendre d’abord, à la guitare, les chansons avec des accords ouverts. Ça n’a pas de sens d’apprendre un tas d’accords si tu ne sais pas encore jouer les chansons avec les plus simples. Tu remarques que ce sont toujours les mêmes principes qui reviennent quand on apprend l’anglais ?</p>
+  <p>Alors allons-y ! Je t’ai déjà donné une idée de la façon dont tu vas décrocher ta première VRAIE VICTOIRE EN ANGLAIS, mais maintenant je veux te la détailler pour qu’il ne te reste aucun doute sur ce qu’il y a à faire. Ensuite, je répondrai aux principales questions qui vont se présenter en chemin, OK ?</p>
+  <p>On y va !</p>
+
+  <aside class="levar"><p class="levar-t">À RETENIR DE CE CHAPITRE</p><ul><li>10 mots = 25 % de n’importe quelle conversation. 100 mots = 50 %.</li><li>Avant d’élargir ton vocabulaire, maîtrise l’essentiel.</li><li>La série, c’est l’anglais essentiel dans un contexte réel.</li></ul></aside>
+</section>
+
+<!-- 07 -->
+<section class="cap page" id="c7" data-t="Le premier épisode">
+  <p class="cap-n">07</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c7.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>Ton premier épisode sans sous-titres</h2>
+  <p>Ça y est, tu as l’essentiel en main pour comprendre la vraie importance de ce que tu vas faire à partir de maintenant :</p>
+  <p>Comprendre ton premier épisode 100 % en anglais, sans sous-titres.</p>
+  <p>Si tu as déjà étudié un peu l’anglais et que ça coince, c’est ça que tu dois faire. Et si tu pars de zéro et que tu ne connais encore absolument rien à l’anglais, là, bien sûr, tu étudies d’abord les bases et tu reviens ici ensuite, OK ?</p>
+  <h3 class="sub-t">Réduis l’objectif jusqu’à ce qu’il tienne dans une séance</h3>
+  <p>Réfléchis avec moi.</p>
+
+  <figure class="fig rv">
+    <p class="fig-t">RÉDUIRE L’OBJECTIF À UNE SÉANCE</p>
+    <div class="funil">
+      <div style="width:100%">Comprendre l’anglais parlé</div>
+      <div style="width:80%">Comprendre 1 épisode de série</div>
+      <div style="width:60%">Comprendre 1 scène de cet épisode</div>
+    </div>
+  </figure>
+
+  <p>Comprendre l’anglais parlé, c’est énorme, et ça fait un objectif beaucoup trop grand. Comprendre 1 épisode de série, c’est déjà un objectif bien plus petit, mais ça fait encore beaucoup à comprendre d’un coup. Alors on réduit ça à une seule scène de cet épisode, et on ramène ton entraînement à sa plus petite unité logique.</p>
+  <p>Et voilà. Si tu as bien suivi jusqu’ici, quand tu te concentreras uniquement sur cette seule scène en anglais, tu vas voir que tout devient plus léger et plus facile.</p>
+  <p>Tu n’as pas besoin de penser à tout ce qu’il faudrait étudier, ni de t’inquiéter d’apprendre par cœur des listes et des listes de verbes…</p>
+  <p>C’est comme quand un musicien prend un seul passage d’un morceau et passe la soirée à ne travailler que ça.</p>
+  <p>Tu vas faire pareil et entraîner 1 seul passage de cet épisode, jusqu’à ce que ton oreille commence à l’assimiler de mieux en mieux, et de plus en plus facilement.</p>
+  <figure class="fig rv mx mx-ciclo" data-passos="300,1500,2700,3900,5300,7100,9100" data-loop="13000">
+    <p class="fig-t">LE CYCLE DE CHAQUE SCÈNE</p>
+    <div class="mx-st mx-palco" aria-hidden="true">
+      <div class="mx-card a">
+        <p class="mx-k">SCÈNE 1 <span class="mx-vez"><i>écoute 1×</i><i>écoute 2×</i><i>écoute 3×</i><i>écoute 4×</i></span><span class="mx-vel">1,25×</span></p>
+        <p class="mx-leg2">Are you gonna eat that?</p>
+        <div class="mx-ondas"><p><small>EUX</small><span class="mx-onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p><p class="voce"><small>TOI</small><span class="mx-onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p></div>
+      </div>
+      <div class="mx-card b">
+        <p class="mx-k">SCÈNE 2 <span class="mx-vez"><i style="display:inline">écoute 1×</i></span></p>
+        <p class="mx-leg2">I just got here.</p>
+        <p class="mx-rev">la scène 1 revient en révision</p>
+      </div>
+    </div>
+    <ol class="ciclo">
+      <li><b>Écoute la scène</b><small>encore et encore, dans la même séance</small></li>
+      <li><b>Jusqu’à ce que ce soit net</b><small>tu comprends tout, sans sous-titres</small></li>
+      <li><b>Refais-la en accéléré</b><small>un audio plus rapide force l’oreille</small></li>
+      <li><b>Shadowing</b><small>« Oral » dans l’app : imite l’intonation, l’accent et la prononciation</small></li>
+      <li class="prox-c"><b>Et seulement là, la scène suivante</b><small>et les précédentes reviennent de temps en temps</small></li>
+    </ol>
+  </figure>
+  <h3 class="sub-t">L’erreur des 99 %</h3>
+  <p>Et là, je dois te mettre en garde encore une fois contre une grosse erreur que 99 % des gens commettent :</p>
+  <div class="nota"><b>L’ERREUR DES 99 %</b>L’IMPATIENCE de sauter d’une scène à l’autre.</div>
+  <p>Comme tu entraînes ton oreille, savoir si tu as compris ou non ce qui se dit, c’est très subjectif. Et, pressés d’apprendre plus vite, les élèves sautent de scène en scène en croyant accélérer leur fluidité.</p>
+  <p>On ne peut pas se tromper davantage !</p>
+  <p>N’oublie jamais que l’anglais est une compétence, et qu’il n’existe pas de raccourci pour une compétence. Ton cerveau doit assimiler ce qui se dit au niveau du subconscient, et ça, ça ne se fait qu’avec beaucoup de répétition.</p>
+  <p>Et on tombe ici sur un autre paradoxe de la fluidité : plus tu sautes vite d’une scène à l’autre, plus tu progresses lentement.</p>
+  <p>Et je t’explique pourquoi.</p>
+  <p>Tu te souviens, on a dit que l’anglais se répète, à l’intérieur de ce vocabulaire de mots et de phrases essentiels ?</p>
+  <p>Eh bien, quand tu entraînes vraiment 1 scène jusqu’à en tirer tout ce que ton oreille peut en tirer, et que tu entends nettement, sans le moindre doute, ce qu’ils disent, ces mêmes mots vont revenir encore et encore dans d’autres scènes. Donc cet entraînement du début, qui a l’air de te mettre en retard, sert en réalité de levier pour les scènes suivantes. Et si tu continues comme ça, dès ce premier épisode, tu vas voir chaque scène devenir plus facile.</p>
+  <h3 class="sub-t">Le truc de la vitesse</h3>
+  <p>Ton oreille commence à percevoir pour de vrai le son de chaque mot, prononcé à vitesse réelle par un natif. Je pousse ça tellement loin avec mes élèves que je leur dis, une fois la première scène comprise, de ne pas simplement passer à la deuxième, mais de refaire la première en accélérant l’audio, pour forcer encore plus la perception de l’oreille.</p>
+  <p>Tu continues comme ça et, au moment où tu t’y attendras le moins, tu comprendras ton premier épisode en anglais sans sous-titres.</p>
+  <p>Je te recommande vivement de faire la même chose avec des discours, parce que l’anglais y est plus soigné et que la dynamique est un peu différente : dans un discours, la personne parle plusieurs minutes en déroulant un raisonnement, ce qui n’a rien à voir avec une conversation faite de réponses rapides.</p>
+  <p>Et même si ça paraît simple, tu vas devoir lutter contre ton propre instinct, qui veut passer vite d’une scène à l’autre, et contre ton ennui au tout début.</p>
+  <h3 class="sub-t">Ce que j’entends toutes les semaines</h3>
+  <p>C’est pour ça qu’il est important que tu comprennes ce que je te dis, parce que j’ai déjà vu cette histoire se répéter des centaines de fois :</p>
+  <div class="fala">
+    <p>« Prof, je peux passer à la scène suivante ? »</p>
+    <p>« Ah, j’ai déjà fini le premier épisode. » (entraînement commencé il y a 3 jours)</p>
+    <p>« Il faut combien de temps pour parler couramment ? »</p>
+    <p>« Comment je sais quand changer de scène ? »</p>
+  </div>
+  <p>Le secret, c’est de savourer au maximum le fait de comprendre chaque scène, comme un musicien qui s’amuse à retrouver un petit bout de solo à l’oreille.</p>
+  <p>Sinon, tu vas répéter une scène quelques fois, passer à la suivante, puis à la suivante, ne rien comprendre (évidemment), abandonner et dire que la méthode ne vaut rien. Alors qu’en fait, la méthode n’est pas faite pour que tu parles couramment d’un coup : elle est faite pour te mettre dans le courant.</p>
+  <p>Je le répète encore, parce que je ne veux pas qu’il te reste de doute : ton objectif n’a pas besoin d’être la fluidité. Ça va te déstabiliser, te faire perdre le fil, te stresser et te pousser à faire des choses qui vont contre ton propre objectif.</p>
+  <p class="big">Ton seul objectif, c’est d’<em>entrer dans le courant</em>, et maintenant tu arrives à imaginer à quoi ça ressemble en anglais.</p>
+  <p>Imagine que tu acceptes de payer le prix et de « ramer » pour comprendre ton premier épisode : faire les choses bien, sans te presser, respecter le chemin, profiter du moment et répéter chaque scène en ne pensant qu’à elle.</p>
+  <p>L’anglais va naturellement commencer à se répéter, à se répéter et à se répéter, et l’effort du premier épisode n’aura rien à voir avec celui du deuxième. Et là, je suis très sérieux.</p>
+  <figure class="fig rv">
+    <p class="fig-t">L’EFFORT POUR COMPRENDRE CHAQUE ÉPISODE</p>
+    <div class="barra"><div class="lab">1er épisode<span>le seul laborieux</span></div><div class="tr"><i style="--w:100%"></i></div></div>
+    <div class="barra"><div class="lab">2e épisode</div><div class="tr"><i style="--w:55%;transition-delay:.2s"></i></div></div>
+    <div class="barra"><div class="lab">3e épisode</div><div class="tr"><i style="--w:32%;transition-delay:.4s"></i></div></div>
+    <div class="barra"><div class="lab">Ensuite<span>avec du pop-corn</span></div><div class="tr"><i style="--w:12%;transition-delay:.6s"></i></div></div>
+    <p class="fig-leg">À titre d’illustration : les mêmes mots reviennent dans chaque épisode, donc chacun demande moins d’effort.</p>
+  </figure>
+  <h3 class="sub-t">À partir du deuxième épisode</h3>
+  <p>Au deuxième épisode, avec la même répétition, tu vas commencer à tout comprendre de plus en plus vite, jusqu’au moment où il y aura eu tellement de répétition que le plus naturel pour toi sera de regarder des épisodes entiers en anglais, et plus des morceaux, tu comprends ?</p>
+  <p>À ce moment-là, tout le travail du premier commence à payer, et tu vas t’entraîner en anglais en mangeant du pop-corn, pendant tes moments de détente, pour décompresser de ta journée.</p>
+  <p>Et c’est ça qui va te faire parler couramment pour de vrai.</p>
+  <p>Tu vois comme les gens cherchent un chemin vers la fluidité, alors qu’ils ont juste besoin d’un chemin vers le courant ? Parce qu’ensuite, y arriver devient inévitable.</p>
+  <p>À chaque heure qui passe, tout va devenir plus facile et plus amusant pour toi.</p>
+  <p>Et c’est vrai que, jusqu’ici, on n’a parlé que de l’entraînement de l’oreille. Il est extrêmement important, parce que c’est lui qui affine ton oreille et qui te fait répéter l’anglais essentiel tellement, mais tellement, que ton cerveau n’aura pas d’autre choix que de l’installer dans ton subconscient.</p>
+  <p>Et c’est le seul moyen d’avoir l’anglais disponible dans ta tête à très grande vitesse.</p>
+  <p>Pour que tu arrêtes de traduire et que tu comprennes un Américain qui parle, l’esprit libre, sans t’inquiéter de rien.</p>
+
+  <aside class="levar"><p class="levar-t">À RETENIR DE CE CHAPITRE</p><ul><li>Réduis l’objectif : l’anglais parlé, 1 épisode, 1 scène.</li><li>Ne saute pas de scène par impatience : chaque scène bien travaillée est un levier pour la suivante.</li><li>Tu as compris la scène ? Refais-la en accélérant l’audio.</li></ul></aside>
+</section>
+
+<!-- 08 -->
+<section class="cap page" id="c8" data-t="Shadowing">
+  <p class="cap-n">08</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c8.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>Et parler ? Le shadowing</h2>
+  <p>Maintenant, je veux te parler un peu de ce que tu vas faire pour entraîner aussi ton oral.</p>
+  <p>Beaucoup d’élèves m’ont déjà demandé si les cours de conversation étaient bien pour apprendre l’anglais.</p>
+  <p>Et je te réponds par une question :</p>
+  <p>Jouer dans un groupe, c’est bien pour un musicien ?</p>
+  <p>Bien sûr que oui. Sauf qu’entrer dans un groupe dès ton premier jour de cours, ça n’a aucun sens. Donc, avant ça, il y a un type d’entraînement à faire, qui te prépare au moment de la conversation.</p>
+  <h3 class="sub-t">C’est quoi, le shadowing ?</h3>
+  <p>Je te parle du <b>shadowing</b>, qui dans l’app s’appelle Oral : tu imites la personne en parlant en même temps qu’elle. Par exemple, si tu fais le shadowing d’une réplique de série, tu cherches à imiter à l’identique ce qu’ils disent :</p>
+  <p>Intonation, accent et prononciation.</p>
+  <p>Ce qui se passe, c’est que parler anglais demande des mouvements de la bouche qu’on n’utilise tout simplement pas pour parler français. C’est pour ça que c’est normal de savoir ce que tu veux dire et de bloquer au moment de le dire.</p>
+  <p>Et c’est là qu’intervient le shadowing, comme un exercice vocal qui entraîne la mécanique de la parole, pour que tu puisses ensuite dire ce que tu veux.</p>
+  <p>Tu pourrais bien sûr le faire avec n’importe quel audio, mais, comme tu vises déjà ta première victoire, l’idéal est de le faire justement avec l’épisode de série sur lequel tu t’entraînes déjà.</p>
+  <h3 class="sub-t">L’oreille d’abord, toujours</h3>
+  <p>Et là, je veux ajouter une précision : oui, tu peux commencer à entraîner l’oral en même temps que l’oreille, mais si tu veux apprendre plus vite, l’idéal est de toujours donner la priorité à l’oreille.</p>
+  <div class="nota"><b>RÈGLE</b>L’entraînement de l’oreille porte ensuite celui de l’oral.</div>
+  <p>Après tout, c’est beaucoup plus facile de dire quelque chose que tu comprends déjà, non ?</p>
+  <figure class="fig rv">
+    <p class="fig-t">LA BONNE DIFFICULTÉ ET LA MAUVAISE</p>
+    <div class="rep">
+      <div><b>Difficulté mécanique : continue</b><small>Tu comprends la phrase, mais la bouche ne suit pas encore. C’est à ça que sert le shadowing.</small></div>
+      <div class="ruim"><b>Difficulté de perception : arrête</b><small>Tu ne comprends pas encore bien ce qu’ils disent. Reviens à 100 % sur l’oreille : là, tu copies un tableau dans le noir.</small></div>
+    </div>
+  </figure>
+  <p>Donc, si tu as du mal au moment de parler et que tu sens que ça bloque, arrête tout de suite et concentre-toi à 100 % sur l’oreille.</p>
+  <p>Parce que l’idéal, c’est que ta difficulté à l’oral soit mécanique, et pas une difficulté de perception.</p>
+  <p>Autrement dit, si tu as du mal à parler parce que tu n’entends pas encore bien la façon dont ils parlent, c’est comme si tu essayais de copier un tableau dans le noir.</p>
+  <p>Il faut d’abord que tout soit clair et net, et ensuite tu travailles ta capacité à imiter, d’accord ?</p>
+
+  <aside class="levar"><p class="levar-t">À RETENIR DE CE CHAPITRE</p><ul><li>Shadowing (Oral dans l’app) : imiter l’intonation, l’accent et la prononciation en même temps que la scène.</li><li>L’oreille porte l’oral. Ça bloque ? Reviens à 100 % sur l’oreille.</li></ul></aside>
+</section>
+
+<!-- 09 -->
+<section class="cap page" id="c9" data-t="Lecture, écriture, conversation">
+  <p class="cap-n">09</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c9.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>Lecture, écriture et conversation</h2>
+  <p>Certains élèves me demandent où se placent la lecture et l’écriture dans tout ça. Mais, comme je te l’ai dit, tout ce qu’on a vu jusqu’ici sert à te mettre dans le courant de la fluidité.</p>
+  <p>L’endroit qui va te faire progresser en anglais sans effort. Donc, au départ, tu peux te concentrer entièrement sur tes premières vraies victoires.</p>
+  <h3 class="sub-t">Lecture et écriture</h3>
+  <p>Pour la lecture, par exemple, tu peux simplement choisir un livre sur un sujet que tu aimes et commencer à le lire dans la langue d’origine, en anglais.</p>
+  <p>Moi, je le fais tout le temps. Dès que je veux lire un livre écrit en anglais, je lis la version originale. C’est d’ailleurs pour ça que, même en aimant autant lire, j’ai si peu de livres papier à la maison : je trouve beaucoup plus pratique de lire sur tablette, avec le Kindle d’Amazon.</p>
+  <p>Pour l’écriture, si tu utilises l’anglais au travail, commence à écrire là-bas, et ça aussi, ça va devenir très naturel. Et remarque bien l’ordre : le dernier type d’entraînement que tu vas faire, c’est la conversation.</p>
+  <h3 class="sub-t">La conversation, en dernier</h3>
+  <p>Aujourd’hui, on peut déjà s’entraîner avec l’intelligence artificielle, qui peut être une excellente base pour pratiquer. Mais regarde tout ce que tu as à faire avant d’ouvrir simplement ton ChatGPT et de te mettre à lui parler en anglais.</p>
+  <p>Vois ça comme une compétence : personne ne s’inscrit à un marathon pour apprendre à courir en pleine course.</p>
+  <p>Aucun musicien n’apprend sa première chanson sur scène.</p>
+  <p class="big">Alors pourquoi tu t’entêtes à vouloir apprendre l’anglais <em>en pleine conversation ?</em></p>
+  <p>Ça n’a pas de sens.</p>
+  <figure class="fig rv">
+    <p class="fig-t">L’ORDRE DES ENTRAÎNEMENTS</p>
+    <ol class="ordem">
+      <li><span>1</span><b>Oreille</b><small>scène par scène, jusqu’à ce que ce soit net</small></li>
+      <li><span>2</span><b>Oral</b><small>shadowing de la même scène</small></li>
+      <li><span>3</span><b>Lecture et écriture</b><small>elles viennent naturellement</small></li>
+      <li><span>4</span><b>Conversation</b><small>le concert, en dernier</small></li>
+    </ol>
+  </figure>
+
+  <aside class="levar"><p class="levar-t">À RETENIR DE CE CHAPITRE</p><ul><li>La lecture et l’écriture viennent naturellement après.</li><li>La conversation est le dernier entraînement, pas le premier.</li></ul></aside>
+</section>
+
+<!-- 10 -->
+<section class="cap page" id="c10" data-t="Questions d’élèves">
+  <p class="cap-n">10</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c10b.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>Les questions que tous mes élèves me posent</h2>
+  <p>Je t’avais promis de répondre aux principales questions qui vont se présenter en chemin. Voici celles que j’entends le plus.</p>
+  <div class="faq"><p class="faq-q">« Prof, je peux passer à la scène suivante ? »</p><p>Seulement quand tu entends tout ce qu’ils disent de façon parfaitement nette, sans sous-titres. Un test simple : refais la scène avec l’audio accéléré. Si tu comprends toujours tout, tu peux y aller. Dans le doute, restes-y un jour de plus : cet entraînement est le levier des scènes suivantes.</p></div>
+  <div class="faq"><p class="faq-q">« J’ai déjà fini le premier épisode. » (en 3 jours)</p><p>Si c’est allé aussi vite, tu as sans doute sauté des scènes. Le premier épisode est le plus lent et le plus laborieux, et c’est voulu : c’est lui qui te met dans le courant.</p></div>
+  <div class="faq"><p class="faq-q">« Il faut combien de temps pour parler couramment ? »</p><p>C’est la question qui te fait rater ton tir. La bonne question, c’est combien il te reste avant ta première victoire. Une fois dans le courant, le reste vient de plus en plus vite.</p></div>
+  <div class="faq"><p class="faq-q">« Et si je pars de zéro ? »</p><p>Là, bien sûr, étudie d’abord les bases et reviens ici après. Ce livre est pour ceux qui ont déjà étudié un peu et chez qui ça coince.</p></div>
+  <div class="faq"><p class="faq-q">« Quand est-ce que je commence le shadowing ? »</p><p>Tu peux commencer en même temps que l’entraînement de l’oreille, mais l’oreille passe toujours en premier. Si la difficulté est de comprendre, et pas de bouger la bouche, arrête l’oral et reviens à 100 % sur l’oreille.</p></div>
+  <div class="faq"><p class="faq-q">« Les cours de conversation, ça aide ? »</p><p>Ça aide, comme jouer dans un groupe aide un musicien. Sauf que personne n’entre dans un groupe dès le premier jour de cours : la conversation est le dernier entraînement, pas le premier.</p></div>
+</section>
+
+<!-- 11 -->
+<section class="cap page" id="c11" data-t="Ton seul objectif">
+  <p class="cap-n">11</p>
+  <figure class="cap-img"><img src="/ebook/img/cap-c10.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  <h2>Ton seul objectif</h2>
+  <p>Respecte le chemin, profite du moment et comprends que parler couramment est beaucoup plus naturel et simple que ça en a l’air.</p>
+  <p>Je ne pense même pas que tu devrais viser la fluidité, d’autant que chacun la définit à sa façon.</p>
+  <p>Concentre-toi sur tes objectifs et tes victoires, et je te garantis que tu sentiras de plus en plus un courant te pousser vers l’avant, de plus en plus légèrement et sans effort.</p>
+  <p>Et ce qui te paraît trop difficile aujourd’hui va devenir de plus en plus facile.</p>
+  <p>Est-ce que je t’ai déjà dit d’arrêter de te stresser, de vouloir sauter toutes les étapes et d’essayer de parler couramment en 3 mois avec seulement 15 minutes par jour ?</p>
+  <p>Oui, hein ? Eh bien voilà, c’est l’essence de tout. Et tu peux commencer à voir que ça ne vaut pas que pour l’anglais, mais pour toutes les compétences qu’on décide d’apprendre. On dirait même que tout repose sur les mêmes principes universels.</p>
+  <p>Mais ça, on en parlera une autre fois.</p>
+  <p>Maintenant, tu as un objectif solide, concret, avec lequel tu peux t’amuser et profiter du chemin chaque jour :</p>
+  <p>Comprendre 1 seul épisode de série 100 % en anglais.</p>
+  <p>Ah, et avant de penser à critiquer ma façon d’écrire ou la simplicité de tout ça…</p>
+  <p>Rends-toi un service :</p>
+  <p class="big">Atteins cet unique objectif.</p>
+  <p>Et après, je te promets d’écouter toutes les critiques que tu voudras me faire.</p>
+  <p>Mais devine quoi ?</p>
+  <p>Tu n’en auras aucune, parce que ton anglais va tellement se transformer, et que tu vas enfin ressentir pour de vrai cette sensation de fluidité que tu commençais à croire impossible pour toi, que tout le reste n’aura plus d’importance.</p>
+
+  
+  <div class="demo">
+    <p class="demo-k">LA MÉTHODE DE CE LIVRE, PRÊTE DANS UNE APP</p>
+    <h3>Les entraînements prêts, sur ton téléphone</h3>
+    <p class="demo-p">Tout ce que je t’ai expliqué ici, c’est exactement la méthode que j’utilise aujourd’hui dans mon école d’anglais en ligne.</p>
+    <div class="demo-fone"><div class="demo-tela" id="demoTela">
+      <img src="/fr-ebook/img/app-series.jpg" alt="App : choix de la série et de l’épisode" class="at">
+      <img src="/fr-ebook/img/app-cena-play.jpg" alt="App : scène avec répétition, boucle et vitesse" loading="lazy">
+      <img src="/fr-ebook/img/app-cena-en-pt.jpg" alt="App : ce que tu as compris et quand réviser" loading="lazy">
+      <img src="/fr-ebook/img/app-shadowing.jpg" alt="App : shadowing avec enregistrement de ta voix" loading="lazy">
+      <span class="demo-toque" id="demoToque"></span>
+    </div></div>
+    <ol class="demo-passos" id="demoPassos">
+      <li class="at"><b>1</b>Choisis la série et l’épisode</li>
+      <li><b>2</b>Scène par scène, avec boucle et vitesse</li>
+      <li><b>3</b>L’app te dit quand réviser chaque scène</li>
+      <li><b>4</b>Oral : enregistre-toi et imite la réplique</li>
+    </ol>
+    <a class="btn" id="cta" data-app href="/fr/ebook/app">JE VEUX VOIR L’APP DE L’INTÉRIEUR</a>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="cap page" id="c12" data-t="Ton plan">
+  <p class="cap-n">12</p>
+  <h2>Ton plan pour le premier épisode</h2>
+  <p>Tout ce que tu as lu, en 8 étapes. Coche-les au fur et à mesure : le livre garde ta progression.</p>
+  <ol class="plano">
+    <li><label><input type="checkbox" data-p="0"><span class="ck" aria-hidden="true"></span><span class="pt">Choisis une série avec des conversations de tous les jours et prends le premier épisode.</span></label></li>
+    <li><label><input type="checkbox" data-p="1"><span class="ck" aria-hidden="true"></span><span class="pt">Découpe l’épisode en scènes.</span></label></li>
+    <li><label><input type="checkbox" data-p="2"><span class="ck" aria-hidden="true"></span><span class="pt">Entraîne ton oreille sur la première scène avec la répétition continue, jusqu’à ce que tout soit parfaitement net.</span></label></li>
+    <li><label><input type="checkbox" data-p="3"><span class="ck" aria-hidden="true"></span><span class="pt">Refais la même scène avec l’audio accéléré.</span></label></li>
+    <li><label><input type="checkbox" data-p="4"><span class="ck" aria-hidden="true"></span><span class="pt">Et seulement là, passe à la scène suivante, et reviens sur les précédentes de temps en temps.</span></label></li>
+    <li><label><input type="checkbox" data-p="5"><span class="ck" aria-hidden="true"></span><span class="pt">Une fois que tu entends tout nettement, fais le shadowing de la scène (Oral dans l’app) : intonation, accent et prononciation.</span></label></li>
+    <li><label><input type="checkbox" data-p="6"><span class="ck" aria-hidden="true"></span><span class="pt">Relie les scènes jusqu’à regarder l’épisode entier sans sous-titres.</span></label></li>
+    <li><label><input type="checkbox" data-p="7"><span class="ck" aria-hidden="true"></span><span class="pt">Recommence avec le deuxième épisode et sens le courant.</span></label></li>
+  </ol>
+  <p class="plano-st" id="planoSt">0 étape faite sur 8</p>
+  <p class="assina">Bonne chance et bon entraînement !</p>
+
+</section>
+
+
+</div></div>
+<div class="k-dica" id="kdica" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></div>
+<footer class="k-bot"><div class="k-bar" id="kbar"></div><span id="kpag">Page 1</span><span>EBOOK DE LA FLUIDITÉ</span></footer>
+<script>
+var avisaCap=(function(){var l=(location.search.match(/[?&]l=([0-9a-f-]{36})/i)||[])[1];if(!l||navigator.webdriver)return function(){};var k="ebook_cap_fr_"+l,max=+(localStorage.getItem(k)||-1);return function(c){if(!c)return;var n=+(c.id||"").replace(/\D/g,"");if(!(n>max))return;max=n;try{localStorage.setItem(k,n)}catch(e){}try{fetch("/api/ebook-lead",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({id:l,lg:"fr",cap:n})})}catch(e){}}})();
+if(/[?&]hm=/.test(location.search)){document.documentElement.classList.add("rolagem");addEventListener("DOMContentLoaded",()=>document.querySelectorAll(".mx").forEach(f=>f.dataset.passos.split(",").forEach((_,i)=>f.classList.add("p"+(i+1),"on"))))}
+if(!document.documentElement.classList.contains("rolagem")){
+  const livro=document.getElementById('livro'), frame=document.getElementById('frame');
+  const lPag=document.getElementById('kpag'), lCap=document.getElementById('kcap'), bar=document.getElementById('kbar');
+  const caps=[...document.querySelectorAll('.cap')];
+  let pag=0,total=1,step=0,fs=18;
+  try{fs=+localStorage.getItem('ebook_fs_fr')||18}catch(e){}
+  function medir(){
+    const vw=innerWidth, vh=innerHeight, F=Math.min(vw,700), p=vw<500?22:40;
+    const H=vh-48-44-18-14; step=F;
+    const r=document.documentElement.style;
+    r.setProperty('--F',F+'px');r.setProperty('--p',p+'px');r.setProperty('--C',(F-2*p)+'px');r.setProperty('--H',H+'px');
+    livro.style.fontSize=fs+'px';
+    total=Math.max(1,Math.ceil((livro.scrollWidth+2*p)/step));
+  }
+  function capDe(n){let t='';for(const c of caps){if(Math.floor(c.offsetLeft/step)<=n)t=c.querySelector('.cap-n').textContent+' · '+c.dataset.t}return t||"Ebook de la fluidité"}
+  function ir(n,anim=true){
+    pag=Math.max(0,Math.min(total-1,n));
+    livro.classList.toggle('sem-anim',!anim);
+    livro.style.transform='translateX('+(-pag*step)+'px)';
+    lPag.textContent='Page '+(pag+1)+' sur '+total;if(pag>=2){try{localStorage.setItem('ebook_virou_fr','1')}catch(e){}}const kd=document.getElementById('kdica');if(kd)kd.classList.toggle('some',pag>=2||localStorage.getItem('ebook_virou_fr')==='1');
+    const pc=total>1?Math.round(pag/(total-1)*100):100;
+    bar.style.width=pc+'%';
+    lCap.textContent=capDe(pag);let ca=null;for(const c of caps){if(Math.floor(c.offsetLeft/step)<=pag)ca=c}caps.forEach(c=>c.classList.toggle("hm-on",c===ca));avisaCap(ca);
+    try{localStorage.setItem('ebook_pos_fr',String(total>1?pag/(total-1):0))}catch(e){}
+  }
+  function refazer(frac){medir();ir(Math.round(frac*(total-1)),false)}
+  const fracAtual=()=>total>1?pag/(total-1):0;
+  
+  frame.addEventListener("click",e=>{if(e.target.closest("a,button,label,input"))return;if(Math.abs(dx)>4)return;const x=e.clientX/innerWidth;if(x>0.35)ir(pag+1);else ir(pag-1)});
+  addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();ir(pag+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();ir(pag-1)}});
+  // arrastar com o dedo
+  let x0=null,y0=0,dx=0;
+  addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0},{passive:true});
+  addEventListener('touchmove',e=>{if(x0===null)return;dx=e.touches[0].clientX-x0;if(Math.abs(dx)>Math.abs(e.touches[0].clientY-y0)){livro.classList.add('sem-anim');livro.style.transform='translateX('+(-pag*step+dx)+'px)'}},{passive:true});
+  addEventListener('touchend',()=>{if(x0===null)return;if(dx<-50)ir(pag+1);else if(dx>50)ir(pag-1);else if(Math.abs(dx)>4)ir(pag);x0=null},{passive:true});
+  // links internos (sumário) viram até a página certa
+  livro.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const el=document.querySelector(a.getAttribute('href'));if(el)ir(Math.floor(el.offsetLeft/step))});
+  document.getElementById('ksum').onclick=()=>ir(Math.floor(document.querySelector('.sum').offsetLeft/step));
+  document.getElementById('kmenos').onclick=()=>{const f=fracAtual();fs=Math.max(15,fs-1);try{localStorage.setItem('ebook_fs_fr',fs)}catch(e){}refazer(f)};
+  document.getElementById('kmais').onclick=()=>{const f=fracAtual();fs=Math.min(24,fs+1);try{localStorage.setItem('ebook_fs_fr',fs)}catch(e){}refazer(f)};
+  let rt;addEventListener('resize',()=>{const f=fracAtual();clearTimeout(rt);rt=setTimeout(()=>refazer(f),120)});
+  // figuras animam quando a página aparece
+  // livro estático (Marcos 10/12): as figuras já nascem no desenho final, nada se mexe
+  document.querySelectorAll('.fig').forEach(f=>f.classList.add('on'));
+  document.querySelectorAll('.mx').forEach(f=>{const n=f.classList.contains('mx-ciclo')?6:f.dataset.passos.split(',').length;for(let i=1;i<=n;i++)f.classList.add('p'+i)});
+
+  // plano: guarda os passos marcados
+  const cks=[...document.querySelectorAll('.plano input')], st=document.getElementById('planoSt');
+  let feitos=[];try{feitos=JSON.parse(localStorage.getItem('ebook_plano_fr')||'[]')}catch(e){}
+  const atual=()=>{const n=cks.filter(c=>c.checked).length;st.textContent=n===8?"8 sur 8 : tu es dans le courant.":n+(n>1?' étapes faites':' étape faite')+' sur 8';try{localStorage.setItem('ebook_plano_fr',JSON.stringify(cks.filter(c=>c.checked).map(c=>c.dataset.p)))}catch(e){}};
+  cks.forEach(c=>{c.checked=feitos.includes(c.dataset.p);c.addEventListener('change',atual)});atual();
+  let ini=0;try{ini=+localStorage.getItem('ebook_pos_fr')||0}catch(e){}
+  const comecar=()=>refazer(ini);
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(comecar);
+  comecar();
+}
+</script>
+
+<script>
+(function(){var t=document.getElementById('demoTela');if(!t)return;var im=[].slice.call(t.querySelectorAll('img')),ps=[].slice.call(document.querySelectorAll('#demoPassos li')),to=document.getElementById('demoToque'),k=0;
+setInterval(function(){var r=t.getBoundingClientRect();if(r.right<=0||r.left>=innerWidth||r.bottom<=0||r.top>=innerHeight)return;
+to.classList.remove('vai');void to.offsetWidth;to.classList.add('vai');
+setTimeout(function(){var a=k;k=(k+1)%im.length;im[a].classList.remove('at');im[a].classList.add('sai');setTimeout(function(){im[a].classList.remove('sai')},600);im[k].classList.add('at');ps.forEach(function(p,i){p.classList.toggle('at',i===k)})},220)},2600);})();
+</script>
+
+<script>
+/* Mapa de calor da carta: rastreador (visitante) + visualizador (?hm=1).
+   Embutido pelo build-site.mjs, que troca o slug e a chave anon pelos valores reais.
+   Bloco = cada filho direto de section.page; dentro de .body, cada filho do .body.
+   Versão = hash da estrutura de blocos: mudou a estrutura, os dados recomeçam. */
+(function () {
+  var SLUG = 'ebook-fr';
+  var SB = 'https://petrtewismhpzidcmmwb.supabase.co/rest/v1/';
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBldHJ0ZXdpc21ocHppZGNtbXdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MDg3NDYsImV4cCI6MjA4OTM4NDc0Nn0.CTGC11dPKawf3tFWrEu9jXgxn2oPmPMXQS9bFcN4o10';
+  var qs = location.search;
+  var VIEW = /[?&]hm=/.test(qs);
+  var QA = /[?&]hm_qa=/.test(qs); // teste: grava com sid qa_ (fora dos números reais), pixel mudo
+  var NOTRACK = VIEW || window.__frNoTrack || /[?&]fr_no_track=1/.test(qs) || navigator.webdriver;
+
+  var pages = [].slice.call(document.querySelectorAll('section.page'));
+  function blocksOf(sec) {
+    var out = [];
+    [].forEach.call(sec.children, function (c) {
+      if (c.tagName === 'SCRIPT' || c.tagName === 'STYLE') return;
+      // data-hm-split: bloco grande demais é medido pelas partes dele (ex.: figura de 5 telas)
+      var put = function (e) { if (e.hasAttribute && e.hasAttribute('data-hm-split')) [].forEach.call(e.children, function (k) { if (k.tagName !== 'SCRIPT') put(k); }); else out.push(e); };
+      if (c.classList.contains('body')) [].forEach.call(c.children, function (d) { if (d.tagName !== 'SCRIPT') put(d); });
+      else put(c);
+    });
+    return out;
+  }
+  var B = {}; pages.forEach(function (s) { B[s.id] = blocksOf(s); });
+  // versão POR PÁGINA: mudar a estrutura de uma página zera só o mapa dela
+  var VERS = {}; pages.forEach(function (s) {
+    var sig = s.id + ':' + B[s.id].map(function (e) { return e.tagName[0] + (e.className || '').split(' ')[0]; }).join(',');
+    var h = 5381; for (var i = 0; i < sig.length; i++) h = ((h << 5) + h + sig.charCodeAt(i)) >>> 0;
+    VERS[s.id] = h.toString(36);
+  });
+  function cur() { var s = document.querySelector('section.page.hm-on'); return s ? s.id : null; }
+  function headers() { return { apikey: ANON, Authorization: 'Bearer ' + ANON, 'Content-Type': 'application/json' }; }
+
+  if (!VIEW && (QA || !NOTRACK)) track();
+  if (VIEW) view();
+
+  /* ---------------- rastreador ---------------- */
+  function track() {
+    var sid; try { if (QA) sessionStorage.removeItem('chm_sid'); sid = sessionStorage.getItem('chm_sid'); if (!sid) { sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('chm_sid', sid); } if (QA && sid.indexOf('qa_')) sid = 'qa_' + sid; } catch (e) { sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+    var p = new URLSearchParams(qs);
+    var mobile = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
+    var S = {};
+    function st(pg) { if (!S[pg]) S[pg] = { reached: -1, dwell: B[pg].map(function () { return 0; }), clicks: [], active: 0, checkout: false, dirty: false }; return S[pg]; }
+    var last = Date.now(), lastPage = cur();
+    ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'].forEach(function (ev) { addEventListener(ev, function () { last = Date.now(); }, { passive: true, capture: true }); });
+    var mm = 0; addEventListener('mousemove', function () { var n = Date.now(); if (n - mm > 1000) { mm = n; last = n; } }, { passive: true });
+
+    function flush(pg) {
+      var s = pg && S[pg]; if (!s || !s.dirty) return;
+      if (s.active < 1000 && !s.checkout) return;
+      s.dirty = false;
+      var row = { slug: SLUG, ver: VERS[pg], page: pg, sid: sid, n_blocks: B[pg].length, reached: s.reached, active_ms: s.active,
+        dwell: s.dwell.map(Math.round), clicks: s.clicks, checkout: s.checkout, mobile: mobile, vw: innerWidth, vh: innerHeight,
+        utm_source: p.get('utm_source'), utm_campaign: p.get('utm_campaign'), utm_content: p.get('utm_content') };
+      var hd = headers(); hd.Prefer = 'return=minimal';
+      try { fetch(SB + 'carta_hm', { method: 'POST', keepalive: true, headers: hd, body: JSON.stringify(row) }).catch(function () {}); } catch (e) {}
+    }
+    function flushAll() { for (var k in S) flush(k); }
+
+    setInterval(function () {
+      var pg = cur(); if (!pg) return;
+      if (pg !== lastPage) { flush(lastPage); lastPage = pg; last = Date.now(); }
+      if (document.visibilityState !== 'visible' || Date.now() - last > 30000) return;
+      var s = st(pg), vh = innerHeight, bl = B[pg];
+      s.active += 500; s.dirty = true;
+      for (var i = 0; i < bl.length; i++) {
+        var r = bl[i].getBoundingClientRect(); if (!r.height || r.right <= 0 || r.left >= innerWidth) continue;
+        if (r.top < vh * 0.9 && i > s.reached) s.reached = i;
+        if (r.bottom > vh * 0.15 && r.top < vh * 0.85) s.dwell[i] += 500;
+      }
+    }, 500);
+    setInterval(flushAll, 30000);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushAll(); });
+    addEventListener('pagehide', flushAll);
+
+    document.addEventListener('click', function (e) {
+      var pg = cur(); if (!pg) return;
+      var s = st(pg), bl = B[pg], el = e.target, idx = -1;
+      while (el && el !== document.body) { idx = bl.indexOf(el); if (idx >= 0) break; el = el.parentElement; }
+      if (idx < 0) return;
+      var r = bl[idx].getBoundingClientRect();
+      var a = e.target.closest && e.target.closest('a');
+      // checkout = link da Kiwify ou botão de compra que redireciona por código (VidroZap: .cta-assinar)
+      var ck = !!(a && /kiwify/.test(a.href)) || !!(e.target.closest && e.target.closest('.cta-assinar,[data-checkout]'));
+      if (s.clicks.length < 60) s.clicks.push([idx, +((e.clientX - r.left) / r.width).toFixed(3), +((e.clientY - r.top) / r.height).toFixed(3), a ? (ck ? 2 : 1) : 0]);
+      s.dirty = true;
+      if (ck) { s.checkout = true; flush(pg); }
+    }, true);
+  }
+
+  /* ---------------- visualizador ---------------- */
+  function view() {
+    var F = { days: 7, device: 'all', utm: null, mode: 'scroll', ads: false, seg: null }, DATA = null, LEIT = null, CURVA = null, SEL = -1, ROWS = null;
+    try { var sv = JSON.parse(localStorage.getItem('chm_view') || '{}'); for (var k in sv) F[k] = sv[k]; } catch (e) {}
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="kiwify"]'); if (a) { e.preventDefault(); } }, true);
+    if (F.mode === 'reach' || F.mode === 'dwell') F.mode = 'scroll'; // Retenção + Atenção viraram o Scrollmap
+    var mq = qs.match(/[?&]m=(scroll|clicks|leit|curva|ads)/); if (mq) F.mode = mq[1];
+    var MK = -1; // marcador móvel do scrollmap (y na página); ?mk=600 abre já marcado (pra conferir)
+    var mkq = qs.match(/[?&]mk=(\d+)/); if (mkq) MK = +mkq[1];
+
+    var css = document.createElement('style');
+    css.textContent = '#hm-l{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:50}' +
+      '.hm-b{position:absolute;left:0;width:100%;mix-blend-mode:multiply}' +
+      '.hm-pill{position:absolute;right:4px;opacity:.92;font:800 11px/1 ui-monospace,Menlo,monospace;color:#fff;padding:4px 6px;border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:nowrap}' +
+      '.hm-drop{position:absolute;left:0;width:100%;border-top:2px dashed #d00;}' +
+      '.hm-drop span{position:absolute;left:4px;top:-11px;font:800 11px/1 ui-monospace,Menlo,monospace;background:#d00;color:#fff;padding:4px 6px;border-radius:5px}' +
+      '.hm-dot{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:rgba(255,120,0,.45);box-shadow:0 0 10px 4px rgba(255,90,0,.35)}' +
+      '.hm-dot.l{background:rgba(0,110,255,.5);box-shadow:0 0 10px 4px rgba(0,110,255,.35)}.hm-dot.c{background:rgba(220,0,40,.75);box-shadow:0 0 12px 5px rgba(220,0,40,.45)}' +
+      '#hm-p{position:fixed;left:8px;right:8px;bottom:8px;z-index:99;max-width:640px;margin:0 auto;background:#111;color:#eee;border-radius:14px;padding:12px 12px 10px;font:500 12.5px/1.35 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)}' +
+      '#hm-p.min .hm-x{display:none}#hm-p b{color:#fff}' +
+      '#hm-p .hm-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}' +
+      '#hm-p button,#hm-p select{font:700 12px system-ui;border:0;border-radius:7px;padding:6px 9px;background:#2a2a2a;color:#ddd;cursor:pointer}' +
+      '#hm-p button.on{background:#0F766E;color:#fff}' +
+      '#hm-p .hm-f{display:flex;gap:4px;margin-top:8px}#hm-p .hm-f a{flex:1;min-width:0;text-decoration:none;color:#ddd;background:#1d1d1d;border-radius:8px;padding:6px 4px;text-align:center}' +
+      '#hm-p .hm-f a.on{outline:2px solid #2DB3A6}#hm-p .hm-f a small{display:block;color:#888;font-size:10.5px}' +
+      '#hm-p .hm-lt{max-height:52vh;overflow:auto;margin-top:8px;border-top:1px solid #2a2a2a}#hm-p .hm-li{padding:7px 2px;border-bottom:1px solid #222}#hm-p .hm-li .pp{display:flex;gap:4px;margin-top:4px}#hm-p .hm-li .pp span{flex:1;min-width:0;background:#1d1d1d;border-radius:6px;padding:4px;text-align:center;font-size:11px;color:#ccc}#hm-p .hm-li .pp span i{display:block;height:4px;border-radius:2px;margin-top:3px;background:#333;overflow:hidden}#hm-p .hm-li .pp span i b{display:block;height:100%;background:#2DB3A6}#hm-p .ck{background:#c0123a;color:#fff;border-radius:5px;padding:2px 6px;font-size:10.5px;font-weight:800}#hm-p .hm-fx{display:flex;gap:4px;margin-top:8px}#hm-p .hm-fx div{flex:1;background:#1d1d1d;border-radius:8px;padding:5px 2px;text-align:center;font-size:10.5px;color:#999}#hm-p .hm-fx div b{display:block;font-size:14px}' +
+      '#hm-p .hm-t{display:flex;justify-content:space-between;align-items:center;gap:8px}#hm-p .hm-lg{height:8px;flex:1;border-radius:4px;margin:0 6px}';
+    document.head.appendChild(css);
+    var L = document.createElement('div'); L.id = 'hm-l'; document.body.appendChild(L);
+    var P = document.createElement('div'); P.id = 'hm-p'; document.body.appendChild(P);
+
+    function heat(t) { // 0 = frio (azul) · 1 = quente (vermelho)
+      t = Math.max(0, Math.min(1, t));
+      var stops = [[0, [40, 90, 255]], [0.35, [0, 200, 120]], [0.65, [255, 220, 0]], [1, [255, 40, 20]]];
+      for (var i = 1; i < stops.length; i++) if (t <= stops[i][0]) { var a = stops[i - 1], b = stops[i], u = (t - a[0]) / (b[0] - a[0]); return [0, 1, 2].map(function (j) { return Math.round(a[1][j] + (b[1][j] - a[1][j]) * u); }); }
+      return stops[3][1];
+    }
+    function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+    function save() { try { localStorage.setItem('chm_view', JSON.stringify(F)); } catch (e) {} }
+
+    function load() {
+      P.innerHTML = '<div class="hm-t"><b>Mapa de calor</b><span>carregando…</span></div>';
+      Promise.all(pages.map(function (sec) {
+        return fetch(SB + 'rpc/fr_carta_heatmap', { method: 'POST', headers: headers(), body: JSON.stringify({ p_slug: SLUG, p_ver: VERS[sec.id], p_days: F.days, p_device: F.device, p_utm: F.utm, p_qa: /[?&]hm=qa/.test(qs), p_ads: F.ads !== false }) }).then(function (r) { return r.json(); });
+      })).then(function (rs) {
+        var d = { pages: {}, utms: [] };
+        rs.forEach(function (r, i) { var id = pages[i].id; if (r && r.pages && r.pages[id]) d.pages[id] = r.pages[id]; (r && r.utms || []).forEach(function (u) { if (d.utms.indexOf(u) < 0) d.utms.push(u); }); });
+        DATA = d; draw(); loadLeit(); loadCurva();
+      })
+        .catch(function () { P.innerHTML = '<b>Mapa de calor</b> · erro ao carregar'; });
+    }
+
+    // palavras por página → tempo de leitura esperado (~200 palavras/min no celular = 300 ms por palavra)
+    var WORDS = {}; pages.forEach(function (sec) { WORDS[sec.id] = (sec.textContent.match(/\S+/g) || []).length; });
+    function loadLeit() {
+      fetch(SB + 'rpc/fr_carta_leitores', { method: 'POST', headers: headers(), body: JSON.stringify({ p_slug: SLUG, p_days: F.days, p_device: F.device, p_utm: F.utm, p_qa: /[?&]hm=qa/.test(qs), p_ads: F.ads !== false }) })
+        .then(function (r) { return r.json(); }).then(function (j) { LEIT = j; if (ROWS) CURVA = curva(segRows()); draw(); }).catch(function () {});
+    }
+    /* ----- curva de retenção (estilo Crazy Egg), separando quem LEU de quem só ROLOU -----
+       Bloco lido = a pessoa ficou com ele na tela pelo menos o tempo de passar o olho no texto dele
+       (~200 ms por palavra = leitura dinâmica, mínimo 1,5 s, máximo 10 s). Quem desce rolando passa < 1 s em cada bloco.
+       "Chegou aqui" = o scroll passou por este ponto. "Leram" = % dos leitores que pararam pra ler este trecho (média de 5 blocos). */
+    var ORD = [], GI = {}; // ordem global dos blocos na carta inteira
+    pages.forEach(function (sec) { GI[sec.id] = ORD.length; B[sec.id].forEach(function (el, i) { ORD.push({ pg: sec.id, i: i, el: el, thr: Math.max(1500, Math.min(10000, ((el.textContent.match(/\S+/g) || []).length) * 200)) }); }); });
+    function loadCurva() {
+      fetch(SB + 'rpc/fr_carta_sessoes', { method: 'POST', headers: headers(), body: JSON.stringify({ p_slug: SLUG, p_vers: pages.map(function (s) { return VERS[s.id]; }), p_days: F.days, p_device: F.device, p_utm: F.utm, p_qa: /[?&]hm=qa/.test(qs), p_ads: F.ads !== false }) })
+        .then(function (r) { return r.json(); }).then(function (rows) { ROWS = Array.isArray(rows) ? rows : []; CURVA = curva(segRows()); draw(); }).catch(function () {});
+    }
+    /* ----- GRUPO (comportamento individual): todos · quem iniciou checkout · compradores · 1 pessoa ----- */
+    function segSids() {
+      var g = F.seg; if (!g || !ROWS) return null;
+      if (g.indexOf('sid:') === 0) return [g.slice(4)];
+      if (g === 'ck') { var o = {}; ROWS.forEach(function (r) { if (r[4]) o[r[0]] = 1; }); return Object.keys(o); }
+      if (g === 'buy') return ((LEIT && LEIT.list) || []).filter(function (l) { return l.buy; }).map(function (l) { return l.sid; });
+      return null;
+    }
+    function segRows() { var ids = segSids(); if (!ids || !ROWS) return ROWS || []; var m = {}; ids.forEach(function (k) { m[k] = 1; }); return ROWS.filter(function (r) { return m[r[0]]; }); }
+    function segPd(pg) {
+      var base = (DATA && DATA.pages || {})[pg]; if (!F.seg || !ROWS) return base;
+      var rs = segRows().filter(function (r) { return r[1] === pg; }), nb = B[pg].length, reach = [], sum = [], tot = 0, ck = 0;
+      for (var i = 0; i < nb; i++) { reach[i] = 0; sum[i] = 0; }
+      rs.forEach(function (r) { var d = r[3] || []; if (r[4]) ck++; for (var i = 0; i < nb; i++) { if (i <= r[2]) reach[i]++; sum[i] += d[i] || 0; tot += d[i] || 0; } });
+      return { sessions: rs.length, reach: reach, dwell: sum.map(function (v, i) { return reach[i] ? v / reach[i] : 0; }), clicks: [], checkouts: ck, fold: base && base.fold, avg_ms: (function () { var ids = {}; rs.forEach(function (r) { ids[r[0]] = 1; }); var t = 0, c = 0; ((LEIT && LEIT.list) || []).forEach(function (l) { if (ids[l.sid] && l.p && l.p[pg]) { t += l.p[pg][0]; c++; } }); return c ? t / c : 0; })() };
+    }
+    function curva(rows) {
+      var S = {}, G = ORD.length;
+      rows.forEach(function (r) { var sid = r[0], pg = r[1], s = S[sid] || (S[sid] = { seen: -1, read: -1, ck: false, pg: {} }); if (GI[pg] === undefined) return;
+        var base = GI[pg], d = r[3] || [], nr = 0, nv = 0;
+        if (r[2] >= 0) s.seen = Math.max(s.seen, base + Math.min(r[2], B[pg].length - 1));
+        for (var i = 0; i < B[pg].length; i++) { var o = ORD[base + i]; if (i <= r[2]) nv++; if ((d[i] || 0) >= o.thr) { nr++; s.read = Math.max(s.read, base + i); } }
+        s.pg[pg] = [nr, nv]; if (r[4]) s.ck = true; });
+      var ids = Object.keys(S), N = ids.length, viu = [], lendo = [], ck = 0;
+      for (var g = 0; g < G; g++) { viu[g] = 0; lendo[g] = 0; }
+      ids.forEach(function (k) { var s = S[k]; if (s.ck) ck++; for (var g = 0; g <= s.seen && g < G; g++) viu[g]++; });
+      rows.forEach(function (r) { var base = GI[r[1]]; if (base === undefined) return; var d = r[3] || []; for (var i = 0; i < B[r[1]].length; i++) if ((d[i] || 0) >= ORD[base + i].thr) lendo[base + i]++; });
+      // suaviza (média de 5 blocos dentro da mesma página), sem passar da curva de quem chegou
+      var lis = lendo.map(function (_, g) { var pg = ORD[g].pg, t = 0, c = 0; for (var k = g - 2; k <= g + 2; k++) if (ORD[k] && ORD[k].pg === pg) { t += lendo[k]; c++; } return Math.min(viu[g], t / c); });
+      return { N: N, viu: viu, lendo: lis, ck: ck, S: S };
+    }
+    function grafico() {
+      var C = CURVA; if (!C) return '<div class="hm-r">carregando curva…</div>';
+      if (!C.N) return '<div class="hm-r" style="color:#f5c26b">Ainda sem leitores nesta versão da carta e neste filtro.</div>';
+      var G = ORD.length, W = 600, H = 150, X = function (g) { return (g / Math.max(1, G - 1) * W).toFixed(1); }, Y = function (v) { return (8 + (1 - v / C.N) * (H - 8)).toFixed(1); };
+      var line = function (a) { return a.map(function (v, g) { return (g ? 'L' : 'M') + X(g) + ' ' + Y(v); }).join(''); };
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + (H + 18) + '" preserveAspectRatio="none" style="width:100%;height:170px;display:block;margin-top:8px;cursor:crosshair" data-curva="1">';
+      [0.25, 0.5, 0.75].forEach(function (p) { svg += '<line x1="0" x2="' + W + '" y1="' + Y(C.N * p) + '" y2="' + Y(C.N * p) + '" stroke="#2a2a2a" stroke-width="1"/>'; });
+      pages.forEach(function (sec, k) { var x = X(GI[sec.id]); if (k) svg += '<line x1="' + x + '" x2="' + x + '" y1="0" y2="' + H + '" stroke="#555" stroke-dasharray="4 4" stroke-width="1"/>'; svg += '<text x="' + (+x + 4) + '" y="' + (H + 14) + '" fill="#888" font-size="12" font-family="system-ui">Pág. ' + (k + 1) + '</text>'; });
+      svg += '<path d="' + line(C.viu) + 'L' + W + ' ' + H + 'L0 ' + H + 'Z" fill="rgba(160,160,160,.18)"/><path d="' + line(C.viu) + '" fill="none" stroke="#9a9a9a" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+      svg += '<path d="' + line(C.lendo) + 'L' + W + ' ' + H + 'L0 ' + H + 'Z" fill="rgba(45,179,166,.30)"/><path d="' + line(C.lendo) + '" fill="none" stroke="#2DB3A6" stroke-width="2.5" vector-effect="non-scaling-stroke"/>';
+      if (SEL >= 0) svg += '<line x1="' + X(SEL) + '" x2="' + X(SEL) + '" y1="0" y2="' + H + '" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>';
+      svg += '</svg>';
+      var pc = function (v) { return Math.round(v / C.N * 100) + '%'; }, info;
+      if (SEL >= 0) { var o = ORD[SEL], tx = (o.el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 70).replace(/</g, '');
+        info = 'Pág. ' + (pages.map(function (s) { return s.id; }).indexOf(o.pg) + 1) + ' · <b>' + pc(C.viu[SEL]) + '</b> chegaram aqui · <b style="color:#2DB3A6">' + pc(C.lendo[SEL]) + '</b> leram este trecho<br><span style="color:#888">“' + (tx || 'imagem') + '…”</span>'; }
+      else info = 'Toque no gráfico pra ver o ponto e ir até ele na carta.';
+      return svg + '<div class="hm-r" style="font-size:11.5px;color:#aaa;justify-content:space-between"><span><span style="color:#9a9a9a">━</span> chegou até aqui (rolou) &nbsp;<span style="color:#2DB3A6">━</span> leram este trecho</span><span>' + C.N + ' leitores · checkout <b>' + C.ck + '</b> (' + pc(C.ck) + ')</span></div>' +
+        '<div class="hm-r" style="font-size:12px;min-height:32px">' + info + '</div>';
+    }
+    function dur(ms) { var s = Math.round((ms || 0) / 1000); return s < 60 ? s + 's' : Math.floor(s / 60) + 'min' + (s % 60 ? ' ' + (s % 60) + 's' : ''); }
+    /* ----- ANÚNCIOS: funil e leitura lado a lado, por anúncio (utm_content) ----- */
+    function anuncios() {
+      if (!LEIT) return '<div class="hm-r">carregando…</div>';
+      var A = {}, ids = pages.map(function (p) { return p.id; });
+      (LEIT.list || []).forEach(function (l) {
+        var k = l.utm ? String(l.utm).split('|')[0] : 'sem anúncio', a = A[k] || (A[k] = { k: k, n: 0, p2: 0, p4: 0, ck: 0, buy: 0, ms: [] });
+        a.n++; if (l.p && l.p[ids[1]]) a.p2++; if (l.p && l.p[ids[ids.length - 1]]) a.p4++; if (l.ck) a.ck++; if (l.buy) a.buy++; a.ms.push(l.ms || 0);
+      });
+      var L = Object.keys(A).map(function (k) { var a = A[k]; a.ms.sort(function (x, y) { return x - y; }); a.med = a.ms[Math.floor(a.ms.length / 2)] || 0; return a; })
+        .sort(function (x, y) { return y.buy - x.buy || y.ck - x.ck || y.n - x.n; });
+      var pc = function (v, n) { return n ? Math.round(v / n * 100) + '%' : '-'; };
+      var th = 'style="text-align:right;padding:5px 4px;color:#aaa;font-weight:600"', td = 'style="text-align:right;padding:5px 4px"';
+      return '<div class="hm-lt"><table style="width:100%;border-collapse:collapse;font-size:12px"><tr><th style="text-align:left;padding:5px 4px;color:#aaa">anúncio</th><th ' + th + '>leitores</th><th ' + th + '>P2</th><th ' + th + '>P4</th><th ' + th + '>tempo</th><th ' + th + '>checkout</th><th ' + th + '>compra</th></tr>' +
+        L.map(function (a) { return '<tr style="border-top:1px solid #2a2a2a' + (a.buy ? ';background:rgba(22,163,74,.18)' : '') + '"><td style="padding:5px 4px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>' + String(a.k).replace(/</g, '') + '</b></td><td ' + td + '>' + a.n + '</td><td ' + td + '>' + pc(a.p2, a.n) + '</td><td ' + td + '>' + pc(a.p4, a.n) + '</td><td ' + td + '>' + dur(a.med) + '</td><td ' + td + '>' + a.ck + '</td><td ' + td + '>' + (a.buy ? '<b style="color:#4ade80">' + a.buy + '</b>' : '0') + '</td></tr>'; }).join('') +
+        '</table></div><div class="hm-r" style="font-size:11px;color:#888">Por anúncio: leitores que abriram a carta, % que passou pra página 2 e chegou na última, tempo típico (mediana) na carta inteira, checkouts e compras. Respeita os filtros de período, aparelho e "só tráfego de anúncio".</div>';
+    }
+    function leitores() {
+      if (!LEIT) return '<div class="hm-r">carregando leitores…</div>';
+      var fx = LEIT.faixas || [0, 0, 0, 0, 0], lab = ['menos de 10s', '10s a 1min', '1 a 3min', '3 a 10min', 'mais de 10min'];
+      var h = '<div class="hm-r" style="color:#aaa">' + (LEIT.n || 0) + ' leitores' + (LEIT.compras ? ' · <b style="color:#4ade80">' + LEIT.compras + ' comprou</b>' : '') + ' · tempo típico (mediana) <b>' + dur(LEIT.median_ms) + '</b> na carta inteira</div>' +
+        '<div class="hm-fx">' + fx.map(function (n, i) { return '<div><b>' + n + '</b>' + lab[i] + '</div>'; }).join('') + '</div><div class="hm-lt">';
+      var ids = pages.map(function (p) { return p.id; });
+      (LEIT.list || []).forEach(function (l) {
+        var d = new Date(l.ini), when = d.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        var ad = l.utm ? String(l.utm).split('|')[0].replace(/</g, '') : 'sem anúncio';
+        h += '<div class="hm-li"><div style="display:flex;justify-content:space-between;gap:6px"><span>' + when + ' · ' + (l.mobile ? 'celular' : 'computador') + ' · <b>' + dur(l.ms) + '</b></span>' + (l.buy ? '<span class="ck" style="background:#16a34a;color:#fff">COMPROU</span>' : l.ck ? '<span class="ck">CHECKOUT</span>' : '') + '</div>' +
+          '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center"><span style="color:#888;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + ad + '</span><button data-sid="' + l.sid + '" style="flex:none;font-size:11px;padding:3px 8px">ver o mapa dessa pessoa</button></div><div class="pp">' +
+          ids.map(function (id, i) {
+            var p = (l.p || {})[id]; if (!p) return '<span style="opacity:.35">Pág. ' + (i + 1) + '<br>não abriu</span>';
+            var viu = p[2] ? Math.min(1, p[1] / p[2]) : 0, need = (WORDS[id] || 1) * 300 * viu, lido = need ? Math.min(1, p[0] / need) : 0;
+            // com o tempo por bloco (versão atual da página): fração dos blocos vistos em que a pessoa parou pra ler
+            var bp = CURVA && CURVA.S[l.sid] && CURVA.S[l.sid].pg[id]; if (bp && bp[1]) lido = bp[0] / bp[1];
+            return '<span title="viu ' + Math.round(viu * 100) + '% da página · tempo ' + Math.round(lido * 100) + '% do necessário pra ler o que viu">Pág. ' + (i + 1) + '<br><b style="color:#fff">' + dur(p[0]) + '</b> · ' + Math.round(viu * 100) + '%<i><b style="width:' + Math.round(lido * 100) + '%;background:' + (lido >= 0.6 ? '#2DB3A6' : lido >= 0.3 ? '#e0a020' : '#d04040') + '"></b></i></span>';
+          }).join('') + '</div></div>';
+      });
+      return h + '</div><div class="hm-r" style="font-size:11px;color:#888">Por página: tempo · quanto da página a pessoa viu. A barrinha mostra em quantos dos blocos vistos a pessoa parou pra ler: verde leu, amarelo leu por cima, vermelho só rolou.</div>';
+    }
+
+    function draw() {
+      var pg = cur(); L.innerHTML = ''; if (!DATA || !pg) return;
+      var pd = segPd(pg), base = segPd('p1');
+      var sy = scrollY, top0 = function (el) { var r = el.getBoundingClientRect(); return { t: r.top + sy, h: r.height, l: r.left, w: r.width }; };
+      var docH = document.documentElement.scrollHeight; L.style.height = docH + 'px';
+      /* ----- SCROLLMAP (cópia do Crazy Egg) -----
+         Uma faixa de cor contínua de cima a baixo da página. Cor = quanto tempo, em média por leitor,
+         aquele trecho ficou PARADO na tela: quente (vermelho/branco) = pararam pra ler, frio (azul) = passaram
+         rolando ou nem chegaram. Marcador móvel: % que chegou até ali + segundos de tela ali. Linha da dobra média. */
+      /* ----- MAPA DE UMA PESSOA: leu / leu por cima / passou rolando / não chegou, com o tempo dela em cada bloco ----- */
+      var rsInd = (F.seg && ROWS) ? segRows().filter(function (r) { return r[1] === pg; }) : [];
+      if (F.mode === 'scroll' && F.seg && rsInd.length === 1) {
+        var r1 = rsInd[0], d1 = r1[3] || [], lastY = -1, base1 = GI[pg];
+        B[pg].forEach(function (el, i) { var g = top0(el); if (!g.h) return;
+          var nb = B[pg][i + 1] ? top0(B[pg][i + 1]) : null, hh = nb && nb.h ? Math.max(g.h, nb.t - g.t) : g.h;
+          var thr = ORD[base1 + i] ? ORD[base1 + i].thr : 3000, ms = d1[i] || 0, chegou = i <= r1[2];
+          var cor = !chegou ? [150, 150, 150] : ms >= thr ? [22, 190, 90] : ms >= thr * 0.3 ? [240, 190, 0] : [40, 110, 255];
+          var st = !chegou ? 'não chegou' : ms >= thr ? 'leu' : ms >= thr * 0.3 ? 'leu por cima' : 'passou rolando';
+          var d = document.createElement('div'); d.className = 'hm-b'; d.style.top = g.t + 'px'; d.style.height = hh + 'px'; d.style.background = rgba(cor, chegou ? 0.30 : 0.45); d.style.borderTop = '1px dashed rgba(0,0,0,.28)'; L.appendChild(d);
+          var pl = document.createElement('div'); pl.className = 'hm-pill'; pl.style.top = (g.t + 2) + 'px'; pl.style.background = rgba(cor.map(function (c) { return Math.round(c * 0.72); }), 0.95);
+          pl.textContent = chegou ? st + ' · ' + (ms / 1000).toFixed(1).replace('.', ',') + ' s' : st; L.appendChild(pl);
+          if (chegou) lastY = g.t + hh; });
+        if (lastY > 0 && r1[2] < B[pg].length - 1) { var fl = document.createElement('div'); fl.className = 'hm-drop'; fl.style.top = lastY + 'px'; fl.innerHTML = '<span>parou de descer aqui</span>'; L.appendChild(fl); }
+        if (r1[4]) { var ckl = document.createElement('div'); ckl.className = 'hm-drop'; ckl.style.top = (lastY > 0 ? lastY - 26 : 0) + 'px'; ckl.style.borderTopColor = '#16a34a'; ckl.innerHTML = '<span style="background:#16a34a">clicou no checkout nesta página</span>'; L.appendChild(ckl); }
+        panel(pg, pd, base); return;
+      }
+      if (F.mode === 'scroll' && pd && pd.sessions) {
+        var sb = B[pg], sn = pd.sessions, sr = pd.reach || [], sd = pd.dwell || [], band = innerHeight * 0.7, pts = [], vmax = 0;
+        sb.forEach(function (el, i) { var g = top0(el); if (!g.h) return;
+          var per = (sd[i] || 0) * (sr[i] || 0) / sn;            // segundos de tela por leitor (todos os leitores)
+          var v = per * band / (g.h + band);                       // por faixa de altura (bloco alto não ganha só por ser alto)
+          pts.push({ t: g.t, h: g.h, mid: g.t + g.h / 2, v: v, per: per, rp: (sr[i] || 0) / sn }); vmax = Math.max(vmax, v); });
+        if (pts.length) {
+          var CE = [[0, [30, 60, 255]], [0.25, [0, 190, 255]], [0.45, [0, 210, 90]], [0.65, [255, 230, 0]], [0.85, [255, 40, 0]], [1, [255, 235, 235]]];
+          var ce = function (t) { t = Math.max(0, Math.min(1, t)); for (var k = 1; k < CE.length; k++) if (t <= CE[k][0]) { var a = CE[k - 1], b = CE[k], u = (t - a[0]) / (b[0] - a[0]); return [0, 1, 2].map(function (j) { return Math.round(a[1][j] + (b[1][j] - a[1][j]) * u); }); } return CE[CE.length - 1][1]; };
+          var y0 = pts[0].t, y1 = pts[pts.length - 1].t + pts[pts.length - 1].h;
+          // ?abs=8 → escala FIXA em segundos de tela por leitor (8 s = vermelho), igual pra todas as páginas;
+          // sem abs, escala relativa à própria página (como o Crazy Egg)
+          var absq = qs.match(/[?&]abs=(\d+)/), ABS = absq ? +absq[1] * 1000 : 0;
+          var stops = pts.map(function (p) { var t = ABS ? Math.min(1, p.per / ABS) : Math.pow(vmax ? p.v / vmax : 0, 0.6); return rgba(ce(t), 0.55) + ' ' + Math.round(p.mid - y0) + 'px'; });
+          var fx = document.createElement('div'); fx.style.cssText = 'position:absolute;left:0;width:100%;top:' + y0 + 'px;height:' + (y1 - y0) + 'px;background:linear-gradient(to bottom,' + stops.join(',') + ')'; L.appendChild(fx);
+          if (pd.fold) { var fl = document.createElement('div'); fl.className = 'hm-drop'; fl.style.top = pd.fold + 'px'; fl.style.borderTopColor = '#000'; fl.innerHTML = '<span style="background:#000">Dobra média · ' + pd.fold + 'px</span>'; L.appendChild(fl); }
+          if (MK >= 0) {
+            var pk = pts[0]; pts.forEach(function (p) { if (p.t <= MK) pk = p; });
+            var mk = document.createElement('div'); mk.style.cssText = 'position:absolute;left:0;width:100%;top:' + MK + 'px;border-top:2px solid #111';
+            mk.innerHTML = '<span style="position:absolute;right:6px;top:-30px;background:#111;color:#fff;font:700 12px/1.25 system-ui;padding:5px 8px;border-radius:6px;white-space:nowrap"><b style="font-size:14px;color:#fff">' + Math.round(pk.rp * 100) + '%</b> chegaram até aqui · <b style="color:#fff">' + (pk.per / 1000).toFixed(1).replace('.', ',') + ' s</b> de tela por leitor</span>';
+            L.appendChild(mk);
+          }
+        }
+        panel(pg, pd, base); return;
+      }
+      if (pd && pd.sessions && F.mode !== 'leit' && F.mode !== 'ads') {
+        var bl = B[pg], n = pd.sessions, reach = pd.reach || [], dwell = pd.dwell || [];
+        var dmax = 1; dwell.forEach(function (v, i) { var g = top0(bl[i]); if (g.h) dmax = Math.max(dmax, v / Math.max(g.h, 120)); });
+        var lastLab = null, CV = F.mode === 'curva' && CURVA && CURVA.N ? CURVA : null, RM = F.mode === 'reach' || F.mode === 'curva';
+        if (CV) { n = CV.N; reach = bl.map(function (_, i) { return CV.lendo[GI[pg] + i] || 0; }); }
+        bl.forEach(function (el, i) {
+          var g = top0(el); if (!g.h) return;
+          var nb = bl[i + 1] ? top0(bl[i + 1]) : null, hh = nb && nb.h ? Math.max(g.h, nb.t - g.t) : g.h;
+          var rp = (reach[i] || 0) / n;
+          if (F.mode !== 'clicks') {
+            var t = RM ? rp : (dwell[i] || 0) / Math.max(g.h, 120) / dmax;
+            var d = document.createElement('div'); d.className = 'hm-b'; d.style.top = g.t + 'px'; d.style.height = hh + 'px'; d.style.background = rgba(heat(t), 0.32); L.appendChild(d);
+            var lab = RM ? (CV ? 'leram ' : '') + Math.round(rp * 100) + '%' : ((dwell[i] || 0) / 1000).toFixed(1).replace('.', ',') + ' s';
+            if (!(lab === lastLab && RM)) { lastLab = lab;
+            var pl = document.createElement('div'); pl.className = 'hm-pill'; pl.style.top = (g.t + 2) + 'px'; pl.style.background = rgba(heat(t).map(function (c) { return Math.round(c * 0.7); }), 0.95); pl.textContent = lab; L.appendChild(pl); }
+          }
+          if (F.mode === 'reach' && i > 0) {
+            var drop = ((reach[i - 1] || 0) - (reach[i] || 0)) / n;
+            if (drop >= 0.03) { var dr = document.createElement('div'); dr.className = 'hm-drop'; dr.style.top = g.t + 'px'; dr.innerHTML = '<span>−' + Math.round(drop * 100) + '% ' + (CV ? 'pararam de ler aqui' : 'saíram aqui') + '</span>'; L.appendChild(dr); }
+          }
+        });
+        if (F.mode === 'clicks') (pd.clicks || []).forEach(function (c) {
+          var el = bl[c[0]]; if (!el) return; var g = top0(el); if (!g.h) return;
+          var d = document.createElement('div'); d.className = 'hm-dot' + (c[3] === 2 ? ' c' : c[3] === 1 ? ' l' : '');
+          d.style.left = (g.l + c[1] * g.w) + 'px'; d.style.top = (g.t + c[2] * g.h) + 'px'; L.appendChild(d);
+        });
+      }
+      panel(pg, pd, base);
+    }
+
+    function panel(pg, pd, base) {
+      var ps = pages.map(function (s) { return s.id; }), all = (function () { if (!F.seg) return DATA.pages || {}; var o = {}; ps.forEach(function (p) { o[p] = segPd(p); }); return o; })(), n1 = (base && base.sessions) || 0, ck = 0;
+      ps.forEach(function (p) { ck += (all[p] && all[p].checkouts) || 0; });
+      var min = P.classList.contains('min');
+      var f = ps.map(function (p, i) { var n = (all[p] && all[p].sessions) || 0; return '<a href="#' + p + '" class="' + (p === pg ? 'on' : '') + '">Pág. ' + (i + 1) + '<small>' + n + (i && n1 ? ' · ' + Math.round(n / n1 * 100) + '%' : '') + '</small></a>'; }).join('') +
+        '<a><span>Checkout</span><small>' + ck + (n1 ? ' · ' + (ck / n1 * 100).toFixed(1).replace('.', ',') + '%' : '') + '</small></a>' +
+        (function () { var cp = (LEIT && LEIT.compras) || 0; if (F.seg) { var bs = {}; ((LEIT && LEIT.list) || []).forEach(function (l) { if (l.buy) bs[l.sid] = 1; }); cp = (segSids() || []).filter(function (k) { return bs[k]; }).length; } return '<a href="#" data-m="leit" style="color:#4ade80"><span>Compra</span><small>' + cp + (n1 ? ' · ' + (cp / n1 * 100).toFixed(1).replace('.', ',') + '%' : '') + '</small></a>'; })();
+      var leg = F.mode === 'scroll' ? 'passaram rolando<span class="hm-lg" style="background:linear-gradient(90deg,rgb(30,60,255),rgb(0,190,255),rgb(0,210,90),rgb(255,230,0),rgb(255,40,0),rgb(255,235,235))"></span>pararam pra ler</div><div class="hm-r" style="font-size:11.5px;color:#aaa">' + (('ontouchstart' in window) ? 'Toque' : 'Passe o mouse') + ' na carta: mostra quantos chegaram até ali e quanto tempo ficaram com aquele trecho na tela.'
+        : F.mode === 'clicks' ? '<span style="color:#ff9a5a">● clique</span> <span style="color:#5aa0ff">● link</span> <span style="color:#ff4060">● checkout</span>'
+        : (F.mode === 'reach' ? 'poucos viram' : 'leitura rápida') + '<span class="hm-lg" style="background:linear-gradient(90deg,rgb(40,90,255),rgb(0,200,120),rgb(255,220,0),rgb(255,40,20))"></span>' + (F.mode === 'reach' ? 'todos viram' : 'mais tempo');
+      var opts = '<option value="">Todos os anúncios</option>' + (DATA.utms || []).map(function (u) { return '<option' + (u === F.utm ? ' selected' : '') + '>' + String(u).replace(/</g, '') + '</option>'; }).join('');
+      P.innerHTML = '<div class="hm-t"><span><b>Mapa de calor</b> · ' + ((pd && pd.sessions) || 0) + ' leitores nesta página' + (pd && pd.avg_ms ? ' · ' + Math.round(pd.avg_ms / 1000) + ' s em média' : '') + '</span><button data-a="min">' + (min ? 'abrir' : 'fechar') + '</button></div>' +
+        '<div class="hm-x"><div class="hm-f">' + f + '</div>' +
+        '<div class="hm-r"><button data-m="scroll" class="' + (F.mode === 'scroll' ? 'on' : '') + '">Scrollmap</button><button data-m="clicks" class="' + (F.mode === 'clicks' ? 'on' : '') + '">Cliques</button><button data-m="curva" class="' + (F.mode === 'curva' ? 'on' : '') + '">Curva</button><button data-m="leit" class="' + (F.mode === 'leit' ? 'on' : '') + '">Leitores</button><button data-m="ads" class="' + (F.mode === 'ads' ? 'on' : '') + '">Anúncios</button>' +
+        '<select data-s="days">' + [1, 7, 30, 90].map(function (d) { return '<option value="' + d + '"' + (d === F.days ? ' selected' : '') + '>' + (d === 1 ? 'Hoje' : d + ' dias') + '</option>'; }).join('') + '</select>' +
+        '<select data-s="device"><option value="all">Todos</option><option value="mobile"' + (F.device === 'mobile' ? ' selected' : '') + '>Celular</option><option value="desktop"' + (F.device === 'desktop' ? ' selected' : '') + '>Computador</option></select>' +
+        '<select data-s="utm">' + opts + '</select>' +
+        '<select data-s="seg"><option value="">Todos os leitores</option><option value="ck"' + (F.seg === 'ck' ? ' selected' : '') + '>Só quem iniciou checkout</option><option value="buy"' + (F.seg === 'buy' ? ' selected' : '') + '>Só compradores</option>' + (F.seg && F.seg.indexOf('sid:') === 0 ? '<option value="' + F.seg + '" selected>Uma pessoa</option>' : '') + '</select>' +
+        '<select data-s="ads"><option value="1">Só tráfego de anúncio</option><option value="0"' + (F.ads === false ? ' selected' : '') + '>Tudo (inclui nós e teste)</option></select></div>' +
+        (F.mode === 'scroll' && F.seg && ROWS && segRows().filter(function (r) { return r[1] === pg; }).length === 1 ? '<div class="hm-r" style="font-size:12px"><span style="color:#16be5a">■ leu</span>&nbsp; <span style="color:#f0be00">■ leu por cima</span>&nbsp; <span style="color:#286eff">■ passou rolando</span>&nbsp; <span style="color:#969696">■ não chegou</span></div><div class="hm-r" style="font-size:11.5px;color:#aaa">Mapa de UMA pessoa: quanto tempo ela ficou parada em cada trecho. Leu = ficou o tempo de passar o olho no texto daquele trecho.</div>' : F.mode === 'leit' ? leitores() : F.mode === 'ads' ? anuncios() : F.mode === 'curva' ? grafico() : '<div class="hm-r" style="font-size:11.5px;color:#aaa">' + leg + '</div>') +
+        (!(pd && pd.sessions) && F.mode !== 'leit' && F.mode !== 'ads' && F.mode !== 'curva' ? '<div class="hm-r" style="color:#f5c26b">Ainda sem leitores nesta versão da carta e neste filtro.</div>' : '') + '</div>';
+      if (min) P.classList.add('min');
+    }
+
+    P.addEventListener('click', function (e) {
+      var sv = e.target.closest && e.target.closest('svg[data-curva]');
+      if (sv && ORD.length) {
+        var r = sv.getBoundingClientRect(); SEL = Math.max(0, Math.min(ORD.length - 1, Math.round((e.clientX - r.left) / r.width * (ORD.length - 1))));
+        var o = ORD[SEL]; if (cur() !== o.pg) { location.hash = o.pg; }
+        setTimeout(function () { var y = o.el.getBoundingClientRect().top + scrollY - 90; scrollTo(0, Math.max(0, y)); draw(); }, cur() !== o.pg ? 120 : 0);
+        return;
+      }
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.a === 'min') { P.classList.toggle('min'); draw(); return; }
+      if (b.dataset.sid) { F.seg = 'sid:' + b.dataset.sid; F.mode = 'scroll'; if (ROWS) CURVA = curva(segRows()); if (cur() !== 'p1') location.hash = 'p1'; save(); draw(); return; }
+      if (b.dataset.m) { F.mode = b.dataset.m; save(); draw(); }
+    });
+    P.addEventListener('change', function (e) {
+      var s = e.target.dataset.s; if (!s) return;
+      F[s] = s === 'days' ? +e.target.value : s === 'ads' ? e.target.value === '1' : (e.target.value || null); if (s === 'device' && !F.device) F.device = 'all';
+      if (s === 'seg') { if (ROWS) CURVA = curva(segRows()); save(); draw(); return; }
+      save(); load();
+    });
+    function marca(y) { if (F.mode !== 'scroll') return; MK = y; clearTimeout(rt); rt = setTimeout(draw, 16); }
+    document.addEventListener('mousemove', function (e) { if (!P.contains(e.target)) marca(e.pageY); });
+    document.addEventListener('click', function (e) { if (!P.contains(e.target)) marca(e.pageY); });
+    addEventListener('hashchange', function () { MK = -1; });
+    var rt; function later() { clearTimeout(rt); rt = setTimeout(draw, 150); }
+    addEventListener('resize', later); addEventListener('hashchange', function () { setTimeout(draw, 60); });
+    addEventListener('load', later);
+    [].forEach.call(document.images, function (im) { if (!im.complete) im.addEventListener('load', later); });
+    load();
+  }
+})();
+
+</script>
+<script>(function(){var l=(location.search.match(/[?&]l=([0-9a-f-]{36})/i)||[])[1];var a=document.getElementById("kvolta");if(a&&l)a.href="/fr/ebook/area?l="+l;if(a)a.addEventListener("click",function(e){e.stopPropagation()})})();</script>
+<script>(function(){var u={};try{u=JSON.parse(localStorage.getItem('eb_utm_fr')||'{}')}catch(e){}
+var q=new URLSearchParams();if(u.utm_campaign)['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(u[k])q.set(k,u[k])});else{q.set('utm_source','ebook-fr');q.set('utm_medium','leitor');q.set('utm_campaign','ebook_fluencia_fr')}
+q.set('eb','leitor');if(/[?&]fr_no_track=1/.test(location.search))q.set('fr_no_track','1');
+function poe(){[].forEach.call(document.querySelectorAll('[data-app]'),function(a){a.href='/fr/ebook/app?'+q.toString()})}poe();addEventListener('load',poe)})();</script>
+</body>
+</html>

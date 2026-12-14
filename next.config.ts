@@ -116,6 +116,18 @@ const nextConfig: NextConfig = {
         { source: '/ebook/obrigado', destination: '/ebook/obrigado.html' },
         // 09/12: UPSELL de 1 clique do ebook = a VSL de Friends com o botão da Kiwify (scripts/gerar-ebook-upsell.js). A Kiwify do ebook redireciona pra cá.
         { source: '/ebook/oferta', destination: '/ebook-oferta.html' },
+        // 13/12 (Marcos): FUNIL DO EBOOK em espanhol (LATAM) e francês (França), igual ao do Brasil: captura → área → leitor/aula em slides → VSL direta.
+        // Gerado por ~/funis/ebook-idiomas/funil/gera-funil.cjs (não editar o HTML à mão).
+        { source: '/es/ebook', destination: '/es-ebook/index.html' },
+        { source: '/es/ebook/area', destination: '/es-ebook/area.html' },
+        { source: '/es/ebook/leer', destination: '/es-ebook/ler.html' },
+        { source: '/es/ebook/slides', destination: '/es-ebook/slides.html' },
+        { source: '/es/ebook/app', destination: '/es-ebook/app.html' },
+        { source: '/fr/ebook', destination: '/fr-ebook/index.html' },
+        { source: '/fr/ebook/area', destination: '/fr-ebook/area.html' },
+        { source: '/fr/ebook/lire', destination: '/fr-ebook/ler.html' },
+        { source: '/fr/ebook/slides', destination: '/fr-ebook/slides.html' },
+        { source: '/fr/ebook/app', destination: '/fr-ebook/app.html' },
         { source: '/lead', destination: '/funil/comecar.html' },
         { source: '/treino', destination: '/funil/treino.html' },
         { source: '/treino-ultra', destination: '/funil/treino-ultra.html' },

@@ -49,7 +49,7 @@ export async function GET(req: Request) {
       const historico = hist.reverse().map((h) => ({ role: (h.direcao === "in" ? "user" : "assistant") as "user" | "assistant", content: h.texto }));
       const eb = await ebookDe(tel); // 09/12: quem recebeu o ebook pelo WhatsApp retoma no modo ebook
       if (eb && !historico.some((h) => h.content.startsWith("[ebook enviado"))) historico.unshift({ role: "assistant", content: await ebookMsg(tel) });
-      const o = jsonDe(await cerebro(sistema(null, "", true, eb), historico,
+      const o = jsonDe(await (/-(es|fr)$/.test(eb) ? cerebroVendedor : cerebro)(/-(es|fr)$/.test(eb) ? sistemaVendedor(false, eb) : sistema(null, "", true, eb), historico,
         "[AVISO DO SISTEMA, não é a pessoa falando: ela parou de responder há algumas horas. Escreva UMA retomada curta (1 a 2 frases), no idioma dela, como um vendedor atencioso faria no WhatsApp: retome exatamente do ponto em que a conversa parou (a dúvida, a objeção ou o link que você mandou) e termine com uma pergunta fácil de responder. Não repita o link se ele já foi mandado, não pressione, não invente prazo nem desconto, não diga que é uma mensagem automática. Se ela disse não, se despediu, já disse que pagou ou a conversa terminou bem, devolva {\"resposta\": \"\", \"ignorar\": true}.]"));
       // grava antes de enviar: se outro disparo pegar o mesmo número, n_ret já é 1
       const pula = !!o.ignorar || !o.resposta;
@@ -430,7 +430,7 @@ async function ebookDe(tel: string): Promise<string> {
   const fim = tel.replace(/\D/g, "").slice(-8);
   if (fim.length < 8) return "";
   const r = await sql<{ texto: string }>(`select texto from wa_mensagens where right(tel,8)='${fim}' and direcao='out' and texto like '[ebook enviado%' and criado_em > now() - interval '14 days' order by id desc limit 1`);
-  return r[0] ? (/comprou/.test(r[0].texto) ? "pago" : "gratis") : "";
+  return r[0] ? (/comprou/.test(r[0].texto) ? "pago" : /^\[ebook enviado: [^\]]*· fr\]/.test(r[0].texto) ? "gratis-fr" : /^\[ebook enviado: [^\]]*· es\]/.test(r[0].texto) ? "gratis-es" : "gratis") : "";
 }
 async function ebookMsg(tel: string): Promise<string> {
   const fim = tel.replace(/\D/g, "").slice(-8);
@@ -561,9 +561,22 @@ function sistemaVendedor(rmkt: boolean, ebook: string, rec: Rec | null = null) {
     : ebook
     ? `Ela ${ebook === "pago" ? "comprou por R$19" : "baixou de graça"} o Ebook da Fluência ("Por que você ainda não é fluente?": por que quem estudou inglês trava no intermediário e a rota pra parar de traduzir) e recebeu a entrega aqui no WhatsApp, numa mensagem que terminava perguntando o que mais trava o inglês dela (é a primeira mensagem nossa do histórico). Ela ainda não conhece o app.${rmkt ? " Ela também chegou por um anúncio de WhatsApp." : ""}`
     : `Ela clicou num anúncio "me chama no WhatsApp" que só aparece pra quem já visitou a página da aula do método. Então ela já viu pelo menos um pedaço do vídeo e se interessou, mas não comprou. A primeira mensagem dela costuma ser o texto pronto do WhatsApp ("Olá! Posso ter mais informações sobre isso?"), que não diz nada sobre ela. A nossa primeira resposta já foi fixa: "Claro, pode sim! Você já chegou a ver o vídeo de demonstração do aplicativo? Ficou alguma dúvida?". Siga daí: se ela não viu, mande o link da aula em vídeo numa frase; se viu e tem dúvida, responda a dúvida dela direto. Não entreviste ela antes de responder o que ela perguntou.`;
+  // 13/12/2026: ebook em espanhol (LATAM) e francês (França): mesmo vendedor, com o idioma, a aula e o checkout do país
+  const pais = ebook === "gratis-fr"
+    ? `\n\nESTA PESSOA É DA FRANÇA (esta parte vence tudo que for diferente no resto do texto)
+Ela baixou o ebook em FRANCÊS. Escreva SEMPRE em francês, com "tu", natural como um francês escreve no WhatsApp. Não fale português nem espanhol com ela e nunca diga que o programa é só pra quem fala português ou espanhol: o app tem versão francesa.
+O exemplo do "oncevai" vira um exemplo francês: "je ne sais pas" vira "chépa".
+A aula em vídeo pra ela: https://fluencyroute.com.br/fr/ebook/app?utm_source=whatsapp&utm_medium=ebook-fr&utm_campaign=wpp-ebook-fr
+A compra pra ela: La Route de la Fluidité Essentielle, 67 € com imposto incluído, plano anual, 12 meses, pagamento único (de 297 €). Link: https://pay.hotmart.com/M108907015G?off=9zc64hqs&checkoutMode=10&sck=wpp-ebook-fr
+Garantia pra ela: 30 dias incondicional (é a Hotmart que garante) e 90 dias de garantia estendida. Depois do pagamento o acesso chega por e-mail. O teste grátis do app, o Pix, a Kiwify e a regra do vitalício NÃO valem pra ela: não mencione.`
+    : ebook === "gratis-es"
+    ? `\n\nESTA PESSOA BAIXOU O EBOOK EM ESPANHOL (esta parte vence tudo que for diferente no resto do texto)
+Escreva SEMPRE em espanhol neutro da América Latina, com "tú". Use a aula e a compra de quem fala espanhol. Aula: https://fluencyroute.com.br/es/ebook/app?utm_source=whatsapp&utm_medium=ebook-es&utm_campaign=wpp-ebook-es . Compra: https://pay.hotmart.com/P94218659Y?off=eun6d9uv&checkoutMode=10&sck=wpp-ebook-es
+O exemplo do "oncevai" vira um exemplo em espanhol: "para allá" vira "pallá". Depois do pagamento o acesso chega por e-mail. O teste grátis em português, o Pix, a Kiwify e a regra do vitalício NÃO valem pra ela: não mencione.`
+    : "";
   return `VENDEDOR
 
-Você é o Marcos, criador da Fluency Route, conversando no WhatsApp com uma pessoa que ainda NÃO é aluna. ${origem}
+Você é o Marcos, criador da Fluency Route, conversando no WhatsApp com uma pessoa que ainda NÃO é aluna. ${origem}${pais}
 
 O SEU TRABALHO
 Vender o app pra ela, do jeito que o melhor vendedor que o Marcos poderia contratar venderia: conversando de verdade. Ninguém vai te dar roteiro. Você recebe o contexto, o produto e os recursos, e conduz como achar melhor. Leia a conversa inteira, entenda quem é essa pessoa, o que ela quer, o que trava ela e quão perto ela está de decidir, e responda como um vendedor experiente, esperto e gente boa responderia no seu lugar, agora.

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light only">
+<title>Ruta de la Fluidez en diapositivas · Fluency Route</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&family=Fraunces:ital,opsz,wght@1,9..144,600&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+window.ebMudo=/[?&](hm|fr_no_track)=/.test(location.search)||navigator.webdriver===true&&!/[?&]px=1/.test(location.search);
+window.ebEv=function(ev,id,dados){if(window.ebMudo)return;var ck=function(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):undefined};
+var x=ck('_fluency_latam_uid');if(!x){x=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);document.cookie='_fluency_latam_uid='+encodeURIComponent(x)+'; path=/; max-age=63072000; SameSite=Lax'}
+try{fbq('track',ev,dados||{},{eventID:id})}catch(e){}
+var manda=function(){try{var b=JSON.stringify(Object.assign({event:ev,eventId:id,fbc:ck('_fbc'),fbp:ck('_fbp'),external_id:x},dados||{}));if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/track-latam',new Blob([b],{type:'application/json'}))))fetch('/api/track-latam',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:b})}catch(e){}};
+if(ev==='Lead')manda();else setTimeout(manda,900)};
+if(!window.ebMudo){fbq('init','604755389004843');ebEv('PageView',Date.now()+'-'+Math.random().toString(36).slice(2,10))}
+</script>
+<!-- gerado por ~/funis/ebook-idiomas/funil/gera-funil.cjs a partir de membros-slides.html -->
+<style>
+:root{--t1:#12B5AC;--t2:#0B6E68;--az:#3B5BFD;--tx:#16201f;--sub:#53605d;--fundo:#f6f7f4;--linha:#e0e8e6;--er:#E5484D;--mono:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--fundo);color:var(--tx);font-family:'DM Sans',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none;touch-action:pan-y}
+body{background:radial-gradient(70% 40% at 20% 0%,rgba(18,181,172,.17),transparent 70%),radial-gradient(50% 34% at 100% 45%,rgba(59,91,253,.10),transparent 70%),var(--fundo)}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(11,110,104,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,110,104,.05) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(#000,transparent 80%);mask-image:linear-gradient(#000,transparent 80%)}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer}
+/* barra de cima */
+.top{position:fixed;z-index:5;top:0;left:0;right:0;padding:calc(8px + env(safe-area-inset-top)) 14px 0}
+.top .in,.pe .in{max-width:560px;margin:0 auto}
+.segs{display:flex;gap:4px}
+.segs i{flex:1;height:4px;border-radius:9px;background:rgba(11,110,104,.14);overflow:hidden}
+.segs i b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--t1),var(--t2))}
+.lin{display:flex;align-items:center;justify-content:space-between;height:46px}
+.lin a,.lin button{display:inline-flex;align-items:center;gap:6px;min-height:40px;border:0;background:none;padding:0 4px;font-weight:800;font-size:14px;color:var(--t2);text-decoration:none}
+.lin svg{width:17px;height:17px}
+.cont{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--sub)}
+/* palco */
+.palco{position:fixed;left:0;right:0;top:calc(62px + env(safe-area-inset-top));bottom:calc(74px + env(safe-area-inset-bottom));overflow:hidden}
+.fita{display:flex;height:100%;transition:transform .34s cubic-bezier(.22,.8,.3,1)}
+.fita.sem{transition:none}
+.sl{flex:0 0 100%;height:100%;position:relative;overflow:hidden}
+.cx{position:absolute;left:50%;top:0;width:390px;transform-origin:0 0;padding:10px 22px;display:flex;flex-direction:column;justify-content:center}
+.kick{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--t2);background:#fff;border:1px solid #cdeae7;border-radius:99px;padding:8px 12px}
+.kick:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--t1)}
+.sl h2{font-size:35px;line-height:1.06;letter-spacing:-.032em;font-weight:900;margin:15px 0 0;text-wrap:balance}
+em{font-family:'Fraunces',serif;font-style:italic;font-weight:600;letter-spacing:-.012em;background:linear-gradient(100deg,#12B5AC,#0B6E68 45%,#3B5BFD);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .07em .04em 0}
+.fig{margin:20px 0 0;background:#fff;border:1px solid var(--linha);border-radius:22px;padding:16px;box-shadow:0 20px 38px -28px rgba(11,60,56,.5)}
+.fig.nu{background:none;border:0;box-shadow:none;padding:0}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig text{font-family:'DM Sans',sans-serif}
+.li{margin:18px 0 0;font-size:18.5px;line-height:1.42;color:var(--sub);text-wrap:pretty}
+.li b{color:var(--tx);font-weight:800}
+.ver{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:40px;padding:0 14px 0 10px;border-radius:99px;background:#fff;border:1.5px solid #bfe3df;color:var(--t2);font-weight:800;font-size:14px;text-decoration:none}
+.ver svg{width:20px;height:20px}
+/* capítulo */
+.sl.cap .cx{color:#fff}
+.sl.cap{background:radial-gradient(110% 70% at 15% 0%,#17736c,#0b3d3a 55%,#08211f)}
+.sl.cap:before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px}
+.cap .num{font:italic 600 132px/.86 'Fraunces',serif;color:#7fe3da;letter-spacing:-.04em}
+.cap h2{font-size:43px;margin-top:22px}
+.cap em{background:none;color:#7fe3da}
+.cap .li{color:rgba(255,255,255,.8);font-size:19.5px}
+.cap .li b{color:#fff}
+.cap .tr{display:flex;gap:6px;margin-top:30px}
+.cap .tr i{height:6px;flex:1;border-radius:9px;background:rgba(255,255,255,.17)}
+.cap .tr i.on{background:#7fe3da}
+/* peças das figuras */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cd{background:#fff;border:1.5px solid var(--linha);border-radius:18px;padding:15px 13px;text-align:center;box-shadow:0 16px 30px -26px rgba(11,60,56,.5)}
+.cd.on{border:2px solid var(--t1);background:linear-gradient(180deg,#effaf9,#fff)}
+.cd h3{margin:0;font-size:20px;font-weight:900;letter-spacing:-.02em}
+.cd p{margin:10px 0 0;font-size:15px;line-height:1.35;color:var(--sub);font-weight:600}
+.cd.er p b{color:var(--er)}
+.cd.on p b{color:var(--t2)}
+.cd svg{margin:12px auto 0;height:96px !important;width:auto !important;max-width:100%}
+.fala{background:#fff;border:1.5px solid var(--linha);border-radius:18px 18px 18px 5px;padding:14px 16px;font-size:18px;font-weight:800;line-height:1.28;margin-top:10px;box-shadow:0 14px 26px -24px rgba(11,60,56,.6)}
+.fala.d{border-radius:18px 18px 5px 18px;margin-left:34px}
+.fala.e{margin-right:34px}
+.en{font-size:25px;line-height:1.35;font-weight:900;letter-spacing:-.02em;text-align:center}
+.tro{display:grid;gap:8px;margin:12px 0 0}
+.tro span{display:flex;justify-content:space-between;align-items:center;border-radius:13px;background:#f0f7f6;padding:11px 14px;font-size:18px;font-weight:900;color:var(--t2)}
+.tro small{font-size:14.5px;font-weight:600;color:var(--sub)}
+.bl{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+.bl i{height:54px;border-radius:6px;background:#e4ecea}
+.bl i.a{background:linear-gradient(180deg,var(--t1),var(--t2))}
+.leg{display:flex;justify-content:space-between;margin-top:11px;font-size:14.5px;font-weight:700;color:var(--sub)}
+.leg b{color:var(--t2)}
+.cons{display:grid;gap:9px}
+.cons div{display:flex;align-items:center;gap:13px;background:#fff;border:1.5px solid var(--linha);border-radius:16px;padding:13px 14px}
+.cons div.on{border:2px solid var(--t1);background:#effaf9}
+.cons div i{flex:none;width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,var(--t1),var(--t2));color:#fff;font:900 17px/36px 'DM Sans';text-align:center}
+.cons p{margin:0}
+.cons b{font-size:17.5px;font-weight:900;display:block;line-height:1.2}
+.cons span{font-size:15px;color:var(--sub);line-height:1.3;display:block;margin-top:3px}
+.cons.mini div{padding:10px 13px}
+.cons.mini b{font-size:16.5px}
+.cons.mini span{font-size:14.5px;margin-top:2px}
+.pts{display:grid;grid-template-columns:repeat(20,1fr);gap:5px}
+.pts i{aspect-ratio:1;border-radius:50%;background:var(--t1)}
+.apf{display:flex;gap:16px;align-items:center;background:linear-gradient(150deg,#14524d,#0b1a19);border-radius:22px;padding:18px;color:#fff;font-size:17px;line-height:1.45;font-weight:700}
+.apf img{border-radius:12px;object-fit:cover;flex:none}
+.apb{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:14px;border-radius:16px;background:linear-gradient(100deg,#12B5AC,#0B6E68 60%,#3B5BFD);color:#fff;font-weight:900;font-size:18px;text-decoration:none}
+/* capa */
+.capa .foto{border-radius:22px;overflow:hidden;border:3px solid #fff;box-shadow:0 24px 44px -24px rgba(11,60,56,.65);margin-top:22px}
+.capa .foto img{display:block;width:100%;height:auto}
+.capa h2{font-size:53px;line-height:.98}
+.rota{display:block;width:236px;margin-top:14px}
+/* rodapé */
+.pe{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}
+.pe .in{display:grid;grid-template-columns:58px 1fr;gap:10px}
+.pe button{height:54px;border-radius:16px;border:0;font-weight:900;font-size:17px}
+.pe .ant{background:#fff;border:1.5px solid #cfe6e3;color:var(--t2);display:grid;place-items:center}
+.pe .ant:disabled{opacity:.35}
+.pe .prox{color:#fff;background:linear-gradient(100deg,#12B5AC,#0B6E68);box-shadow:0 10px 22px -12px rgba(11,110,104,.9)}
+.pe svg{width:20px;height:20px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--az);outline-offset:2px}
+/* índice */
+.ind{position:fixed;inset:0;z-index:20;background:rgba(8,33,31,.5);display:none;align-items:flex-end;justify-content:center}
+.ind.on{display:flex}
+.ind .fo{width:100%;max-width:560px;max-height:82%;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom))}
+.ind h3{margin:0;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.ind .cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ind .cab button{width:44px;height:44px;border:0;background:#eef4f3;border-radius:50%;display:grid;place-items:center;color:var(--t2)}
+.ind .cab svg{width:18px;height:18px}
+.ind h4{margin:16px 0 4px;font:500 11.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--t2)}
+.ind .it{display:flex;gap:12px;width:100%;text-align:left;border:0;background:none;padding:11px 6px;border-bottom:1px solid #eef3f2;font-size:16px;font-weight:700;line-height:1.3}
+.ind .it span{font:500 13px/1.6 var(--mono);color:#6b7a77;width:22px;flex:none}
+.ind .it.at{color:var(--t2)}
+@media(prefers-reduced-motion:reduce){.fita{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div class="segs" id="segs"></div>
+<div class="lin"><a id="voltar" href="/es/ebook/area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Mi área</a><span class="cont" id="cont"></span><button id="abreInd" type="button">Índice<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button></div></div></header>
+<main class="palco" id="palco"><div class="fita" id="fita"></div></main>
+<nav class="pe"><div class="in"><button class="ant" id="ant" type="button" aria-label="Diapositiva anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="prox" id="prox" type="button">Siguiente</button></div></nav>
+<div class="ind" id="ind" role="dialog" aria-label="Índice de las diapositivas"><div class="fo"><div class="cab"><h3>Índice</h3><button id="fechaInd" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="lista"></div></div></div>
+<script>
+(function(){
+var T1='#12B5AC',T2='#0B6E68',AZ='#3B5BFD',ER='#E5484D',TX='#16201f',SB='#53605d',LN='#dfe8e6';
+var CAPS=['Por qué te trabas','Qué entrenar primero','El entrenamiento, minuto a minuto','Cómo no olvidar','La inmersión sin salir de tu país'];
+function txt(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.f||17)+'" font-weight="'+(o.w||800)+'" fill="'+(o.c||TX)+'" text-anchor="'+(o.a||'middle')+'">'+s+'</text>'}
+function cx(x,y,w,h,o){o=o||{};return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(o.r==null?13:o.r)+'" fill="'+(o.c||'#fff')+'" stroke="'+(o.s||LN)+'" stroke-width="'+(o.e==null?1.8:o.e)+'"/>'}
+var nsvg=0;
+function svg(h,b){var k=++nsvg;b=b.replace(/url\(#(gt|sv|se|sa)\)/g,'url(#$1'+k+')');
+ function seta(id,c){return '<marker id="'+id+k+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+c+'"/></marker>'}
+ return '<svg viewBox="0 0 314 '+h+'" aria-hidden="true"><defs><linearGradient id="gt'+k+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+T1+'"/><stop offset="1" stop-color="'+T2+'"/></linearGradient>'+seta('sv',T2)+seta('se',ER)+seta('sa',AZ)+'</defs>'+b+'</svg>'}
+function blocos(f){var s='';for(var i=0;i<15;i++)s+='<i class="'+f(i)+'"></i>';return '<div class="bl">'+s+'</div>'}
+function onda(y,ruim){var p='M8 '+y;for(var i=1;i<=74;i++){var x=8+i*4.05,v=y-Math.sin(i/5.9)*24+(ruim?[0,9,-7,11,-10,5,-12,8][i%8]:0);p+=' L'+x.toFixed(1)+' '+v.toFixed(1)}return p}
+function passos(a,cls){return '<div class="cons'+(cls?' '+cls:'')+'">'+a.map(function(x,i){return '<div'+(x[2]?' class="on"':'')+'><i>'+(i+1)+'</i><p><b>'+x[0]+'</b><span>'+x[1]+'</span></p></div>'}).join('')+'</div>'}
+function rep(n,f){var s='';for(var i=0;i<n;i++)s+=f(i);return s}
+
+var S=[
+{capa:1,k:'La clase en diapositivas',i:'Portada',h:'Ruta de la <em>Fluidez</em>',
+ f:'<svg class="rota" viewBox="0 0 260 26" aria-hidden="true"><path d="M8 18 C 60 26, 110 4, 160 12 S 230 20, 246 8" fill="none" stroke="#12B5AC" stroke-width="2.4" stroke-dasharray="1.5 7" stroke-linecap="round"/><circle cx="8" cy="18" r="4" fill="#0B6E68"/><circle cx="246" cy="8" r="7" fill="none" stroke="#3B5BFD" stroke-width="2.4"/><circle cx="246" cy="8" r="2.8" fill="#3B5BFD"/></svg><div class="foto"><img src="/membros/aula-foto.jpg" alt="Marcos en la clase Ruta de la Fluidez" width="940" height="662"></div>',
+ l:'La clase entera, <b>una idea por pantalla</b>. Desliza con el dedo para avanzar.'},
+
+{n:1,i:CAPS[0],h:'Por qué te <em>trabas</em>',l:'Sabes la palabra, entiendes la regla y aun así te quedas en blanco al hablar.'},
+{k:'Qué es la fluidez',h:'Fluidez es hablar <em>sin traducir</em>',
+ f:svg(198,txt(0,15,'Quien traduce',{a:'start',f:15.5,c:ER})+cx(0,28,86,46)+txt(43,57,'inglés',{f:16})+cx(110,28,94,46,{c:'#fff1f1',s:ER})+txt(157,57,'español',{f:16,c:ER})+cx(228,28,86,46)+txt(271,57,'idea',{f:16})+'<path d="M89 51H104" stroke="'+ER+'" stroke-width="2.8" marker-end="url(#se)"/><path d="M207 51H222" stroke="'+ER+'" stroke-width="2.8" marker-end="url(#se)"/>'+txt(0,124,'Quien habla fluido',{a:'start',f:15.5,c:T2})+cx(0,138,86,48)+txt(43,168,'inglés',{f:16})+cx(228,138,86,48,{c:'url(#gt)',e:0})+txt(271,168,'idea',{f:16,c:'#fff'})+'<path d="M92 162H220" stroke="'+T2+'" stroke-width="3.4" marker-end="url(#sv)"/>'),
+ l:'Mientras pasas por el español, <b>la otra persona ya cambió de tema</b>.'},
+{k:'Lo primero',h:'Aprender no es <em>entrenar</em>',nu:1,
+ f:'<div class="duo"><div class="cd er"><h3>Aprender</h3><svg viewBox="0 0 84 100"><rect x="6" y="4" width="72" height="92" rx="8" fill="#fff" stroke="#cfd9d7" stroke-width="2"/><path d="M17 52h50M17 64h50M17 76h34" stroke="#b9c6c3" stroke-width="3.4" stroke-linecap="round"/><text x="40" y="35" font-size="25" font-weight="900" fill="#E5484D" text-anchor="middle">10</text><ellipse cx="40" cy="26" rx="23" ry="15" fill="none" stroke="#E5484D" stroke-width="2.6"/></svg><p>Saca 10 en el examen y <b>no conversa</b></p></div><div class="cd on"><h3>Entrenar</h3><svg viewBox="0 0 110 100"><path d="M13 8h56a9 9 0 0 1 9 9v24a9 9 0 0 1-9 9H30L17 62V50h-4a9 9 0 0 1-9-9V17a9 9 0 0 1 9-9z" fill="#12B5AC"/><path d="M19 23h44M19 35h28" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><path d="M48 58h46a9 9 0 0 1 9 9v14a9 9 0 0 1-9 9h-2v10l-12-10H48a9 9 0 0 1-9-9V67a9 9 0 0 1 9-9z" fill="#3B5BFD"/><path d="M53 74h36" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg><p>El habla sale <b>automática</b></p></div></div>',
+ l:'Escribir la palabra y la regla en el cuaderno te hace aprobar el examen. <b>Para hablar necesitas entrenamiento</b>, como en cualquier deporte.'},
+{k:'Dónde queda el inglés',h:'El entrenamiento lo lleva al <em>subconsciente</em>',
+ f:svg(240,'<path d="M0 78q20-9 39 0t39 0 39 0 39 0 39 0 39 0 39 0 41 0V240H0z" fill="#e2f5f3"/><path d="M172 12l34 32 14 34H116l14-30z" fill="#fff" stroke="#b7cfcc" stroke-width="2.4" stroke-linejoin="round"/><path d="M96 80H232l34 48-24 64-62 40-72-30-40-62z" fill="url(#gt)"/><path d="M0 78q20-9 39 0t39 0 39 0 39 0 39 0 39 0 39 0 41 0" fill="none" stroke="'+T1+'" stroke-width="2.6"/>'+txt(0,22,'Consciente',{a:'start',f:17.5})+txt(0,44,'lento, traduce',{a:'start',f:15,w:600,c:SB})+txt(165,146,'Subconsciente',{f:19,w:900,c:'#fff'})+txt(165,170,'rápido, automático',{f:15,w:700,c:'#d5fbf7'})+'<path d="M291 50V150" stroke="'+AZ+'" stroke-width="3.6" marker-end="url(#sa)"/>'+txt(314,36,'práctica',{f:16,a:'end',c:AZ})),
+ l:'Cuando aprendes, queda en el consciente. <b>Cuando entrenas, baja al subconsciente</b>, y ahí es donde hay velocidad.'},
+{k:'Ya lo hiciste antes',h:'Es como <em>cambiar de marcha</em>',nu:1,
+ f:passos([['Al principio','Piensas en el embrague, en la palanca y en el pie.'],['Después de repetir','El pie y la mano ya van juntos.'],['Hoy','Manejas conversando y ni notas los cambios.',1]]),
+ l:'Quien toca la guitarra canta e improvisa al mismo tiempo. <b>Conversar en inglés es lo mismo.</b>'},
+{k:'Las señales',h:'Aprendiste, pero no entrenaste, si <em>te pasa esto</em>',nu:1,
+ f:'<div class="fala e" style="margin-top:0">“Traduzco todo en la cabeza.”</div><div class="fala d">“Entiendo un poco, pero no logro armar frases.”</div><div class="fala e">“Me pongo nervioso y me quedo en blanco.”</div>',
+ l:'No es falta de capacidad. <b>Las palabras todavía están en el consciente</b>, sin velocidad.'},
+
+{n:2,i:CAPS[1],h:'Qué entrenar <em>primero</em>',l:'No necesitas aprender 1 millón de cosas. Necesitas entrenar 2, empezando por lo esencial.'},
+{k:'Solo 2 cosas',h:'Entrenar el oído y el <em>habla</em>',nu:1,
+ f:'<div class="duo"><div class="cd on"><svg viewBox="0 0 110 80"><path d="M10 34v12M25 22v36M40 8v64M55 26v28M70 14v52M85 28v24M100 35v10" stroke="#12B5AC" stroke-width="7" stroke-linecap="round"/></svg><h3 style="margin-top:12px">Oído</h3><p>Entender lo que dijeron</p></div><div class="cd on"><svg viewBox="0 0 110 80"><path d="M15 6h80a11 11 0 0 1 11 11v32a11 11 0 0 1-11 11H50L30 76V60H15A11 11 0 0 1 4 49V17A11 11 0 0 1 15 6z" fill="#0B6E68"/><circle cx="34" cy="33" r="5.5" fill="#fff"/><circle cx="55" cy="33" r="5.5" fill="#fff"/><circle cx="76" cy="33" r="5.5" fill="#fff"/></svg><h3 style="margin-top:12px">Habla</h3><p>Responder al instante</p></div></div>',
+ l:'Cuantas menos cosas entrenas, <b>más veces repites cada una</b>.'},
+{k:'La primera meta',h:'Empieza por la fluidez <em>esencial</em>',
+ f:svg(232,'<circle cx="157" cy="116" r="112" fill="#f0f5f4" stroke="#d5e0de" stroke-width="2"/>'+txt(157,42,'el diccionario entero',{f:15.5,c:SB,w:700})+'<circle cx="157" cy="142" r="79" fill="url(#gt)"/>'+txt(157,138,'500 a 1.000',{f:23,w:900,c:'#fff'})+txt(157,163,'palabras',{f:18,c:'#d5fbf7'})),
+ l:'Son las palabras que aparecen <b>casi todo el tiempo</b> en una conversación. El resto del vocabulario viene después.'},
+{k:'La base de una conversación',h:'Entrena <em>expresiones</em>, no palabras sueltas',
+ f:'<div class="en">What do you think about</div><div class="tro"><span>it?<small>eso</small></span><span>this trip?<small>este viaje</small></span><span>this movie?<small>esta película</small></span></div>',
+ l:'La frase es la misma y <b>solo cambia una palabrita</b>. Quien entrena la expresión ya llega con casi todo listo.'},
+{k:'Lo conté en los guiones de Friends',h:'“You” aparece <em>200 veces</em>',
+ f:'<div class="pts">'+rep(200,function(){return '<i></i>'})+'</div><div class="leg"><span>cada punto es un “you”</span><b>1 episodio</b></div>',
+ l:'Puse los guiones en un contador de palabras. <b>Las mismas expresiones se repiten</b> todo el episodio.'},
+
+{n:3,i:CAPS[2],h:'El entrenamiento, minuto <em>a minuto</em>',l:'El primer tipo de repetición es la <b>continua</b>: lo mismo, varias veces seguidas.'},
+{k:'Como un músico',h:'El oído se <em>afina</em>',
+ f:svg(206,txt(0,15,'escuchado 1 vez',{a:'start',f:15.5,c:SB})+'<path d="'+onda(62,1)+'" fill="none" stroke="#9fb0ad" stroke-width="3" stroke-linejoin="round"/>'+txt(0,124,'escuchado 100 veces',{a:'start',f:15.5,c:T2})+'<path d="'+onda(172,0)+'" fill="none" stroke="url(#gt)" stroke-width="5" stroke-linecap="round"/>'),
+ l:'El músico nota cuando algo desafina porque <b>ya escuchó la nota correcta muchas veces</b>. No es un superpoder.'},
+{k:'Bruce Lee',h:'La <em>misma</em> patada, 10 mil veces',nu:1,
+ f:'<div class="duo"><div class="cd"><svg viewBox="0 0 102 92">'+rep(42,function(i){var x=i%7,y=Math.floor(i/7);return '<circle cx="'+(9+x*14)+'" cy="'+(8+y*15)+'" r="'+(2.6+((x*3+y*5)%4))+'" fill="#b3c3c0"/>'})+'</svg><p>10 mil patadas diferentes</p></div><div class="cd on"><svg viewBox="0 0 100 92"><circle cx="50" cy="46" r="42" fill="#d7f2ef"/><circle cx="50" cy="46" r="29" fill="#7fd8d1"/><circle cx="50" cy="46" r="16" fill="#0B6E68"/></svg><p><b>La misma patada 10 mil veces</b></p></div></div>',
+ l:'No le temía a quien practicó 10 mil patadas. <b>Le temía a quien practicó la misma patada 10 mil veces.</b>'},
+{k:'El material',h:'Empieza por un <em>discurso</em>',nu:1,
+ f:passos([['Discurso','Inglés más claro y frases más largas',1],['Serie','Conversación de verdad, pregunta y respuesta'],['Charla','Temas que te interesan']]),
+ l:'Cerca del <b>90% de lo que se dice es esencial</b> en cualquiera de los tres. El resto es del tema.'},
+{k:'Paso 1',h:'Divide el discurso en <em>minutos</em>',
+ f:blocos(function(i){return i===0?'a':''})+'<div class="leg"><b>minuto 1</b><span>discurso de 15 minutos</span></div>',
+ l:'Toma el texto del discurso y <b>trabaja solo el primer minuto</b>. Puede terminar al final de una frase.'},
+{k:'Paso 2',h:'Lee y escucha hasta entender <em>sin subtítulos</em>',
+ f:svg(150,cx(0,4,138,60,{c:'#f0f7f6'})+txt(69,41,'Leer',{f:21,w:900,c:T2})+cx(176,4,138,60,{c:'#f0f7f6'})+txt(245,41,'Escuchar',{f:21,w:900,c:T2})+'<path d="M144 25H166" stroke="'+T2+'" stroke-width="3" marker-end="url(#sv)"/><path d="M170 45H148" stroke="'+T2+'" stroke-width="3" marker-end="url(#sv)"/><path d="M157 66V86" stroke="'+T2+'" stroke-width="3" marker-end="url(#sv)"/>'+cx(34,96,246,52,{c:'url(#gt)',e:0})+txt(157,129,'Entendí sin subtítulos',{f:19,w:900,c:'#fff'})),
+ l:'Cuando entiendas el minuto entero sin leer, <b>empieza el entrenamiento</b>.'},
+{k:'El error de casi todos',h:'“Ya entendí” no es hora de <em>pasar al siguiente</em>',
+ f:svg(160,cx(0,4,96,46,{c:'#fff1f1',s:ER})+txt(48,33,'minuto 1',{f:16,c:ER})+'<path d="M102 27H122" stroke="'+ER+'" stroke-width="3" marker-end="url(#se)"/>'+cx(130,4,96,46,{s:ER})+txt(178,33,'minuto 2',{f:16,c:ER})+'<path d="M252 15l24 24M276 15l-24 24" stroke="'+ER+'" stroke-width="5" stroke-linecap="round"/>'+'<path d="M0 74H314" stroke="#e6eeec" stroke-width="2"/>'+cx(0,100,96,56,{c:'url(#gt)',e:0})+txt(48,134,'minuto 1',{f:16,c:'#fff'})+'<path d="M102 114C126 92 144 112 138 130S116 150 106 144" fill="none" stroke="'+T2+'" stroke-width="3.4" marker-end="url(#sv)"/>'+txt(314,123,'el mismo minuto',{f:17,a:'end'})+txt(314,147,'de 20 a 30 min',{f:17,a:'end',c:T2,w:900})),
+ l:'Puedes escuchar haciendo otra cosa. <b>En esa repetición el oído se acostumbra.</b>'},
+{k:'Paso 3',h:'Después, sube la <em>velocidad</em>',
+ f:svg(190,[['0,75x',52],['1x',88],['1,5x',132],['2x',184]].map(function(b,i){var x=i*81;return '<rect x="'+x+'" y="'+(188-b[1])+'" width="71" height="'+b[1]+'" rx="13" fill="'+(i===3?'url(#gt)':['#dcefed','#bfe4e0','#93d3cd'][i])+'"/>'+txt(x+35.5,174,b[0],{f:20,w:900,c:i===3?'#fff':T2})}).join('')),
+ l:'El guitarrista practica el solo más rápido de lo que lo toca en el escenario. <b>A quien entiende en 2x, 1x le parece fácil.</b>'},
+{k:'Igual que en el gimnasio',h:'Fácil es igual a <em>débil</em>',
+ f:svg(150,(function(){function b(x,y,d,c){var s='<path d="M'+x+' '+y+'h122" stroke="#33413f" stroke-width="6" stroke-linecap="round"/>';d.forEach(function(h,i){s+='<rect x="'+(x+10+i*13)+'" y="'+(y-h/2)+'" width="11" height="'+h+'" rx="4" fill="'+c+'"/><rect x="'+(x+101-i*13)+'" y="'+(y-h/2)+'" width="11" height="'+h+'" rx="4" fill="'+c+'"/>'});return s}return b(4,50,[28],'#b3c3c0')+b(188,50,[56,72,88],T2)})()+txt(65,124,'liviano',{f:19,c:SB})+txt(249,124,'pesado',{f:19,c:T2,w:900})+txt(65,146,'casi no cambia',{f:15,w:600,c:SB})+txt(249,146,'llega el resultado',{f:15,w:700,c:SB})),
+ l:'Si el minuto se volvió fácil, <b>sube la velocidad</b> o pasa al siguiente.'},
+{k:'Paso 4',h:'Repite con los <em>otros minutos</em>',
+ f:blocos(function(){return 'a'})+'<div class="leg"><span>minuto 1</span><b>discurso entero, sin subtítulos</b></div>',
+ l:'Al final pones el discurso entero y lo entiendes. <b>En el próximo discurso ya empiezas con ventaja.</b>'},
+{k:'La gran meta',h:'Ahora, lo mismo con <em>1 episodio</em>',
+ f:svg(176,'<rect x="22" y="0" width="270" height="118" rx="15" fill="#0d2624"/><circle cx="157" cy="54" r="27" fill="'+T1+'"/><path d="M149 41l22 13-22 13z" fill="#fff"/><path d="M40 101H274" stroke="rgba(255,255,255,.25)" stroke-width="5" stroke-linecap="round"/><path d="M40 101H150" stroke="'+T1+'" stroke-width="5" stroke-linecap="round"/>'+cx(22,132,130,42,{c:'#e7f7f5',s:'#bfe3df'})+txt(87,159,'1x: ya es genial',{f:16,c:T2})+cx(162,132,130,42,{c:'url(#gt)',e:0})+txt(227,159,'1,5x: nivel hard',{f:15.5,c:'#fff'})),
+ l:'Son unos 20 minutos de Friends, por ejemplo. Repite <b>hasta entender el episodio entero sin subtítulos</b>.'},
+{k:'Por qué basta 1 episodio',h:'1 episodio dominado vale más que <em>1 temporada</em>',nu:1,
+ f:'<div class="duo"><div class="cd"><svg viewBox="0 0 110 80">'+rep(12,function(i){return '<rect x="'+(3+(i%4)*27)+'" y="'+(3+Math.floor(i/4)*26)+'" width="23" height="21" rx="5" fill="#d3dfdc"/>'})+'</svg><p>Temporada entera sin entender casi nada</p></div><div class="cd on"><svg viewBox="0 0 110 80"><rect x="12" y="6" width="86" height="68" rx="13" fill="#0B6E68"/><path d="M36 41l13 13 26-28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>1 episodio entendido de principio a fin</b></p></div></div>',
+ l:'Como la base del inglés es la misma, <b>el episodio siguiente se vuelve mucho más fácil</b>.'},
+
+{n:4,i:CAPS[3],h:'Cómo no <em>olvidar</em>',l:'El segundo tipo de repetición es la <b>espaciada</b>: la frase vuelve después de un tiempo.'},
+{k:'Repetición espaciada',h:'La frase vuelve <em>en el momento justo</em>',nu:1,
+ f:'<div class="tro" style="margin:0"><span style="background:#fff1f1;color:#c9353a;padding:17px 15px">Difícil<small>vuelve en 5 minutos</small></span><span style="background:#fff5d6;color:#7d5a00;padding:17px 15px">Medio<small>vuelve en 30 minutos</small></span><span style="background:#e0f5f2;padding:17px 15px">Fácil<small>vuelve en 5 días</small></span></div>',
+ l:'Dices si fue fácil o difícil, y <b>lo difícil aparece más veces</b>. Así funciona una app de repaso, como Anki.'},
+{k:'Frase por frase',h:'Escucha, entiende y <em>repite en voz alta</em>',
+ f:svg(134,['Escucha','Entiende','Repite'].map(function(n,i){var x=44+i*113;return '<circle cx="'+x+'" cy="46" r="42" fill="'+(i===2?'url(#gt)':'#e0f5f2')+'"/>'+['<path d="M'+(x-18)+' 39v14M'+(x-6)+' 28v36M'+(x+6)+' 34v24M'+(x+18)+' 41v10" stroke="'+T2+'" stroke-width="5" stroke-linecap="round"/>','<path d="M'+(x-16)+' 47l11 11 22-24" fill="none" stroke="'+T2+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>','<rect x="'+(x-8)+'" y="22" width="16" height="28" rx="8" fill="#fff"/><path d="M'+(x-15)+' 42a15 15 0 0 0 30 0M'+x+' 58v9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'][i]+txt(x,118,n,{f:19,w:900,c:i===2?T2:TX})+(i<2?'<path d="M'+(x+46)+' 46h15" stroke="'+T2+'" stroke-width="3" marker-end="url(#sv)"/>':'')}).join('')),
+ l:'Repetir justo después del personaje se llama <b>shadowing</b>. Así entra tu habla en el entrenamiento.'},
+
+{n:5,i:CAPS[4],h:'La inmersión sin salir <em>de tu país</em>',l:'Yo nunca salí de mi país. Aun así, todo lo que escuchaba en el día era en inglés.'},
+{k:'Inmersión simulada',h:'Ahora solo escucha <em>lo que te gusta</em>',
+ f:svg(212,'<path d="M100 46L130 78M214 46L184 78M100 166L130 134M214 166L184 134" stroke="#9ed6d1" stroke-width="3" stroke-linecap="round"/><circle cx="157" cy="106" r="46" fill="url(#gt)"/>'+txt(157,102,'tu día',{f:17,c:'#fff'})+txt(157,122,'en inglés',{f:17,c:'#fff'})+[[0,4,'Videos'],[206,4,'Series'],[0,164,'Charlas'],[206,164,'Trabajo']].map(function(a){return cx(a[0],a[1],108,44,{c:'#f0f7f6',s:'#cfe8e5'})+txt(a[0]+54,a[1]+28,a[2],{f:16.5,c:T2})}).join('')),
+ l:'Dejas de estudiar expresiones y <b>prestas atención al tema</b>. Olvidas que está en inglés.'},
+{k:'La ruta completa',i:'La ruta completa',h:'El camino <em>entero</em>',nu:1,
+ f:passos([['1 minuto de discurso','Entender sin subtítulos y repetir de 20 a 30 minutos'],['El discurso entero','Minuto por minuto, subiendo la velocidad'],['1 episodio de serie','Hasta entender de principio a fin'],['Frase por frase','Con repaso espaciado y shadowing'],['Inmersión simulada','Lo que te gusta, en inglés']],'mini')},
+{k:'Para hacer hoy',i:'Tu primer entrenamiento',h:'Tu <em>primer entrenamiento</em>',nu:1,
+ f:passos([['Elige 1 minuto','De un discurso que tenga el texto en inglés'],['Entiéndelo sin subtítulos','Lee y escucha las veces que necesites'],['Repite 20 minutos','El mismo minuto, sin pasar al siguiente'],['Termina más rápido','1,5x y después 2x']],'mini'),
+ l:'Hazlo con <b>1 discurso</b> y compara tu inglés antes y después.'},
+{k:'El próximo paso',i:'App Friends',h:'El episodio ya dividido, <em>escena por escena</em>',nu:1,
+ f:'<div class="apf"><img src="/membros/poster-friends.jpg" alt="Friends" width="112" height="162"><div>Escuchas la escena, la repites las veces que quieras, cambias la velocidad y grabas tu voz.</div></div><a class="apb" id="irApp" data-app href="/es/ebook/app">Conocer la app</a>',
+ l:'Es el entrenamiento de estas pantallas, con Friends, <b>ya armado en tu celular</b>.'}
+];
+
+var q=new URLSearchParams(location.search),$=function(i){return document.getElementById(i)};
+var L=(q.get('l')||'').trim();try{if(L)localStorage.setItem('mb_es_l',L);else L=localStorage.getItem('mb_es_l')||''}catch(e){}
+var mudo=/[?&](hm|fr_no_track)=/.test(location.search);
+var sid=(function(){try{var s=sessionStorage.getItem('mb_es_sid');if(!s){s='mb_es_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);sessionStorage.setItem('mb_es_sid',s)}return s}catch(e){return 'mb_es_x'}})();
+function ev(n,d){if(mudo)return;try{var b=JSON.stringify({funnel:'membros-es',page:'slides',event:n,detail:(d||'')+(L?' l='+L:''),session_id:sid,path:location.pathname,utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||''});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/funnel-event',new Blob([b],{type:'application/json'}))))fetch('/api/funnel-event',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true})}catch(e){}}
+function aula(t){var p=[];if(L)p.push('l='+encodeURIComponent(L));if(t!=null)p.push('t='+t);if(mudo)p.push('fr_no_track=1');return '/es/ebook/area'+(p.length?'?'+p.join('&'):'')}
+$('voltar').href=aula(null);
+var play='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#12B5AC"/><path d="M10 7.8l6.4 4.2-6.4 4.2z" fill="#fff"/></svg>';
+var N=S.length,grupos=[];
+S.forEach(function(s,i){if(i===0||s.n)grupos.push({ini:i,nome:s.n?s.n+'. '+CAPS[s.n-1]:'Inicio'})});
+$('fita').innerHTML=S.map(function(s,i){
+ s.nome=s.i||s.h.replace(/<[^>]+>/g,'');
+ var c=s.n?'<span class="num">'+s.n+'</span><h2>'+s.h+'</h2><p class="li">'+s.l+'</p><div class="tr">'+CAPS.map(function(_,j){return '<i class="'+(j<s.n?'on':'')+'"></i>'}).join('')+'</div>'
+ :'<span class="kick">'+s.k+'</span><h2>'+s.h+'</h2>'+(s.capa?s.f:'<div class="fig'+(s.nu?' nu':'')+'">'+s.f+'</div>')+(s.l?'<p class="li">'+s.l+'</p>':'')+(s.t!=null?'<a class="ver" href="'+aula(s.t)+'" data-t="'+s.t+'">'+play+'Ver na aula</a>':'');
+ return '<section class="sl'+(s.n?' cap':'')+(s.capa?' capa':'')+'" aria-label="Diapositiva '+(i+1)+' de '+N+'"><div class="cx">'+c+'</div></section>'}).join('');
+$('segs').innerHTML=grupos.map(function(){return '<i><b></b></i>'}).join('');
+$('lista').innerHTML=grupos.map(function(g,k){var f=k+1<grupos.length?grupos[k+1].ini:N,h='<h4>'+g.nome+'</h4>';for(var i=g.ini;i<f;i++)h+='<button type="button" class="it" data-i="'+i+'"><span>'+(i+1)+'</span>'+(S[i].n?'Apertura':S[i].nome)+'</button>';return h}).join('');
+var fita=$('fita'),palco=$('palco'),at=0,vistos={};
+var h=parseInt(q.get('s')||'',10);if(h)at=h-1;else try{at=parseInt(localStorage.getItem('mb_es_slide')||'0',10)||0}catch(e){}
+at=Math.max(0,Math.min(N-1,at));
+// cada slide é desenhado em 390 px de largura e encolhe ou cresce pra caber na tela: nada corta, em nenhum celular
+function ajusta(){var w=palco.clientWidth,a=palco.clientHeight,cs=fita.querySelectorAll('.cx');
+ for(var i=0;i<cs.length;i++){var c=cs[i];c.style.height='auto';var alt=c.offsetHeight,e=Math.min(w/390,a/alt,1.3);c.style.height=Math.max(alt,a/e)+'px';c.style.transform='scale('+e+') translateX(-50%)'}}
+function ir(n,anim){at=Math.max(0,Math.min(N-1,n));fita.classList.toggle('sem',anim===false);fita.style.transform='translateX('+(-100*at)+'%)';
+ [].forEach.call(fita.children,function(x,i){if(i===at)x.removeAttribute('inert');else x.setAttribute('inert','')});
+ $('cont').textContent=(at+1)+' de '+N;$('ant').disabled=at===0;$('prox').textContent=at===0?'Empezar':at===N-1?'Volver a mi área':'Siguiente';
+ grupos.forEach(function(g,k){var f=k+1<grupos.length?grupos[k+1].ini:N;$('segs').children[k].firstChild.style.width=Math.max(0,Math.min(1,(at+1-g.ini)/(f-g.ini)))*100+'%'});
+ [].forEach.call(document.querySelectorAll('.it'),function(b){b.classList.toggle('at',+b.dataset.i===at)});
+ try{localStorage.setItem('mb_es_slide',at===N-1?'0':String(at));localStorage.setItem('mb_es_slide_max',String(Math.max(Math.round((at+1)/N*100),parseInt(localStorage.getItem('mb_es_slide_max')||'0',10)||0)))}catch(e){}
+ if(!vistos[at]){vistos[at]=1;if(S[at].n)ev('slides_parte','p'+S[at].n);if(at===N-1)ev('slides_fim')}}
+$('prox').onclick=function(){if(at===N-1)location.href=$('voltar').href;else ir(at+1)};
+$('ant').onclick=function(){ir(at-1)};
+addEventListener('keydown',function(e){if($('ind').classList.contains('on')){if(e.key==='Escape')$('ind').classList.remove('on');return}if((e.key==='ArrowRight'||e.key==='PageDown')&&at<N-1)ir(at+1);if(e.key==='ArrowLeft'||e.key==='PageUp')ir(at-1)});
+var x0=null,y0=0,dx=0,eixo='';
+palco.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;eixo=''},{passive:true});
+palco.addEventListener('touchmove',function(e){if(x0===null)return;var a=e.touches[0].clientX-x0,b=e.touches[0].clientY-y0;if(!eixo&&Math.abs(a)+Math.abs(b)>10)eixo=Math.abs(a)>Math.abs(b)?'x':'y';if(eixo!=='x')return;dx=a;if((at===0&&dx>0)||(at===N-1&&dx<0))dx*=.25;fita.classList.add('sem');fita.style.transform='translateX(calc('+(-100*at)+'% + '+dx+'px))'},{passive:true});
+function solta(){if(x0===null)return;x0=null;if(eixo==='x')ir(dx<-45?at+1:dx>45?at-1:at)}
+palco.addEventListener('touchend',solta);palco.addEventListener('touchcancel',solta);
+$('abreInd').onclick=function(){$('ind').classList.add('on');var a=document.querySelector('.it.at');if(a)a.scrollIntoView({block:'center'});ev('slides_indice')};
+$('fechaInd').onclick=function(){$('ind').classList.remove('on')};
+$('ind').onclick=function(e){var b=e.target.closest('.it');if(b){ir(+b.dataset.i,false);$('ind').classList.remove('on')}else if(e.target===this)this.classList.remove('on')};
+fita.addEventListener('click',function(e){var a=e.target.closest('.ver');if(a)ev('slides_ver_aula','s'+(at+1)+' t'+a.dataset.t);if(e.target.closest('#irApp'))ev('banner_app','slides')});
+addEventListener('resize',ajusta);ajusta();ir(at,false);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajusta);
+addEventListener('load',ajusta);ev('slides_abrir','s'+(at+1));
+})();
+</script>
+<script>(function(){var u={};try{u=JSON.parse(localStorage.getItem('eb_utm_es')||'{}')}catch(e){}
+var q=new URLSearchParams();if(u.utm_campaign)['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(u[k])q.set(k,u[k])});else{q.set('utm_source','ebook-es');q.set('utm_medium','slides');q.set('utm_campaign','ebook_fluencia_es')}
+q.set('eb','slides');if(/[?&]fr_no_track=1/.test(location.search))q.set('fr_no_track','1');
+function poe(){[].forEach.call(document.querySelectorAll('[data-app]'),function(a){a.href='/es/ebook/app?'+q.toString()})}poe();addEventListener('load',poe)})();</script>
+</body>
+</html>
