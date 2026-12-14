@@ -62,13 +62,16 @@ export async function GET(req: Request) {
   const res: string[] = [];
 
   for (const l of fila) {
-    // já pagou? (compra aprovada com o mesmo e-mail depois do evento)
+    // já pagou? 14/12: olha também os 7 dias ANTES do aviso. A Kiwify só avisa do carrinho ~1 h depois, e quem
+    // comprava nesse meio tempo (por outro link) recebia mensagem de carrinho já sendo cliente (25 pessoas).
     if (l.email) {
+      const desde = new Date(new Date(l.criado_em).getTime() - 7 * 864e5).toISOString();
       const p = await fetch(
-        `${SUPA}/rest/v1/orders?select=id&customer_email=ilike.${encodeURIComponent(l.email)}&status=eq.paid&created_at=gte.${encodeURIComponent(l.criado_em)}&limit=1`,
+        `${SUPA}/rest/v1/orders?select=id&customer_email=ilike.${encodeURIComponent(l.email)}&status=eq.paid&created_at=gte.${encodeURIComponent(desde)}&limit=1`,
         { headers: sb(), cache: "no-store" },
       );
-      if (p.ok && (await p.json()).length) {
+      if (!p.ok) { res.push(`${l.id} sem conferir, fica pra próxima`); continue; } // na dúvida não manda
+      if ((await p.json()).length) {
         await fetch(`${SUPA}/rest/v1/recuperacao?id=eq.${l.id}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ status: "pago" }) });
         res.push(`${l.id} pago`);
         continue;
