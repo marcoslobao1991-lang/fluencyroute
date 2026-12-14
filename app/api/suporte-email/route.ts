@@ -38,7 +38,7 @@ function semCitacao(t: string) {
   const linhas = (t || "").split(/\r?\n/);
   const out: string[] = [];
   for (const l of linhas) {
-    if (/^(Em |On ).{5,120}(escreveu|wrote):?\s*$/i.test(l.trim()) || /^-{2,}\s*(Mensagem|Original)/i.test(l.trim())) break;
+    if (/^(Em |On ).{5,120}(escreveu|wrote):?\s*$/i.test(l.trim()) || /^\d{4}年\d{1,2}月\d{1,2}日.{0,120}[:：]\s*$/.test(l.trim()) || /^-{2,}\s*(Mensagem|Original)/i.test(l.trim())) break;
     if (l.trim().startsWith(">")) continue;
     out.push(l);
   }
@@ -56,7 +56,7 @@ async function comprador(email: string) {
 
 // 13/12/2026 HOTMART: quem compra pela Hotmart não está em orders. LATAM/IT/FR = subscriptions (transação HP…) com user_metadata.lang;
 // espanhol (Trick) = spanish_access. Antes caíam em "não achamos sua compra", e em português.
-type Lang = "pt" | "es" | "it" | "fr" | "en";
+type Lang = "pt" | "es" | "it" | "fr" | "en" | "ja"; // 14/12: + japonês
 type Hotmart = { produto: string; lang: Lang; ativo: boolean; link: string; senha: boolean };
 
 async function compradorHotmart(email: string): Promise<Hotmart | null> {
@@ -74,7 +74,7 @@ async function compradorHotmart(email: string): Promise<Hotmart | null> {
   if (!Array.isArray(subs) || !subs.length) return null;
   const u = await fetch(`${SUPA}/auth/v1/admin/users/${uid}`, { headers: sb(), cache: "no-store" }).then((x) => x.json()).catch(() => null);
   const l = u?.user_metadata?.lang;
-  const lang: Lang = l === "it" || l === "fr" ? l : "es";
+  const lang: Lang = l === "it" || l === "fr" || l === "ja" ? l : "es";
   return { produto: "Fluency Route app (Hotmart)", lang, ativo: subs.some((x: { status: string }) => x.status === "active"), link: `https://ruta-fluency-es.vercel.app/manu?lang=${lang}`, senha: true };
 }
 
@@ -84,9 +84,10 @@ const T: Record<Lang, { oi: string; correo: string; senha: string; botao: string
   it: { oi: "Ciao,", correo: "Email", senha: "Nuova password", botao: "ENTRA NELL'APP", fim: "Per qualsiasi cosa, rispondi pure a questa email.", abraco: "Un abbraccio,", assina: "Assistenza Fluency Route" },
   fr: { oi: "Bonjour,", correo: "E-mail", senha: "Nouveau mot de passe", botao: "ENTRER DANS L'APP", fim: "Pour toute question, réponds simplement à cet e-mail.", abraco: "À bientôt,", assina: "Support Fluency Route" },
   en: { oi: "Hi,", correo: "Email", senha: "New password", botao: "OPEN THE APP", fim: "If you need anything else, just reply to this email.", abraco: "Best,", assina: "Fluency Route Support" },
+  ja: { oi: "お問い合わせありがとうございます。", correo: "メールアドレス", senha: "新しいパスワード", botao: "アプリを開く", fim: "ほかにもご不明な点がありましたら、このメールにそのままご返信ください。", abraco: "今後ともよろしくお願いいたします。", assina: "Fluency Route サポート" },
 };
-const IDIOMA: Record<Lang, string> = { pt: "português do Brasil", es: "espanhol neutro da América Latina (tuteo)", it: "italiano", fr: "francês (tu)", en: "inglês americano" };
-const PEDE_REEMBOLSO = /reembols|rembols|rermbols|refund|rimbors|devoluci|devuelv|money back|chargeback|reclamo|cancel|annul/i;
+const IDIOMA: Record<Lang, string> = { pt: "português do Brasil", es: "espanhol neutro da América Latina (tuteo)", it: "italiano", fr: "francês (tu)", en: "inglês americano", ja: "japonês educado (です・ます), natural, como um atendimento de empresa japonesa" };
+const PEDE_REEMBOLSO = /reembols|rembols|rermbols|refund|rimbors|devoluci|devuelv|money back|chargeback|reclamo|cancel|annul|返金|返品|キャンセル|解約|退会/i;
 
 async function redigirHotmart(texto: string, assunto: string, c: Hotmart, querReembolso: boolean) {
   const sys = `Você responde o e-mail de suporte da Fluency Route. Escreva SOMENTE em ${IDIOMA[c.lang]}, tom humano, caloroso e direto, no máximo 5 frases curtas, sem emoji, sem travessão, sem saudação de abertura (ela já vem) e sem assinatura.
@@ -119,7 +120,7 @@ async function classificar(texto: string, assunto: string, primeira: string): Pr
     body: JSON.stringify({
       model: "gpt-4.1-mini", temperature: 0, response_format: { type: "json_object" },
       messages: [
-        { role: "system", content: `Classifique um e-mail de suporte de um app de idiomas. Responda só JSON: {"idioma_primeira":"pt|es|it|fr|en","idioma_atual":"pt|es|it|fr|en","tipo":"duvida_antes_de_comprar|acesso|reembolso|outro"}.
+        { role: "system", content: `Classifique um e-mail de suporte de um app de idiomas. Responda só JSON: {"idioma_primeira":"pt|es|it|fr|ja|en","idioma_atual":"pt|es|it|fr|ja|en","tipo":"duvida_antes_de_comprar|acesso|reembolso|outro"}.
 idioma_primeira = língua em que está escrita a PRIMEIRA MENSAGEM, olhando só para ela. idioma_atual = língua da MENSAGEM ATUAL. As duas podem ser diferentes. Outra língua = "en".
 tipo: duvida_antes_de_comprar = ainda não comprou e pergunta sobre preço, pagamento, prazo, garantia ou como funciona; perguntar como é a garantia ou o reembolso antes de comprar também é duvida_antes_de_comprar. acesso = já comprou e não consegue entrar. reembolso = já comprou e quer o dinheiro de volta ou cancelar.` },
         { role: "user", content: `PRIMEIRA MENSAGEM:\n${primeira || "(vazia)"}\n\nMENSAGEM ATUAL (assunto: ${assunto}):\n${texto || "(vazia)"}` },
@@ -130,7 +131,7 @@ tipo: duvida_antes_de_comprar = ainda não comprou e pergunta sobre preço, paga
   let o: { idioma_primeira?: string; idioma_atual?: string; tipo?: string } = {};
   try { o = JSON.parse(j?.choices?.[0]?.message?.content || "{}"); } catch {}
   const id = (primeira ? o.idioma_primeira : o.idioma_atual) || "";
-  const lang = (["pt", "es", "it", "fr", "en"].includes(id) ? id : "pt") as Lang;
+  const lang = (["pt", "es", "it", "fr", "ja", "en"].includes(id) ? id : "pt") as Lang;
   const tipo = (["duvida_antes_de_comprar", "acesso", "reembolso"].includes(o.tipo || "") ? o.tipo : "outro") as Tipo;
   return { lang, tipo };
 }
@@ -145,6 +146,7 @@ const EUROPA = (preco: string) => `Custa ${preco}, imposto incluído, em pagamen
 const OFERTA: Record<Lang, string> = {
   fr: EUROPA("67 €"),
   it: EUROPA("49 € (preço com desconto; o vídeo fala em 67 €, mas hoje a pessoa paga 49 €)"),
+  ja: EUROPA("9.800 ienes (escreva 9,800円（税込）)"),
   es: "Pagamento ÚNICO, sem renovação automática. O acesso dura 12 MESES (plano anual), NÃO é vitalício. Garantia de 7 dias com reembolso integral, pedido direto na Hotmart. O preço na moeda da pessoa aparece na página de pagamento: não escreva valor.",
   pt: "O acesso do plano principal dura 12 MESES, NÃO é vitalício. Garantia de 7 dias com reembolso integral. O preço e o parcelamento aparecem na página de pagamento: não escreva valor.",
   en: "O preço, o prazo de acesso e a garantia estão na página de pagamento. Não afirme nenhum desses números: se a pessoa perguntar, diga que alguém da equipe confirma por aqui.",
