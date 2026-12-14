@@ -20,7 +20,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-const MEDIA_ROOT = 'https://media.srv1198551.hstgr.cloud'
+const MEDIA_ROOT = 'https://video.fluencyroute.com.br'
 
 const FAKEBAR_ALPHA = 2
 const FAKEBAR_HEIGHT = 10

@@ -177,7 +177,7 @@ export default function PremiumPage() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: styles }} />
-      <link rel="preconnect" href="https://media.srv1198551.hstgr.cloud" crossOrigin="" />
+      <link rel="preconnect" href="https://video.fluencyroute.com.br" crossOrigin="" />
       <link rel="preconnect" href="https://scripts.converteai.net" crossOrigin="" />
       <link rel="preconnect" href="https://snippets.kiwify.com" crossOrigin="" />
       <link rel="preconnect" href="https://app.kiwify.com.br" crossOrigin="" />
