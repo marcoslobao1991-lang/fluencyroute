@@ -86,6 +86,9 @@ const nextConfig: NextConfig = {
         { source: '/es/bridge', destination: '/es-bridge.html' },
         // 25/11: /friends versão LATAM (VSL Friends da profesora Manuela, USD 49 Hotmart). Gerada por scripts/gerar-vsl-friends-latam.js. Não toca a /es/vsl
         { source: '/es/friends', destination: '/es-friends.html' },
+        // 14/12 (Marcos): VSL Friends no JAPÃO (Yui, 9.800 ienes). Gerada por scripts/gerar-vsl-friends-ja.js
+        { source: '/ja/friends', destination: '/ja-friends.html' },
+        { source: '/ja/tokushoho', destination: '/ja-tokushoho.html' },
         // 01/12: /es/friends ABERTA (oferta sem espera, sem presell) pra remarketing do Google. scripts/gerar-vsl-friends-rmkt.js
         { source: '/es/friends-aberta', destination: '/es-friends-rmkt.html' },
         // 02/12: LINK DA BIO do Instagram da LATAM = /es/friends com o typebot em espanhol por cima (scripts/gerar-es-friends-quiz-bio.cjs), igual à /aberta do Brasil
