@@ -3,6 +3,7 @@
 // Página estática (como /it/friends) pra não carregar o pixel BR do layout: aqui só o pixel EUROPA 1575894534373314.
 // Hotmart: produto Fluency Route - Premium Coaching (2066736), ofertas IT z9t9ts81 (€27) e FR lginy87z (€27), à vista.
 // Funis "ITALIA VITALIZIO" (produto 9223387) e "FRANCE A VIE" (9223400): up1 = oferta acima; aceitar/recusar -> /it/grazie | /fr/merci.
+// 14/12 JAPÃO: oferta bdm8f265 (3.900 ienes), /ja/mukigen e /ja/arigatou, funil da Hotmart "JAPAO MUKIGEN".
 // Uso: node scripts/gerar-upsell-eu.js  -> public/it-a-vita.html, public/fr-a-vie.html, public/it-grazie.html, public/fr-merci.html
 const fs = require('fs')
 const path = require('path')
@@ -79,7 +80,57 @@ const L = {
     oP: 'Ton accès a été traité. Dans quelques minutes, tu vas recevoir un e-mail avec tes identifiants et la première étape du programme.',
     oPasso: 'Prochaine étape&nbsp;:', oPasso2: 'Vérifie ta boîte de réception (et les spams). L\'e-mail contient le lien d\'accès et la première leçon pour commencer dès aujourd\'hui.',
   },
+  // 14/12 JAPÃO (Yui): 3.900 ienes = 40% de 9.800. Preço com imposto escrito (税込) e link pra 特定商取引法.
+  ja: {
+    lang: 'ja', funnel: 'ingles-ja', arq: 'ja-mukigen.html', arqObr: 'ja-arigatou.html', moeda: '円', simbolo: '¥', nome: 'ユイ', cargo: 'Fluency Route 講師', legal: true,
+    title: 'ご購入ありがとうございます · コア英語力へのルート', anual: '9,800円', vit: '3,900', colA: '52px',
+    faixa: 'ご購入が完了しました。<b>このページはまだ閉じないでください。</b>',
+    h1: 'おめでとうございます！コア英語力へのルート、スタートです。',
+    lead: 'アプリはもうご利用いただけます。ログイン情報はメールでお送りしました。その前に、<span class="mk">今このページだけのご案内が1つあります。</span>',
+    fatos: ['今のプランは1年間で、期限があります。', 'フレンズは第1話だけで<span class="mk">277シーン</span>。そのあとも、3つのドラマで69話が続きます。', 'そして毎日は忙しいものです。仕事、子育て、旅行。'],
+    kick: 'だから、今日始めた方だけに',
+    h2a: '期限を気にせず続けたいなら、<br><span class="pv">アクセスを無期限に。</span>',
+    p1: 'お支払いは<span class="mk">一回だけ</span>。アプリをずっと使えます。更新も、期限も、残り日数のカウントもありません。',
+    p2: 'これからアプリに加わる新しいドラマも新しいエピソードも、追加料金なしでご覧いただけます。',
+    sempre: [['忙しくて、1週間トレーニングできなかった？', 'アプリは待っています。'], ['仕事で3か月お休みした？', '止めたところから、すぐ再開。'], ['旅行の前に復習したい？', 'アプリはいつでもそこに。'], ['5年後は？', '今より多くのドラマと一緒に。']],
+    h2b: 'これからの3年間で<br><span class="pv">比べてみてください。</span>',
+    sem: '1年プランを毎年買い直す場合', com: '無期限アクセスの場合', anos: ['1年目', '2年目', '3年目'], hoje: '今日',
+    grande: '1年分の半分以下。<span class="mk">しかも、これっきり。</span>',
+    recibo: ['無期限アクセスを追加したプラン', ['商品', 'コア英語力へのルート'], ['新しいドラマ', '追加料金なし'], ['使いたいとき', 'いつでも'], ['アクセスの期限', 'なし']],
+    tag: 'このページだけ', kbh: 'コア英語力へのルート <span class="kb-pill">無期限</span>', kbsub: '使いたいときに、いつでもアプリを',
+    de: '<s>毎年 9,800円</s> ではなく', paga: '一回だけ', vista: '税込 · 一回払い · 自動更新なし',
+    lista: ['アプリの全機能を、期限なしで', 'お休みしても、止めたところから再開', '新しいドラマもエピソードも追加料金なし', '更新の手続きも、更新料もなし'],
+    seguro: '安全なお支払い', garantia: '30日間返金保証',
+    urgT: 'このご案内は、今だけです。',
+    urg1: '無期限アクセスは、<b>ほかでは販売していません</b>。サイトにも、アプリの中にもありません。ご購入直後のこのページで、一度だけご案内しています。',
+    urg2: '<span class="mkr">このページを閉じると、ご案内は終了します。</span>',
+    urgBtn: '無期限アクセスを追加する',
+    obrigado: '信頼してくださって、ありがとうございます。一緒に始めましょう。',
+    ps: '<b>追伸</b> 緑のボタンを押すだけで、先ほどのご購入と同じメールアドレスに無期限アクセスが追加されます。追加しなくても大丈夫です。1年間のアクセスは、もうご利用いただけます。',
+    rodape: 'Fluency Route · コア英語力へのルート',
+    oTitle: 'ご購入ありがとうございます · コア英語力へのルート', oKick: 'ご購入完了', oH1: 'ルートへようこそ！',
+    oP: 'お手続きが完了しました。数分以内に、ログイン情報と最初のステップをメールでお送りします。',
+    oPasso: '次のステップ', oPasso2: '受信トレイをご確認ください（迷惑メールフォルダもあわせてご確認ください）。メールのボタンからアプリを開けば、今日から最初のレッスンを始められます。',
+  },
 }
+
+// japonês não tem espaço: BudouX marca onde a linha pode quebrar (<wbr>) e o CSS proíbe quebrar no resto
+let parserJa
+function quebraJa(html) {
+  if (!parserJa) parserJa = require(process.env.BUDOUX || path.join(raiz, '../vsl-europa/jp/node_modules/budoux')).loadDefaultJapaneseParser()
+  const partes = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title>[\s\S]*?<\/title>|<svg[\s\S]*?<\/svg>|<!--[\s\S]*?-->|<[^>]+>)/)
+  return partes.map((p, i) => (i % 2 || !/[\u3040-\u30ff\u4e00-\u9fff]/.test(p) ? p : parserJa.parse(p).join('<wbr>'))).join('')
+}
+const CSS_JA = `
+  body,.up,.g,.up .kb-tag{font-family:'Inter','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif!important}
+  .up,.g{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+  .up h1{font-size:clamp(27px,7vw,40px);line-height:1.28;letter-spacing:0}
+  .up h2{font-size:clamp(24px,6.2vw,33px);line-height:1.35;letter-spacing:0}
+  .up h2 .pv{line-height:1.5}
+  .up .lead{line-height:1.7}.up p{line-height:1.8}.up .fatos p{line-height:1.6}.up .grande{line-height:1.5;letter-spacing:0}
+  .up .kick{letter-spacing:.04em}.up .urg-t{line-height:1.4!important;letter-spacing:0}
+  .up .kb-vista{margin-top:14px}
+  .up .rodape a{color:inherit}.g h1{letter-spacing:0;line-height:1.35}`
 
 // pixel EUROPA (PageView dual: navegador + CAPI /api/track-eu, mesmo eventID) + evento no painel (funnel_events)
 function rastreio(t, page) {
@@ -103,7 +154,7 @@ function upsell(t) {
   <p class="kb-h">${t.kbh}</p>
   <p class="kb-sub"><span>${t.kbsub}</span></p>
   <p class="kb-de">${t.de}</p>
-  <div class="kb-preco"><span class="x"><span>${t.paga}</span><span class="rs">€</span></span><span class="v">${t.vit}</span></div>
+  <div class="kb-preco"><span class="x"><span>${t.paga}</span><span class="rs">${t.simbolo || '€'}</span></span><span class="v">${t.vit}</span></div>
   <p class="kb-vista">${t.vista}</p>
   <div id="hotmart-sales-funnel" class="hm-widget"></div>
   <ul class="kb-lista">
@@ -134,9 +185,9 @@ ${t.anos.map((a) => `      <div class="ano"><span class="a">${a}</span><span cla
     </div>
     <div class="bloco">
       <p class="tit">${t.com}</p>
-      <div class="ano"><span class="a">${t.hoje}</span><span class="b v">${t.vit} €</span></div>
-      <div class="ano"><span class="a">${t.anos[1]}</span><span class="b z">0 €</span></div>
-      <div class="ano"><span class="a">${t.anos[2]}</span><span class="b z">0 €</span></div>
+      <div class="ano"><span class="a">${t.hoje}</span><span class="b v">${t.vit}${t.moeda || ' €'}</span></div>
+      <div class="ano"><span class="a">${t.anos[1]}</span><span class="b z">0${t.moeda || ' €'}</span></div>
+      <div class="ano"><span class="a">${t.anos[2]}</span><span class="b z">0${t.moeda || ' €'}</span></div>
     </div>
   </div>
   <p class="grande">${t.grande}</p>
@@ -153,13 +204,13 @@ ${t.recibo.slice(1).map(([a, b], i) => `    <div class="lin${i === 3 ? ' fim' : 
   </div>
   <div class="assin">
     <p>${t.obrigado}</p>
-    <p class="nome">Manuela</p>
-    <p class="cargo">Fluency Route</p>
+    <p class="nome">${t.nome || 'Manuela'}</p>
+    <p class="cargo">${t.cargo || 'Fluency Route'}</p>
   </div>
   <div class="ps">
     <p>${t.ps}</p>
   </div>
-  <p class="rodape">${t.rodape}</p>
+  <p class="rodape">${t.rodape}${t.legal ? '<br><a href="/ja/tokushoho" target="_blank" rel="noopener">特定商取引法に基づく表記</a>' : ''}</p>
 </main>`
   return `<!DOCTYPE html>
 <html lang="${t.lang}">
@@ -175,7 +226,7 @@ ${t.recibo.slice(1).map(([a, b], i) => `    <div class="lin${i === 3 ? ' fim' : 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>${styles}
   .up .conta .ano .a{flex:0 0 ${t.colA}}
-  html,body{margin:0}
+  html,body{margin:0}${t.lang === 'ja' ? CSS_JA : ''}
 </style>
 </head>
 <body>
@@ -212,7 +263,7 @@ function obrigado(t) {
   .g .p{font-size:16px;line-height:1.65;color:rgba(255,255,255,.72);margin:0 0 28px}
   .g .box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px 24px;text-align:left;font-size:14px;color:rgba(255,255,255,.7);line-height:1.6}
   .g .box b{display:block;color:#fff;margin:0 0 8px}
-  .g .rod{margin-top:48px;font-size:11px;color:rgba(255,255,255,.3);letter-spacing:2px;text-transform:uppercase}
+  .g .rod{margin-top:48px;font-size:11px;color:rgba(255,255,255,.3);letter-spacing:2px;text-transform:uppercase}${t.lang === 'ja' ? CSS_JA : ''}
 </style>
 </head>
 <body>
@@ -231,7 +282,7 @@ ${rastreio(t, 'obrigado')}
 }
 
 for (const t of Object.values(L)) {
-  fs.writeFileSync(path.join(raiz, 'public', t.arq), upsell(t))
-  fs.writeFileSync(path.join(raiz, 'public', t.arqObr), obrigado(t))
+  fs.writeFileSync(path.join(raiz, 'public', t.arq), t.lang === 'ja' ? quebraJa(upsell(t)) : upsell(t))
+  fs.writeFileSync(path.join(raiz, 'public', t.arqObr), t.lang === 'ja' ? quebraJa(obrigado(t)) : obrigado(t))
   console.log('ok', t.arq, t.arqObr)
 }
