@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* 15/12/2026: app NOVO da Trick (UX do Friends) em spanishtrick.vercel.app. Este arquivo fica como app clássico pros BÔNUS (?modo=) e rede de segurança (?old=1). */
+(function(){try{var q=new URLSearchParams(location.search);if(q.get("modo")||q.get("old")==="1"){sessionStorage.setItem("classico","1");return;}
+if(sessionStorage.getItem("classico")==="1")return;
+var N="https://spanishtrick.vercel.app/manu",k=q.get("k");
+document.documentElement.style.visibility="hidden";setTimeout(function(){document.documentElement.style.visibility="";},6000);
+if(k){location.replace(N+"?k="+encodeURIComponent(k));return;}
+var s=null;try{s=JSON.parse(localStorage.getItem("esf4_sess")||"null");}catch(e){}
+if(!s||!s.refresh_token){location.replace(N);return;}
+var A="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBldHJ0ZXdpc21ocHppZGNtbXdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MDg3NDYsImV4cCI6MjA4OTM4NDc0Nn0.CTGC11dPKawf3tFWrEu9jXgxn2oPmPMXQS9bFcN4o10";
+fetch("https://petrtewismhpzidcmmwb.supabase.co/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:A,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh_token})})
+.then(function(r){return r.json();}).then(function(j){if(j&&j.access_token){s.access_token=j.access_token;s.refresh_token=j.refresh_token;try{localStorage.setItem("esf4_sess",JSON.stringify(s));}catch(e){}location.replace(N+"#at="+encodeURIComponent(j.access_token));}else location.replace(N);})
+.catch(function(){location.replace(N);});}catch(e){}})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Essential Spanish · Training Studio</title>
@@ -1507,6 +1520,9 @@ $("syncGo").onclick=()=>syncSubmit();
 $("syncNow").onclick=async()=>{ syncMsg("Syncing…"); const ok=await syncPush(); syncMsg(ok?"Saved.":"Could not reach the server.",ok?"ok":"err"); };
 $("syncOut").onclick=()=>{ sessSave(null); syncRender(); syncMsg("Signed out of this device. Your progress stays here.","ok"); };
 syncFromLink().then(usou=>{ if(!usou&&SESS){ syncAfterLogin().then(how=>{ if(how==="pulled")renderHome(); }).catch(()=>{}); } });
+/* 15/12: bônus do app novo da Trick abrem aqui já no treino (?modo=foundations|conversation|immersion|loja) */
+try{ if(new URL(location.href).searchParams.get("modo")&&!ST.onboarded){ ST.onboarded=true; save(); } }catch(e){}
+setTimeout(()=>{ try{ const m=new URL(location.href).searchParams.get("modo"); if(!m)return; if(m==="loja"){ lojaOpen(); return; } if(MODES.some(x=>x.key===m)) openMode(m); }catch(e){} },300);
 
 $("theme").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme");const dark=cur?cur==="dark":true;const nx=dark?"light":"dark";document.documentElement.setAttribute("data-theme",nx);try{localStorage.setItem("esf4_theme",nx);}catch(e){}};
 $("lvlChip").onclick=()=>{ST.level=beginner()?"intermediate":"beginner";save();renderHome();};
