@@ -29,6 +29,7 @@ const TARGETS: { key: string; label: string; base?: string; url?: string; marca?
   { key: "pg-friends", label: "Página /friends", url: "https://fluencyroute.com.br/friends", marca: "vsl-ingles-friends" },
   { key: "pg-es", label: "Página /es/friends", url: "https://fluencyroute.com.br/es/friends", marca: "vsl-friends-latam" },
   { key: "pg-ja", label: "Página /ja/friends", url: "https://fluencyroute.com.br/ja/friends", marca: "vsl-ja-cf" },
+  { key: "pg-tr", label: "Página /tr/friends", url: "https://fluencyroute.com.br/tr/friends", marca: "vsl-tr-cf" },
   { key: "app", label: "Aplicativo dos alunos", url: "https://ruta-fluency-es.vercel.app/manu", marca: "<" },
   { key: "vps", label: "Servidor da Hostinger (VidroZap, Sofy, Sílaba, Tabuada)", base: "https://media.srv1198551.hstgr.cloud/vsl-ingles-fk1" },
 ];

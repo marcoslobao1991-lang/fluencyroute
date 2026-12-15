@@ -89,6 +89,7 @@ const nextConfig: NextConfig = {
         // 14/12 (Marcos): VSL Friends no JAPÃO (Yui, 9.800 ienes). Gerada por scripts/gerar-vsl-friends-ja.js
         { source: '/ja/friends', destination: '/ja-friends.html' },
         { source: '/ja/tokushoho', destination: '/ja-tokushoho.html' },
+        { source: '/tr/friends', destination: '/tr-friends.html' },
         { source: '/ja/mukigen', destination: '/ja-mukigen.html' }, // 14/12 upsell vitalício Japão
         { source: '/ja/arigatou', destination: '/ja-arigatou.html' },
         // 01/12: /es/friends ABERTA (oferta sem espera, sem presell) pra remarketing do Google. scripts/gerar-vsl-friends-rmkt.js
