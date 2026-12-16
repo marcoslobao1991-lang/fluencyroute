@@ -255,7 +255,8 @@
 var PIXEL='1575894534373314'; /* pixel FLUENCY EUROPA (IT+FR+JA) */
 /* 16/12 TESTE DE 3 PREÇOS (Marcos: 'testar 3 preços de uma vez', produto idêntico): 1/3 cada, fixo por visitante; ?preco=19800 força. Cada preço tem a SUA VSL (a narradora fala o preço). */
 var PRECOS={'9800':{off:'lvovzc9c',vsl:'ja',txt:'9,800'},'19800':{off:'yroqooms',vsl:'p19800',txt:'19,800'},'29800':{off:'j704b713',vsl:'p29800',txt:'29,800'}};
-var PRECO_V=(function(){try{var q=qp().get('preco');if(q&&PRECOS[q]){localStorage.setItem('ja_preco',q);return q}var s=localStorage.getItem('ja_preco');if(s&&PRECOS[s])return s;var k=['9800','19800','29800'][Math.floor(Math.random()*3)];localStorage.setItem('ja_preco',k);return k}catch(e){return '9800'}})();
+var TESTE_PRECO=false; // 16/12 10h20 Marcos pausou o teste de 3 preços: todos no 9800 validado. true = volta o sorteio 1/3
+var PRECO_V=(function(){try{if(!TESTE_PRECO)return '9800';var q=qp().get('preco');if(q&&PRECOS[q]){localStorage.setItem('ja_preco',q);return q}var s=localStorage.getItem('ja_preco');if(s&&PRECOS[s])return s;var k=['9800','19800','29800'][Math.floor(Math.random()*3)];localStorage.setItem('ja_preco',k);return k}catch(e){return '9800'}})();
 var CHECKOUT='https://pay.hotmart.com/P108961608E?off='+PRECOS[PRECO_V].off+'&checkoutMode=10';
 var VALUE=+PRECO_V;try{window.__jaPrecoTxt=PRECOS[PRECO_V].txt}catch(e){}
 var CONTENT={content_name:'Fluency Route JA',currency:'JPY',value:VALUE,content_ids:['fluency-ja'],content_type:'product'};
