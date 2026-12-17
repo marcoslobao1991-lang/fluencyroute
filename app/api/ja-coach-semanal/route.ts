@@ -34,7 +34,8 @@ function porPalavra(recs: Rec[]) {
     if (k.length < 2 || typeof w.accuracy !== 'number') continue
     ;(m[k] ||= []).push(w.accuracy)
   }
-  return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, media(v) as number]))
+  // só palavra dita 2+ vezes: uma tentativa só é ruído (ex.: 'were' 7 pts numa frase)
+  return Object.fromEntries(Object.entries(m).filter(([, v]) => v.length >= 2).map(([k, v]) => [k, media(v) as number]))
 }
 
 function montar(p: { nome: string; link: string; recs: Rec[]; agora: number; data: any }) {
@@ -68,7 +69,8 @@ function montar(p: { nome: string; link: string; recs: Rec[]; agora: number; dat
     if (subiram.length) linha(`<b>上達した単語：</b>${subiram.map((k) => `<b>${esc(k)}</b>（${wA[k]}→${wE[k]}点）`).join('、')}。先週はつまずいていた音が、今週はしっかり言えています。`)
     if (fracas.length) linha(`<b>来週練習したい単語：</b>${fracas.map((k) => `<b>${esc(k)}</b>（${wE[k]}点）`).join('、')}。お手本をもう一度聞いて、この単語だけをゆっくり3回言ってみてください。文字ではなく、音をまねするのがコツです。`)
     if (!esta.length) linha('ミッション、よく続けていますね。今週は、アプリでシャドーイングを<b>1回だけ</b>録音してみてください。録音すると、来週のレポートで単語ごとの点数と、上達した単語をお伝えできます。')
-    if (mEsta != null && mAntes != null && mEsta <= mAntes) linha('スコアが横ばいの週は、耳が新しい音に慣れている途中です。続けていれば、ある日まとめて伸びます。')
+    if (mEsta != null && mAntes != null && mEsta < mAntes) linha('点数は週によって上下します。新しいシーンやむずかしいフレーズに挑戦した週は、下がることもあります。大切なのは、毎日続けることです。')
+    else if (mEsta != null && mAntes != null && mEsta === mAntes) linha('点数が同じ週は、耳が新しい音に慣れている途中です。続けていれば、ある日まとめて伸びます。')
   }
   linha('今週のチャレンジとミッションは、こちらから確認できます。')
   return `<div style="font-family:-apple-system,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',Meiryo,sans-serif;max-width:480px;margin:0 auto;padding:28px 22px;color:#1d1b18">
