@@ -31,7 +31,8 @@ function porPalavra(recs: Rec[]) {
   const m: Record<string, number[]> = {}
   for (const r of recs) for (const w of r.words || []) {
     const k = String(w.word || '').toLowerCase().replace(/[^a-z']/g, '')
-    if (k.length < 2 || typeof w.accuracy !== 'number') continue
+    // palavra pulada/sobrando não é pronúncia ruim (Azure: error Omission/Insertion, nota 0)
+    if (k.length < 2 || typeof w.accuracy !== 'number' || /omission|insertion/i.test(String((w as any).error || ''))) continue
     ;(m[k] ||= []).push(w.accuracy)
   }
   // só palavra dita 2+ vezes: uma tentativa só é ruído (ex.: 'were' 7 pts numa frase)
