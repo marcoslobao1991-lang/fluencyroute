@@ -46,6 +46,12 @@ fbq('init','1575894534373314');fbq('track','PageView',{},{eventID:eid});
 try{var body=JSON.stringify({event:'PageView',eventId:eid,fbc:ck('_fbc'),fbp:ck('_fbp'),external_id:ext});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/track-eu',new Blob([body],{type:'application/json'}))))fetch('/api/track-eu',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:body})}catch(e){}
 try{var sid=localStorage.getItem('fr_sid')||uuid();localStorage.setItem('fr_sid',sid);fetch('https://petrtewismhpzidcmmwb.supabase.co/rest/v1/funnel_events',{method:'POST',keepalive:true,headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBldHJ0ZXdpc21ocHppZGNtbXdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MDg3NDYsImV4cCI6MjA4OTM4NDc0Nn0.CTGC11dPKawf3tFWrEu9jXgxn2oPmPMXQS9bFcN4o10','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBldHJ0ZXdpc21ocHppZGNtbXdiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MDg3NDYsImV4cCI6MjA4OTM4NDc0Nn0.CTGC11dPKawf3tFWrEu9jXgxn2oPmPMXQS9bFcN4o10','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({funnel:'ingles-ja',page:'obrigado',event:'pageview',variant:'A',session_id:sid,utm_source:qp.get('utm_source'),utm_campaign:qp.get('utm_campaign'),utm_content:qp.get('utm_content'),path:(location.pathname+location.search).slice(0,500),referrer:document.referrer||null,user_agent:(navigator.userAgent||'').slice(0,500)})}).catch(function(){})}catch(e){}
 })();
+</script><script>
+(function(){try{var q=new URLSearchParams(location.search);var id=q.get('fsid')||q.get('transaction')||'';var k='gcompra:AW-16694165189/FmAbCKvpjM4dEMX9spg-:'+(id||'semid');
+var v=localStorage.getItem(k);if(v&&(id||Date.now()-(+v)<432e5))return;localStorage.setItem(k,String(Date.now()));
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-16694165189';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','AW-16694165189');
+gtag('event','conversion',{send_to:'AW-16694165189/FmAbCKvpjM4dEMX9spg-',value:9800,currency:'JPY',transaction_id:id});}catch(e){}})();
 </script>
 </body>
 </html>

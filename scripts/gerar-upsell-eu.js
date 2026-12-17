@@ -82,7 +82,7 @@ const L = {
   },
   // 14/12 JAPÃO (Yui): 3.900 ienes = 40% de 9.800. Preço com imposto escrito (税込) e link pra 特定商取引法.
   ja: {
-    lang: 'ja', funnel: 'ingles-ja', arq: 'ja-mukigen.html', arqObr: 'ja-arigatou.html', moeda: '円', simbolo: '¥', nome: 'ユイ', cargo: 'Fluency Route 講師', legal: true,
+    lang: 'ja', funnel: 'ingles-ja', arq: 'ja-mukigen.html', arqObr: 'ja-arigatou.html', gads: 'AW-16694165189/FmAbCKvpjM4dEMX9spg-', gadsValor: 9800, gadsMoeda: 'JPY', moeda: '円', simbolo: '¥', nome: 'ユイ', cargo: 'Fluency Route 講師', legal: true,
     title: 'ご購入ありがとうございます · コア英語力へのルート', anual: '9,800円', vit: '3,900', colA: '52px',
     faixa: 'ご購入が完了しました。<b>このページはまだ閉じないでください。</b>',
     h1: 'おめでとうございます！コア英語力へのルート、スタートです。',
@@ -144,6 +144,18 @@ fbq('init','${PIXEL}');fbq('track','PageView',{},{eventID:eid});
 try{var body=JSON.stringify({event:'PageView',eventId:eid,fbc:ck('_fbc'),fbp:ck('_fbp'),external_id:ext});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/track-eu',new Blob([body],{type:'application/json'}))))fetch('/api/track-eu',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:body})}catch(e){}
 try{var sid=localStorage.getItem('fr_sid')||uuid();localStorage.setItem('fr_sid',sid);fetch('${SUPA_URL}',{method:'POST',keepalive:true,headers:{'apikey':'${ANON}','Authorization':'Bearer ${ANON}','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({funnel:'${t.funnel}',page:'${page}',event:'pageview',variant:'A',session_id:sid,utm_source:qp.get('utm_source'),utm_campaign:qp.get('utm_campaign'),utm_content:qp.get('utm_content'),path:(location.pathname+location.search).slice(0,500),referrer:document.referrer||null,user_agent:(navigator.userAgent||'').slice(0,500)})}).catch(function(){})}catch(e){}
 })();
+</script>${t.gads ? gadsCompra(t) : ''}`
+}
+
+// 16/12 JAPÃO no YouTube Ads: conversão "Compra JAPÃO pagina" (7948416171). Dispara uma vez por compra na 1ª página
+// pós-checkout que abrir (mukigen ou arigatou); o fsid da Hotmart vira transaction_id e trava no localStorage (modelo GoogleCompra.tsx).
+function gadsCompra(t) {
+  return `<script>
+(function(){try{var q=new URLSearchParams(location.search);var id=q.get('fsid')||q.get('transaction')||'';var k='gcompra:${t.gads}:'+(id||'semid');
+var v=localStorage.getItem(k);if(v&&(id||Date.now()-(+v)<432e5))return;localStorage.setItem(k,String(Date.now()));
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-16694165189';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','AW-16694165189');
+gtag('event','conversion',{send_to:'${t.gads}',value:${t.gadsValor},currency:'${t.gadsMoeda}',transaction_id:id});}catch(e){}})();
 </script>`
 }
 
