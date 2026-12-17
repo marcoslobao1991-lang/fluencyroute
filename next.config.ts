@@ -92,6 +92,9 @@ const nextConfig: NextConfig = {
         { source: '/tr/friends', destination: '/tr-friends.html' },
         { source: '/ja/mukigen', destination: '/ja-mukigen.html' }, // 14/12 upsell vitalício Japão
         { source: '/ja/arigatou', destination: '/ja-arigatou.html' },
+        { source: '/ja/sokushu', destination: '/ja-sokushu.html' }, // 16/12 up2 Japão (速習コース)
+        { source: '/ja/sokushu-lite', destination: '/ja-sokushu-lite.html' }, // 16/12 downsell Japão
+        { source: '/ja/coach', destination: '/ja-coach.html' },
         // 01/12: /es/friends ABERTA (oferta sem espera, sem presell) pra remarketing do Google. scripts/gerar-vsl-friends-rmkt.js
         { source: '/es/friends-aberta', destination: '/es-friends-rmkt.html' },
         // 02/12: LINK DA BIO do Instagram da LATAM = /es/friends com o typebot em espanhol por cima (scripts/gerar-es-friends-quiz-bio.cjs), igual à /aberta do Brasil

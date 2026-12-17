@@ -1,0 +1,146 @@
+</style>
+</head>
+<body>
+<div class="w" id="w">
+  <p class="brand">FLUENCY <b>ROUTE</b> · <span id="marca">速習コース</span></p>
+  <div id="load" class="card"><p class="soft">プランを読み込んでいます…</p></div>
+  <div id="erro" class="card" hidden><h2>プランを開けませんでした</h2><p class="soft" id="erroTx">速習コースのメールにあるリンクから、もう一度開いてください。それでも開けない場合は、そのメールにご返信ください。こちらで対応します。</p></div>
+
+  <div id="onb" hidden>
+    <div class="card">
+      <span class="k" id="onbK">ステップ 1/3</span>
+      <h1 id="onbQ"></h1>
+      <div class="ops" id="onbOps"></div>
+    </div>
+  </div>
+
+  <div id="dash" hidden style="display:grid;gap:14px">
+    <div class="card">
+      <div class="row"><span class="k" id="fase"></span><span class="mut" id="streak"></span></div>
+      <div class="row"><span class="big" id="dia"></span><span class="soft">/ 90日</span></div>
+      <div class="bar"><i id="barra" style="width:0"></i></div>
+      <div class="wk" id="semana"></div>
+    </div>
+    <div class="card">
+      <span class="k">今日のミッション</span>
+      <h2 id="mTit"></h2>
+      <ul class="tasks" id="mTasks"></ul>
+      <a class="btn g" id="abreApp" href="https://ruta-fluency-es.vercel.app" target="_blank" rel="noopener">英語アプリを開く ▶</a>
+      <button class="btn s" id="feito" type="button">今日のミッション完了</button>
+      <p class="done" id="feitoOk" hidden>✓ 今日は完了です。また明日。</p>
+    </div>
+    <div class="card">
+      <span class="k" id="chK">今週のチャレンジ</span>
+      <h2 id="chTit"></h2>
+      <p class="soft" id="chTx"></p>
+    </div>
+    <div class="card" id="acCard">
+      <span class="k" id="acK">毎週の発音チェック</span>
+      <h2>5つのフレーズを声に出してください。AIが1語ずつ採点します。</h2>
+      <p class="mut">▶で聞いてから、🎙を押して読み上げてください。緑はOK、黄色はもう少し、赤は練習が必要です。</p>
+      <div id="frases" style="display:grid;gap:10px"></div>
+      <div id="acRes" hidden class="sent"><span class="k">今週のスコア</span><div class="big" id="acMedia"></div><p class="tip" id="acTip"></p></div>
+      <div id="trendBox" hidden><span class="k">週ごとの発音スコア</span><div class="trend" id="trend" style="margin-top:24px"></div></div>
+    </div>
+    <div class="card">
+      <span class="k">毎週のレポート</span>
+      <p class="soft">毎週月曜日、講師のユイから「発音レポート」がメールで届きます。その週のスコア、上達した単語、次に直したい単語をまとめてお送りします。</p>
+      <p class="mut">ご質問は、速習コースのメールにご返信ください。担当者が読んでお返事します。</p>
+    </div>
+  </div>
+</div>
+<script>
+/*PRON*/
+(function(){
+var $=function(i){return document.getElementById(i)};
+var q=new URLSearchParams(location.search),K=q.get('k')||'';
+try{if(K)localStorage.setItem('coach_ja_k',K);else K=localStorage.getItem('coach_ja_k')||''}catch(e){}
+var S={data:{}},salvaT=null;
+function salva(){clearTimeout(salvaT);salvaT=setTimeout(function(){fetch('/api/es-coach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:K,data:S.data})}).catch(function(){})},400)}
+
+// ── 90日プラン（日本, 16/12/2026）: LATAMの速習コースと同じ5つのフェーズ ──
+var FASES=[
+ {de:1,ate:21,nome:'フェーズ1 · 耳をきたえる',m:['アプリのシーンを1つ、字幕なしで3回続けて見ます。','英語字幕をつけて、もう一度見ます。聞き取れなかった単語に注目しましょう。','最後に字幕なしでもう一度。前より聞き取れた単語を数えてみましょう。']},
+ {de:22,ate:42,nome:'フェーズ2 · 口をきたえる',m:['シーンを1つ選んでシャドーイング。1行再生して止め、声に出してくり返します。','そのシーンの5行で、AI発音トレーニングをします。','シーン全体を止めずに言って、1回録音します。']},
+ {de:43,ate:63,nome:'フェーズ3 · 本物の会話',m:['アプリの会話レッスンを1つ。答えはすべて声に出します。','今日いちばん役に立った3つのフレーズを、自分の文で1回ずつ使います。','何かをしながら、自分の1日を英語で2分間、声に出して話します。']},
+ {de:64,ate:84,nome:'フェーズ4 · 英語漬け',m:['英語のエピソードを、英語字幕だけで10分続けて見ます。','3回止めて、今起きたことを英語で言います。','5分間、英語で考えます。まわりに見えるものを英語で説明しましょう。日本語はなしで。']},
+ {de:85,ate:90,nome:'フェーズ5 · 卒業',m:['最初に見たシーンを字幕なしでもう一度。今どれだけわかるか確かめましょう。','自分のことを英語で2分間話して、録音します。','今週の発音チェックをして、1週目と比べます。']}
+];
+var DESAFIOS=['今週は毎朝、鏡の前で「good morning」を、いい発音で言ってみましょう。','3日間、スマートフォンの言語を英語にしてみましょう。本当にやってみてください。','好きなシーンの最初のセリフを暗記して、1日10回言いましょう。','毎日、頭の中で英語でコーヒーを注文してみましょう。','シーンの同じ30秒を、ふつうの速さで言えるまでシャドーイングしましょう。','毎日、自分の1日について英語で3文書いて、声に出して読みましょう。','画面を見ずに音声だけでシーンを聞き、何が起きたか自分に説明しましょう。','自分あてに、英語で1分間の音声メッセージを送りましょう。','家の中を英語で説明しましょう。部屋ごとに、知っているものを全部。','英語の歌を1曲、サビを覚えるまで歌いましょう。','3分間、自分と英語で「会話」しましょう。質問して、自分で答えます。','エピソードのあらすじを、英語で2分以内に話しましょう。','英語で自己紹介する2分の動画を撮って、1日目と比べましょう。'];
+var FRASES=[
+ [['Good morning, how are you?','おはようございます。お元気ですか？'],['My name is Yui and I live in Tokyo.','私の名前はユイで、東京に住んでいます。'],['What do you want to do today?','今日は何をしたいですか？'],['Sorry, can you say that again?','すみません、もう一度言ってもらえますか？'],['I\'m learning English.','英語を勉強しています。']],
+ [['Where is the bathroom?','お手洗いはどこですか？'],['Can I get a coffee, please?','コーヒーをいただけますか？'],['How much is this?','これはいくらですか？'],['I\'m really hungry.','とてもお腹がすいています。'],['See you tomorrow.','また明日。']],
+ [['What happened last night?','昨日の夜、何があったの？'],['I have no idea.','まったくわかりません。'],['That\'s not what I meant.','そういう意味じゃないんです。'],['Let\'s see what happens.','どうなるか見てみましょう。'],['You\'re totally right.','本当にそのとおりです。']],
+ [['I\'m planning a trip to New York.','ニューヨーク旅行を計画しています。'],['Can I ask you a question?','ひとつ質問してもいいですか？'],['I love this city.','この街が大好きです。'],['It\'s really hot today.','今日はとても暑いですね。'],['What do you do for a living?','お仕事は何をされていますか？']],
+ [['Sorry I\'m late.','遅れてすみません。'],['What do you recommend?','おすすめは何ですか？'],['I\'m really tired.','とても疲れています。'],['We\'re almost done.','もうすぐ終わります。'],['Don\'t worry about it.','気にしないでください。']],
+ [['What\'s your favorite show?','好きなドラマは何ですか？'],['To be honest, I don\'t like it.','正直に言うと、好きじゃないです。'],['I need to think about it.','少し考えさせてください。'],['That\'s a great idea!','いいアイデアですね！'],['Tomorrow I\'ll start again.','明日またはじめます。']],
+ [['Could you speak more slowly?','もう少しゆっくり話してもらえますか？'],['I agree with you.','あなたに賛成です。'],['It depends on what you want.','あなたが何をしたいかによります。'],['Sounds perfect to me.','私にはぴったりです。'],['Why don\'t we go together?','一緒に行きませんか？']],
+ [['Yesterday I went to the supermarket.','昨日、スーパーに行きました。'],['I had never seen anything like that.','あんなものは見たことがありませんでした。'],['If I had time, I would go.','時間があれば行くんですが。'],['I hope it rains tomorrow.','明日、雨が降るといいな。'],['What I mean is yes.','つまり、答えはイエスです。']],
+ [['I\'d like to book a table for two.','2名で予約したいのですが。'],['How long have you been here?','ここに来てどのくらいですか？'],['I still haven\'t decided.','まだ決めていません。'],['It was nice meeting you.','お会いできてよかったです。'],['Take care.','お元気で。']],
+ [['What would you do in my shoes?','私の立場だったら、どうしますか？'],['I\'ve always wanted to learn English.','ずっと英語を学びたいと思っていました。'],['I totally forgot.','すっかり忘れていました。'],['It\'s not as hard as it looks.','見た目ほど難しくありません。'],['Let\'s talk about something else.','別の話をしましょう。']],
+ [['I was about to call you.','ちょうど電話しようと思っていました。'],['I realized it too late.','気づいたときには遅すぎました。'],['Do you remember that day?','あの日のことを覚えていますか？'],['I can\'t believe it.','信じられない。'],['In the end, everything worked out.','結局、すべてうまくいきました。']],
+ [['I understand more every day.','毎日、わかることが増えています。'],['I don\'t need subtitles anymore.','もう字幕はいりません。'],['I speak a little faster now.','前より少し速く話せます。'],['I feel much more confident.','ずっと自信がつきました。'],['I want to keep practicing.','これからも練習を続けたいです。']],
+ [['Ninety days ago I understood nothing.','90日前は、何もわかりませんでした。'],['Now I can watch shows in English.','今は英語でドラマが見られます。'],['I did it, step by step.','一歩ずつ、やりとげました。'],['The secret was practicing every day.','秘訣は、毎日練習することでした。'],['This is just the beginning.','これはまだ始まりです。']]
+];
+var ONB=[
+ {k:'nivel',q:'今の英語力はどのくらいですか？',o:[['zero','ほぼゼロから始めます'],['basico','単語は少しわかるけれど、会話にはついていけない'],['medio','少しはわかるけれど、話す場面で固まってしまう']]},
+ {k:'min',q:'1日にどのくらい時間を使えますか？',o:[['10','10分'],['20','20分'],['30','30分以上']]},
+ {k:'meta',q:'英語を何のために使いたいですか？',o:[['trabalho','仕事'],['viagem','旅行'],['series','字幕なしでドラマを見る'],['familia','家族や友人']]}
+];
+function dia0(){var s=S.data.inicio?new Date(S.data.inicio+'T12:00:00'):new Date();var d=Math.floor((Date.now()-s.getTime())/864e5)+1;return Math.max(1,Math.min(90,d))}
+function hojeISO(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fase(d){for(var i=0;i<FASES.length;i++)if(d>=FASES[i].de&&d<=FASES[i].ate)return FASES[i];return FASES[0]}
+function onb(i){$('load').hidden=true;$('onb').hidden=false;var o=ONB[i];$('onbK').textContent='ステップ '+(i+1)+'/3';$('onbQ').textContent=o.q;
+  $('onbOps').innerHTML=o.o.map(function(x){return '<button class="op" type="button" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('');
+  [].forEach.call($('onbOps').children,function(b){b.onclick=function(){b.classList.add('on');S.data.onb=S.data.onb||{};S.data.onb[o.k]=b.getAttribute('data-v');setTimeout(function(){if(i<2)onb(i+1);else{S.data.inicio=hojeISO();S.data.feitos={};S.data.checks={};salva();painel()}},220)}})}
+function painel(){
+  $('load').hidden=true;$('onb').hidden=true;$('dash').hidden=false;
+  var d=dia0(),f=fase(d),sem=Math.min(13,Math.ceil(d/7)),min=+((S.data.onb||{}).min||10);
+  $('fase').textContent=f.nome;$('dia').textContent=d+'日目';$('barra').style.width=Math.round(d/90*100)+'%';
+  var feitos=S.data.feitos||{},seq=0;for(var x=d;x>=1;x--){if(feitos[x])seq++;else if(x<d)break}
+  $('streak').textContent=seq?('🔥 '+seq+'日連続'):'';
+  var ini=(sem-1)*7+1,h='';for(var y=ini;y<ini+7&&y<=90;y++)h+='<i class="'+(feitos[y]?'d ':'')+(y===d?'t':'')+'">'+y+'</i>';$('semana').innerHTML=h;
+  var n=min>=30?3:min>=20?2:1;$('mTit').textContent='今日は'+(n*10)+'分';
+  $('mTasks').innerHTML=f.m.slice(0,n).map(function(t,i){return '<li><b>'+(i+1)+'</b><span>'+t+'</span></li>'}).join('');
+  var fz=!!feitos[d];$('feito').hidden=fz;$('feitoOk').hidden=!fz;
+  $('feito').onclick=function(){S.data.feitos=S.data.feitos||{};S.data.feitos[d]=hojeISO();salva();painel()};
+  $('chK').textContent='第'+sem+'週のチャレンジ';$('chTit').textContent=DESAFIOS[sem-1];$('chTx').textContent='今週は毎日やってみてください。小さくて少し照れくさいことですが、効果があります。頭の中の英語が、口から出るようになります。';
+  // ライト版（ダウンセル）には毎週の発音チェックとレポートはありません
+  var lite=S.plano==='lite';$('acCard').hidden=lite;$('marca').textContent=lite?'速習コース ライト':'速習コース';
+  if(!lite){$('acK').textContent='毎週の発音チェック · 第'+sem+'週';accent(sem)}
+}
+var VOZ=null;function fala(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;var vs=speechSynthesis.getVoices();VOZ=VOZ||vs.filter(function(v){return /en[-_]US/i.test(v.lang)})[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0];if(VOZ)u.voice=VOZ;speechSynthesis.speak(u)}catch(e){}}
+function accent(sem){
+  var L=FRASES[sem-1],ck=(S.data.checks=S.data.checks||{}),cur=ck[sem]=ck[sem]||{s:{}};
+  $('frases').innerHTML=L.map(function(p,i){var r=cur.s[i];return '<div class="sent"><div class="es">'+p[0]+'</div><div class="en">'+p[1]+'</div><div class="acts"><button class="play" type="button" data-i="'+i+'">▶ 聞く</button><button class="rec" type="button" data-i="'+i+'">🎙 言ってみる</button></div><div class="res" id="r'+i+'">'+(r?resHtml(r):'')+'</div></div>'}).join('');
+  [].forEach.call($('frases').querySelectorAll('.play'),function(b){b.onclick=function(){fala(L[+b.getAttribute('data-i')][0])}});
+  [].forEach.call($('frases').querySelectorAll('.rec'),function(b){b.onclick=async function(){
+    var i=+b.getAttribute('data-i');if(b.classList.contains('on')){pronStop();return}
+    b.classList.add('on');b.textContent='■ 止める';$('r'+i).innerHTML='<span class="mut">聞いています…フレーズを声に出して読んでください。</span>';
+    var wav=await pronRecord(9000);b.classList.remove('on');b.textContent='🎙 もう一度言う';
+    if(wav==='denied'){$('r'+i).innerHTML='<span class="mut">ブラウザでマイクを許可して、もう一度お試しください。</span>';return}
+    if(!wav){$('r'+i).innerHTML='<span class="mut">声が聞き取れませんでした。もう少し大きな声でどうぞ。</span>';return}
+    $('r'+i).innerHTML='<span class="mut">採点しています…</span>';
+    var r=await pronAssess(wav,L[i][0],'en-US');
+    if(!r||r.silence){$('r'+i).innerHTML='<span class="mut">採点できませんでした。静かな場所でもう一度お試しください。</span>';return}
+    cur.s[i]={sc:r.score,w:r.words.map(function(w){return [w.word,w.acc]})};salva();$('r'+i).innerHTML=resHtml(cur.s[i]);media(sem)}});
+  media(sem);
+}
+function resHtml(r){return '<span class="sc">'+r.sc+'</span>'+r.w.map(function(w){return '<span class="wd '+(w[1]>=80?'g':w[1]>=60?'m':'b')+'">'+w[0]+'</span>'}).join('')}
+function media(sem){
+  var ck=S.data.checks||{},cur=ck[sem]||{s:{}},v=Object.keys(cur.s).map(function(k){return cur.s[k].sc});
+  if(v.length){var m=Math.round(v.reduce(function(a,b){return a+b},0)/v.length);cur.m=m;$('acRes').hidden=false;$('acMedia').textContent=m+'/100';
+    var ruins=[];Object.keys(cur.s).forEach(function(k){cur.s[k].w.forEach(function(w){if(w[1]<60&&ruins.indexOf(w[0])<0)ruins.push(w[0])})});
+    $('acTip').textContent=ruins.length?('練習したい単語：'+ruins.slice(0,5).join(', ')+'。フレーズをもう一度聞いて、その単語をゆっくり言ってみましょう。英語は、つづりどおりに読まないことが多く、語尾も弱くなります。文字ではなく、音をまねしてください。'):(v.length<5?'あと'+(5-v.length)+'フレーズで今週は完了です。':'今週はすべてクリアです。来週は少しレベルが上がります。')}
+  var sems=Object.keys(ck).map(Number).filter(function(s){return ck[s].m}).sort(function(a,b){return a-b});
+  if(sems.length){$('trendBox').hidden=false;$('trend').innerHTML=sems.map(function(s){return '<div style="height:100%"><i style="height:'+ck[s].m+'%"></i><span>'+ck[s].m+'</span></div>'}).join('')}
+}
+if(!K){$('load').hidden=true;$('erro').hidden=false}
+else fetch('/api/es-coach?k='+encodeURIComponent(K),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  if(!j.ok){$('load').hidden=true;$('erro').hidden=false;if(j.error==='not_coach')$('erroTx').textContent='このリンクでは、まだ速習コースが有効になっていません。ご購入時のメールにご返信いただければ、こちらで有効にします。';return}
+  S.data=j.data||{};S.plano=j.plano||'fast';if(!S.data.inicio)onb(0);else painel();
+}).catch(function(){$('load').hidden=true;$('erro').hidden=false});
+})();
+</script>
+</body>
+</html>

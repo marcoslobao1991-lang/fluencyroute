@@ -111,6 +111,55 @@ const L = {
     oTitle: 'ご購入ありがとうございます · コア英語力へのルート', oKick: 'ご購入完了', oH1: 'ルートへようこそ！',
     oP: 'お手続きが完了しました。数分以内に、ログイン情報と最初のステップをメールでお送りします。',
     oPasso: '次のステップ', oPasso2: '受信トレイをご確認ください（迷惑メールフォルダもあわせてご確認ください）。メールのボタンからアプリを開けば、今日から最初のレッスンを始められます。',
+    // 16/12 up2 (速習コース) e downsell (ライト). Ordem no funil da Hotmart: mukigen → sokushu → (recusa) sokushu-lite → arigatou.
+    up2: [
+      {
+        arq: 'ja-sokushu.html', page: 'upsell2', title: '速習コースのご案内 · コア英語力へのルート', preco: '19,800',
+        faixa: 'もう1つだけ、ご案内があります。<b>このページはまだ閉じないでください。</b>',
+        h1: 'アプリは「方法」です。<br>続けられるかどうかは、<br>これからの90日で決まります。',
+        lead: '英語の勉強をやめてしまう人の多くは、方法でつまずくのではありません。<span class="mk">ひとりで続けること</span>でつまずきます。',
+        fatos: ['何をすればいいかわからない日がある。', '忙しい週が続いて、いつの間にか開かなくなる。', '上達しているのか、自分ではわからない。'],
+        kick: 'だから、今日始めた方だけに',
+        h2a: '90日間、毎日やることが決まっている<br><span class="pv">「速習コース」</span>',
+        p1: 'アプリはそのままに、毎日のプランと毎週のふり返りを加えます。今日から使えるのは、この4つです。',
+        itens: [
+          ['90日プラン', '最初に3つの質問に答えると、あなたのレベルと使える時間（10分・20分・30分）に合わせて、毎日のミッションが決まります。耳 → 口 → 会話 → 英語漬け → 卒業の5つのフェーズで進みます。'],
+          ['週替わりチャレンジ', '13週間、毎週ひとつ。小さくて少し照れくさいことですが、頭の中の英語を口から出す練習になります。'],
+          ['毎週の発音チェック', '毎週5つのフレーズを声に出すと、AIが1語ずつ採点します。週ごとのスコアがグラフで残ります。'],
+          ['毎週の発音レポート', '毎週月曜日、講師のユイからメールが届きます。その週の録音回数と平均スコア、上達した単語、次に練習したい単語を、あなたの実際の録音からまとめます。'],
+        ],
+        h2b: '毎日はこう進みます',
+        dia: ['プランを開くと、<span class="mk">今日のミッション</span>が表示されます。アプリでミッションをこなして、「完了」を押すだけ。連続日数も記録されます。', '週に一度、発音チェック。そして月曜日にレポートが届き、次の1週間で何を直せばいいかがわかります。'],
+        tag: 'このページだけ', kbh: '速習コース <span class="kb-pill">90日</span>', kbsub: '毎日のプランと、毎週のふり返り',
+        lista: ['あなた専用の90日プラン（毎日のミッション）', '週替わりチャレンジ（13週）', 'AIによる毎週の発音チェック', 'ユイからの毎週の発音レポート（メール）'],
+        urgT: 'このご案内は、今だけです。', urg1: '速習コースは、<b>ほかでは販売していません</b>。ご購入直後のこのページで、一度だけご案内しています。<span class="mkr">このページを閉じると、ご案内は終了します。</span>',
+        urgBtn: '速習コースを追加する',
+        obrigado: '90日後、字幕なしのシーンを見て「わかる」と感じていただけるように。一緒に進みましょう。',
+        ps: '<b>追伸</b> ボタンを押すだけで、先ほどと同じメールアドレスに速習コースが追加され、プランへのリンクがメールで届きます。追加しなくても大丈夫です。アプリは、もうご利用いただけます。',
+      },
+      {
+        arq: 'ja-sokushu-lite.html', page: 'downsell', title: '速習コース ライトのご案内 · コア英語力へのルート', preco: '9,800',
+        faixa: '最後のご案内です。<b>このページはまだ閉じないでください。</b>',
+        h1: 'わかりました。<br>では、もっとシンプルな形で。',
+        lead: '発音チェックやレポートはなくてもいい。でも、<span class="mk">毎日何をやるかは決めておきたい。</span>そんな方のための「ライト」です。',
+        fatos: ['毎日のミッションは、速習コースと同じ90日プラン。', '週替わりチャレンジも同じ13週。', '毎週の発音チェックとユイのレポートは含まれません。'],
+        kick: '半分の価格で',
+        h2a: '毎日やることが決まっている<br><span class="pv">「速習コース ライト」</span>',
+        p1: '今日から使えるのは、この2つです。',
+        itens: [
+          ['90日プラン', '3つの質問に答えると、あなたのレベルと時間に合わせて毎日のミッションが決まります。5つのフェーズで、耳から英語漬けまで進みます。'],
+          ['週替わりチャレンジ', '13週間、毎週ひとつ。頭の中の英語を口から出すための、小さな習慣です。'],
+        ],
+        h2b: '毎日はこう進みます',
+        dia: ['プランを開くと、今日のミッションが表示されます。アプリでこなして、「完了」を押すだけ。連続日数も記録されます。'],
+        tag: 'このページだけ', kbh: '速習コース <span class="kb-pill">ライト</span>', kbsub: '毎日のプランだけを、シンプルに',
+        lista: ['あなた専用の90日プラン（毎日のミッション）', '週替わりチャレンジ（13週）'],
+        urgT: 'これが最後のご案内です。', urg1: 'ライトも、<b>ほかでは販売していません</b>。<span class="mkr">このページを閉じると、ご案内は終了します。</span>',
+        urgBtn: 'ライトを追加する',
+        obrigado: 'どちらを選んでも大丈夫です。アプリで、今日の1分から始めましょう。',
+        ps: '<b>追伸</b> ボタンを押すだけで、同じメールアドレスにライトが追加されます。追加しなくても、アプリはもうご利用いただけます。',
+      },
+    ],
   },
 }
 
@@ -257,6 +306,56 @@ ${rastreio(t, 'upsell')}
 `
 }
 
+// 16/12 JAPÃO up2 (速習コース ¥19.800) e downsell (ライト ¥9.800): mesma casca do upsell (estilos, widget de 1 clique
+// da Hotmart, rastreio), carta própria. Só promete o que a entrega tem: plano de 90 dias, desafio da semana,
+// 発音チェック semanal e relatório da Yui toda segunda (o Lite não tem os dois últimos). Entrega: ja-coach.html.
+function up2(t, o) {
+  const carta = `
+<div class="faixa">${o.faixa}</div>
+<main class="carta">
+  <h1>${o.h1}</h1>
+  <p class="lead">${o.lead}</p>
+  <div class="fatos">
+${o.fatos.map((x) => `    <p>${x}</p>`).join('\n')}
+  </div>
+  <span class="kick">${o.kick}</span>
+  <h2>${o.h2a}</h2>
+  <p>${o.p1}</p>
+  <div class="sempre">
+${o.itens.map(([q, r]) => `    <div class="q">${q}</div><div class="r">${ok}${r}</div>`).join('\n')}
+  </div>
+  <h2>${o.h2b}</h2>
+${o.dia.map((x) => `  <p>${x}</p>`).join('\n')}
+  <div class="kb-buy" id="oferta"><div class="kb-card">
+    <span class="kb-tag">${o.tag}</span>
+    <p class="kb-h">${o.kbh}</p>
+    <p class="kb-sub"><span>${o.kbsub}</span></p>
+    <div class="kb-preco"><span class="x"><span>${t.paga}</span><span class="rs">${t.simbolo}</span></span><span class="v" style="font-size:64px;white-space:nowrap">${o.preco}</span></div>
+    <p class="kb-vista">${t.vista}</p>
+    <div id="hotmart-sales-funnel" class="hm-widget"></div>
+    <ul class="kb-lista">
+${o.lista.map((x) => `      <li>${ok}${x}</li>`).join('\n')}
+    </ul>
+    <div class="kb-selos"><span><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>${t.seguro}</span><span><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>${t.garantia}</span></div>
+  </div></div>
+  <div class="urg">
+    <p class="urg-t">${o.urgT}</p>
+    <p>${o.urg1}</p>
+    <a class="urg-btn" href="#oferta">${o.urgBtn}</a>
+  </div>
+  <div class="assin">
+    <p>${o.obrigado}</p>
+    <p class="nome">${t.nome}</p>
+    <p class="cargo">${t.cargo}</p>
+  </div>
+  <div class="ps"><p>${o.ps}</p></div>
+  <p class="rodape">${t.rodape}<br><a href="/ja/tokushoho" target="_blank" rel="noopener">特定商取引法に基づく表記</a></p>
+</main>`
+  return upsell(t).replace(/<title>[^<]*<\/title>/, `<title>${o.title}</title>`)
+    .replace(/<div class="up">[\s\S]*?\n<\/div>\n<!-- widget/, `<div class="up">${carta}\n</div>\n<!-- widget`)
+    .replace(`funnel:'${t.funnel}',page:'upsell'`, `funnel:'${t.funnel}',page:'${o.page}'`)
+}
+
 function obrigado(t) {
   return `<!DOCTYPE html>
 <html lang="${t.lang}">
@@ -297,4 +396,5 @@ for (const t of Object.values(L)) {
   fs.writeFileSync(path.join(raiz, 'public', t.arq), t.lang === 'ja' ? quebraJa(upsell(t)) : upsell(t))
   fs.writeFileSync(path.join(raiz, 'public', t.arqObr), t.lang === 'ja' ? quebraJa(obrigado(t)) : obrigado(t))
   console.log('ok', t.arq, t.arqObr)
+  for (const o of t.up2 || []) { fs.writeFileSync(path.join(raiz, 'public', o.arq), quebraJa(up2(t, o))); console.log('ok', o.arq) }
 }
