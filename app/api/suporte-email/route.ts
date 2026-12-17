@@ -28,6 +28,31 @@ function assinaturaOk(body: string, h: Headers) {
   return sig.split(" ").some((s) => s.split(",")[1] === esperado);
 }
 
+// 17/12/2026: a IA às vezes volta vazia (8 e-mails sem resposta de 14 a 17/12). Tenta mais 2 modelos e guarda o erro.
+let ultimoErroIA = "";
+async function oa(init: RequestInit): Promise<Response> {
+  const body = JSON.parse(String(init.body || "{}"));
+  for (const model of [body.model, "gpt-4.1", "gpt-4o-mini"]) {
+    try {
+      const r = await fetch("https://api.openai.com/v1/chat/completions", { ...init, body: JSON.stringify({ ...body, model }) });
+      const j = await r.json().catch(() => ({}));
+      if (String(j?.choices?.[0]?.message?.content || "").trim()) return new Response(JSON.stringify(j));
+      ultimoErroIA = `${model}: http ${r.status} ${j?.error?.code || ""} ${String(j?.error?.message || "vazio").slice(0, 120)} fim=${j?.choices?.[0]?.finish_reason || ""}`;
+    } catch (e) { ultimoErroIA = `${model}: ${(e as Error).message}`; }
+  }
+  return new Response("{}");
+}
+// resposta-padrão quando a IA falha nas 3 tentativas (a pessoa nunca fica sem resposta; o caso vai pra revisar)
+const PADRAO: Record<Lang, string> = {
+  pt: "Recebemos sua mensagem. Uma pessoa da nossa equipe vai ler com atenção e te responder por aqui em até 24 horas.",
+  es: "Recibimos tu mensaje. Una persona de nuestro equipo lo va a leer con atención y te responde por aquí en menos de 24 horas.",
+  it: "Abbiamo ricevuto il tuo messaggio. Una persona del nostro team lo leggerà con attenzione e ti risponderà qui entro 24 ore.",
+  fr: "Nous avons bien reçu ton message. Une personne de notre équipe va le lire attentivement et te répondre ici sous 24 heures.",
+  en: "We got your message. A person from our team will read it carefully and reply here within 24 hours.",
+  ja: "メッセージを受け取りました。担当者が内容を確認し、24時間以内にこちらからご返信いたします。",
+  tr: "Mesajını aldık. Ekibimizden biri dikkatlice okuyup 24 saat içinde buradan yanıt verecek.",
+};
+
 function emailDe(s: string) {
   const m = (s || "").match(/<([^>]+)>/);
   return (m ? m[1] : s || "").trim().toLowerCase();
@@ -52,6 +77,26 @@ async function comprador(email: string) {
   );
   const j = r.ok ? await r.json() : [];
   return Array.isArray(j) && j.length ? (j as { product: string }[]).map((o) => o.product).join(", ") : null;
+}
+
+
+// 17/12/2026: a pessoa escreve de OUTRO e-mail mas manda o código da compra (HP...) ou o e-mail da compra no texto.
+// Antes recebia 6 vezes "mande o e-mail da compra" (cliente JP HP1148479722 desistiu). Código HP prova a compra:
+// a resposta com a senha vai pra quem escreveu. Só o e-mail (sem HP): a senha vai pro e-mail DA COMPRA, nunca pra outro.
+async function compradorNoTexto(t: string, de: string): Promise<{ email: string; porHP: boolean } | null> {
+  const hp = (t.match(/HP\s?\d{8,}/i) || [""])[0].replace(/\s/g, "").toUpperCase();
+  if (hp) {
+    const q = await fetch(`${SUPA}/rest/v1/subscriptions?select=user_id&pagarme_order_id=eq.${hp}&limit=1`, { headers: sb(), cache: "no-store" });
+    const j = q.ok ? await q.json() : [];
+    const uid = Array.isArray(j) && j[0]?.user_id;
+    if (uid) {
+      const u = await fetch(`${SUPA}/auth/v1/admin/users/${uid}`, { headers: sb(), cache: "no-store" }).then((x) => x.json()).catch(() => null);
+      if (u?.email) return { email: String(u.email).toLowerCase(), porHP: true };
+    }
+  }
+  const emails = [...new Set((t.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g) || []).map((e) => e.toLowerCase()))].filter((e) => e !== de && !/fluencyroute|hotmart|kiwify/.test(e)).slice(0, 3);
+  for (const e of emails) if ((await comprador(e)) || (await compradorHotmart(e))) return { email: e, porHP: false };
+  return null;
 }
 
 // 13/12/2026 HOTMART: quem compra pela Hotmart não está em orders. LATAM/IT/FR = subscriptions (transação HP…) com user_metadata.lang;
@@ -102,7 +147,7 @@ REGRAS:
 - Reembolso ou cancelamento: só fale disso se a pessoa pediu. Se pediu, não negue, não discuta, não peça para testar nada: diga que o pedido foi recebido e que uma pessoa da equipe vai cuidar dele e responder por aqui. Não prometa prazo nem que o dinheiro já voltou.
 - Nunca invente preço, prazo, bônus ou funcionalidade fora dos fatos.
 - Se não der pra entender o pedido, pergunte em uma frase o que ela precisa.`;
-  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+  const r = await oa({
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ model: "gpt-4.1-mini", temperature: 0.3, messages: [{ role: "system", content: sys }, { role: "user", content: `Assunto: ${assunto}\n\n${texto || "(e-mail vazio)"}` }] }),
@@ -115,7 +160,7 @@ REGRAS:
 // acompanhando a língua em que respondemos) e o tipo do pedido. Dúvida antes de comprar é venda: responde a pergunta, não pede e-mail de compra.
 type Tipo = "duvida_antes_de_comprar" | "acesso" | "reembolso" | "outro";
 async function classificar(texto: string, assunto: string, primeira: string): Promise<{ lang: Lang; tipo: Tipo }> {
-  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+  const r = await oa({
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -164,7 +209,7 @@ SITUAÇÃO:
 REGRAS:
 - NUNCA invente preço, prazo, bônus ou funcionalidade. Se a resposta não está nos fatos, diga que alguém da equipe vai confirmar por aqui.
 - NUNCA escreva senha, código ou link.`;
-  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+  const r = await oa({
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ model: "gpt-4.1", temperature: 0.3, messages: [{ role: "system", content: sys }, { role: "user", content: `Assunto: ${assunto}\n\n${texto || "(e-mail vazio)"}` }] }),
@@ -202,7 +247,7 @@ REGRAS:
 - Reembolso: não negue, não prometa, não discuta. Diga que o pedido dela continua aberto e é respeitado, e peça só que teste o app hoje (minuto 1 de Friends, uns 10 minutos). Se mesmo assim quiser, é só manter o pedido.
 - Nunca invente preço, prazo, bônus ou funcionalidade fora dos fatos.
 - Se não der pra entender o pedido, pergunte em uma frase o que ela precisa.`;
-  const r = await fetch("https://api.openai.com/v1/chat/completions", {
+  const r = await oa({
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ model: "gpt-4.1-mini", temperature: 0.4, messages: [{ role: "system", content: sys }, { role: "user", content: `Assunto: ${assunto}\n\n${texto || "(e-mail vazio)"}` }] }),
@@ -263,23 +308,27 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, revisar: "plataforma" });
   }
 
-  const prodKiwify = await comprador(de);
-  const hot = prodKiwify ? null : await compradorHotmart(de);
+  let quem = de, porHP = false;
+  if (!(await comprador(de)) && !(await compradorHotmart(de))) {
+    const achou = await compradorNoTexto(`${assunto}\n${texto}`, de);
+    if (achou) { quem = achou.email; porHP = achou.porHP; }
+  }
+  const destino = quem === de || porHP ? de : quem;
+  const prodKiwify = await comprador(quem);
+  const hot = prodKiwify ? null : await compradorHotmart(quem);
   const produto = prodKiwify || hot?.produto || null;
   const sem = produto ? null : await classificar(texto, assunto, await primeiraMensagem(de));
   const lang: Lang = hot?.lang || sem?.lang || "pt";
   const tx = T[lang];
   const querReembolso = hot ? PEDE_REEMBOLSO.test(texto) : sem?.tipo === "reembolso";
-  const resposta = hot ? await redigirHotmart(texto, assunto, hot, querReembolso) : sem ? await redigirSemCompra(texto, assunto, sem.lang, sem.tipo) : await redigir(texto, assunto, produto);
-  if (!resposta) {
-    await fetch(`${SUPA}/rest/v1/suporte_emails?id=eq.${linha.id}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ comprador: !!produto, produto, status: "revisar", nota: "IA sem resposta" }) });
-    return NextResponse.json({ ok: true, revisar: true });
-  }
-  const pass = hot ? (hot.senha && hot.ativo && !querReembolso ? await senhaNova(de) : null) : produto ? await senhaNova(de) : null;
+  let resposta = hot ? await redigirHotmart(texto, assunto, hot, querReembolso) : sem ? await redigirSemCompra(texto, assunto, sem.lang, sem.tipo) : await redigir(texto, assunto, produto);
+  const iaFalhou = !resposta;
+  if (iaFalhou) resposta = PADRAO[lang];
+  const pass = hot ? (hot.senha && hot.ativo && !querReembolso ? await senhaNova(quem) : null) : produto ? await senhaNova(quem) : null;
 
   const bloco = produto && !querReembolso && (!hot || hot.ativo)
     ? `<div style="background:#EFFBFA;border:1px solid #BFEDE9;border-radius:12px;padding:16px 18px;margin:16px 0">
-<p style="margin:0 0 6px"><b>${tx.correo}:</b> ${esc(de)}</p>
+<p style="margin:0 0 6px"><b>${tx.correo}:</b> ${esc(quem)}</p>
 ${pass ? `<p style="margin:0"><b>${tx.senha}:</b> <span style="font-family:monospace;font-size:17px;background:#fff;padding:2px 8px;border-radius:4px">${pass}</span></p>` : ""}
 </div>
 <p style="text-align:center;margin:20px 0"><a href="${hot ? hot.link : APP}" style="display:inline-block;background:#12B5AC;color:#fff;font-weight:700;padding:15px 28px;border-radius:10px;text-decoration:none">${tx.botao}</a></p>
@@ -298,7 +347,7 @@ ${bloco}
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json", "User-Agent": "fluencyroute-suporte" },
     body: JSON.stringify({
       from: FROM,
-      to: de,
+      to: destino,
       reply_to: "contato@acesso.fluencyroute.com.br",
       subject: /^re:/i.test(assunto) ? assunto : `Re: ${assunto || "Fluency Route"}`,
       html,
@@ -314,8 +363,8 @@ ${bloco}
       produto,
       resposta,
       respondido_em: env.ok ? new Date().toISOString() : null,
-      status: !env.ok || querReembolso ? "revisar" : produto || (sem && sem.tipo !== "acesso") ? "respondido" : "aguardando_email_compra",
-      nota: !env.ok ? `envio ${env.status}` : querReembolso ? (hot ? "pediu reembolso (Hotmart)" : "pediu reembolso, compra não encontrada") : sem?.tipo === "duvida_antes_de_comprar" ? `dúvida antes de comprar (${sem.lang})` : null,
+      status: !env.ok || querReembolso || iaFalhou ? "revisar" : produto || (sem && sem.tipo !== "acesso") ? "respondido" : "aguardando_email_compra",
+      nota: iaFalhou ? `IA sem resposta (padrão enviado): ${ultimoErroIA}`.slice(0, 300) : !env.ok ? `envio ${env.status}` : querReembolso ? (hot ? "pediu reembolso (Hotmart)" : "pediu reembolso, compra não encontrada") : sem?.tipo === "duvida_antes_de_comprar" ? `dúvida antes de comprar (${sem.lang})` : null,
     }),
   });
   return NextResponse.json({ ok: true });
