@@ -60,13 +60,14 @@ function montar(p: { nome: string; link: string; recs: Rec[]; agora: number; dat
   } else {
     linha(`${nome}今週もおつかれさまでした。あなたの1週間をまとめました。`)
     const stats: string[] = []
-    stats.push(`<b>${esta.length}</b>回 録音しました`)
+    if (esta.length) stats.push(`<b>${esta.length}</b>回 録音しました`)
     if (mEsta != null) stats.push(`平均スコア <b>${mEsta}</b>点` + (mAntes != null ? `（先週は${mAntes}点${mEsta > mAntes ? `、<span style="color:#0B8F5A">+${mEsta - mAntes}点</span>` : ''}）` : ''))
     if (feitos) stats.push(`ミッション <b>${feitos}</b>日 完了`)
     if (ultCheck != null) stats.push(`発音チェック <b>${ultCheck}</b>/100`)
     L.push(`<ul style="font-size:16px;line-height:1.9;margin:0 0 18px;padding-left:20px">${stats.map((s) => `<li>${s}</li>`).join('')}</ul>`)
     if (subiram.length) linha(`<b>上達した単語：</b>${subiram.map((k) => `<b>${esc(k)}</b>（${wA[k]}→${wE[k]}点）`).join('、')}。先週はつまずいていた音が、今週はしっかり言えています。`)
     if (fracas.length) linha(`<b>来週練習したい単語：</b>${fracas.map((k) => `<b>${esc(k)}</b>（${wE[k]}点）`).join('、')}。お手本をもう一度聞いて、この単語だけをゆっくり3回言ってみてください。文字ではなく、音をまねするのがコツです。`)
+    if (!esta.length) linha('ミッション、よく続けていますね。今週は、アプリでシャドーイングを<b>1回だけ</b>録音してみてください。録音すると、来週のレポートで単語ごとの点数と、上達した単語をお伝えできます。')
     if (mEsta != null && mAntes != null && mEsta <= mAntes) linha('スコアが横ばいの週は、耳が新しい音に慣れている途中です。続けていれば、ある日まとめて伸びます。')
   }
   linha('今週のチャレンジとミッションは、こちらから確認できます。')
@@ -108,7 +109,7 @@ export async function GET(req: Request) {
   for (const u of alvos) {
     const c = u.app_metadata.latam_coach
     if (!test && c.rel && agora - new Date(c.rel).getTime() < 6 * DIA) { out.push({ email: u.email, pulou: 'ja-enviado' }); continue }
-    const rr = await fetch(`${SUPA_URL}/rest/v1/manu_gravacoes?select=ts,score,words:result->words&user_id=eq.${u.id}&ts=gte.${agora - 14 * DIA}&order=ts.desc&limit=500`, { headers: H, cache: 'no-store' })
+    const rr = await fetch(`${SUPA_URL}/rest/v1/manu_gravacoes?select=ts,score,words:result->words&user_id=eq.${encodeURIComponent((test && dry && url.searchParams.get('rec')) || u.id)}&ts=gte.${agora - 14 * DIA}&order=ts.desc&limit=500`, { headers: H, cache: 'no-store' })
     const recs: Rec[] = await rr.json().catch(() => [])
     const html = montar({ nome: String(c.nome || u.user_metadata?.name || '').split(' ')[0], link: linkCoach(key, u.email), recs: Array.isArray(recs) ? recs : [], agora, data: c.data })
     if (dry) return new NextResponse(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
