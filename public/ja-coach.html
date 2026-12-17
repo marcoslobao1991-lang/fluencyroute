@@ -80,7 +80,7 @@ html,body{font-family:Inter,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sa
     <div class="card" id="acCard">
       <span class="k" id="acK">毎週の発音チェック</span>
       <h2>5つのフレーズを声に出してください。AIが1語ずつ採点します。</h2>
-      <p class="mut">▶で聞いてから、🎙を押して読み上げてください。緑はOK、黄色はもう少し、赤は練習が必要です。</p>
+      <p class="mut">▶で聞いてから、「言ってみる」を押して読み上げてください。緑はOK、黄色はもう少し、赤は練習が必要です。</p>
       <div id="frases" style="display:grid;gap:10px"></div>
       <div id="acRes" hidden class="sent"><span class="k">今週のスコア</span><div class="big" id="acMedia"></div><p class="tip" id="acTip"></p></div>
       <div id="trendBox" hidden><span class="k">週ごとの発音スコア</span><div class="trend" id="trend" style="margin-top:24px"></div></div>
@@ -179,7 +179,7 @@ function painel(){
   var d=dia0(),f=fase(d),sem=Math.min(13,Math.ceil(d/7)),min=+((S.data.onb||{}).min||10);
   $('fase').textContent=f.nome;$('dia').textContent=d+'日目';$('barra').style.width=Math.round(d/90*100)+'%';
   var feitos=S.data.feitos||{},seq=0;for(var x=d;x>=1;x--){if(feitos[x])seq++;else if(x<d)break}
-  $('streak').textContent=seq?('🔥 '+seq+'日連続'):'';
+  $('streak').textContent=seq?(''+seq+'日連続'):'';
   var ini=(sem-1)*7+1,h='';for(var y=ini;y<ini+7&&y<=90;y++)h+='<i class="'+(feitos[y]?'d ':'')+(y===d?'t':'')+'">'+y+'</i>';$('semana').innerHTML=h;
   var n=min>=30?3:min>=20?2:1;$('mTit').textContent='今日は'+(n*10)+'分';
   $('mTasks').innerHTML=f.m.slice(0,n).map(function(t,i){return '<li><b>'+(i+1)+'</b><span>'+t+'</span></li>'}).join('');
@@ -193,12 +193,12 @@ function painel(){
 var VOZ=null;function fala(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;var vs=speechSynthesis.getVoices();VOZ=VOZ||vs.filter(function(v){return /en[-_]US/i.test(v.lang)})[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0];if(VOZ)u.voice=VOZ;speechSynthesis.speak(u)}catch(e){}}
 function accent(sem){
   var L=FRASES[sem-1],ck=(S.data.checks=S.data.checks||{}),cur=ck[sem]=ck[sem]||{s:{}};
-  $('frases').innerHTML=L.map(function(p,i){var r=cur.s[i];return '<div class="sent"><div class="es">'+p[0]+'</div><div class="en">'+p[1]+'</div><div class="acts"><button class="play" type="button" data-i="'+i+'">▶ 聞く</button><button class="rec" type="button" data-i="'+i+'">🎙 言ってみる</button></div><div class="res" id="r'+i+'">'+(r?resHtml(r):'')+'</div></div>'}).join('');
+  $('frases').innerHTML=L.map(function(p,i){var r=cur.s[i];return '<div class="sent"><div class="es">'+p[0]+'</div><div class="en">'+p[1]+'</div><div class="acts"><button class="play" type="button" data-i="'+i+'">▶ 聞く</button><button class="rec" type="button" data-i="'+i+'">言ってみる</button></div><div class="res" id="r'+i+'">'+(r?resHtml(r):'')+'</div></div>'}).join('');
   [].forEach.call($('frases').querySelectorAll('.play'),function(b){b.onclick=function(){fala(L[+b.getAttribute('data-i')][0])}});
   [].forEach.call($('frases').querySelectorAll('.rec'),function(b){b.onclick=async function(){
     var i=+b.getAttribute('data-i');if(b.classList.contains('on')){pronStop();return}
     b.classList.add('on');b.textContent='■ 止める';$('r'+i).innerHTML='<span class="mut">聞いています…フレーズを声に出して読んでください。</span>';
-    var wav=await pronRecord(9000);b.classList.remove('on');b.textContent='🎙 もう一度言う';
+    var wav=await pronRecord(9000);b.classList.remove('on');b.textContent='もう一度言う';
     if(wav==='denied'){$('r'+i).innerHTML='<span class="mut">ブラウザでマイクを許可して、もう一度お試しください。</span>';return}
     if(!wav){$('r'+i).innerHTML='<span class="mut">声が聞き取れませんでした。もう少し大きな声でどうぞ。</span>';return}
     $('r'+i).innerHTML='<span class="mut">採点しています…</span>';
