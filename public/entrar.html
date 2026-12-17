@@ -27,7 +27,7 @@ fr:{t1:"Entrez dans votre application",t2:"Si l'email n'est pas arrivé, entrez 
 tr:{t1:"Uygulamana gir",t2:"E-posta gelmediyse buradan hemen girebilirsin.",le:"Satın alma e-postası",lt:"Satın alma kodu (HP ile başlar)",dt:"Hotmart'ta \"Satın aldıklarım\" bölümünde veya Hotmart onay e-postasında yazar.",go:"Giriş bilgilerimi göster",er:"Bulunamadı. E-postayı ve HP ile başlayan kodu kontrol et.",in:"Bu satın alma aktif değil.",o1:"Giriş bilgilerin",o2:"E-posta",o3:"Yeni şifre",o4:"Bu şifreyi not al. Butonla uygulamayı aç ve giriş yap.",ap:"Uygulamayı aç"}};
 var q=new URLSearchParams(location.search),L=T[q.get("lang")]?q.get("lang"):((navigator.language||"").slice(0,2) in T?(navigator.language||"").slice(0,2):"es"),x=T[L];
 document.documentElement.lang=L;["t1","t2","le","lt","dt","go","o1","o2","o3","o4","ap"].forEach(function(k){document.getElementById(k).textContent=x[k]});
-if(q.get("tx"))document.getElementById("tx").value=q.get("tx");
+if(q.get("tx"))document.getElementById("tx").value=q.get("tx");if(q.get("e"))document.getElementById("em").value=q.get("e");
 document.getElementById("go").onclick=function(){var b=this,er=document.getElementById("er");er.style.display="none";b.disabled=true;
 fetch("/api/entrar-compra",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("em").value,tx:document.getElementById("tx").value})}).then(function(r){return r.json()}).then(function(j){b.disabled=false;
 if(!j.ok){er.textContent=j.erro==="inativo"?x.in:x.er;er.style.display="block";return}
