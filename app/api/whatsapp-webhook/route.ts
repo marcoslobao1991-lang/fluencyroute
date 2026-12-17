@@ -85,6 +85,19 @@ async function porTelefone(tel: string) {
   const r = await sql<Comprador>(`${SEL} where right(regexp_replace(coalesce(u.raw_user_meta_data->>'phone',''),'\\D','','g'),8) = '${fim}' limit 1`);
   return r[0]?.produtos ? r[0] : await doLegado(`celular8 = '${fim}'`);
 }
+async function emailPorCodigo(texto: string): Promise<string | null> {
+  const hp = texto.toUpperCase().match(/HP\s?\d{8,12}/)?.[0]?.replace(/\s/g, "");
+  if (hp) {
+    const r = await sql<{ email: string }>(`select u.email from subscriptions s join auth.users u on u.id = s.user_id where s.pagarme_order_id = '${hp}' limit 1`);
+    if (r[0]?.email) return r[0].email.toLowerCase();
+  }
+  const uuid = texto.toLowerCase().match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/)?.[0];
+  if (uuid) {
+    const r = await sql<{ email: string }>(`select customer_email email from orders where pagarme_order_id = '${uuid}' limit 1`);
+    if (r[0]?.email) return r[0].email.toLowerCase();
+  }
+  return null;
+}
 async function porEmail(em: string) {
   const e = em.toLowerCase().replace(/'/g, "");
   const r = await sql<Comprador>(`${SEL} where lower(u.email) = '${e}' limit 1`);
@@ -976,7 +989,10 @@ Your app (it opens already logged in): https://fluencyroute.com.br/spanish-app.h
     }
 
     let comprador = await porTelefone(tel);
-    const em = texto.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)?.[0]?.toLowerCase();
+    let em = texto.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/)?.[0]?.toLowerCase();
+    // 17/12 (checkup): o código da compra também prova quem é (HP... da Hotmart ou o id do pedido Kiwify). Antes só telefone e
+    // e-mail: quem mandava o código recebia "mande o e-mail da compra" em loop.
+    if (!comprador && !em) em = (await emailPorCodigo(texto)) || undefined;
     if (!comprador && em) comprador = await porEmail(em);
     if (!comprador && em) {
       const lt = await latamPorEmail(em);
