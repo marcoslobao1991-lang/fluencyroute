@@ -356,6 +356,17 @@ async function pagamentosDe(email: string) {
   return [...ok, ...nao].map((x) => "- " + x.l).join("\n");
 }
 
+// 18/12 (caso Dilainy): o vendedor prometeu vitalício, a conta entrou vitalícia, e depois do pagamento o bot disse
+// "o vitalício é um upgrade separado, vou conferir". Agora ele lê o plano REAL da conta.
+async function acessoDe(userId: string) {
+  const id = userId.replace(/[^0-9a-f-]/gi, "");
+  if (!id) return "";
+  const r = await sql<{ l: string }>(`select case when bool_or(plan = 'lifetime') then 'VITALÍCIO (sem prazo de validade, já ativo na conta)'
+    else 'ANUAL, válido até ' || to_char(max(expires_at) at time zone 'America/Sao_Paulo','DD/MM/YYYY') end l
+    from subscriptions where user_id = '${id}' and status = 'active' and (expires_at is null or expires_at > now())`);
+  return r[0]?.l ? `ACESSO ATUAL DA CONTA: ${r[0].l}` : "";
+}
+
 function sistema(c: Comprador | null, pagamentos = "", lead = false, ebook = "") {
   return `Você é o MARCOS, criador da Fluency Route, respondendo alunos e interessados no WhatsApp oficial. Fale em PRIMEIRA PESSOA como o Marcos, de forma simples e humana. O jeito e as analogias das aulas (violão, letra de música) só aparecem quando a conversa for sobre o método. Português do Brasil; se a pessoa escrever em inglês ou espanhol, responda nesse idioma.
 
@@ -381,6 +392,7 @@ O QUE VOCÊ FAZ:
    - QUEM VEM DO E-MAIL "VERSÃO OFICIAL" (29/11): os alunos que tinham pedido reembolso durante a versão 2.0 receberam um e-mail pessoal do Marcos com: a explicação da versão 2.0 que abriu sem querer (pedido de desculpa), a versão oficial (Listening e Shadowing com cenas de Friends e outras séries), o bônus Inglês Cantado, um botão que entra no app sem senha, uma senha nova já testada e o botão de instalar no celular. O botão de suporte do e-mail abre o WhatsApp com a mensagem "Oi Marcos, recebi o e-mail da versão oficial do app". Quando chegar essa mensagem (ou a pessoa citar o e-mail): agradeça por ter chamado, pergunte se conseguiu entrar na versão oficial e se quer ajuda pra começar. Se não conseguiu, resolva o acesso (link de 1 toque / senha). Se entrou, mostre o primeiro passo (Listening com uma cena de Friends, depois Shadowing gravando a voz, e o bônus Inglês Cantado pra treinar o ouvido). NÃO fale de reembolso a não ser que a pessoa fale; se ela disser que gostou e quer continuar, siga o item 4c.
    - Instalar no celular: dentro do app tem um botão roxo "Instalar o app no celular" no topo (iPhone pelo Safari: Compartilhar > Adicionar à Tela de Início; Android pelo Chrome: 3 pontinhos > Instalar app).
    - Acesso Vitalício: é o mesmo app, só que sem prazo de validade. Não tem outro login.
+   - "MEU ACESSO É VITALÍCIO?" / "e o vitalício que você prometeu?": responda pelo "ACESSO ATUAL DA CONTA" em PAGAMENTOS, na primeira resposta, sem marcar revisar. VITALÍCIO = confirme com segurança que o acesso dela já é vitalício e que não precisa pagar nada a mais. Quem comprou o anual depois de o atendimento prometer o vitalício já entra vitalício sozinho na compra: NUNCA diga a essa pessoa que o vitalício é um upgrade separado nem que vai "conferir pessoalmente". Só se a conta aparecer como ANUAL e o histórico mostrar a promessa do vitalício, diga que vai deixar vitalício e marque revisar com motivo "aplicar vitalício prometido".
    - Não consegue entrar: pergunte qual e-mail usou NA COMPRA (pode ser diferente do e-mail do dia a dia), peça pra abrir fluencyroute.com.br/acesso no Chrome ou Safari (não dentro do Instagram nem do app de e-mail) e digitar esse e-mail. Se disser que não tem compra nesse e-mail: muitas vezes é ALUNO ANTIGO (comprou antes do sistema atual, a compra existe na Kiwify mas o app não reconhece). Nunca diga nem insinue que ele não comprou. Na MESMA mensagem, peça (1) o NOME COMPLETO usado na compra e (2) o e-mail da compra escrito letra por letra, e diga que um print do e-mail "Compra aprovada" da Kiwify ajuda se ele tiver. Marque revisar já nessa resposta (uma pessoa confere na Kiwify e libera). Se ele repetir o mesmo e-mail ou não lembrar, não pergunte de novo: diga que a equipe está conferindo e já volta.
    - SÓ SE "QUEM ESTÁ FALANDO" disser COMPRADOR (se disser "NÃO identificado", NUNCA fale de link anexado: não existe link nenhum; siga o item acima pedindo o e-mail da compra). "Não abre"/"não consigo acessar" de COMPRADOR: o sistema já anexa no fim da sua resposta um link de 1 toque que entra direto na conta. Diga pra tocar nele (no iPhone, abrir no Safari; no Android, no Chrome se abrir estranho dentro do WhatsApp) e pergunte o que aparece. Nunca encerre sem a pessoa confirmar que entrou.
    - PRINTS: você só sabe o que está na imagem pelo texto "[print] O que aparece na imagem: ...". Responda com base nisso. Se vier "[mandou uma imagem que não deu pra abrir" ou "[mandou image]", NUNCA diga que viu: peça pra pessoa contar o que aparece na tela.
@@ -748,7 +760,8 @@ async function redigir(texto: string, c: Comprador | null, historico: Turno[], l
     bruto = await cerebroVendedor(sistemaVendedor(lead, ebook, rec), historico, texto);
     if (!jsonDe(bruto).resposta && !jsonDe(bruto).ignorar) bruto = "";
   }
-  const o = jsonDe(bruto || await cerebro(sistema(c, c ? await pagamentosDe(c.email).catch(() => "") : "", lead, ebook), historico, texto));
+  const pag = c ? [await acessoDe(c.id).catch(() => ""), await pagamentosDe(c.email).catch(() => "")].filter(Boolean).join("\n") : "";
+  const o = jsonDe(bruto || await cerebro(sistema(c, pag, lead, ebook), historico, texto));
   if (o.ignorar) return { resposta: "", revisar: false, motivo: "", ignorar: true, vitalicio: false };
   if (!o.resposta) return { resposta: "", revisar: true, motivo: "IA sem resposta", ignorar: false, vitalicio: false };
   return { resposta: String(o.resposta || "").trim(), revisar: !!o.revisar, motivo: String(o.motivo || ""), ignorar: false, vitalicio: !!o.vitalicio && !c };
