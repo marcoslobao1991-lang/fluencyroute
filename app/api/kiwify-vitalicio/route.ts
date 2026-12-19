@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { tipoDo } from '../../lib/recuperacao'
-import { valorKiwifyEmReais } from '../../lib/valor-kiwify'
+import { valorKiwifyEmReais, gravarLiquidoKiwify } from '../../lib/valor-kiwify'
 
 // Webhook do UPSELL "Fluency Route: Acesso Vitalício" (produto Kiwify d7acaf90, checkout kSlC9xJ, R$96).
 // Rota própria (token próprio) pra não tocar no webhook principal:
@@ -155,6 +155,7 @@ export async function POST(req: NextRequest) {
       console.error(`[Vitalício] orders insert HTTP ${ins.status}: ${t.slice(0, 200)}`)
       return NextResponse.json({ error: 'order_insert_failed' }, { status: 500 })
     }
+    await gravarLiquidoKiwify(body, orderId, SUPA_URL, SUPA_SERVICE_KEY)
 
     let uid = await findUserIdByEmail(email)
     let criado = false

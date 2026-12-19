@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { tipoDo, capturar, pagou } from '../../lib/recuperacao'
-import { valorKiwifyEmReais } from '../../lib/valor-kiwify'
+import { valorKiwifyEmReais, gravarLiquidoKiwify } from '../../lib/valor-kiwify'
 
 // ── Meta CAPI ──
 const PIXEL_ID = '938768337634102'
@@ -563,6 +563,7 @@ export async function POST(req: NextRequest) {
       console.error(`[Kiwify] orders insert failed HTTP ${insertRes.status}: ${errTxt.slice(0, 200)} — aborting to avoid orphaned CAPI`)
       return NextResponse.json({ error: 'order_insert_failed', status: insertRes.status }, { status: 500 })
     }
+    await gravarLiquidoKiwify(body, orderId, SUPA_URL, SUPA_SERVICE_KEY)
 
     // ═══ 1a. CART STITCHING — 4-strategy resolver ═══
     // Empirical truth (confirmed 2026-04-15 with real Fluency + Maestro orders):
