@@ -19,7 +19,7 @@ const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 const L = {
   it: {
     lang: 'it', funnel: 'ingles-it', arq: 'it-a-vita.html', arqObr: 'it-grazie.html',
-    title: 'Complimenti! · Rotta della Fluidità', anual: '49 €', vit: '27', colA: '52px',
+    title: 'Complimenti! · Rotta della Fluidità', anual: '49 €', vit: '19', colA: '52px', // 19/12: vitalício 27 → 19 (40% do front de 49, mesma proporção da LATAM)
     faixa: 'Il tuo acquisto è stato approvato. <b>Non chiudere ancora questa pagina.</b>',
     h1: 'Complimenti! Sei dentro la Rotta della Fluidità.',
     lead: 'Il tuo accesso è già attivo ed è arrivato nella tua email. Prima di andare, <span class="mk">c\'è 1 condizione che esiste solo adesso, in questa pagina.</span>',
@@ -392,6 +392,8 @@ ${rastreio(t, 'obrigado')}
 `
 }
 
+// 19/12 teste de preço da França (metade vê 67, metade vê 49): quem compra a 49 cai no funil FRANCE A VIE 49 → /fr/a-vie-49, vitalício 19 € (oferta 413640ku)
+L.fr49 = { ...L.fr, arq: 'fr-a-vie-49.html', anual: '49 €', vit: '19', de: 'au lieu de <s>49 € chaque année</s>, seulement' }
 for (const t of Object.values(L)) {
   fs.writeFileSync(path.join(raiz, 'public', t.arq), t.lang === 'ja' ? quebraJa(upsell(t)) : upsell(t))
   fs.writeFileSync(path.join(raiz, 'public', t.arqObr), t.lang === 'ja' ? quebraJa(obrigado(t)) : obrigado(t))

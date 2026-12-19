@@ -110,6 +110,7 @@ const nextConfig: NextConfig = {
         // 11/12: upsell VITALÍCIO IT/FR (clone do /es/vitalicio, €27, funil Hotmart) + obrigado. scripts/gerar-upsell-eu.js
         { source: '/it/a-vita', destination: '/it-a-vita.html' },
         { source: '/fr/a-vie', destination: '/fr-a-vie.html' },
+        { source: '/fr/a-vie-49', destination: '/fr-a-vie-49.html' }, // 19/12 teste de preço FR: vitalício 19 € de quem comprou a 49
         { source: '/it/grazie', destination: '/it-grazie.html' },
         { source: '/fr/merci', destination: '/fr-merci.html' },
         // 01/12: a Central de dados do Google Ads só aceita URL terminando em .csv (importação diária de vendas, auth Basic)

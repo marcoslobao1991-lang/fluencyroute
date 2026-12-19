@@ -156,6 +156,15 @@ function gera(lg) {
   troca("var VALUE=47.00;", "var VALUE=" + PRECO[lg] + ".00;");
   // 13/12 (Marcos): teste de preço na Itália, 49 € com o selo "últimas vagas com desconto" em cima do preço; a VSL continua falando 67
   if (lg === "it") todas('<span class="fr-de">', '<span style="display:inline-block;margin-bottom:12px;padding:7px 14px;border-radius:999px;background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.5);color:#FF9B9B;font-size:14px;font-weight:800;line-height:1.2">*ultimi posti con lo sconto</span><br><span class="fr-de">');
+  // 19/12 (Marcos): TESTE DE PREÇO NA FRANÇA, meio a meio. Metade vê 67 € (oferta 9zc64hqs), metade vê 49 € (oferta qy5phs1x,
+  // funil Hotmart FRANCE A VIE 49 → /fr/a-vie-49 com vitalício 19 €) com a tarja de desconto igual à da Itália.
+  // Sorteio fica no aparelho (localStorage fr_ab_prix); ?prix=49 ou ?prix=67 força. Medição: evento prix_ab (detail 49|67) por sessão
+  // + a oferta/valor de cada venda (49 × 67). O variant da VSL NÃO muda (os relatórios por VSL continuam iguais).
+  if (lg === "fr") troca("var CONTENT={", "var PRIX=(function(){try{var q=new URLSearchParams(location.search).get('prix');if(q==='49'||q==='67'){localStorage.setItem('fr_ab_prix',q);return q}var v=localStorage.getItem('fr_ab_prix');if(v!=='49'&&v!=='67'){v=Math.random()<0.5?'49':'67';localStorage.setItem('fr_ab_prix',v)}return v}catch(e){return '67'}})();\n"
+    + "if(PRIX==='49'){CHECKOUT='https://pay.hotmart.com/M108907015G?off=qy5phs1x&checkoutMode=10';VALUE=49.00;}\n"
+    + "function aplicaPrix(){if(PRIX!=='49')return;try{document.querySelectorAll('a.cta-btn').forEach(function(a){a.href=a.href.replace('off=9zc64hqs','off=qy5phs1x')});document.querySelectorAll('.fr-v').forEach(function(e){e.textContent='49 €'});document.querySelectorAll('.fr-de').forEach(function(e){if(e.getAttribute('data-p'))return;e.setAttribute('data-p','1');e.innerHTML='Au lieu de <span style=\"text-decoration: line-through; color: rgb(255, 107, 107);\">67 €</span>';var t=document.createElement('span');t.style.cssText='display:inline-block;margin-bottom:12px;padding:7px 14px;border-radius:999px;background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.5);color:#FF9B9B;font-size:14px;font-weight:800;line-height:1.2';t.textContent='*dernières places à prix réduit';e.parentNode.insertBefore(document.createElement('br'),e);e.parentNode.insertBefore(t,e.previousSibling)})}catch(e){}}\n"
+    + "aplicaPrix();document.addEventListener('DOMContentLoaded',aplicaPrix);setTimeout(function(){try{frTrack('prix_ab',PRIX)}catch(e){}},0);\n"
+    + "var CONTENT={");
   todas("currency:'USD'", "currency:'EUR'");
   todas("content_name:'Ruta de la Fluidez Esencial'", "content_name:'Fluency Route " + lg.toUpperCase() + "'");
   todas("content_ids:['fluency-latam-annual']", "content_ids:['fluency-" + lg + "']");
