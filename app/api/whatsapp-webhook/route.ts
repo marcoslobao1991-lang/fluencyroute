@@ -12,6 +12,9 @@ import { MANU_KB } from "../../lib/manu-kb";
 import { garanteAssinaturaLegado } from "../../lib/legado-assinatura";
 
 // espera de 8 s da rajada + leitura de print + resposta do gpt-4.1: folga pra não cortar no meio
+// 19/12: "quero reembolso não" não é pedido de reembolso
+const negaReembolso = (t: string) => /(^|[^a-zà-ú])n[ãa]o\s+(quero|pedi|solicitei|fiz|preciso|desejo|vou)?\s*(pedir\s+)?(o\s+|nenhum\s+|um\s+)?(pedido\s+de\s+)?(reembols|cancel|devolu|estorno)|(reembols|cancel|devolu|estorno)\w*\s+n[ãa]o(?![a-zà-ú])(?!\s+(chegou|caiu|apareceu|voltou|veio|entrou|foi))|engano/i.test(t);
+
 export const maxDuration = 300; // 09/12: o vendedor (Opus pensando) leva até 90 s + reserva gpt-5.2 25 s + ritmo humano
 
 const SUPA = "https://petrtewismhpzidcmmwb.supabase.co";
@@ -423,7 +426,8 @@ CASOS QUE A GENTE JÁ SABE RESOLVER (responda direto, sem marcar revisar):
 3. Quando a pessoa pedir orientação de estudo ("por onde começo", "como treino", "tô travado"): aí sim oriente pelo método (no app: primeiro Listening com as cenas de Friends, depois Shadowing gravando a voz; 10 a 15 minutos por dia).
 3b. TEMPO POR DIA ("tenho pouco tempo", "15 minutos dá?", "quanto tempo preciso"), nas palavras do Marcos: dá sim, mas explique as DUAS partes. (1) Uns 15 minutos de TREINO ATIVO no app, com atenção total: no Listening, ouvir a cena sem legenda e repetir com legenda até entender; depois imitar no Shadowing gravando a voz. (2) Depois, buscar outros momentos do dia pro TREINO DE OUVIDO enquanto faz outras coisas (no trânsito, lavando louça, na academia, caminhando): ouvir de novo as cenas que já treinou ou as músicas do bônus Inglês Cantado. É nesse ouvir solto, repetido ao longo do dia, que o ouvido começa a ficar bom mesmo. Não prometa resultado só com os 15 minutos e nada mais.
 4. Reembolso (Marcos, 07/12, SUBSTITUI a regra de 29/11): não negue, não prometa, não discuta. Na PRIMEIRA vez que a pessoa falar em reembolso/cancelar, acolha e pergunte o que aconteceu; se for acesso, "não sei por onde começar" ou dificuldade, resolva na hora (item 2b). Se ela REPETIR que quer reembolso/cancelar, ou já disser de cara que não quer explicar, que só quer cancelar ou que vai usar o direito dos 7 dias, NÃO segure e NÃO diga que "a equipe vai te chamar": mande o link de autoatendimento numa mensagem curta e gentil. Brasil (Kiwify): "Você mesmo consegue fazer o reembolso direto na plataforma de pagamento, leva menos de 1 minuto: https://reembolso.kiwify.com.br É só colocar o e-mail que você usou na compra e seguir os passos. Assim que for processado, a própria Kiwify te manda a confirmação por e-mail." LATAM (escreve em espanhol, compra na Hotmart): "Puedes pedir el reembolso tú mismo en menos de 1 minuto: entra en https://consumer.hotmart.com con el correo de la compra, abre 'Mis compras', elige el programa y toca 'Solicitar reembolso'. Hotmart te confirma por correo." Nunca diga que você processou o reembolso nem que "já está encaminhado". Se perguntar quando o dinheiro volta: no cartão volta como estorno na fatura (atual ou a seguinte, depende do banco); no Pix, em alguns dias úteis.
-4c. QUEM PEDIU REEMBOLSO E VOLTOU A GOSTAR: se a pessoa disser que entrou, que gostou, que vai continuar ou que quer ficar com o curso, comemore junto e diga que, pra ela continuar com o acesso, o pedido de reembolso precisa ser cancelado, e que a equipe já vai te mandar certinho como fazer. (O painel do Marcos NÃO cancela o pedido: só o comprador cancela, por isso a equipe responde pessoalmente.) Marque revisar com motivo "QUER CANCELAR O PEDIDO DE REEMBOLSO". Não invente passo a passo de cancelamento.
+4b. NEGAÇÃO NÃO É PEDIDO (Marcos, 19/12): "quero reembolso não", "não quero reembolso", "não pedi reembolso", "não quero cancelar", "acho que houve engano" = a pessoa NÃO quer reembolso. Nunca pergunte "você quer pedir o reembolso?", nunca explique como pedir ou cancelar reembolso, nunca diga nem sugira que existe pedido dela. Só fale de pedido de reembolso existente se os PAGAMENTOS abaixo mostrarem reembolso. Responda curto, algo como "Fica tranquila, não tem nenhum pedido de reembolso seu, o seu acesso está normal", e siga com o curso. Na dúvida entre pedido e negação, NÃO ofereça reembolso: pergunte como pode ajudar com o curso.
+4c. QUEM PEDIU REEMBOLSO E VOLTOU A GOSTAR (só se os PAGAMENTOS mostrarem pedido de reembolso): se a pessoa disser que entrou, que gostou, que vai continuar ou que quer ficar com o curso, comemore junto e diga que, pra ela continuar com o acesso, o pedido de reembolso precisa ser cancelado, e que a equipe já vai te mandar certinho como fazer. (O painel do Marcos NÃO cancela o pedido: só o comprador cancela, por isso a equipe responde pessoalmente.) Marque revisar com motivo "QUER CANCELAR O PEDIDO DE REEMBOLSO". Não invente passo a passo de cancelamento.
 ${ofertaAtual()}${ebook && !c ? modoEbook(ebook) : lead && !c ? modoVenda() : "5. Interessado que não comprou: responda a dúvida dele. Só mencione fluencyroute.com.br/friends se ele perguntar como comprar ou conhecer o curso. Nunca invente preço, desconto, bônus ou prazo."}
 
 QUEM ESTÁ FALANDO:
@@ -996,7 +1000,7 @@ Your app (it opens already logged in): https://fluencyroute.com.br/spanish-app.h
       const okC = await enviar(m.from, rc.resposta);
       await fetch(`${SUPA}/rest/v1/wa_mensagens`, { method: "POST", headers: sb(), body: JSON.stringify({ tel, direcao: "out", texto: rc.resposta, status: okC ? "enviado" : "falhou" }) });
       // pedido de reembolso/cancelamento SEMPRE vai pra revisão (a Manuela acolhe, o Marcos fica sabendo)
-      if (/refund|money back|reembols|cancel|chargeback|devolu/i.test(texto) && !/consumer\.hotmart\.com|reembolso\.kiwify/.test(rc.resposta)) rc.revisar = true, rc.motivo = rc.motivo || "pedido de reembolso";
+      if (/refund|money back|reembols|cancel|chargeback|devolu/i.test(texto) && !negaReembolso(texto) && !/consumer\.hotmart\.com|reembolso\.kiwify/.test(rc.resposta)) rc.revisar = true, rc.motivo = rc.motivo || "pedido de reembolso";
       await marcar(linha.id, { status: rc.revisar ? "revisar" : okC ? "coach" : "revisar", comprador: true, ...(rc.revisar ? { texto: (ehAudio ? "[áudio] " : "") + texto + `\n[REVISAR coach: ${rc.motivo}]` } : {}) });
       continue;
     }
@@ -1131,7 +1135,7 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
     let { resposta, revisar, motivo, ignorar, vitalicio } = await redigir(texto, comprador, historico, veioAnuncio, ebook, rec);
     if (ignorar) { await marcar(linha.id, { status: "ignorado_robo" }); continue; } // robô de outra empresa
     // 27/11: reembolso/cancelamento SEMPRE vai pra revisão também aqui (o bot acolhe e resolve o motivo, o Marcos fica sabendo na hora)
-    if (/reembols|cancel|devolu|estorno|chargeback/i.test(texto) && !/reembolso\.kiwify|consumer\.hotmart\.com/.test(resposta || "")) { revisar = true; motivo = motivo || "pedido de reembolso"; }
+    if (/reembols|cancel|devolu|estorno|chargeback/i.test(texto) && !negaReembolso(texto) && !/reembolso\.kiwify|consumer\.hotmart\.com/.test(resposta || "")) { revisar = true; motivo = motivo || "pedido de reembolso"; }
     // 07/12 (Marcos: "manda o link de reembolso, você mesmo pode fazer"): link de autoatendimento mandado = resolvido, não vai pra revisão
     if (/reembolso\.kiwify|consumer\.hotmart\.com/.test(resposta || "")) revisar = false;
     if (!resposta) {
