@@ -255,7 +255,7 @@
 var PIXEL='1575894534373314'; /* pixel FLUENCY EUROPA (IT+FR) */
 var CHECKOUT='https://pay.hotmart.com/M108907015G?off=9zc64hqs&checkoutMode=10';
 var VALUE=67.00;
-var PRIX=(function(){try{var q=new URLSearchParams(location.search).get('prix');if(q==='49'||q==='67'){localStorage.setItem('fr_ab_prix',q);return q}var v=localStorage.getItem('fr_ab_prix');if(v!=='49'&&v!=='67'){v=Math.random()<0.5?'49':'67';localStorage.setItem('fr_ab_prix',v)}return v}catch(e){return '67'}})();
+var PRIX=(function(){try{return new URLSearchParams(location.search).get('prix')==='67'?'67':'49'}catch(e){return '49'}})();
 if(PRIX==='49'){CHECKOUT='https://pay.hotmart.com/M108907015G?off=qy5phs1x&checkoutMode=10';VALUE=49.00;}
 function aplicaPrix(){if(PRIX!=='49')return;try{document.querySelectorAll('a.cta-btn').forEach(function(a){a.href=a.href.replace('off=9zc64hqs','off=qy5phs1x')});document.querySelectorAll('.fr-v').forEach(function(e){e.textContent='49 €'});document.querySelectorAll('.fr-de').forEach(function(e){if(e.getAttribute('data-p'))return;e.setAttribute('data-p','1');e.innerHTML='Au lieu de <span style="text-decoration: line-through; color: rgb(255, 107, 107);">67 €</span>';var t=document.createElement('span');t.style.cssText='display:inline-block;margin-bottom:12px;padding:7px 14px;border-radius:999px;background:rgba(255,107,107,.14);border:1px solid rgba(255,107,107,.5);color:#FF9B9B;font-size:14px;font-weight:800;line-height:1.2';t.textContent='*dernières places à prix réduit';e.parentNode.insertBefore(document.createElement('br'),e);e.parentNode.insertBefore(t,e.previousSibling)})}catch(e){}}
 aplicaPrix();document.addEventListener('DOMContentLoaded',aplicaPrix);setTimeout(function(){try{frTrack('prix_ab',PRIX)}catch(e){}},0);
