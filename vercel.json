@@ -23,6 +23,18 @@
     {
       "path": "/api/ja-coach-semanal",
       "schedule": "0 0 * * 1"
+    },
+    {
+      "path": "/api/suporte-agente",
+      "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/vigia-acesso",
+      "schedule": "7 * * * *"
+    },
+    {
+      "path": "/api/suporte-resumo",
+      "schedule": "0 11 * * *"
     }
   ]
 }
