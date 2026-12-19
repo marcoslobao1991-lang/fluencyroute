@@ -31,7 +31,7 @@ export async function GET(req: Request) {
       extract(epoch from now()-(u.raw_user_meta_data->>'resgate_em')::timestamptz)/3600 desde_ultimo,
       u.raw_user_meta_data meta
     from auth.users u join subscriptions s on s.user_id=u.id
-    where u.last_sign_in_at is null and s.status='active' and s.pagarme_order_id like 'HP%'
+    where (u.last_sign_in_at is null or u.last_sign_in_at <= coalesce((u.raw_user_meta_data->>'login_teste_em')::timestamptz, '1970-01-01') + interval '2 minutes') and s.status='active' and s.pagarme_order_id like 'HP%'
       and u.raw_user_meta_data->>'lang' in ('es','it','fr','ja','tr')
     group by u.id having min(s.created_at) < now()-interval '3 hours' and min(s.created_at) > now()-interval '10 days'`);
   // régua: 1º envio após 3 h; 2º se passou 20 h do 1º; 3º se passou 44 h do 2º
@@ -53,7 +53,7 @@ export async function GET(req: Request) {
       body: JSON.stringify({ from: "Fluency Route <contato@acesso.fluencyroute.com.br>", to: [c.email], reply_to: "contato@acesso.fluencyroute.com.br", subject: t.assunto, html }) });
     if (!r.ok) { falha++; continue; }
     ok++;
-    await fetch(`${SUPA}/auth/v1/admin/users/${c.id}`, { method: "PUT", headers: sb(), body: JSON.stringify({ user_metadata: { ...(c.meta || {}), resgate_n: c.n + 1, resgate_em: new Date().toISOString() } }) });
+    await fetch(`${SUPA}/auth/v1/admin/users/${c.id}`, { method: "PUT", headers: sb(), body: JSON.stringify({ user_metadata: { ...(c.meta || {}), resgate_n: c.n + 1, resgate_em: new Date().toISOString(), login_teste_em: new Date().toISOString() } }) });
     await new Promise((s) => setTimeout(s, 400));
   }
   return NextResponse.json({ ok: true, enviados: ok, falhas: falha, candidatos: cand.length });

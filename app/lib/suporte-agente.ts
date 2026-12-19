@@ -31,7 +31,7 @@ async function clientePorEmail(email: string): Promise<Cliente | null> {
   const e = email.toLowerCase().trim();
   if (!e.includes("@")) return null;
   const [u] = await sql<{ id: string; email: string; nome: string; lang: string; last_sign_in_at: string | null }>(
-    `select id, email, coalesce(raw_user_meta_data->>'full_name',raw_user_meta_data->>'name',raw_user_meta_data->>'nome','') nome, coalesce(raw_user_meta_data->>'lang','') lang, last_sign_in_at from auth.users where lower(email)=${lit(e)} limit 1`);
+    `select id, email, coalesce(raw_user_meta_data->>'full_name',raw_user_meta_data->>'name',raw_user_meta_data->>'nome','') nome, coalesce(raw_user_meta_data->>'lang','') lang, case when last_sign_in_at > coalesce((raw_user_meta_data->>'login_teste_em')::timestamptz, '1970-01-01') + interval '2 minutes' then last_sign_in_at end last_sign_in_at from auth.users where lower(email)=${lit(e)} limit 1`);
   const ords = await sql<{ product: string; amount_cents: number; created_at: string; status: string; customer_name: string; pagarme_order_id: string }>(
     `select product, amount_cents, created_at, status, customer_name, pagarme_order_id from orders where lower(customer_email)=${lit(e)} and status in ('paid','refunded','chargedback') order by created_at desc limit 10`);
   const subs = u ? await sql<{ plan: string; status: string; created_at: string; pagarme_order_id: string; expires_at: string | null }>(
@@ -87,7 +87,11 @@ export async function senhaTestada(userId: string, email: string): Promise<strin
   const up = await fetch(`${SUPA}/auth/v1/admin/users/${userId}`, { method: "PUT", headers: sb(), body: JSON.stringify({ password: s, email_confirm: true }) });
   if (!up.ok) return null;
   const lg = await fetch(`${SUPA}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: process.env.SUPABASE_SERVICE_KEY!, "Content-Type": "application/json" }, body: JSON.stringify({ email, password: s }) });
-  return lg.ok ? s : null;
+  if (!lg.ok) return null;
+  // o próprio teste conta como login no Supabase: marca a hora pra não confundir com a pessoa entrando de verdade
+  const u = await fetch(`${SUPA}/auth/v1/admin/users/${userId}`, { headers: sb(), cache: "no-store" }).then((x) => x.json()).catch(() => null);
+  await fetch(`${SUPA}/auth/v1/admin/users/${userId}`, { method: "PUT", headers: sb(), body: JSON.stringify({ user_metadata: { ...(u?.user_metadata || {}), login_teste_em: new Date().toISOString() } }) });
+  return s;
 }
 
 // ─────────────────────────── o agente ───────────────────────────
