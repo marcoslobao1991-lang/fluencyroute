@@ -19,7 +19,7 @@ const REALERT_MIN = 60;
 // 14/12: a VPS caiu e o vigia não avisou (olhava vídeos velhos, a tabela recusava gravar e a Z-API venceu).
 // Agora olha todas as VSLs do ar no Cloudflare, as PÁGINAS e a VPS, e avisa por e-mail (Z-API segue como 2º canal).
 const R2 = "https://video.fluencyroute.com.br/";
-const TARGETS: { key: string; label: string; base?: string; url?: string; marca?: string }[] = [
+const TARGETS: { key: string; label: string; base?: string; url?: string; marca?: string; sql?: string }[] = [
   { key: "r2-remake", label: "VSL do /vsl (inglês)", base: R2 + "vsl-ingles-remake" },
   { key: "r2-friends", label: "VSL do /friends (Brasil)", base: R2 + "vsl-ingles-friends" },
   { key: "r2-latam", label: "VSL da LATAM", base: R2 + "vsl-friends-latam" },
@@ -31,6 +31,13 @@ const TARGETS: { key: string; label: string; base?: string; url?: string; marca?
   { key: "pg-ja", label: "Página /ja/friends", url: "https://fluencyroute.com.br/ja/friends", marca: "vsl-ja-cf" },
   { key: "pg-tr", label: "Página /tr/friends", url: "https://fluencyroute.com.br/tr/friends", marca: "vsl-tr-cf" },
   { key: "app", label: "Aplicativo dos alunos", url: "https://ruta-fluency-es.vercel.app/manu", marca: "<" },
+  { key: "pg-it", label: "Página /it/friends", url: "https://fluencyroute.com.br/it/friends", marca: "vsl-it-cf" },
+  { key: "pg-fr", label: "Página /fr/friends", url: "https://fluencyroute.com.br/fr/friends", marca: "vsl-fr-cf" },
+  { key: "pg-mimitore", label: "Página do Japão isolada", url: "https://mimitore.vercel.app/", marca: "vsl-" },
+  { key: "stats", label: "Lobão Stats", url: "https://lobaostats.vercel.app/", marca: "<" },
+  // a própria máquina de suporte: cliente sem resposta há mais de 30 min
+  { key: "sup-email", label: "Atendente de e-mail", sql: "select count(*)::int n from suporte_emails where status in ('novo','processando') and recebido_em < now() - interval '30 minutes' and recebido_em > now() - interval '3 days'" },
+  { key: "sup-wpp", label: "Robô do WhatsApp", sql: "select count(*)::int n from wa_mensagens where direcao='in' and status='novo' and criado_em < now() - interval '30 minutes' and criado_em > now() - interval '2 days'" },
   { key: "vps", label: "Servidor da Hostinger (VidroZap, Sofy, Sílaba, Tabuada)", base: "https://media.srv1198551.hstgr.cloud/vsl-ingles-fk1" },
 ];
 
@@ -45,14 +52,29 @@ async function probeUrl(url: string, marca: string) {
   }
 }
 
+// conta quem ficou sem resposta: zero = máquina de pé
+async function probeSql(q: string) {
+  try {
+    const r = await sb("rpc/admin_select", { method: "POST", body: JSON.stringify({ q }) });
+    const j = await r.json();
+    if (!r.ok || !Array.isArray(j)) return { ok: false, detail: `banco ${r.status}` };
+    const n = Number(j[0]?.n || 0);
+    return n ? { ok: false, detail: `${n} mensagem(ns) sem resposta há mais de 30 min` } : { ok: true, detail: "fila em dia" };
+  } catch (e: any) {
+    return { ok: false, detail: String(e?.message || e).slice(0, 80) };
+  }
+}
+
 async function avisa(msg: string) {
   await sendAlert(msg).catch(() => null);
   // destinatário: variável ALERTA_EMAIL na Vercel, preenchida pelo Marcos. Sem ela, só grava o estado em video_watch.
-  if (!process.env.ALERTA_EMAIL) return false;
+  // 22/12: ALERTA_EMAIL nunca foi preenchida e o vigia ficou mudo; cai no DIGEST_EMAIL, que já recebe o resumo do suporte.
+  const dest = process.env.ALERTA_EMAIL || process.env.DIGEST_EMAIL;
+  if (!dest) return false;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY || ""}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: "Vigia Fluency <contato@acesso.fluencyroute.com.br>", to: process.env.ALERTA_EMAIL, subject: msg.split("\n")[0].replace(/\*/g, ""), text: msg.replace(/\*/g, "") }),
+    body: JSON.stringify({ from: "Vigia Fluency <contato@acesso.fluencyroute.com.br>", to: dest, subject: msg.split("\n")[0].replace(/\*/g, ""), text: msg.replace(/\*/g, "") }),
   }).catch(() => null);
   return !!r && r.ok;
 }
@@ -114,7 +136,7 @@ export async function GET(req: Request) {
 
   const teste = url.searchParams.get("teste") === "1"; // manda 1 aviso de teste
   if (teste) return NextResponse.json({ ok: await avisa("🟢 Vigia das VSLs ligado\nSe uma VSL, uma página ou o aplicativo cair, o aviso chega aqui em até 10 minutos.") });
-  const olha = (t: (typeof TARGETS)[number]) => (t.url ? probeUrl(t.url, t.marca || "<") : probe(t.base!));
+  const olha = (t: (typeof TARGETS)[number]) => t.sql ? probeSql(t.sql) : (t.url ? probeUrl(t.url, t.marca || "<") : probe(t.base!));
   let res = await Promise.all(TARGETS.map(olha));
   // 2ª olhada antes de acusar: soluço de rede não vira alarme
   if (res.some((r) => !r.ok)) {

@@ -36,6 +36,8 @@ export async function GET(req: Request) {
   }
 
   // ── rodada normal ──
+  // 22/12: se uma rodada morreu no meio, o e-mail ficava em 'processando' pra sempre. A função vive no máximo 5 min: depois de 20 min volta pra fila.
+  await fetch(`${SUPA}/rest/v1/suporte_emails?status=eq.processando&respondido_em=is.null&recebido_em=lt.${new Date(Date.now() - 20 * 60e3).toISOString()}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ status: "novo" }) }).catch(() => null);
   const pend = await sql<{ de: string; ids: number[] }>(
     `select de, array_agg(id order by id) ids from suporte_emails where status='novo' group by de having max(recebido_em) < now()-interval '2 minutes' order by min(id) limit 4`);
   const feito: unknown[] = [];

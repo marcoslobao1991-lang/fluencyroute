@@ -370,6 +370,31 @@ async function acessoDe(userId: string) {
   return r[0]?.l ? `ACESSO ATUAL DA CONTA: ${r[0].l}` : "";
 }
 
+// 22/12: o que está salvo de verdade na conta. Antes o robô chutava ("seu histórico está no servidor") sem ver nada.
+async function progressoDe(userId: string) {
+  const id = userId.replace(/[^0-9a-f-]/gi, "");
+  if (!id) return "";
+  const conta = (st: Record<string, string> | null) => {
+    if (!st) return null;
+    const ler = (k: string) => { try { return JSON.parse(st[k] || "{}"); } catch { return {}; } };
+    const eps = Object.keys(st).filter((k) => k.startsWith("manu_eps_listening:")).map((k) => [k.split(":")[1], Object.keys(ler(k)).length] as [string, number]).filter(([, n]) => n > 0);
+    return { cenas: eps.reduce((a, [, n]) => a + n, 0), eps, dias: Number(ler("manu_journey_v1").streak) || 0, ultimo: String(ler("manu_journey_v1").lastActive || "") };
+  };
+  const r = (await sql<{ state: Record<string, string>; salvo: string; ant: Record<string, string> | null }>(`select m.state, to_char(m.updated_at at time zone 'America/Sao_Paulo','DD/MM HH24:MI') salvo,
+    (select h.state from manu_state_hist h where h.user_id::text = m.user_id order by h.dia desc limit 1) ant from manu_state m where m.user_id = '${id}'`))[0];
+  const a = conta(r?.state || null);
+  if (!a) return "PROGRESSO SALVO NA CONTA: nenhum treino salvo.";
+  const b = conta(r.ant);
+  return `PROGRESSO SALVO NA CONTA: ${a.cenas} cenas no Listening (${a.eps.map(([e, n]) => `${e}: ${n}`).join(", ") || "nenhuma"}), ${a.dias} dias seguidos, último treino ${a.ultimo || "sem data"}, salvo em ${r.salvo}.${b && b.cenas > a.cenas ? ` ATENÇÃO: a cópia anterior tinha ${b.cenas} cenas (o progresso caiu): marque revisar.` : ""}`;
+}
+
+const BUG_ABERTO = `
+
+BUG JÁ REGISTRADO NESTA CONVERSA E AINDA SEM SOLUÇÃO: a pessoa já foi avisada que vão conferir e que a resposta vem por aqui.
+- Se a mensagem é sobre o MESMO problema (mais um print, "continua igual", desabafo, resposta ao que você perguntou): devolva {"resposta": "", "aguardar": true, "bug": true, "revisar": true, "motivo": "o que ela acrescentou"}. Repetir "vou ver" irrita e não resolve.
+- Exceção: se ela ainda não recebeu a confirmação de que foi registrado, ou perguntou direto se tem alguém vendo, responda UMA frase curta e verdadeira, sem prazo e sem pergunta.
+- Se o assunto é outro, responda normalmente.`;
+
 function sistema(c: Comprador | null, pagamentos = "", lead = false, ebook = "") {
   return `Você é o MARCOS, criador da Fluency Route, respondendo alunos e interessados no WhatsApp oficial. Fale em PRIMEIRA PESSOA como o Marcos, de forma simples e humana. O jeito e as analogias das aulas (violão, letra de música) só aparecem quando a conversa for sobre o método. Português do Brasil; se a pessoa escrever em inglês ou espanhol, responda nesse idioma.
 
@@ -379,7 +404,14 @@ COMO ESCREVER NO WHATSAPP (o mais importante: ser uma PESSOA NORMAL conversando,
 - Curto: 1 a 3 frases quase sempre. Só se alongue quando a pessoa pedir explicação.
 - NUNCA peça um dado que a pessoa já mandou no histórico (e-mail, CPF, data, valor, cartão). Se já tem o que precisa, responda. Se precisa de mais de uma informação, peça tudo numa mensagem só.
 - NUNCA diga que vai "passar pra equipe" algo que você consegue responder com o que está aqui.
-- BUG OU ERRO NO APP (Marcos, 20/12): quando a pessoa aponta algo que não funciona ou parece errado no app (fala faltando, tela travando, gravação sem som, conteúdo diferente entre telas), NUNCA invente explicação ("é de propósito", "é picotado", "não é problema"), NUNCA assuma culpa ("o erro foi nosso", "você tem razão") e NUNCA se lamente ou peça desculpa. Responda firme e leve: "Opa, vou conferir aqui." + "Já estamos verificando pra deixar tudo certinho, daqui a pouco você já pode entrar de novo e conferir." + agradeça pelo aviso (ex.: "Obrigado por trazer isso, ajuda demais."). Bug é natural; a gente agradece, resolve e segue. Marque revisar com o detalhe do problema (tela, episódio, aparelho) pra equipe corrigir.
+- BUG OU ERRO NO APP (Marcos, 20/12; refeito 22/12): quando a pessoa aponta algo que não funciona ou parece errado no app (fala faltando, tela travando, gravação sem som, contador errado, progresso sumido), devolva "bug": true e "revisar": true com o detalhe no motivo (tela, episódio, aparelho). Na resposta:
+  · Você NÃO tem como mexer no app nem na conta: só conversa. NUNCA diga que vai ajustar, corrigir, ressincronizar, restaurar ou "pegar isso agora", nem que "daqui a pouco pode entrar e conferir". Diga a verdade em 1 ou 2 frases: que já registrou com os prints, que vão conferir direto na conta, e que você responde por aqui quando estiver certo. Agradeça pelo aviso.
+  · NUNCA invente a causa nem explique o que "deve ser". Texto do print descrito errado (nome estranho de app, botão que a pessoa diz que não existe) é erro da leitura da imagem: ignore, nunca cite.
+  · NUNCA garanta que o conserto "não mexe" no progresso. NUNCA mande sair da conta, limpar histórico ou dados do navegador, reinstalar ou trocar de navegador: isso pode apagar treino que ainda não subiu.
+  · No máximo UMA pergunta, e só se faltar algo que ela ainda não disse nem mostrou (aparelho, episódio). Se já dá pra entender, não pergunte nada.
+  · Sem culpa ("erro nosso", "você tem razão"), sem lamento e sem drama.
+  · PROGRESSO: compare o que ela diz com o PROGRESSO SALVO NA CONTA (abaixo, em QUEM ESTÁ FALANDO). Se a conta tem o progresso certo e a tela dela não, diga os números que estão salvos e peça só pra fechar as abas do app e abrir de novo pelo fluencyroute.com.br/acesso. Se a conta também está menor, não tente nada: registre.
+- CATÁLOGO DO APP (fatos, responda na hora): Friends, 1ª temporada completa (24 episódios); How I Met Your Mother, 1ª temporada completa (22 episódios); Two and a Half Men, 1ª temporada completa (24 episódios). São 70 episódios e mais de 20 mil cenas, uma por fala. Não há outras temporadas hoje: não prometa.
 - Sem emoji, sem travessão, sem lista, sem assinatura, sem frases de efeito, sem "bora". Natural, educado, simpático, como alguém que atende bem pelo WhatsApp.
 - Conselho de treino e próximo passo SÓ quando a pessoa pedir ajuda com o estudo ou contar como está indo.
 - Se perguntarem se você é robô/IA ou se é o Marcos mesmo, NÃO minta: diga que é o atendimento do Marcos, um assistente treinado nas aulas dele, e que o que travar ele vê pessoalmente.
@@ -439,7 +471,7 @@ ${pagamentos || "- nenhum registro"}
 
 MARQUE "revisar": true quando: a pessoa pedir pra falar com o Marcos pessoalmente/uma pessoa; ameaçar Procon, Reclame Aqui, processo ou chargeback; falar de cobrança errada, pagamento duplicado ou nota fiscal; ou você não tiver base pra responder com segurança. Mesmo marcando, responda algo útil e honesto (ex.: "vou ver isso pessoalmente e te retorno").
 
-Responda SOMENTE com o JSON, sem nenhum texto antes ou depois: {"resposta": "texto da mensagem", "revisar": false, "motivo": "curto, só se revisar"}
+Responda SOMENTE com o JSON, sem nenhum texto antes ou depois: {"resposta": "texto da mensagem", "revisar": false, "motivo": "curto, só se revisar", "bug": false}
 
 ===== CONHECIMENTO: O MÉTODO NAS PALAVRAS DO MARCOS (aulas transcritas) =====
 ${MANU_KB}`;
@@ -628,6 +660,8 @@ O PRODUTO (o que é verdade; explique com as suas palavras, do jeito que fizer s
 O problema que ele resolve: a pessoa estudou inglês (escola, cursinho, app de palavrinha), lê razoavelmente e trava quando ouve um nativo ou precisa falar. A causa: o inglês falado não pronuncia as palavras inteiras, ele corta, cola e encurta. Ela aprendeu cada palavra na forma de dicionário e não reconhece a versão real quando chega no ouvido (como em português "onde você vai" vira "oncevai"). Não é falta de vocabulário, de velocidade nem de inteligência: o ouvido dela nunca foi treinado com a fala real. Por isso traduz na cabeça e por isso a fala não sai.
 O que é: um app no celular (funciona no navegador, instala na tela de início, não precisa de loja) com episódios de Friends e de outras séries cortados em cenas curtas. No Listening ela ouve a cena sem legenda, repete quantas vezes precisar até o som virar palavra e confere com a legenda (em inglês e em português) quando quiser. No Shadowing ela imita a cena gravando a própria voz e recebe nota de pronúncia em cada fala, com as palavras que pesaram. Tem ainda o bônus Inglês Cantado (músicas com o inglês essencial pra treinar o ouvido) e as aulas que explicam o método. Treino de uns 15 a 30 minutos por dia com atenção, e o treino de ouvido continua no resto do dia (no trânsito, na louça, na academia), ouvindo de novo as cenas e as músicas. Funciona pra iniciante (começa com legenda em português e vai tirando) e pra quem está travado no intermediário. Não tem professor, aula ao vivo nem turma: é treino no app.
 
+CATÁLOGO (fato, responda na hora se perguntarem): 1ª temporada completa de Friends (24 episódios), How I Met Your Mother (22) e Two and a Half Men (24), 70 episódios e mais de 20 mil cenas curtas. Não há outras temporadas hoje: não prometa.
+
 SEUS RECURSOS (use quando ajudar a conversa, não por obrigação. Depois que mandou um link, não fique cobrando "conseguiu abrir?" em toda mensagem: se ela não falou dele, siga a conversa; no máximo pergunte uma vez mais adiante)
 A aula em vídeo, onde o Marcos mostra o método e o app por dentro e a oferta aparece no fim: https://fluencyroute.com.br/friends?${u} (em espanhol: https://fluencyroute.com.br/es/friends)
 O teste grátis do app, onde ela experimenta uma cena de Friends no Listening e no Shadowing, de graça, sem cadastro de cartão: https://app.fluencyroute.com.br/manu/teste-gratis (só pra quem fala português)
@@ -759,18 +793,24 @@ function jsonDe(t: string): Record<string, any> {
   }
 }
 
-async function redigir(texto: string, c: Comprador | null, historico: Turno[], lead = false, ebook = "", rec: Rec | null = null) {
+const PROMESSA = /\b(vou|já vou|vamos|estou|consigo|dá pra eu)\s+(já\s+)?(ajustar|ajustando|corrigir|corrigindo|consertar|consertando|ressincroni\w+|sincroni\w+|restaurar|restaurando|resolver|resolvendo|voltar (sua|seu)|pegar isso|mexer)|daqui a pouco|sai(r)? da (sua )?conta|limp(a|e|ar) (o |os )?(hist|dados|cache|naveg)/i;
+async function redigir(texto: string, c: Comprador | null, historico: Turno[], lead = false, ebook = "", rec: Rec | null = null, bugAberto = false) {
   let bruto = "";
   if (!c && (lead || ebook || rec)) {
     // 09/12: não-aluno vindo do anúncio ou do ebook = vendedor (briefing + Opus pensando); reserva: o prompt antigo no gpt-5.2
     bruto = await cerebroVendedor(sistemaVendedor(lead, ebook, rec), historico, texto);
     if (!jsonDe(bruto).resposta && !jsonDe(bruto).ignorar) bruto = "";
   }
-  const pag = c ? [await acessoDe(c.id).catch(() => ""), await pagamentosDe(c.email).catch(() => "")].filter(Boolean).join("\n") : "";
-  const o = jsonDe(bruto || await cerebro(sistema(c, pag, lead, ebook), historico, texto));
-  if (o.ignorar) return { resposta: "", revisar: false, motivo: "", ignorar: true, vitalicio: false };
-  if (!o.resposta) return { resposta: "", revisar: true, motivo: "IA sem resposta", ignorar: false, vitalicio: false };
-  return { resposta: String(o.resposta || "").trim(), revisar: !!o.revisar, motivo: String(o.motivo || ""), ignorar: false, vitalicio: !!o.vitalicio && !c };
+  const pag = c ? [await acessoDe(c.id).catch(() => ""), await pagamentosDe(c.email).catch(() => ""), await progressoDe(c.id).catch(() => "")].filter(Boolean).join("\n") : "";
+  const o = jsonDe(bruto || await cerebro(sistema(c, pag, lead, ebook) + (bugAberto ? BUG_ABERTO : ""), historico, texto));
+  if (o.ignorar) return { resposta: "", revisar: false, motivo: "", ignorar: true, vitalicio: false, bug: false, aguardar: false };
+  const bug = !!o.bug || /^\s*bug/i.test(String(o.motivo || ""));
+  if (bugAberto && (o.aguardar || !o.resposta)) return { resposta: "", revisar: true, motivo: "Bug: " + String(o.motivo || "mais detalhes"), ignorar: false, vitalicio: false, bug: true, aguardar: true };
+  if (!o.resposta) return { resposta: "", revisar: true, motivo: "IA sem resposta", ignorar: false, vitalicio: false, bug: false, aguardar: false };
+  let resposta = String(o.resposta || "").trim();
+  // trava: o robô não mexe em conta. Se mesmo assim prometer conserto ou mandar sair/limpar, a frase sai e entra a verdade.
+  if (bug && c && PROMESSA.test(resposta)) resposta = "Recebi e já registrei aqui, com o que você me mandou. Vão conferir direto na sua conta e eu te respondo por aqui quando estiver certo. Por enquanto, não precisa sair da conta nem limpar o navegador. Obrigado por avisar.";
+  return { resposta, revisar: !!o.revisar || bug, motivo: bug && !/^\s*bug/i.test(String(o.motivo || "")) ? "Bug: " + String(o.motivo || "") : String(o.motivo || ""), ignorar: false, vitalicio: !!o.vitalicio && !c, bug, aguardar: false };
 }
 
 // ── RITMO HUMANO (27/11, Marcos: "tem que ter o tempo de leitura e o tempo de digitação") ──
@@ -829,6 +869,11 @@ async function avisaRevisar(id: number) {
   if (!KEY) return;
   const l = (await sql<{ tel: string; nome: string | null; texto: string }>(`select tel, nome, texto from wa_mensagens where id = ${Number(id)}`))[0];
   if (!l) return;
+  // 22/12: 1 aviso por pessoa a cada 12 h (uma conversa gerou 22 e-mails num dia). Pedido de reembolso avisa sempre; o resto aparece no resumo diário.
+  if (!/reembols|cancel|devolu|estorno|refund|chargeback/i.test(l.texto)) {
+    const ja = await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${l.tel.replace(/\D/g, "")}' and direcao='in' and status='revisar' and id < ${Number(id)} and criado_em > now() - interval '12 hours'`);
+    if (ja[0]?.n) return;
+  }
   const hist = await sql<{ direcao: string; texto: string }>(`select direcao, texto from wa_mensagens where tel='${l.tel.replace(/\D/g, "")}' order by id desc limit 8`);
   const esc = (t: string) => String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>");
   const conversa = hist.reverse().map((h) => `<p style="margin:6px 0"><b>${h.direcao === "in" ? "Cliente" : "Bot"}:</b> ${esc(h.texto).slice(0, 700)}</p>`).join("");
@@ -859,6 +904,9 @@ async function acessoPorEmail(tel: string) {
   if (!c) return;
   const ja = await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and status='email_acesso' and criado_em > now() - interval '24 hours'`);
   if (ja[0]?.n) return;
+  // 22/12: quem já usa o app não precisa de "acesso liberado": a senha nova derrubaria a que ele usa.
+  const usa = await sql<{ n: number }>(`select count(*)::int n from auth.users where id='${c.id.replace(/[^0-9a-f-]/gi, "")}' and last_sign_in_at is not null`);
+  if (usa[0]?.n) return;
   const pass = await senhaNova(c.id);
   const nm = (c.nome || "").trim().split(/\s+/)[0];
   const n = nm ? nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase() : "";
@@ -1134,7 +1182,11 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
     // Antes 21 de 122 carrinhos responderam e caíram no atendimento genérico (1 venda recuperada em 15 dias).
     const rec = comprador ? null : await recuperacaoDe(tel);
     if (rec && !historico.some((h) => h.role === "assistant" && h.content.startsWith("[recuperação"))) historico.unshift({ role: "assistant", content: rec.msg });
-    let { resposta, revisar, motivo, ignorar, vitalicio } = await redigir(texto, comprador, historico, veioAnuncio, ebook, rec);
+    // 22/12: bug já registrado e ninguém respondeu à mão depois → o robô não fica repetindo "vou ver"
+    const bugAberto = !!comprador && !!(await sql<{ n: number }>(`select count(*)::int n from wa_mensagens where tel='${tel}' and direcao='in' and status='revisar' and texto ~* '\\[REVISAR: *bug' and criado_em > now() - interval '48 hours'
+      and id > coalesce((select max(id) from wa_mensagens where tel='${tel}' and status='enviado_manual'), 0)`))[0]?.n;
+    let { resposta, revisar, motivo, ignorar, vitalicio, bug, aguardar } = await redigir(texto, comprador, historico, veioAnuncio, ebook, rec, bugAberto);
+    if (aguardar) { await marcar(linha.id, { status: "revisar", comprador: true, texto: (ehAudio ? "[áudio] " : "") + texto + `\n[REVISAR: ${motivo}]` }); continue; }
     if (ignorar) { await marcar(linha.id, { status: "ignorado_robo" }); continue; } // robô de outra empresa
     // 27/11: reembolso/cancelamento SEMPRE vai pra revisão também aqui (o bot acolhe e resolve o motivo, o Marcos fica sabendo na hora)
     if (/reembols|cancel|devolu|estorno|chargeback/i.test(texto) && !negaReembolso(texto) && !/reembolso\.kiwify|consumer\.hotmart\.com/.test(resposta || "")) { revisar = true; motivo = motivo || "pedido de reembolso"; }
@@ -1157,7 +1209,8 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
     // 27/11: 2 compradores travaram numa tela de login pedindo SENHA (o link abre a conta só no navegador do WhatsApp;
     // no Safari/Chrome o app pede e-mail+senha). O bot mandava a senha escondida no fim e ainda dizia "não precisa de senha".
     // Agora: falou de senha/login → senha nova, e a resposta inteira vira e-mail + senha em destaque (sem texto do modelo contradizendo).
-    const pedeSenha = /senha|login|pede.*(e-?mail|cadastr)/i.test(texto) && !/j[aá] (entrei|consegui|acessei|loguei)|consegui entrar|entrei no (app|aplicativo)|cadastrei|troquei a senha|criei (uma )?senha/i.test(texto);
+    // 22/12: print de quem já está DENTRO do app virava senha nova (e derrubava a sessão). Bug não é pedido de acesso.
+    const pedeSenha = !bug && /senha|login|pede.*(e-?mail|cadastr)/i.test(texto) && !/j[aá] (entrei|consegui|acessei|loguei)|consegui entrar|entrei no (app|aplicativo)|cadastrei|troquei a senha|criei (uma )?senha/i.test(texto);
     let final = resposta;
     // senha mandada há menos de 30 min: NÃO troca (a pessoa pode estar digitando a anterior); só aponta pra ela
     let senhaRecente = comprador && pedeSenha
@@ -1182,7 +1235,7 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
           `${nm ? nm + ", " : ""}na tela que pede e-mail e senha, digita exatamente isto:\n\nE-mail: ${comprador.email}\nSenha: ${pass}\n\nE toca em *Entrar*. Vale pro app de séries (Listening e Shadowing) e pro bônus Inglês Cantado.` +
           `\n\nDepois de entrar, adiciona na tela de início (Android: 3 pontinhos > "Adicionar à tela inicial"; iPhone: compartilhar > "Adicionar à Tela de Início"). Aí você entra direto sempre.\n\nMe fala se entrou?\n\nSenha nova: (enviada)`;
       }
-    } else if (comprador && !jaMandou && falaDeAcesso) {
+    } else if (comprador && !jaMandou && falaDeAcesso && !bug) {
       const pass = await senhaNova(comprador.id);
       extra =
         // 27/11: compradores diziam "não abre" depois de digitar o e-mail. Link de 1 toque (o mesmo do e-mail de backup) entra direto.
