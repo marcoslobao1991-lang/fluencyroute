@@ -62,6 +62,8 @@ export async function GET(req: Request) {
   const res: string[] = [];
 
   for (const l of fila) {
+    // toque que saiu da régua (22/12): quem já estava na fila dele encerra sem receber
+    if (AGENDA[l.tipo]?.[l.etapa] === undefined) { await fetch(`${SUPA}/rest/v1/recuperacao?id=eq.${l.id}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ status: "fim", proximo_em: null }) }); res.push(`${l.id} fim da régua`); continue; }
     // já pagou? 14/12: olha também os 7 dias ANTES do aviso. A Kiwify só avisa do carrinho ~1 h depois, e quem
     // comprava nesse meio tempo (por outro link) recebia mensagem de carrinho já sendo cliente (25 pessoas).
     if (l.email) {

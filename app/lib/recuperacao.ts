@@ -11,10 +11,11 @@ function sb() {
 
 // tempos (minutos depois do evento) de cada etapa, por tipo
 export const AGENDA: Record<string, number[]> = {
-  pix: [15, 120, 60 * 24],
+  // 22/12 (Marcos: "ficou enviando muita mensagem"): saíram os toques com 0 venda em 30 dias: 3º do carrinho (0 de 31), 3º do pix (0 de 18) e 2º do cartão (0 de 29)
+  pix: [15, 120],
   boleto: [60, 60 * 24],
-  cartao: [5, 60 * 3],
-  carrinho: [30, 60 * 24, 60 * 72], // 11/12: 3 toques (conversa, teste grátis, valor) e o vendedor IA assume quando ela responde
+  cartao: [5],
+  carrinho: [30, 60 * 24], // 11/12: 3 toques (conversa, teste grátis, valor) e o vendedor IA assume quando ela responde
 };
 
 // deno-lint-ignore no-explicit-any
