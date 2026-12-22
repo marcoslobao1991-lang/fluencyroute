@@ -115,7 +115,8 @@ export async function POST(req: Request) {
   const qa = (body.utm?.utm_source || "").startsWith("qa");
   if (resendKey && body.fim && email && !qa) {
     try {
-      const r = await fetch("https://api.resend.com/emails", {
+      // 22/12: o e-mail é o único envio agora: até 3 tentativas
+      const manda = () => fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -125,7 +126,13 @@ export async function POST(req: Request) {
           html: lg ? emailEu(lg, id, nome.split(" ")[0]) : emailHtml(id, nome.split(" ")[0]),
         }),
       });
-      if (!r.ok) console.error("[EBOOK-LEAD] resend:", r.status, await r.text());
+      let r: Response | null = null;
+      for (let i = 0; i < 3; i++) {
+        r = await manda().catch(() => null);
+        if (r?.ok || (r && r.status < 500 && r.status !== 429)) break;
+        await new Promise((s) => setTimeout(s, 900 * (i + 1)));
+      }
+      if (!r?.ok) console.error("[EBOOK-LEAD] resend:", r?.status, r ? await r.text() : "sem rede");
     } catch (e) { console.error("[EBOOK-LEAD] resend err:", e); }
   }
 
@@ -133,7 +140,9 @@ export async function POST(req: Request) {
   // diagnóstico bem humano do inglês da pessoa, apresenta o app Friends e leva pra VSL"). Template ebook_fluencia_entrega
   // (nome + botão com o link do leitor), que termina perguntando o que mais trava o inglês: a resposta abre a conversa e o
   // /api/whatsapp-webhook entra no modo ebook (acha a marca "[ebook enviado" no histórico pelos 8 últimos dígitos).
-  if (body.fim && zap && !qa && process.env.WA_CLOUD_TOKEN && process.env.WA_CLOUD_PHONE_ID) {
+  // 22/12/2026 (Marcos: "cancela o envio do ebook por wpp"): DESLIGADO. A qualidade do número na Meta caiu pra amarela e o canal fica pra quem comprou.
+  // O ebook vai por e-mail e abre na tela. Religar: EBOOK_WPP=1 na Vercel e voltar os textos das 4 páginas de captura.
+  if (process.env.EBOOK_WPP === "1" && body.fim && zap && !qa && process.env.WA_CLOUD_TOKEN && process.env.WA_CLOUD_PHONE_ID) {
     try {
       const to = lg ? zap : waNumero(zap);
       const primeiro = nome.split(" ")[0] || (lg ? EU[lg].semNome : "tudo certo");
