@@ -111,6 +111,7 @@ const FATOS = `PRODUTOS (fatos, não invente nada fora daqui):
 - Hotmart (América Latina, Itália, França, Japão, Turquia): o mesmo app em cada língua. Plano de 12 meses, pagamento único sem renovação. Upsell opcional "plano sem prazo". Garantia: América Latina 7 dias; Itália, França, Japão e Turquia 30 dias (o reembolso é pedido na própria Hotmart). A senha da Hotmart NÃO serve no app: o app tem senha própria.
 - Catálogo do app de inglês: 1ª temporada completa de Friends (24 episódios), How I Met Your Mother (22) e Two and a Half Men (24). São 70 episódios em mais de 20 mil cenas curtas, uma por fala. Cada episódio está inteiro no app, dividido em cenas na ordem: dá pra praticar um episódio do começo ao fim. Não há outras temporadas hoje: não prometa.
 - Não existe app na App Store nem na Play Store: abre no navegador (Safari no iPhone, Chrome no Android) e pode ser colocado na tela de início.
+- Se a frase em inglês aparece traduzida, ou a tela dá erro ao tocar num botão: a causa mais comum é o tradutor automático do navegador ligado na página. Desde 22/12 o app bloqueia esse tradutor. Oriente: fechar o app, abrir de novo e, se o navegador ainda mostrar a página traduzida, escolher "mostrar original". Se continuar, escale como técnico.
 - Essential Spanish Fluency (Hotmart, em inglês): app de espanhol, entra por link sem senha.
 - E-mail de operadora japonesa (docomo, ezweb, au, softbank, vodafone) costuma bloquear nossos e-mails: por isso a pessoa "não recebeu nada".`;
 
@@ -133,7 +134,7 @@ ESCRITA:
 - Escreva na língua em que a pessoa escreveu (japonês: です・ます, educado e natural, como atendimento de empresa japonesa; espanhol: tuteo; francês: tu; português do Brasil).
 - Tom humano, caloroso, direto. Frases curtas. Máximo 6 frases. Sem emoji, sem travessão, sem saudação de abertura e sem assinatura (o sistema coloca).
 - Nunca diga que é IA nem que é humano. Nunca escreva "não vou te enganar".
-- Sua resposta final é SÓ o texto que vai pro cliente.`;
+- Sua resposta final é SÓ o texto que vai pro cliente, sem asteriscos, sem traços de separação e sem HTML. Nada de nota, resumo ou observação pro dono no texto: isso vai SÓ na ferramenta escalar.`;
 
 const TOOLS: Anthropic.Tool[] = [
   { name: "buscar_cliente", description: "Procura a compra e a conta do cliente. Passe UM critério: email, codigo (HP... da Hotmart ou código do pedido) ou nome (como a pessoa assina). Devolve compras, se o acesso está ativo, se já entrou no app e o e-mail da conta.",
@@ -168,7 +169,7 @@ export async function atender(conversa: Msg[], remetente: string, opts: { dry: b
     const r = await client.messages.create({ model: "claude-opus-5-5", max_tokens: 4000, system: SISTEMA, tools: TOOLS, messages, output_config: { effort: "medium" } } as Anthropic.MessageCreateParamsNonStreaming);
     if (r.stop_reason === "refusal") break;
     if (r.stop_reason !== "tool_use") {
-      res.resposta = r.content.filter((b): b is Anthropic.TextBlock => b.type === "text").map((b) => b.text).join("\n").trim();
+      res.resposta = limpaResposta(r.content.filter((b): b is Anthropic.TextBlock => b.type === "text").map((b) => b.text).join("\n"));
       break;
     }
     messages.push({ role: "assistant", content: r.content });
@@ -224,18 +225,30 @@ export async function atender(conversa: Msg[], remetente: string, opts: { dry: b
     messages.push({ role: "user", content: out });
   }
   const l = res.cliente?.lang;
-  res.lang = detectaLang(conversa.map((m) => m.texto).join("\n")) || l || "pt";
+  // a língua da última mensagem manda; sem pista nela, a conversa toda; depois a da conta
+  res.lang = detectaLang(conversa[conversa.length - 1]?.texto || "") || detectaLang(conversa.map((m) => m.texto).join("\n")) || l || "pt";
   if (!res.resposta) { res.resposta = PADRAO[res.lang]; res.escalar = res.escalar || { motivo: "outro", resumo: "o agente não conseguiu redigir; resposta padrão enviada" }; }
   return res;
 }
 
-function detectaLang(t: string): Lang | null {
-  if (/[぀-ヿ一-鿿]/.test(t)) return "ja";
+// 22/12: uma resposta saiu com "Para você (não vai para o cliente)" colado embaixo. Regra no código: corta da nota interna em diante e tira a marcação.
+export function limpaResposta(t: string): string {
+  let s = String(t || "").replace(/\r/g, "");
+  const corte = s.search(/(^|\n)[ \t]*(?:<br\s*\/?>[ \t]*\n*[ \t]*)?(?:-{3,}|\*{3,}|_{3,})[ \t]*(\n|$)|(^|\n)[ \t>#*【\[(]*(?:para voc[êe] \(|para o (?:dono|marcos)|nota (?:interna|per|para o)|observa[çc][ãa]o interna|resumo (?:interno|pro|para o)|internal (?:note|memo)|note interne|nota interna|内部|社内|担当者(?:向け|メモ)|お客様には送ら)/i);
+  if (corte > 0) s = s.slice(0, corte);
+  return s.replace(/<br\s*\/?>/gi, "\n").replace(/\*\*/g, "").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function detectaLang(bruto: string): Lang | null {
+  // 22/12: rodapé do Outlook/iPhone em japonês ("を入手", "iPhoneから送信") fazia quem escreve em inglês receber saudação em japonês
+  const t = bruto.split("\n").filter((l) => !/を入手|から送信|さんのメール|のメール[:：]?\s*$/.test(l)).join("\n").replace(/[^\n.!?]{0,60}(を入手|から送信)/g, "");
+  const jp = (t.match(/[぀-ヿ一-鿿]/g) || []).length, lat = (t.match(/[a-zà-ü]/gi) || []).length;
+  if (jp > 4 && jp * 3 > lat) return "ja";
   const s = t.toLowerCase();
   const pts = (re: RegExp) => (s.match(re) || []).length;
   const sc: [Lang, number][] = [
     ["pt", pts(/\b(não|você|obrigad|acesso|compra|senha|reembolso|olá|bom dia)\b/g)],
-    ["es", pts(/\b(hola|gracias|compra|contraseña|acceso|reembolso|correo|puedo|tengo)\b/g)],
+    ["es", pts(/\b(hola|gracias|compra|contraseña|acceso|reembolso|correo|puedo|tengo|hagan?|mi|el|quiero|devolución|aplicación)\b/g)],
     ["it", pts(/\b(ciao|grazie|acquisto|accesso|rimborso|buongiorno|non riesco)\b/g)],
     ["fr", pts(/\b(bonjour|merci|achat|accès|remboursement|je n'arrive|mot de passe)\b/g)],
     ["tr", pts(/\b(merhaba|teşekkür|şifre|erişim|iade)\b/g)],
