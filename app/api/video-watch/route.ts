@@ -19,7 +19,7 @@ const REALERT_MIN = 60;
 // 14/12: a VPS caiu e o vigia não avisou (olhava vídeos velhos, a tabela recusava gravar e a Z-API venceu).
 // Agora olha todas as VSLs do ar no Cloudflare, as PÁGINAS e a VPS, e avisa por e-mail (Z-API segue como 2º canal).
 const R2 = "https://video.fluencyroute.com.br/";
-const TARGETS: { key: string; label: string; base?: string; url?: string; marca?: string; sql?: string }[] = [
+const TARGETS: { key: string; label: string; base?: string; url?: string; marca?: string; sql?: string; falta?: string; minimo?: number; meta?: boolean; chave?: boolean }[] = [
   { key: "r2-remake", label: "VSL do /vsl (inglês)", base: R2 + "vsl-ingles-remake" },
   { key: "r2-friends", label: "VSL do /friends (Brasil)", base: R2 + "vsl-ingles-friends" },
   { key: "r2-latam", label: "VSL da LATAM", base: R2 + "vsl-friends-latam" },
@@ -38,13 +38,33 @@ const TARGETS: { key: string; label: string; base?: string; url?: string; marca?
   // a própria máquina de suporte: cliente sem resposta há mais de 30 min
   { key: "sup-email", label: "Atendente de e-mail", sql: "select count(*)::int n from suporte_emails where status in ('novo','processando') and recebido_em < now() - interval '30 minutes' and recebido_em > now() - interval '3 days'" },
   { key: "sup-wpp", label: "Robô do WhatsApp", sql: "select count(*)::int n from wa_mensagens where direcao='in' and status='novo' and criado_em < now() - interval '30 minutes' and criado_em > now() - interval '2 days'" },
+  // 22/12: acesso. Pagou e não ganhou acesso em 30 min = alarme (olha as últimas 48 h)
+  { key: "acesso-br", label: "Acesso de quem comprou (Kiwify)", falta: "compra(s) paga(s) sem acesso", sql: "select count(*)::int n from orders o left join auth.users u on lower(u.email)=lower(o.customer_email) where o.status='paid' and o.amount_cents>0 and o.product ~* '(rota da flu|ingl[eê]s funcional|acesso vital)' and o.created_at between now()-interval '48 hours' and now()-interval '30 minutes' and not exists (select 1 from subscriptions s where s.user_id=u.id and s.status in ('active','refunded'))" },
+  { key: "acesso-hotmart", label: "Acesso de quem comprou (Hotmart)", falta: "compra(s) paga(s) sem acesso", sql: "select count(*)::int n from funnel_events e where e.event='purchase' and e.detail like 'hotmart:HP%' and e.funnel in ('ingles-ja','ingles-latam','ingles-it','ingles-fr','ingles-tr') and e.ts between now()-interval '48 hours' and now()-interval '30 minutes' and not exists (select 1 from subscriptions s where s.pagarme_order_id=replace(e.detail,'hotmart:','')) and not exists (select 1 from funnel_events f join subscriptions s on s.pagarme_order_id=replace(f.detail,'hotmart:','') where f.session_id=e.session_id and f.event='purchase' and s.status='active')" },
+  { key: "ia-email", label: "IA do atendente de e-mail", falta: "falha(s) nas últimas 2 h", sql: "select count(*)::int n from suporte_emails where recebido_em > now()-interval '2 hours' and (nota ~ '^tentativa [2-9]' or nota like '%atendente falhou%' or nota like 'envio %')" },
+  { key: "ia-wpp", label: "IA do WhatsApp", falta: "aviso(s) de espera na última hora (a IA não respondeu)", minimo: 2, sql: "select count(*)::int n from wa_mensagens where direcao='out' and criado_em > now()-interval '1 hour' and (texto like 'Recebi! Já estou verificando%' or texto like '¡Recibido! Ya lo estoy%')" },
+  { key: "wpp-mudo", label: "WhatsApp recebendo mensagens", falta: "dia sem nenhuma mensagem chegando", sql: "select (case when exists(select 1 from wa_mensagens where direcao='in' and criado_em > now()-interval '20 hours') then 0 else 1 end)::int n" },
+  { key: "wpp-meta", label: "Conta oficial do WhatsApp na Meta", meta: true },
+  { key: "login", label: "Login dos aplicativos", url: "https://petrtewismhpzidcmmwb.supabase.co/auth/v1/health", marca: "GoTrue", chave: true },
   { key: "vps", label: "Servidor da Hostinger (VidroZap, Sofy, Sílaba, Tabuada)", base: "https://media.srv1198551.hstgr.cloud/vsl-ingles-fk1" },
 ];
 
-async function probeUrl(url: string, marca: string) {
+async function probeMeta() {
+  try {
+    const r = await fetch(`https://graph.facebook.com/v21.0/${process.env.WA_CLOUD_PHONE_ID}?fields=quality_rating,status`, { headers: { Authorization: `Bearer ${process.env.WA_CLOUD_TOKEN}` }, cache: "no-store" });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) return { ok: false, detail: `Meta ${r.status}: ${String(j?.error?.message || "").slice(0, 90)}` };
+    if (j.quality_rating === "RED") return { ok: false, detail: "qualidade do número no vermelho" };
+    return { ok: true, detail: `qualidade ${j.quality_rating || "?"}, ${j.status || "ativo"}` };
+  } catch (e: any) {
+    return { ok: false, detail: String(e?.message || e).slice(0, 80) };
+  }
+}
+
+async function probeUrl(url: string, marca: string, chave = false) {
   try {
     const t0 = Date.now();
-    const r = await fetchT(url + "?fr_no_track=1&w=" + Date.now(), 10000);
+    const r = chave ? await fetch(url, { headers: { apikey: process.env.SUPABASE_SERVICE_KEY || "" }, cache: "no-store", signal: AbortSignal.timeout(10000) }) : await fetchT(url + "?fr_no_track=1&w=" + Date.now(), 10000);
     const txt = await r.text();
     return r.ok && txt.includes(marca) ? { ok: true, detail: `${Date.now() - t0} ms` } : { ok: false, detail: `página ${r.status}` };
   } catch (e: any) {
@@ -53,13 +73,13 @@ async function probeUrl(url: string, marca: string) {
 }
 
 // conta quem ficou sem resposta: zero = máquina de pé
-async function probeSql(q: string) {
+async function probeSql(q: string, falta = "mensagem(ns) sem resposta há mais de 30 min", minimo = 1) {
   try {
     const r = await sb("rpc/admin_select", { method: "POST", body: JSON.stringify({ q }) });
     const j = await r.json();
     if (!r.ok || !Array.isArray(j)) return { ok: false, detail: `banco ${r.status}` };
     const n = Number(j[0]?.n || 0);
-    return n ? { ok: false, detail: `${n} mensagem(ns) sem resposta há mais de 30 min` } : { ok: true, detail: "fila em dia" };
+    return n >= minimo ? { ok: false, detail: `${n} ${falta}` } : { ok: true, detail: "em dia" };
   } catch (e: any) {
     return { ok: false, detail: String(e?.message || e).slice(0, 80) };
   }
@@ -136,7 +156,7 @@ export async function GET(req: Request) {
 
   const teste = url.searchParams.get("teste") === "1"; // manda 1 aviso de teste
   if (teste) return NextResponse.json({ ok: await avisa("🟢 Vigia das VSLs ligado\nSe uma VSL, uma página ou o aplicativo cair, o aviso chega aqui em até 10 minutos.") });
-  const olha = (t: (typeof TARGETS)[number]) => t.sql ? probeSql(t.sql) : (t.url ? probeUrl(t.url, t.marca || "<") : probe(t.base!));
+  const olha = (t: (typeof TARGETS)[number]) => t.meta ? probeMeta() : t.sql ? probeSql(t.sql, t.falta, t.minimo) : (t.url ? probeUrl(t.url, t.marca || "<", !!t.chave) : probe(t.base!));
   let res = await Promise.all(TARGETS.map(olha));
   // 2ª olhada antes de acusar: soluço de rede não vira alarme
   if (res.some((r) => !r.ok)) {
@@ -150,7 +170,7 @@ export async function GET(req: Request) {
     let alert: string | null = null;
 
     if (!r.ok && !wasDown) {
-      alert = `🔴 ${t.label}: FORA DO AR\nMotivo: ${r.detail}\n${now.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}`;
+      alert = `🔴 ${t.label}: PROBLEMA\nMotivo: ${r.detail}\n${now.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}`;
     } else if (!r.ok && wasDown) {
       const last = prev.last_alert ? new Date(prev.last_alert).getTime() : 0;
       if (now.getTime() - last > REALERT_MIN * 60 * 1000) {

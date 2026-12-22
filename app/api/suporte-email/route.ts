@@ -72,7 +72,8 @@ export async function POST(req: Request) {
     headers: { ...sb(), Prefer: "resolution=ignore-duplicates,return=representation" },
     body: JSON.stringify({ resend_id: rid || null, de, para, assunto, texto, status: "novo" }),
   });
-  const linha = ins.ok ? (await ins.json())[0] : null;
+  if (!ins.ok) return NextResponse.json({ error: "banco" }, { status: 503 }); // 22/12: o Resend reenvia; antes a mensagem se perdia calada
+  const linha = (await ins.json())[0];
   if (!linha) return NextResponse.json({ ok: true, duplicado: true });
   const marca = (status: string, nota: string | null) =>
     fetch(`${SUPA}/rest/v1/suporte_emails?id=eq.${linha.id}`, { method: "PATCH", headers: sb(), body: JSON.stringify({ status, nota }) });

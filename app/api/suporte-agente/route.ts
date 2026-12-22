@@ -3,7 +3,7 @@
 // (app/lib/suporte-agente.ts) e manda UMA resposta. Reembolso/cobrança/técnico vão com ESCALAR na nota pro resumo do dono.
 // Teste sem enviar nem mexer em nada: ?key=CRON_SECRET&dry=1&ate=<id>  (roda a conversa daquela pessoa até o e-mail <id>)
 import { NextResponse } from "next/server";
-import { atender, montarHtml, sql, sb, SUPA, FROM_SUP, type Msg } from "../../lib/suporte-agente";
+import { atender, montarHtml, detectaLang, PADRAO, sql, sb, SUPA, FROM_SUP, type Msg, type Resultado } from "../../lib/suporte-agente";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -44,6 +44,7 @@ export async function GET(req: Request) {
   for (const p of pend) {
     // trava: marca 'processando' antes (evita duas rodadas responderem a mesma pessoa)
     await fetch(`${SUPA}/rest/v1/suporte_emails?id=in.(${p.ids.join(",")})&status=eq.novo`, { method: "PATCH", headers: sb(), body: JSON.stringify({ status: "processando" }) });
+    let enviado = false;
     try {
       const conv = await conversa(p.de);
       const r = await atender(conv, p.de, { dry: false });
@@ -53,6 +54,8 @@ export async function GET(req: Request) {
         headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json", "User-Agent": "fluencyroute-suporte" },
         body: JSON.stringify({ from: FROM_SUP, to: p.de, reply_to: "contato@acesso.fluencyroute.com.br", subject: /^re:/i.test(ult?.assunto || "") ? ult.assunto : `Re: ${ult?.assunto || "Fluency Route"}`, html: montarHtml(r) }),
       });
+      if (!env.ok && (env.status === 429 || env.status >= 500)) throw new Error("envio " + env.status);
+      enviado = env.ok;
       const nota = [r.escalar ? `ESCALAR:${r.escalar.motivo}: ${r.escalar.resumo}` : "", r.acoes.join(" · ")].filter(Boolean).join(" | ").slice(0, 900);
       const agora = new Date().toISOString();
       const ultimo = p.ids[p.ids.length - 1];
@@ -63,7 +66,20 @@ export async function GET(req: Request) {
       });
       feito.push({ ids: p.ids, ok: env.ok, acoes: r.acoes, escalar: r.escalar?.motivo || null });
     } catch (e) {
-      await fetch(`${SUPA}/rest/v1/suporte_emails?id=in.(${p.ids.join(",")})`, { method: "PATCH", headers: sb(), body: JSON.stringify({ status: "revisar", nota: "ESCALAR:tecnico: o atendente falhou sem responder (" + String((e as Error).message).slice(0, 160) + ")" }) });
+      // 22/12: antes a 1ª falha (IA fora, limite, rede) já deixava o cliente sem nenhuma resposta. Agora tenta 3 vezes (5 em 5 min) e, se seguir fora, manda a confirmação.
+      const erro = String((e as Error).message).slice(0, 160), filtro = `id=in.(${p.ids.join(",")})`;
+      const grava = (b: Record<string, unknown>) => fetch(`${SUPA}/rest/v1/suporte_emails?${filtro}`, { method: "PATCH", headers: sb(), body: JSON.stringify(b) });
+      const [t] = await sql<{ n: number }>(`select coalesce(max(substring(nota from '^tentativa ([0-9]+)')::int),0)::int n from suporte_emails where id in (${p.ids.join(",")})`);
+      const vez = Number(t?.n || 0) + 1;
+      if (enviado) await grava({ status: "respondido", respondido_em: new Date().toISOString(), nota: "respondido; o registro falhou (" + erro + ")" }); // já saiu: nunca repetir
+      else if (vez < 3) await grava({ status: "novo", nota: `tentativa ${vez}: ${erro}` });
+      else {
+        const conv = await conversa(p.de).catch(() => [] as Msg[]), ult = conv[conv.length - 1], lang = detectaLang(ult?.texto || "") || "pt";
+        const r: Resultado = { resposta: PADRAO[lang], lang, acesso: null, escalar: null, cliente: null, acoes: [], enviar: true };
+        const env = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json", "User-Agent": "fluencyroute-suporte" },
+          body: JSON.stringify({ from: FROM_SUP, to: p.de, reply_to: "contato@acesso.fluencyroute.com.br", subject: /^re:/i.test(ult?.assunto || "") ? ult.assunto : `Re: ${ult?.assunto || "Fluency Route"}`, html: montarHtml(r) }) }).catch(() => null);
+        await grava({ status: "revisar", nota: `ESCALAR:tecnico: o atendente falhou 3 vezes (${erro}); ${env?.ok ? "cliente recebeu só a confirmação" : "nem a confirmação saiu"}`, ...(env?.ok ? { resposta: r.resposta, respondido_em: new Date().toISOString() } : {}) });
+      }
       feito.push({ ids: p.ids, erro: (e as Error).message });
     }
   }

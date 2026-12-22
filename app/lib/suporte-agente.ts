@@ -239,7 +239,7 @@ export function limpaResposta(t: string): string {
   return s.replace(/<br\s*\/?>/gi, "\n").replace(/\*\*/g, "").replace(/\n{3,}/g, "\n\n").trim();
 }
 
-function detectaLang(bruto: string): Lang | null {
+export function detectaLang(bruto: string): Lang | null {
   // 22/12: rodapé do Outlook/iPhone em japonês ("を入手", "iPhoneから送信") fazia quem escreve em inglês receber saudação em japonês
   const t = bruto.split("\n").filter((l) => !/を入手|から送信|さんのメール|のメール[:：]?\s*$/.test(l)).join("\n").replace(/[^\n.!?]{0,60}(を入手|から送信)/g, "");
   const jp = (t.match(/[぀-ヿ一-鿿]/g) || []).length, lat = (t.match(/[a-zà-ü]/gi) || []).length;

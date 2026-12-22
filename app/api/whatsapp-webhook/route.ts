@@ -36,6 +36,27 @@ export async function GET(req: Request) {
   // WhatsApp e parou de responder. Cron a cada 15 min, 8h às 20h de Brasília. Regras: no máximo 1 retomada por pessoa;
   // só se a última mensagem da conversa é NOSSA há 3 h ou mais e a última DELA tem menos de 22 h (janela de 24 h do
   // WhatsApp pra mensagem livre, sem template); nunca pra comprador; se ela disse não, a IA devolve ignorar.
+  // 22/12: se a função morreu no meio (queda, tempo esgotado), a mensagem ficava em 'novo' pra sempre e a pessoa sem resposta.
+  // A cada 5 min pega as paradas há mais de 6 min, sem resposta nossa depois, e passa de novo pelo mesmo caminho. 1 repetição só: se falhar outra vez, vira 'revisar'.
+  if (u.searchParams.get("recupera") === "1") {
+    const k = process.env.CRON_SECRET || "";
+    if (!k || (req.headers.get("authorization") !== `Bearer ${k}` && u.searchParams.get("key") !== k)) return new Response("forbidden", { status: 403 });
+    const presas = await sql<{ id: number; wa_id: string; tel: string; nome: string | null; texto: string; repetida: boolean }>(`
+      select i.id, i.wa_id, i.tel, i.nome, i.texto, exists(select 1 from wa_mensagens r where r.wa_id = i.wa_id || '#r') repetida from wa_mensagens i
+      where i.direcao='in' and i.status='novo' and i.wa_id is not null and i.criado_em < now() - interval '6 minutes' and i.criado_em > now() - interval '20 hours'
+        and i.id = (select max(id) from wa_mensagens x where x.tel=i.tel and x.direcao='in')
+        and not exists (select 1 from wa_mensagens o where o.tel=i.tel and o.direcao='out' and o.id > i.id and o.status <> 'falhou_meta') order by i.id limit 3`);
+    if (u.searchParams.get("dry") === "1") return NextResponse.json({ presas: presas.length });
+    const volta: number[] = [];
+    for (const p of presas) {
+      if (p.repetida) { await marcar(p.id, { status: "revisar", texto: p.texto + "\n[REVISAR: o robô falhou 2 vezes nesta mensagem]" }); continue; }
+      const livre = await fetch(`${SUPA}/rest/v1/wa_mensagens?id=eq.${p.id}&status=eq.novo`, { method: "PATCH", headers: { ...sb(), Prefer: "return=representation" }, body: JSON.stringify({ wa_id: p.wa_id + "#r", status: "agrupado" }) }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+      if (!livre.length) continue;
+      await POST(new Request("https://fluencyroute.com.br/api/whatsapp-webhook", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entry: [{ changes: [{ value: { contacts: [{ profile: { name: p.nome || undefined } }], messages: [{ from: p.tel, id: p.wa_id, type: "text", text: { body: p.texto } }] } }] }] }) }));
+      volta.push(p.id);
+    }
+    return NextResponse.json({ ok: true, religadas: volta.length });
+  }
   if (u.searchParams.get("retomada") === "1") {
     const k = process.env.CRON_SECRET || "";
     if (!k || (req.headers.get("authorization") !== `Bearer ${k}` && u.searchParams.get("key") !== k)) return new Response("forbidden", { status: 403 });
@@ -965,6 +986,7 @@ export async function POST(req: Request) {
   const ev = await req.json().catch(() => ({}));
   const msgs: Msg[] = [];
   const falhas: Falha[] = [];
+  let semBanco = false;
   for (const e of ev.entry || [])
     for (const c of e.changes || []) {
       const v = c.value || {};
@@ -997,7 +1019,8 @@ export async function POST(req: Request) {
       headers: { ...sb(), Prefer: "resolution=ignore-duplicates,return=representation" },
       body: JSON.stringify({ wa_id: m.id, tel, nome: m.nome || null, direcao: "in", texto: (ehAudio ? "[áudio] " : "") + texto }),
     });
-    const linha = ins.ok ? (await ins.json())[0] : null;
+    if (!ins.ok) { semBanco = true; continue; } // 22/12: banco fora = erro no fim, a Meta reenvia (antes a mensagem se perdia calada)
+    const linha = (await ins.json())[0];
     if (!linha) continue; // a Meta reenvia: duplicado
 
     // 27/11: a cliente mandou 3 prints + 1 texto em sequência e o bot respondeu 4 vezes, se contradizendo.
@@ -1273,5 +1296,6 @@ Abre el link, escribe tu correo y esa contraseña, y listo. Guarda este mensaje 
       ...(revisar ? { texto: (ehAudio ? "[áudio] " : "") + texto + `\n[REVISAR: ${motivo}]` } : {}),
     });
   }
+  if (semBanco) return NextResponse.json({ error: "banco" }, { status: 503 });
   return NextResponse.json({ ok: true });
 }
