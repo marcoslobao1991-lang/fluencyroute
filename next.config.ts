@@ -137,6 +137,7 @@ const nextConfig: NextConfig = {
         // Gerado por ~/funis/ebook-idiomas/funil/gera-funil.cjs (não editar o HTML à mão).
         { source: '/es/ebook', destination: '/es-ebook/index.html' },
         { source: '/es/ebook/area', destination: '/es-ebook/area.html' },
+        { source: '/es/ebook/listo', destination: '/es-ebook/listo.html' }, // 23/12 (Marcos): obrigado do ebook = VSL com o aviso do e-mail
         { source: '/es/ebook/leer', destination: '/es-ebook/ler.html' },
         { source: '/es/ebook/app', destination: '/es-ebook/app-quiz.html' } /* 14/12: typebot antes da VSL; pra voltar: app.html */,
         { source: '/fr/ebook', destination: '/fr-ebook/index.html' },

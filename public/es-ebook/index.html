@@ -401,7 +401,7 @@ h2{font:900 clamp(26px,6.6vw,34px)/1.12 "DM Sans";letter-spacing:-.02em;margin:0
   var paraVsl=fluxo==='vsl';
   if(paraVsl){var ft=document.getElementById('tfFimT');if(ft)ft.textContent='¡Listo! Tu ebook va en camino...'}
     function abrir(){var p=new URLSearchParams();['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(utm[k])p.set(k,utm[k])});
-    if(dados.nome)p.set('n',dados.nome);p.set('l',id);if(/[?&]fr_no_track=1/.test(location.search))p.set('fr_no_track','1');location.href='/es/ebook/area?'+p.toString()}
+    if(dados.nome)p.set('n',dados.nome);p.set('l',id);if(/[?&]fr_no_track=1/.test(location.search))p.set('fr_no_track','1');location.href='/es/ebook/listo?'+p.toString()}/* 23/12 (Marcos): obrigado = VSL com o aviso do e-mail; antes era /es/ebook/area */
 
   var tf=document.getElementById('tf'),passos=[].slice.call(tf.querySelectorAll('.tf-passo')),at=0,fixo=document.getElementById('fixo');
   var ordem=['email','nome','zap'];
