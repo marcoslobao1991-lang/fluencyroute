@@ -90,6 +90,10 @@ const nextConfig: NextConfig = {
         { source: '/ja/friends', destination: '/ja-friends.html' },
         { source: '/ja/tokushoho', destination: '/ja-tokushoho.html' },
         { source: '/tr/friends', destination: '/tr-friends.html' },
+        // 23/12 (Marcos): VSL Friends em ÁRABE pro Golfo (Noura, US$39). scripts/gerar-vsl-friends-ar.js; upsell por gerar-upsell-eu.js
+        { source: '/ar/friends', destination: '/ar-friends.html' },
+        { source: '/ar/upsell', destination: '/ar-upsell.html' },
+        { source: '/ar/shukran', destination: '/ar-shukran.html' },
         { source: '/ja/mukigen', destination: '/ja-mukigen.html' }, // 14/12 upsell vitalício Japão
         { source: '/ja/arigatou', destination: '/ja-arigatou.html' },
         { source: '/ja/sokushu', destination: '/ja-sokushu.html' }, // 16/12 up2 Japão (速習コース)

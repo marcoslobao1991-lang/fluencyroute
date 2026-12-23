@@ -32,7 +32,7 @@ export async function GET(req: Request) {
       u.raw_user_meta_data meta
     from auth.users u join subscriptions s on s.user_id=u.id
     where (u.last_sign_in_at is null or u.last_sign_in_at <= coalesce((u.raw_user_meta_data->>'login_teste_em')::timestamptz, '1970-01-01') + interval '2 minutes') and s.status='active' and s.pagarme_order_id like 'HP%'
-      and u.raw_user_meta_data->>'lang' in ('es','it','fr','ja','tr')
+      and u.raw_user_meta_data->>'lang' in ('es','it','fr','ja','tr','ar')
     group by u.id having min(s.created_at) < now()-interval '3 hours' and min(s.created_at) > now()-interval '10 days'`);
   // régua: 1º envio após 3 h; 2º se passou 20 h do 1º; 3º se passou 44 h do 2º
   const vez = cand.filter((c) => c.n === 0 || (c.n === 1 && (c.desde_ultimo ?? 99) >= 20) || (c.n === 2 && (c.desde_ultimo ?? 99) >= 44));

@@ -9,7 +9,7 @@ import crypto from "node:crypto";
 
 export const SUPA = "https://petrtewismhpzidcmmwb.supabase.co";
 export const FROM_SUP = "Suporte Fluency Route <contato@acesso.fluencyroute.com.br>";
-export type Lang = "pt" | "es" | "it" | "fr" | "en" | "ja" | "tr";
+export type Lang = "pt" | "es" | "it" | "fr" | "en" | "ja" | "tr" | "ar";
 export const sb = () => {
   const K = process.env.SUPABASE_SERVICE_KEY!;
   return { apikey: K, Authorization: `Bearer ${K}`, "Content-Type": "application/json" };
@@ -44,7 +44,7 @@ async function clientePorEmail(email: string): Promise<Cliente | null> {
   ];
   if (!compras.length) return null;
   const l = (u?.lang || "") as Lang;
-  const lang: Lang = ["es", "it", "fr", "ja", "tr", "en"].includes(l) ? l : compras.some((c) => c.origem === "kiwify") ? "pt" : sp.length ? "en" : "es";
+  const lang: Lang = ["es", "it", "fr", "ja", "tr", "ar", "en"].includes(l) ? l : compras.some((c) => c.origem === "kiwify") ? "pt" : sp.length ? "en" : "es";
   return {
     conta_email: e, nome: u?.nome || ords[0]?.customer_name || "", lang, compras,
     acesso_ativo: subs.some((s) => s.status === "active") || sp.length > 0,
@@ -131,7 +131,7 @@ COMO TRABALHAR:
 8. Pessoa que ainda não comprou e tem dúvida: responda com os fatos, sem pedir e-mail de compra.
 
 ESCRITA:
-- Escreva na língua em que a pessoa escreveu (japonês: です・ます, educado e natural, como atendimento de empresa japonesa; espanhol: tuteo; francês: tu; português do Brasil).
+- Escreva na língua em que a pessoa escreveu (japonês: です・ます, educado e natural, como atendimento de empresa japonesa; espanhol: tuteo; francês: tu; árabe: padrão simples e cordial, algarismos 1 2 3; português do Brasil).
 - Tom humano, caloroso, direto. Frases curtas. Máximo 6 frases. Sem emoji, sem travessão, sem saudação de abertura e sem assinatura (o sistema coloca).
 - Nunca diga que é IA nem que é humano. Nunca escreva "não vou te enganar".
 - Sua resposta final é SÓ o texto que vai pro cliente, sem asteriscos, sem traços de separação e sem HTML. Nada de nota, resumo ou observação pro dono no texto: isso vai SÓ na ferramenta escalar.`;
@@ -244,6 +244,8 @@ export function detectaLang(bruto: string): Lang | null {
   const t = bruto.split("\n").filter((l) => !/を入手|から送信|さんのメール|のメール[:：]?\s*$/.test(l)).join("\n").replace(/[^\n.!?]{0,60}(を入手|から送信)/g, "");
   const jp = (t.match(/[぀-ヿ一-鿿]/g) || []).length, lat = (t.match(/[a-zà-ü]/gi) || []).length;
   if (jp > 4 && jp * 3 > lat) return "ja";
+  const ar = (t.match(/[\u0621-\u064A]/g) || []).length;
+  if (ar > 4 && ar * 3 > lat) return "ar"; // 23/12
   const s = t.toLowerCase();
   const pts = (re: RegExp) => (s.match(re) || []).length;
   const sc: [Lang, number][] = [
@@ -266,6 +268,7 @@ export const PADRAO: Record<Lang, string> = {
   en: "We got your message. A person from our team will read it carefully and reply here within 24 hours.",
   ja: "メッセージを受け取りました。担当者が内容を確認し、24時間以内にこちらからご返信いたします。",
   tr: "Mesajını aldık. Ekibimizden biri dikkatlice okuyup 24 saat içinde buradan yanıt verecek.",
+  ar: "وصلتنا رسالتك. سيقرأها أحد أعضاء فريقنا بعناية ويرد عليك هنا خلال 24 ساعة.",
 };
 export const T: Record<Lang, { oi: string; correo: string; senha: string; botao: string; fim: string; abraco: string; assina: string }> = {
   pt: { oi: "Oi,", correo: "E-mail", senha: "Senha nova", botao: "ENTRAR NO APP PELO CELULAR", fim: "Qualquer coisa, é só responder este e-mail.", abraco: "Um abraço,", assina: "Suporte Fluency Route" },
@@ -274,6 +277,7 @@ export const T: Record<Lang, { oi: string; correo: string; senha: string; botao:
   fr: { oi: "Bonjour,", correo: "E-mail", senha: "Nouveau mot de passe", botao: "ENTRER DANS L'APP", fim: "Pour toute question, réponds simplement à cet e-mail.", abraco: "À bientôt,", assina: "Support Fluency Route" },
   en: { oi: "Hi,", correo: "Email", senha: "New password", botao: "OPEN THE APP", fim: "If you need anything else, just reply to this email.", abraco: "Best,", assina: "Fluency Route Support" },
   tr: { oi: "Merhaba,", correo: "E-posta", senha: "Yeni şifre", botao: "UYGULAMAYA GİR", fim: "Başka bir şey olursa bu e-postayı yanıtlaman yeterli.", abraco: "Sevgiler,", assina: "Fluency Route Destek" },
+  ar: { oi: "أهلاً،", correo: "البريد الإلكتروني", senha: "كلمة المرور الجديدة", botao: "افتح التطبيق", fim: "إذا احتجت أي شيء، يكفي أن ترد على هذه الرسالة.", abraco: "مع أطيب التحيات،", assina: "دعم Fluency Route" },
   ja: { oi: "お問い合わせありがとうございます。", correo: "メールアドレス", senha: "新しいパスワード", botao: "アプリを開く", fim: "ほかにもご不明な点がありましたら、このメールにそのままご返信ください。", abraco: "今後ともよろしくお願いいたします。", assina: "Fluency Route サポート" },
 };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

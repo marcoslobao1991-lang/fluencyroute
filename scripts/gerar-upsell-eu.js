@@ -81,6 +81,39 @@ const L = {
     oPasso: 'Prochaine étape&nbsp;:', oPasso2: 'Vérifie ta boîte de réception (et les spams). L\'e-mail contient le lien d\'accès et la première leçon pour commencer dès aujourd\'hui.',
   },
   // 14/12 JAPÃO (Yui): 3.900 ienes = 40% de 9.800. Preço com imposto escrito (税込) e link pra 特定商取引法.
+  // 23/12 ÁRABE (Golfo): US$15 no mesmo produto Premium Coaching, /ar/upsell e /ar/shukran, direita para a esquerda
+  ar: {
+    lang: 'ar', funnel: 'ingles-ar', arq: 'ar-upsell.html', arqObr: 'ar-shukran.html', moeda: '$', simbolo: '$', nome: 'نورة', cargo: 'Fluency Route',
+    title: 'مبروك! · مسار الطلاقة الأساسية', anual: '39$', vit: '15', colA: '84px',
+    faixa: 'تمت عملية الشراء. <b>لا تقفل هذه الصفحة الحين.</b>',
+    h1: 'مبروك! أنت الحين داخل مسار الطلاقة الأساسية.',
+    lead: 'تطبيقك جاهز، وبيانات الدخول في طريقها إلى بريدك. قبل ما تفتحه، <span class="mk">عندي لك شي واحد في هذه الصفحة بس.</span>',
+    fatos: ['دخولك الحالي لمدة سنة، وبعدها ينتهي.', 'أول حلقة من Friends لوحدها فيها <span class="mk">مئات المشاهد القصيرة</span>. وبعدها تكمل معك باقي الحلقات، ومسلسل ثاني.', 'والأيام مزحومة. شغل، عيال، سفر.'],
+    kick: 'عشان كذا، للي بدأ اليوم بس',
+    h2a: 'تقدر تنسى تاريخ الانتهاء.<br><span class="pv">خل دخولك مدى الحياة.</span>',
+    p1: 'تدفع <span class="mk">مرة وحدة</span> ويبقى التطبيق معك دايم. بدون تجديد، وبدون تاريخ انتهاء، وبدون عدّ أيام.',
+    p2: 'وأي مسلسل أو حلقة جديدة تنزل في التطبيق، تفتح عندك بدون أي مبلغ إضافي.',
+    sempre: [['انشغلت أسبوع كامل وما تدربت؟', 'التطبيق ينتظرك.'], ['وقفت 3 شهور بسبب الشغل؟', 'تكمل من نفس المكان.'], ['عندك سفرة وتبي تراجع؟', 'التطبيق في جيبك.'], ['بعد 5 سنين؟', 'لسه معك.']],
+    h2b: 'احسبها على<br><span class="pv">3 سنين.</span>',
+    sem: 'لو جددت كل سنة', com: 'مع الدخول مدى الحياة', anos: ['السنة 1', 'السنة 2', 'السنة 3'], hoje: 'اليوم',
+    grande: 'أقل من نص سعر سنة وحدة. <span class="mk">وما تدفع بعدها شي.</span>',
+    recibo: ['مسارك مع الدخول مدى الحياة', ['المنتج', 'مسار الطلاقة الأساسية'], ['المسلسلات الجديدة', 'بدون مبلغ إضافي'], ['تستخدمه', 'أي وقت تبي'], ['ينتهي', 'أبداً']],
+    tag: 'في هذه الصفحة بس', kbh: 'مسار الطلاقة الأساسية <span class="kb-pill">مدى الحياة</span>', kbsub: 'التطبيق معك، أي وقت تحتاجه',
+    de: 'بدل <s>39$ كل سنة</s>', paga: 'مرة وحدة', vista: 'دفعة وحدة · بدون تجديد تلقائي',
+    lista: ['كل التطبيق، وبدون تاريخ انتهاء', 'توقف متى ما تبي وتكمل من نفس المكان', 'المسلسلات والحلقات الجديدة بدون مبلغ إضافي', 'ما فيه تجديد ولا رسوم سنوية'],
+    seguro: 'دفع آمن', garantia: 'ضمان 30 يوم',
+    urgT: 'هذا العرض يظهر لك الحين بس.',
+    urg1: 'بهذا السعر، الدخول مدى الحياة <b>ينعرض مرة وحدة</b>، في هذه الصفحة، بعد الشراء مباشرة.',
+    urg2: '<span class="mkr">إذا قفلت الصفحة، انتهى العرض.</span>',
+    urgBtn: 'أبي الدخول مدى الحياة',
+    obrigado: 'شكراً على ثقتك. يلا نبدأ مع بعض.',
+    ps: '<b>ملاحظة:</b> تضغط الزر الأخضر، ويتفعل الدخول مدى الحياة على نفس البريد اللي اشتريت فيه. وإذا ما تبيه، ما فيه مشكلة. دخولك لمدة سنة جاهز.',
+    rodape: 'Fluency Route · مسار الطلاقة الأساسية',
+    oTitle: 'شكراً لك · مسار الطلاقة الأساسية', oKick: 'تم الشراء', oH1: 'أهلاً بك في المسار!',
+    oP: 'كل شي تمام. خلال دقائق توصلك على البريد بيانات الدخول والخطوات الأولى.',
+    oPasso: 'الخطوة الجاية', oPasso2: 'شيّك على بريدك (وعلى الرسائل غير المرغوبة بعد). افتح التطبيق من الزر اللي في الرسالة وابدأ أول تدريب لك اليوم. وإذا ما وصلتك الرسالة، <a href="/entrar.html?lang=ar" style="color:#5EEAD4">ادخل من هنا</a>.',
+  },
+
   ja: {
     lang: 'ja', funnel: 'ingles-ja', arq: 'ja-mukigen.html', arqObr: 'ja-arigatou.html', gads: 'AW-16694165189/FmAbCKvpjM4dEMX9spg-', gadsValor: 9800, gadsMoeda: 'JPY', moeda: '円', simbolo: '¥', nome: 'ユイ', cargo: 'Fluency Route 講師', legal: true,
     title: 'ご購入ありがとうございます · コア英語力へのルート', anual: '9,800円', vit: '3,900', colA: '52px',
@@ -170,6 +203,12 @@ function quebraJa(html) {
   const partes = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title>[\s\S]*?<\/title>|<svg[\s\S]*?<\/svg>|<!--[\s\S]*?-->|<[^>]+>)/)
   return partes.map((p, i) => (i % 2 || !/[\u3040-\u30ff\u4e00-\u9fff]/.test(p) ? p : parserJa.parse(p).join('<wbr>'))).join('')
 }
+const CSS_AR = `
+  body,.up,.g,.up .kb-tag{font-family:'Tajawal','Inter',system-ui,sans-serif!important}
+  .up *,.g *{letter-spacing:0!important}
+  .up h1{line-height:1.35}.up h2{line-height:1.4}.up h2 .pv{line-height:1.5}.up p{line-height:1.8}.up .lead{line-height:1.7}.up .grande{line-height:1.5}
+  .up .urg-t{line-height:1.4!important}.up .kb-vista{margin-top:14px}.g h1{line-height:1.4}.g .box{text-align:right}
+  .up .fatos{border-left:0;border-right:4px solid #1d1b18;padding:2px 16px 2px 0}`
 const CSS_JA = `
   body,.up,.g,.up .kb-tag{font-family:'Inter','Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',Meiryo,sans-serif!important}
   .up,.g{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
@@ -274,7 +313,7 @@ ${t.recibo.slice(1).map(([a, b], i) => `    <div class="lin${i === 3 ? ' fim' : 
   <p class="rodape">${t.rodape}${t.legal ? '<br><a href="/ja/tokushoho" target="_blank" rel="noopener">特定商取引法に基づく表記</a>' : ''}</p>
 </main>`
   return `<!DOCTYPE html>
-<html lang="${t.lang}">
+<html lang="${t.lang}"${t.lang === 'ar' ? ' dir="rtl"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -284,10 +323,10 @@ ${t.recibo.slice(1).map(([a, b], i) => `    <div class="lin${i === 3 ? ' fim' : 
 <link rel="preconnect" href="https://checkout.hotmart.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900${t.lang === 'ar' ? '&family=Tajawal:wght@400;500;700;800;900' : ''}&display=swap" rel="stylesheet">
 <style>${styles}
   .up .conta .ano .a{flex:0 0 ${t.colA}}
-  html,body{margin:0}${t.lang === 'ja' ? CSS_JA : ''}
+  html,body{margin:0}${t.lang === 'ja' ? CSS_JA : t.lang === 'ar' ? CSS_AR : ''}
 </style>
 </head>
 <body>
@@ -358,7 +397,7 @@ ${o.lista.map((x) => `      <li>${ok}${x}</li>`).join('\n')}
 
 function obrigado(t) {
   return `<!DOCTYPE html>
-<html lang="${t.lang}">
+<html lang="${t.lang}"${t.lang === 'ar' ? ' dir="rtl"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -374,7 +413,7 @@ function obrigado(t) {
   .g .p{font-size:16px;line-height:1.65;color:rgba(255,255,255,.72);margin:0 0 28px}
   .g .box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px 24px;text-align:left;font-size:14px;color:rgba(255,255,255,.7);line-height:1.6}
   .g .box b{display:block;color:#fff;margin:0 0 8px}
-  .g .rod{margin-top:48px;font-size:11px;color:rgba(255,255,255,.3);letter-spacing:2px;text-transform:uppercase}${t.lang === 'ja' ? CSS_JA : ''}
+  .g .rod{margin-top:48px;font-size:11px;color:rgba(255,255,255,.3);letter-spacing:2px;text-transform:uppercase}${t.lang === 'ja' ? CSS_JA : t.lang === 'ar' ? CSS_AR : ''}
 </style>
 </head>
 <body>

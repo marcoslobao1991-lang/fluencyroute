@@ -9,7 +9,7 @@ const SUPA = "https://petrtewismhpzidcmmwb.supabase.co";
 const KEY = process.env.SUPABASE_SERVICE_KEY || "";
 const sb = () => ({ apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" });
 const APP = "https://ruta-fluency-es.vercel.app/manu";
-const LANGS = ["es", "it", "fr", "ja", "tr"];
+const LANGS = ["es", "it", "fr", "ja", "tr", "ar"];
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export async function POST(req: Request) {
