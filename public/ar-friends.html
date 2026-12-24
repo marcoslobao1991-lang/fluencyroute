@@ -258,8 +258,8 @@ html[dir=rtl] .fx-cena-en{direction:ltr;text-align:center}html[dir=rtl] .fx-cena
 (function(){
 'use strict';
 var PIXEL='2290606995131038'; /* pixel FLUENCY ARABIA */
-/* 23/12 (Marcos): TESTE DE PREÇO US$ 39 × US$ 49, metade cada, fixo por visitante. TESTE_PRECO=false volta todos pro 39. ?preco=49 força (usar com fr_no_track=1). Quem já tinha visto a VSL antes do teste fica no 39 e sai marcado 39_antigo. */
-var PRECOS={'39':{off:'gdt6wa3l',vsl:'ar',sar:'146'},'49':{off:'kro1bvjq',vsl:'ar49',sar:'184'}},TESTE_PRECO=true,PRECO_ANT=false;
+/* 24/12 (Marcos): teste PAUSADO, todos no 39. 23/12: TESTE DE PREÇO US$ 39 × US$ 49, metade cada, fixo por visitante. TESTE_PRECO=false volta todos pro 39. ?preco=49 força (usar com fr_no_track=1). Quem já tinha visto a VSL antes do teste fica no 39 e sai marcado 39_antigo. */
+var PRECOS={'39':{off:'gdt6wa3l',vsl:'ar',sar:'146'},'49':{off:'kro1bvjq',vsl:'ar49',sar:'184'}},TESTE_PRECO=false,PRECO_ANT=false;
 var PRECO_V=(function(){try{if(!TESTE_PRECO)return '39';var L=localStorage,q=qp().get('preco');if(q&&PRECOS[q]){L.setItem('ar_preco',q);return q}var s=L.getItem('ar_preco');if(!s){if(L.getItem('vsl_pos_ar')||L.getItem('friends_ar_revealed')){s='39';L.setItem('ar_preco_ant','1')}else s=Math.random()<0.5?'39':'49';L.setItem('ar_preco',s)}PRECO_ANT=L.getItem('ar_preco_ant')==='1';return PRECOS[s]?s:'39'}catch(e){return '39'}})();
 var CHECKOUT='https://pay.hotmart.com/G109146844B?off='+PRECOS[PRECO_V].off+'&checkoutMode=10';
 function aplicaPreco(){if(PRECO_V==='39')return;try{document.querySelectorAll('.fr-v').forEach(function(e){e.textContent='$'+PRECO_V});document.querySelectorAll('.fr-parc').forEach(function(e){e.textContent=e.textContent.replace('146',PRECOS[PRECO_V].sar)});document.querySelectorAll('a.cta-btn').forEach(function(a){a.href=a.href.replace('off=gdt6wa3l','off='+PRECOS[PRECO_V].off)})}catch(e){}}
