@@ -1,7 +1,7 @@
 // Gera public/tr-friends.html (/tr/friends) = a /es/friends da Manuela em turco (Elif). 14/12/2026, pedido do Marcos.
 // Mesmo modelo do gerar-vsl-friends-eu.js (a lista de textos em espanhol vem de lá; o turco está em textos-friends-tr.cjs).
 // Turquia: US$39 pagamento único (checkout da Hotmart cobra em dólar lá), sem preço riscado, lira aproximada ao lado,
-// pixel FLUENCY EUROPA com valor em USD, funil ingles-tr.
+// pixel FLUENCY TURQUIA com valor em USD, funil ingles-tr.
 // Uso: HOTMART_TR="https://pay.hotmart.com/XXXX?off=yyyy" node scripts/gerar-vsl-friends-tr.js
 const fs = require("fs"), path = require("path");
 const PUB = path.join(__dirname, "..", "public");
@@ -9,19 +9,19 @@ let s = fs.readFileSync(path.join(PUB, "es-friends.html"), "utf8");
 const src = fs.readFileSync(path.join(__dirname, "gerar-vsl-friends-eu.js"), "utf8");
 const T = eval(src.slice(src.indexOf("const T = [") + 10, src.indexOf("\n];", src.indexOf("const T = [")) + 2));
 const JA = require("./textos-friends-tr.cjs");
-const PIXEL = "1575894534373314", CHECK = process.env.HOTMART_TR || "https://pay.hotmart.com/PENDENTE?off=pendente";
+const PIXEL = "1047247225102341", CHECK = process.env.HOTMART_TR || "https://pay.hotmart.com/PENDENTE?off=pendente";
 const falha = (m) => { console.error("NÃO ACHEI:", m.slice(0, 110)); process.exit(1); };
 const troca = (a, b) => { if (!s.includes(a)) falha(a); s = s.replace(a, () => b); };
 const todas = (a, b) => { if (!s.includes(a)) falha(a); s = s.split(a).join(b); };
 if (T.length !== JA.length) { console.error("lista de textos fora de sincronia:", T.length, JA.length); process.exit(1); }
-troca("var PIXEL='604755389004843'; /* pixel LATAM */", `var PIXEL='${PIXEL}'; /* pixel FLUENCY EUROPA (IT+FR+JA+TR) */`);
+troca("var PIXEL='604755389004843'; /* pixel LATAM */", `var PIXEL='${PIXEL}'; /* pixel FLUENCY TURQUIA */`);
 todas("facebook.com/tr?id=604755389004843", "facebook.com/tr?id=" + PIXEL);
 todas("https://pay.hotmart.com/P94218659Y?off=eun6d9uv&amp;checkoutMode=10", CHECK.replace(/&/g, "&amp;") + "&amp;checkoutMode=10");
 todas("https://pay.hotmart.com/P94218659Y?off=eun6d9uv&checkoutMode=10", CHECK + "&checkoutMode=10");
 troca("var VALUE=47.00;", "var VALUE=39.00;");
 todas("content_name:'Ruta de la Fluidez Esencial'", "content_name:'Fluency Route TR'");
 todas("content_ids:['fluency-latam-annual']", "content_ids:['fluency-tr']");
-todas("beacon('/api/track-latam',", "beacon('/api/track-eu',");
+todas("beacon('/api/track-latam',", "beacon('/api/track-tr',");
 todas("funnel:'ingles-latam'", "funnel:'ingles-tr'");
 todas("_fluency_latam_uid", "_fluency_tr_uid");
 todas("friends_latam_revealed", "friends_tr_revealed");
