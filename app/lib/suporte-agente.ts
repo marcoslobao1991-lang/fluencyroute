@@ -9,7 +9,7 @@ import crypto from "node:crypto";
 
 export const SUPA = "https://petrtewismhpzidcmmwb.supabase.co";
 export const FROM_SUP = "Suporte Fluency Route <contato@acesso.fluencyroute.com.br>";
-export type Lang = "pt" | "es" | "it" | "fr" | "en" | "ja" | "tr" | "ar";
+export type Lang = "pt" | "es" | "it" | "fr" | "en" | "ja" | "tr" | "ar" | "ko";
 export const sb = () => {
   const K = process.env.SUPABASE_SERVICE_KEY!;
   return { apikey: K, Authorization: `Bearer ${K}`, "Content-Type": "application/json" };
@@ -44,7 +44,7 @@ async function clientePorEmail(email: string): Promise<Cliente | null> {
   ];
   if (!compras.length) return null;
   const l = (u?.lang || "") as Lang;
-  const lang: Lang = ["es", "it", "fr", "ja", "tr", "ar", "en"].includes(l) ? l : compras.some((c) => c.origem === "kiwify") ? "pt" : sp.length ? "en" : "es";
+  const lang: Lang = ["es", "it", "fr", "ja", "tr", "ar", "ko", "en"].includes(l) ? l : compras.some((c) => c.origem === "kiwify") ? "pt" : sp.length ? "en" : "es";
   return {
     conta_email: e, nome: u?.nome || ords[0]?.customer_name || "", lang, compras,
     acesso_ativo: subs.some((s) => s.status === "active") || sp.length > 0,
@@ -244,6 +244,8 @@ export function detectaLang(bruto: string): Lang | null {
   const t = bruto.split("\n").filter((l) => !/を入手|から送信|さんのメール|のメール[:：]?\s*$/.test(l)).join("\n").replace(/[^\n.!?]{0,60}(を入手|から送信)/g, "");
   const jp = (t.match(/[぀-ヿ一-鿿]/g) || []).length, lat = (t.match(/[a-zà-ü]/gi) || []).length;
   if (jp > 4 && jp * 3 > lat) return "ja";
+  const ko = (t.match(/[가-힣]/g) || []).length;
+  if (ko > 3 && ko * 3 > lat) return "ko"; // 28/12
   const ar = (t.match(/[\u0621-\u064A]/g) || []).length;
   if (ar > 4 && ar * 3 > lat) return "ar"; // 23/12
   const s = t.toLowerCase();
@@ -268,6 +270,7 @@ export const PADRAO: Record<Lang, string> = {
   en: "We got your message. A person from our team will read it carefully and reply here within 24 hours.",
   ja: "メッセージを受け取りました。担当者が内容を確認し、24時間以内にこちらからご返信いたします。",
   tr: "Mesajını aldık. Ekibimizden biri dikkatlice okuyup 24 saat içinde buradan yanıt verecek.",
+  ko: "메시지를 잘 받았어요. 담당자가 꼼꼼히 읽고 24시간 안에 이곳으로 답장해 드릴게요.",
   ar: "وصلتنا رسالتك. سيقرأها أحد أعضاء فريقنا بعناية ويرد عليك هنا خلال 24 ساعة.",
 };
 export const T: Record<Lang, { oi: string; correo: string; senha: string; botao: string; fim: string; abraco: string; assina: string }> = {
@@ -277,6 +280,7 @@ export const T: Record<Lang, { oi: string; correo: string; senha: string; botao:
   fr: { oi: "Bonjour,", correo: "E-mail", senha: "Nouveau mot de passe", botao: "ENTRER DANS L'APP", fim: "Pour toute question, réponds simplement à cet e-mail.", abraco: "À bientôt,", assina: "Support Fluency Route" },
   en: { oi: "Hi,", correo: "Email", senha: "New password", botao: "OPEN THE APP", fim: "If you need anything else, just reply to this email.", abraco: "Best,", assina: "Fluency Route Support" },
   tr: { oi: "Merhaba,", correo: "E-posta", senha: "Yeni şifre", botao: "UYGULAMAYA GİR", fim: "Başka bir şey olursa bu e-postayı yanıtlaman yeterli.", abraco: "Sevgiler,", assina: "Fluency Route Destek" },
+  ko: { oi: "안녕하세요,", correo: "이메일", senha: "새 비밀번호", botao: "앱 열기", fim: "더 궁금한 점이 있으면 이 이메일에 그대로 답장해 주세요.", abraco: "감사합니다.", assina: "Fluency Route 고객지원" },
   ar: { oi: "أهلاً،", correo: "البريد الإلكتروني", senha: "كلمة المرور الجديدة", botao: "افتح التطبيق", fim: "إذا احتجت أي شيء، يكفي أن ترد على هذه الرسالة.", abraco: "مع أطيب التحيات،", assina: "دعم Fluency Route" },
   ja: { oi: "お問い合わせありがとうございます。", correo: "メールアドレス", senha: "新しいパスワード", botao: "アプリを開く", fim: "ほかにもご不明な点がありましたら、このメールにそのままご返信ください。", abraco: "今後ともよろしくお願いいたします。", assina: "Fluency Route サポート" },
 };
