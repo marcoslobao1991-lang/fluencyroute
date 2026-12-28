@@ -92,6 +92,8 @@ const nextConfig: NextConfig = {
         { source: '/tr/friends', destination: '/tr-friends.html' },
         // 28/12 (Marcos): VSL Friends na COREIA (US$49). scripts/gerar-vsl-friends-ko.js
         { source: '/ko/friends', destination: '/ko-friends.html' },
+        { source: '/ko/upsell', destination: '/ko-upsell.html' }, // 28/12 vitalício Coreia US$19
+        { source: '/ko/thanks', destination: '/ko-thanks.html' },
         // 23/12 (Marcos): VSL Friends em ÁRABE pro Golfo (Noura, US$39). scripts/gerar-vsl-friends-ar.js; upsell por gerar-upsell-eu.js
         { source: '/ar/friends', destination: '/ar-friends.html' },
         { source: '/ar/upsell', destination: '/ar-upsell.html' },

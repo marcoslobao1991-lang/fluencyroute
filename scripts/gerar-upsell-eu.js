@@ -114,6 +114,39 @@ const L = {
     oPasso: 'الخطوة الجاية', oPasso2: 'شيّك على بريدك (وعلى الرسائل غير المرغوبة بعد). افتح التطبيق من الزر اللي في الرسالة وابدأ أول تدريب لك اليوم. وإذا ما وصلتك الرسالة، <a href="/entrar.html?lang=ar" style="color:#5EEAD4">ادخل من هنا</a>.',
   },
 
+  // 28/12 COREIA: oferta 77g53zxo (US$19) no produto 2066736, /ko/upsell e /ko/thanks, funil da Hotmart "COREIA VITALICIO". Pixel próprio 1033275749330409.
+  ko: {
+    lang: 'ko', funnel: 'ingles-ko', arq: 'ko-upsell.html', arqObr: 'ko-thanks.html', moeda: '$', simbolo: '$', nome: '하은', cargo: 'Fluency Route',
+    title: '결제가 완료됐어요 · 핵심 유창성 루트', anual: '$49', vit: '19', colA: '64px',
+    faixa: '결제가 완료됐어요. <b>아직 이 페이지를 닫지 마세요.</b>',
+    h1: '축하해요! 이제 핵심 유창성 루트가 시작됐어요.',
+    lead: '앱은 이미 준비됐고, 로그인 정보는 이메일로 보내 드렸어요. 열어 보기 전에, <span class="mk">이 페이지에서만 알려 드리는 게 하나 있어요.</span>',
+    fatos: ['지금 이용권은 1년이고, 기간이 끝나면 종료돼요.', '프렌즈는 첫 에피소드에만 <span class="mk">장면이 276개</span> 있어요. 그다음엔 나머지 에피소드와 또 다른 미드가 기다리고 있고요.', '그런데 하루하루는 바쁘죠. 일, 육아, 여행까지.'],
+    kick: '그래서, 오늘 시작한 분께만',
+    h2a: '기간 걱정 없이 하고 싶다면,<br><span class="pv">평생 이용으로 바꾸세요.</span>',
+    p1: '결제는 <span class="mk">딱 한 번</span>. 앱을 계속 쓸 수 있어요. 갱신도, 만료일도, 남은 날짜를 셀 일도 없어요.',
+    p2: '앞으로 앱에 새 미드나 새 에피소드가 추가되면, 추가 비용 없이 그대로 이용하면 돼요.',
+    sempre: [['바빠서 일주일 동안 훈련을 못 했다면?', '앱은 그대로 있어요.'], ['일 때문에 석 달을 쉬었다면?', '멈춘 곳에서 바로 이어서.'], ['여행 전에 복습하고 싶다면?', '앱은 늘 휴대폰 안에.'], ['5년 뒤에는?', '여전히 내 앱이에요.']],
+    h2b: '앞으로 3년을<br><span class="pv">비교해 보세요.</span>',
+    sem: '1년 이용권을 매년 다시 살 때', com: '평생 이용일 때', anos: ['1년 차', '2년 차', '3년 차'], hoje: '오늘',
+    grande: '1년 가격의 절반도 안 돼요. <span class="mk">그리고 이걸로 끝이에요.</span>',
+    recibo: ['평생 이용을 추가한 내 루트', ['상품', '핵심 유창성 루트'], ['새로운 미드', '추가 비용 없음'], ['쓰고 싶을 때', '언제든지'], ['이용 기간', '평생']],
+    tag: '이 페이지에서만', kbh: '핵심 유창성 루트 <span class="kb-pill">평생</span>', kbsub: '필요할 때 언제든 앱을 열 수 있게',
+    de: '<s>매년 $49</s> 대신', paga: '딱 한 번', vista: '한 번 결제 · 자동 갱신 없음',
+    lista: ['앱의 모든 기능을 기간 제한 없이', '쉬었다가도 멈춘 곳에서 다시 시작', '새 미드와 새 에피소드도 추가 비용 없이', '갱신 절차도, 연회비도 없음'],
+    seguro: '안전한 결제', garantia: '30일 환불 보장',
+    urgT: '이 안내는 지금만 볼 수 있어요.',
+    urg1: '이 가격의 평생 이용은 구매 직후 이 페이지에서 <b>딱 한 번만</b> 안내해 드려요.',
+    urg2: '<span class="mkr">이 페이지를 닫으면 안내도 끝나요.</span>',
+    urgBtn: '평생 이용 추가하기',
+    obrigado: '믿고 함께해 주셔서 고마워요. 이제 같이 시작해요.',
+    ps: '<b>추신.</b> 초록색 버튼을 누르면, 방금 구매한 이메일 계정에 평생 이용이 바로 추가돼요. 추가하지 않아도 괜찮아요. 1년 이용권은 이미 준비돼 있어요.',
+    rodape: 'Fluency Route · 핵심 유창성 루트',
+    oTitle: '구매해 주셔서 감사합니다 · 핵심 유창성 루트', oKick: '결제 완료', oH1: '루트에 오신 걸 환영해요!',
+    oP: '모두 완료됐어요. 몇 분 안에 로그인 정보와 첫 단계를 이메일로 보내 드릴게요.',
+    oPasso: '다음 단계', oPasso2: '받은 편지함을 확인해 주세요. 스팸함도 함께 봐 주세요. 이메일 속 버튼으로 앱을 열면 오늘 바로 첫 훈련을 시작할 수 있어요. 이메일이 안 왔다면 <a href="/entrar.html?lang=ko" style="color:#5EEAD4">여기로 들어오세요</a>.',
+  },
+
   ja: {
     lang: 'ja', funnel: 'ingles-ja', arq: 'ja-mukigen.html', arqObr: 'ja-arigatou.html', gads: 'AW-16694165189/FmAbCKvpjM4dEMX9spg-', gadsValor: 9800, gadsMoeda: 'JPY', moeda: '円', simbolo: '¥', nome: 'ユイ', cargo: 'Fluency Route 講師', legal: true,
     title: 'ご購入ありがとうございます · コア英語力へのルート', anual: '9,800円', vit: '3,900', colA: '52px',
@@ -203,6 +236,11 @@ function quebraJa(html) {
   const partes = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title>[\s\S]*?<\/title>|<svg[\s\S]*?<\/svg>|<!--[\s\S]*?-->|<[^>]+>)/)
   return partes.map((p, i) => (i % 2 || !/[\u3040-\u30ff\u4e00-\u9fff]/.test(p) ? p : parserJa.parse(p).join('<wbr>'))).join('')
 }
+const CSS_KO = `
+  body,.up,.g,.up .kb-tag{font-family:'Inter','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif!important}
+  .up,.g{word-break:keep-all;overflow-wrap:anywhere}
+  .up h1{font-size:clamp(27px,7vw,40px);line-height:1.3}.up h2{line-height:1.35}.up h2 .pv{line-height:1.45}.up p{line-height:1.75}.up .lead{line-height:1.65}.up .grande{line-height:1.45}
+  .up h1,.up h2,.g h1{text-wrap:balance}.up .kick,.up .urg-t,.up .grande,.up h1,.up h2,.g h1{letter-spacing:0}.up .urg-t{line-height:1.4!important}.up .kb-vista{margin-top:14px}`
 const CSS_AR = `
   body,.up,.g,.up .kb-tag{font-family:'Tajawal','Inter',system-ui,sans-serif!important}
   .up *,.g *{letter-spacing:0!important}
@@ -326,7 +364,7 @@ ${t.recibo.slice(1).map(([a, b], i) => `    <div class="lin${i === 3 ? ' fim' : 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900${t.lang === 'ar' ? '&family=Tajawal:wght@400;500;700;800;900' : ''}&display=swap" rel="stylesheet">
 <style>${styles}
   .up .conta .ano .a{flex:0 0 ${t.colA}}
-  html,body{margin:0}${t.lang === 'ja' ? CSS_JA : t.lang === 'ar' ? CSS_AR : ''}
+  html,body{margin:0}${t.lang === 'ja' ? CSS_JA : t.lang === 'ar' ? CSS_AR : t.lang === 'ko' ? CSS_KO : ''}
 </style>
 </head>
 <body>
@@ -413,7 +451,7 @@ function obrigado(t) {
   .g .p{font-size:16px;line-height:1.65;color:rgba(255,255,255,.72);margin:0 0 28px}
   .g .box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px 24px;text-align:left;font-size:14px;color:rgba(255,255,255,.7);line-height:1.6}
   .g .box b{display:block;color:#fff;margin:0 0 8px}
-  .g .rod{margin-top:48px;font-size:11px;color:rgba(255,255,255,.3);letter-spacing:2px;text-transform:uppercase}${t.lang === 'ja' ? CSS_JA : t.lang === 'ar' ? CSS_AR : ''}
+  .g .rod{margin-top:48px;font-size:11px;color:rgba(255,255,255,.3);letter-spacing:2px;text-transform:uppercase}${t.lang === 'ja' ? CSS_JA : t.lang === 'ar' ? CSS_AR : t.lang === 'ko' ? CSS_KO : ''}
 </style>
 </head>
 <body>
@@ -433,9 +471,11 @@ ${rastreio(t, 'obrigado')}
 
 // 19/12 teste de preço da França (metade vê 67, metade vê 49): quem compra a 49 cai no funil FRANCE A VIE 49 → /fr/a-vie-49, vitalício 19 € (oferta 413640ku)
 L.fr49 = { ...L.fr, arq: 'fr-a-vie-49.html', anual: '49 €', vit: '19', de: 'au lieu de <s>49 € chaque année</s>, seulement' }
-for (const t of Object.values(L)) {
-  fs.writeFileSync(path.join(raiz, 'public', t.arq), t.lang === 'ja' ? quebraJa(upsell(t)) : upsell(t))
-  fs.writeFileSync(path.join(raiz, 'public', t.arqObr), t.lang === 'ja' ? quebraJa(obrigado(t)) : obrigado(t))
+// Coreia: pixel próprio e cifrão na frente (28/12). Uso: node scripts/gerar-upsell-eu.js ko  (gera só essa língua)
+const ajusta = (t, h) => t.lang !== 'ko' ? h : h.split(PIXEL).join('1033275749330409').split('/api/track-eu').join('/api/track-ko').split('_fluency_eu_uid').join('_fluency_ko_uid').split('>19$<').join('>$19<').split('>0$<').join('>$0<')
+for (const t of Object.values(L).filter((t) => !process.argv[2] || t.lang === process.argv[2])) {
+  fs.writeFileSync(path.join(raiz, 'public', t.arq), t.lang === 'ja' ? quebraJa(upsell(t)) : ajusta(t, upsell(t)))
+  fs.writeFileSync(path.join(raiz, 'public', t.arqObr), t.lang === 'ja' ? quebraJa(obrigado(t)) : ajusta(t, obrigado(t)))
   console.log('ok', t.arq, t.arqObr)
   for (const o of t.up2 || []) { fs.writeFileSync(path.join(raiz, 'public', o.arq), quebraJa(up2(t, o))); console.log('ok', o.arq) }
 }
