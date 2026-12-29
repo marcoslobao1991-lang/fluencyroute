@@ -52,6 +52,8 @@ export async function POST(req: Request) {
   const de = emailDe(d.from || "");
   const para = Array.isArray(d.to) ? d.to.join(", ") : d.to || "";
   const assunto: string = d.subject || "";
+  // 29/12/2026: o aviso do Resend é por CONTA. Esta outra caixa tem atendente próprio.
+  if (/\.concursocantado\.com\.br/i.test(para) && !/@acesso\.fluencyroute\.com\.br/i.test(para)) return NextResponse.json({ ok: true, ignorado: "outra_caixa" });
 
   let texto = d.text || "";
   if (rid) {
